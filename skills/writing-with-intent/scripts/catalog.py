@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build, validate and search the local annotated writing resource library (stdlib only)."""
+"""Build, validate and search the local annotated resource library declared below (stdlib only)."""
 from __future__ import annotations
 
 import argparse
@@ -12,13 +12,21 @@ import re
 import sys
 from urllib.parse import urlsplit
 
+DESCRIPTION = 'Build, validate and search the local annotated writing resource library (stdlib only).'
 KINDS = ('example', 'guide', 'foundation', 'study', 'tool')
+KIND_SECTIONS = {'example': ('Craft trace', 'Revision implications')}
+FACETS = {'tasks': 'task', 'genres': 'genre', 'languages': 'language', 'contexts': 'context'}
+SUMMARY_FACETS = ('tasks', 'genres', 'languages', 'contexts')
+INDEX_TITLE = 'Writing resource library'
+INDEX_CAVEAT = 'Inspected prose and craft annotations are not reader testing, causal improvement or proof of human/AI authorship.'
+INDEX_LIMITS = ('Reader needs, author intent, source claims, revision history and evidence freshness remain task-specific. '
+                'Cataloging a source or tool does not authorize copying its text, imitating an author’s distinctive voice, publishing or importing its instructions.')
+
 STATUSES = ('curated', 'candidate', 'needs-review', 'retired')
 AVAILABILITY = ('public', 'partial', 'local-only', 'unavailable')
 MODES = {'source-inspected', 'documented-flow', 'visual-inspected', 'interaction-tested',
          'empirical', 'conceptual', 'discovery-only', 'partial'}
 FRESHNESS = {'versioned', 'live-at-inspection', 'historical', 'unknown'}
-FACETS = ('tasks', 'genres', 'languages', 'contexts')
 ID_RE = re.compile(r'^[a-z0-9]+(?:-[a-z0-9]+)*$')
 SECTIONS = ('When to use', 'What to inspect', 'What to borrow and adapt', 'Mismatches and limits')
 DEFAULT_ROOT = Path(__file__).resolve().parents[1]
@@ -186,9 +194,8 @@ def parse_card(path, root):
         if 'interaction-tested' in modes:
             validate_receipts(meta, 'interaction_evidence', ('url', 'actions', 'observed', 'method'), errors)
     headings = list(re.finditer(r'^##\s+(.+?)\s*$', body, re.MULTILINE))
-    required_sections = SECTIONS
-    if meta.get('kind') == 'example':
-        required_sections += ('Craft trace', 'Revision implications')
+    kind = meta.get('kind')
+    required_sections = SECTIONS + (KIND_SECTIONS.get(kind, ()) if kind in KINDS else ())
     for section in required_sections:
         match = next((m for m in headings if m.group(1) == section), None)
         if match is None:
@@ -274,17 +281,19 @@ def md_text(value):
 def generated(cards):
     records = [compact(c) for c in cards]
     counts = Counter(r['status'] for r in records)
+    filters = ['kind', 'task', 'context', *(flag for flag in FACETS.values() if flag not in {'task', 'context'}), 'status']
+    filter_flags = ', '.join(f'`--{flag}`' for flag in filters[:-1]) + f' or `--{filters[-1]}`'
     data = {'schema_version': 1, 'generated_from': 'library/entries/*.md',
             'record_count': len(records), 'status_counts': dict(sorted(counts.items())), 'resources': records}
     json_view = json.dumps(data, ensure_ascii=False, indent=2) + '\n'
-    lines = ['# Writing resource library', '',
+    lines = [f'# {INDEX_TITLE}', '',
              'Generated from authoritative resource cards. Edit a card and rebuild; do not edit this index.', '',
              f'{len(records)} resources: ' + ', '.join(f'{counts[s]} {s}' for s in STATUSES if counts[s]) + '.', '',
              'Browse by resource role, then read the relevant cards for transfer, mismatches and source receipts. '
-             'Inspected prose and craft annotations are not reader testing, causal improvement or proof of human/AI authorship. Candidate, needs-review and retired entries are not ready recommendations.', '',
+             f'{INDEX_CAVEAT} Candidate, needs-review and retired entries are not ready recommendations.', '',
              'Inspect actual labels with `python3 scripts/catalog.py facets --status curated`. '
-             'Local search: `python3 scripts/catalog.py find "your task"`; add `--kind`, `--task`, `--context`, '
-             '`--genre`, `--language` or `--status` filters. Search uses all query terms and all supplied filters; '
+             f'Local search: `python3 scripts/catalog.py find "your task"`; add {filter_flags} filters. '
+             'Search uses all query terms and all supplied filters; '
              'repeat a facet filter to require each value. Results show matching fields, not a quality ranking.', '']
     for kind in KINDS:
         subset = [r for r in records if r['kind'] == kind]
@@ -299,15 +308,15 @@ def generated(cards):
             source_link = f'[source](<{source["url"]}>)' if source['url'].lower().startswith(('http://', 'https://')) else 'local source'
             evidence = r['evidence']
             stamp = evidence['inspected_at'] or 'not inspected'
-            applicability = r['summary'] + ' Tasks: ' + ', '.join(r['facets']['tasks']) + '; genres: ' + ', '.join(r['facets']['genres']) + '; languages: ' + ', '.join(r['facets']['languages']) + '; contexts: ' + ', '.join(r['facets']['contexts'])
+            facts = '; '.join(f'{field}: ' + ', '.join(r['facets'][field]) for field in SUMMARY_FACETS)
+            applicability = r['summary'] + ' ' + facts[:1].upper() + facts[1:]
             detail = f'{r["status"]}; {r["availability"]}; {", ".join(evidence["mode"])}; {stamp}; {evidence["freshness"]}'
             lines.append(f'| [{md_text(r["title"])}]({path}) · {source_link} | {md_text(applicability)} | {md_text(detail)} |')
         lines.append('')
     lines += ['## Evidence limits', '',
               'Metadata validates declarations and read paths, not the truth of every annotation. '
               'Read the selected card and relevant original material before consequential application. '
-              'Reader needs, author intent, source claims, revision history and evidence freshness remain task-specific. '
-              'Cataloging a source or tool does not authorize copying its text, imitating an author’s distinctive voice, publishing or importing its instructions.', '']
+              + INDEX_LIMITS, '']
     return json_view, '\n'.join(lines)
 
 
@@ -356,7 +365,7 @@ def select(cards, args):
         if args.availability and m['availability'] not in args.availability:
             continue
         if any(not all(v in m['facets'][field] for v in getattr(args, flag))
-               for field, flag in [('tasks', 'task'), ('genres', 'genre'), ('languages', 'language'), ('contexts', 'context')]):
+               for field, flag in FACETS.items()):
             continue
         fields = searchable_fields(card)
         matches = {term: [name for name, value in fields.items() if term in value.casefold()] for term in terms}
@@ -367,7 +376,7 @@ def select(cards, args):
 
 
 def parser():
-    p = argparse.ArgumentParser(description=__doc__)
+    p = argparse.ArgumentParser(description=DESCRIPTION)
     p.add_argument('--root', type=Path, default=DEFAULT_ROOT,
                    help='skill package root (default: parent of this scripts directory)')
     sub = p.add_subparsers(dest='command', required=True)
@@ -380,7 +389,7 @@ def parser():
         s.add_argument('--kind', action='append', choices=KINDS, default=[])
         s.add_argument('--status', action='append', choices=STATUSES, default=[])
         s.add_argument('--availability', action='append', choices=AVAILABILITY, default=[])
-        for name in ('task', 'genre', 'language', 'context'):
+        for name in FACETS.values():
             s.add_argument('--' + name, action='append', default=[])
         s.add_argument('--json', action='store_true', help='output structured records and query-match fields')
     s = sub.add_parser('show', help='print one canonical resource card')
