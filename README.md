@@ -1,6 +1,6 @@
 # Personal agent skills
 
-Fourteen task-focused skills, including catalog-backed design, repository-quality, system-architecture and writing libraries. Each works independently; there is no portfolio router or required planning framework.
+Fifteen task-focused skills, including catalog-backed design, repository-quality, system-architecture and writing libraries. Each works independently; there is no portfolio router or required planning framework.
 
 | Skill | Purpose | Invocation |
 | --- | --- | --- |
@@ -18,6 +18,7 @@ Fourteen task-focused skills, including catalog-backed design, repository-qualit
 | `system-architecture` | Compare system boundaries, state and failure tradeoffs, then explain the decision with purpose-specific diagrams. | Normal discovery |
 | `writing-with-intent` | Shape and revise articles around human purpose, reader needs, evidence and author voice using contextual craft references. | Normal discovery |
 | `code-style` | Keep each fact in one place, cover every case with one mechanism, and carry the design in types when writing, reviewing, or refactoring code. | Normal discovery |
+| `review-code-style` | Critic-review a design or diff against the code style with a verdict, or sweep a whole repository into a decision-first full report. | Normal discovery |
 
 ## Design resource library
 
@@ -90,7 +91,7 @@ To add or refresh a resource, follow the [library maintenance path](docs/library
 ./install.sh --exclude coordinate-work
 ```
 
-Python 3 is the only installer prerequisite. Full installation links the fourteen available skills into `~/.agents/skills`, `~/.codex/skills` and `~/.claude/skills` and retires known links owned by this repository for the eight removed skill names. Selective `--only` or `--exclude` installations do not retire old links unless `--migrate` is supplied:
+Python 3 is the only installer prerequisite. Full installation links the fifteen available skills into `~/.agents/skills`, `~/.codex/skills` and `~/.claude/skills` and retires known links owned by this repository for the eight removed skill names. Selective `--only` or `--exclude` installations do not retire old links unless `--migrate` is supplied:
 
 ```bash
 ./install.sh --only research-with-evidence --migrate

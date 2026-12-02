@@ -11,7 +11,7 @@ EXPECTED = {
     'write-task-handoff', 'research-with-evidence', 'coordinate-work',
     'maintain-project-dashboard', 'prioritize-important-information', 'write-daily-report',
     'design-with-intent', 'repository-quality', 'system-architecture',
-    'writing-with-intent', 'code-style',
+    'writing-with-intent', 'code-style', 'review-code-style',
 }
 
 class SkillPackageTests(unittest.TestCase):
