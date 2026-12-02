@@ -11,7 +11,7 @@ Required metadata:
 - `facets`: unique slug lists `tasks`, `genres`, `languages`, `contexts`. Tasks may include `frame`, `structure`, `explain`, `argue`, `report`, `revise`, `verify`, `preserve-voice`, `evaluate`. Genres describe applicability (e.g. article, essay, explanation, tutorial, argument, reported-feature, personal-essay, research-summary). Contexts describe actual readers/conditions/evidence, not good/bad authorship labels.
 - `sources`: nonempty objects with `url`, `title`, `locator`, `revision`. Precise original sections/passages/version/diffs; mutable sources need inspection date and scoped claims. No invented author/editing history or inaccessible-article summary from a snippet.
 - `evidence`: `mode` list, `inspected_at` ISO date, `freshness` (`versioned`, `live-at-inspection`, `historical`, `unknown`), `scope`. Modes: source-inspected, documented-flow, empirical, conceptual, discovery-only, partial, visual-inspected, interaction-tested. Craft reading is not reader testing, causal improvement or proof of human/AI origin. Empirical studies need actual method/result/limit inspection, not abstract-only promotion.
-- `reuse`: original analysis and links; no substantial quotations/full-article paraphrase or style-cloning instructions. `related`: existing IDs (empty until coordinator reconciliation).
+- `reuse`: original analysis and links; no substantial quotations/full-article paraphrase or style-cloning instructions. `related`: existing IDs.
 
 Required body sections: `## When to use`, `## What to inspect`, `## What to borrow and adapt`, `## Mismatches and limits`.
 

@@ -13,7 +13,7 @@ Required fields:
 - `sources`: nonempty list of objects with `url`, `title`, `locator`, `revision`. Prefer exact commit URLs for repository claims and precise paths/sections. A default-branch link is mutable; state its access date rather than implying a frozen version.
 - `evidence`: `mode` (list), `inspected_at` (ISO date), `freshness`, `scope`. Modes: `source-inspected`, `documented-flow`, `empirical`, `conceptual`, `discovery-only`, `partial`, `visual-inspected`, `interaction-tested`. Freshness: `versioned`, `live-at-inspection`, `historical`, `unknown`. Use only modes actually supported. Read source/configuration establishes intended mechanics, not an executed command, passing CI, repository protections, release or installed package.
 - `reuse`: original annotation/link scope; do not redistribute upstream files or give a legal opinion.
-- `related`: list of existing IDs; empty while lanes curate independently. Root will connect relevant cards after reconciliation.
+- `related`: list of existing IDs.
 
 Required body sections: `## When to use`, `## What to inspect`, `## What to borrow and adapt`, `## Mismatches and limits`. Repository cases also include `## Change path`: a concrete trigger → authoritative input → source/tests/docs/configuration touched → relevant validation/distribution. Identify what was actually followed and what remains unknown. Root tree listings alone do not establish this path. Guides/standards/studies should give a concrete application contrast rather than a universal checklist.
 

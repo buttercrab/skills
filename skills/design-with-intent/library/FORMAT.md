@@ -17,7 +17,7 @@ Cards begin with `---`, a JSON object, and `---` on separate lines. JSON is a YA
 | `sources` | Nonempty list of objects with `url`, `title`, `locator`, `revision`; use `not-versioned`/`not-pinned` honestly rather than inventing a revision. Prefer identifiable primary HTTPS URLs. |
 | `evidence` | Object with `mode` (nonempty list), `inspected_at` (ISO date or null), `freshness`, and `scope`. |
 | `reuse` | Nonempty original-note on linking, observed license scope and any unknown copying rights. This catalog does not redistribute third-party packages/assets by default. |
-| `related` | List of existing resource IDs; may begin empty while coordinating new cards. |
+| `related` | List of existing resource IDs. |
 
 Evidence mode values: `source-inspected`, `documented-flow`, `visual-inspected`, `interaction-tested`, `empirical`, `conceptual`, `discovery-only`, `partial`. Multiple modes can apply, with `scope` specifying exactly what was inspected. A source-inspected README is not an executed skill. A screenshot is not a tested interaction.
 

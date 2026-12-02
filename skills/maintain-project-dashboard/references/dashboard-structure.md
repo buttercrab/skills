@@ -72,7 +72,7 @@ Use links to runs, reports, artifacts, commits, dashboards, or receipts needed t
 
 ## Patterns grounded in Omni Model Base
 
-The [Omni Model Base](https://app.notion.com/p/39ee125e3555809aa2e2e10eb09f2965) demonstrates the intended separation:
+The [Omni Model Base](https://app.notion.com/p/39ee125e3555809aa2e2e10eb09f2965) (optional private reference: the repository maintainer's Notion workspace, not readable by other users) demonstrates the intended separation:
 
 - requirements and pinned design remain stable prose;
 - verdicts and experiment state live in structured row properties;
@@ -81,7 +81,7 @@ The [Omni Model Base](https://app.notion.com/p/39ee125e3555809aa2e2e10eb09f2965)
 - raw metrics and live job state remain canonical outside the narrative page; and
 - unknown facts are written as `TBD`, never guessed.
 
-The [July 19 Daily Report](https://app.notion.com/p/3a2e125e35558035afe0fcd750bf4b49) shows why exact evaluation identity and coverage matter: the ASR sheet was 29 of 45 sets with 16 pending. Narrower completed evaluations could not truthfully change that gate to done. The durable dashboard owns that current gate state; the daily report owns the time-bounded explanation of what changed.
+The [July 19 Daily Report](https://app.notion.com/p/3a2e125e35558035afe0fcd750bf4b49) (optional private reference, same workspace) shows why exact evaluation identity and coverage matter: the ASR sheet was 29 of 45 sets with 16 pending. Narrower completed evaluations could not truthfully change that gate to done. The durable dashboard owns that current gate state; the daily report owns the time-bounded explanation of what changed.
 
 ## No-slop check
 
