@@ -24,9 +24,10 @@ INDEX_LIMITS = ('Boundary semantics, diagram truth, source-versus-runtime eviden
 
 STATUSES = ('curated', 'candidate', 'needs-review', 'retired')
 AVAILABILITY = ('public', 'partial', 'local-only', 'unavailable')
-MODES = {'source-inspected', 'documented-flow', 'visual-inspected', 'interaction-tested',
-         'empirical', 'conceptual', 'discovery-only', 'partial'}
-FRESHNESS = {'versioned', 'live-at-inspection', 'historical', 'unknown'}
+CLOSED_FIELDS = {'kind': KINDS, 'status': STATUSES, 'availability': AVAILABILITY}
+MODES = ('source-inspected', 'documented-flow', 'visual-inspected', 'interaction-tested',
+         'empirical', 'conceptual', 'discovery-only', 'partial')
+FRESHNESS = ('versioned', 'live-at-inspection', 'historical', 'unknown')
 ID_RE = re.compile(r'^[a-z0-9]+(?:-[a-z0-9]+)*$')
 SECTIONS = ('When to use', 'What to inspect', 'What to borrow and adapt', 'Mismatches and limits')
 DEFAULT_ROOT = Path(__file__).resolve().parents[1]
@@ -132,7 +133,7 @@ def parse_card(path, root):
     for field in ('title', 'summary', 'reuse'):
         if not nonempty(meta.get(field)):
             errors.append(f'{field} must be a nonempty string')
-    for field, values in [('kind', KINDS), ('status', STATUSES), ('availability', AVAILABILITY)]:
+    for field, values in CLOSED_FIELDS.items():
         if meta.get(field) not in values:
             errors.append(f'{field} must be one of {", ".join(values)}')
     facets = meta.get('facets')
@@ -281,7 +282,7 @@ def md_text(value):
 def generated(cards):
     records = [compact(c) for c in cards]
     counts = Counter(r['status'] for r in records)
-    filters = ['kind', 'task', 'context', *(flag for flag in FACETS.values() if flag not in {'task', 'context'}), 'status']
+    filters = [*CLOSED_FIELDS, *FACETS.values()]
     filter_flags = ', '.join(f'`--{flag}`' for flag in filters[:-1]) + f' or `--{filters[-1]}`'
     data = {'schema_version': 1, 'generated_from': 'library/entries/*.md',
             'record_count': len(records), 'status_counts': dict(sorted(counts.items())), 'resources': records}
@@ -358,11 +359,7 @@ def select(cards, args):
     selected = []
     for card in cards:
         m = card['meta']
-        if args.kind and m['kind'] not in args.kind:
-            continue
-        if args.status and m['status'] not in args.status:
-            continue
-        if args.availability and m['availability'] not in args.availability:
+        if any(getattr(args, field) and m[field] not in getattr(args, field) for field in CLOSED_FIELDS):
             continue
         if any(not all(v in m['facets'][field] for v in getattr(args, flag))
                for field, flag in FACETS.items()):
@@ -386,9 +383,8 @@ def parser():
         s = sub.add_parser(command, help='filter cards, match literal text, or summarize available facet labels')
         if command == 'find':
             s.add_argument('query', help='whitespace-separated, case-insensitive literal substrings; all must match')
-        s.add_argument('--kind', action='append', choices=KINDS, default=[])
-        s.add_argument('--status', action='append', choices=STATUSES, default=[])
-        s.add_argument('--availability', action='append', choices=AVAILABILITY, default=[])
+        for name, choices in CLOSED_FIELDS.items():
+            s.add_argument('--' + name, action='append', choices=choices, default=[])
         for name in FACETS.values():
             s.add_argument('--' + name, action='append', default=[])
         s.add_argument('--json', action='store_true', help='output structured records and query-match fields')

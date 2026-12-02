@@ -11,7 +11,7 @@ Required fields:
 - `availability`: `public`, `partial`, `local-only`, or `unavailable`.
 - `facets`: lists for `tasks`, `contexts`, `languages`, `scale`. Labels are lowercase hyphenated slugs. Use `language-agnostic` for appropriate general guidance. Scale describes applicability, not prestige; useful labels include `small-project`, `single-package`, `multi-package`, `large-project`, `cross-scale`.
 - `sources`: nonempty list of objects with `url`, `title`, `locator`, `revision`. Prefer exact commit URLs for repository claims and precise paths/sections. A default-branch link is mutable; state its access date rather than implying a frozen version.
-- `evidence`: `mode` (list), `inspected_at` (ISO date), `freshness`, `scope`. Modes: `source-inspected`, `documented-flow`, `empirical`, `conceptual`, `discovery-only`, `partial`, `visual-inspected`, `interaction-tested`. Freshness: `versioned`, `live-at-inspection`, `historical`, `unknown`. Use only modes actually supported. Read source/configuration establishes intended mechanics, not an executed command, passing CI, repository protections, release or installed package.
+- `evidence`: `mode` (list), `inspected_at` (ISO date), `freshness`, `scope`. Modes: `source-inspected`, `documented-flow`, `visual-inspected`, `interaction-tested`, `empirical`, `conceptual`, `discovery-only`, `partial`. Freshness: `versioned`, `live-at-inspection`, `historical`, `unknown`. Use only modes actually supported. Read source/configuration establishes intended mechanics, not an executed command, passing CI, repository protections, release or installed package.
 - `reuse`: original annotation/link scope; do not redistribute upstream files or give a legal opinion.
 - `related`: list of existing IDs.
 

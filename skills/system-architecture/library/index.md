@@ -6,7 +6,7 @@ Generated from authoritative resource cards. Edit a card and rebuild; do not edi
 
 Browse by resource role, then read the relevant cards for transfer, mismatches and source receipts. Inspected source, diagram text and configured checks are not an executed test, rendered diagram or observed deployment. Candidate, needs-review and retired entries are not ready recommendations.
 
-Inspect actual labels with `python3 scripts/catalog.py facets --status curated`. Local search: `python3 scripts/catalog.py find "your task"`; add `--kind`, `--task`, `--context`, `--quality`, `--scale` or `--status` filters. Search uses all query terms and all supplied filters; repeat a facet filter to require each value. Results show matching fields, not a quality ranking.
+Inspect actual labels with `python3 scripts/catalog.py facets --status curated`. Local search: `python3 scripts/catalog.py find "your task"`; add `--kind`, `--status`, `--availability`, `--task`, `--context`, `--quality` or `--scale` filters. Search uses all query terms and all supplied filters; repeat a facet filter to require each value. Results show matching fields, not a quality ranking.
 
 ## System resources
 

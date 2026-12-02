@@ -1,9 +1,10 @@
-"""The four library catalogs differ only in their declaration block."""
+"""Every resource library runs the same catalog body and is listed in the maintenance guide."""
 from __future__ import annotations
 
 import ast
 import importlib.util
 from pathlib import Path
+import re
 import unittest
 
 
@@ -45,6 +46,17 @@ class CatalogCopyTests(unittest.TestCase):
     def test_every_library_ships_a_catalog(self):
         self.assertEqual(sorted(p.parent for p in REPO.glob('skills/*/library')),
                          [p.parents[1] for p in CATALOGS])
+
+    def test_maintenance_guide_lists_exactly_the_libraries(self):
+        guide = (REPO / 'docs/library-maintenance.md').read_text(encoding='utf-8')
+        rows = {match.group(1): line for line in guide.splitlines()
+                if (match := re.search(r'\]\(\.\./skills/([^/]+)/library/entries/\)', line))}
+        self.assertEqual(sorted(p.parent.name for p in REPO.glob('skills/*/library')), sorted(rows))
+        for row in rows.values():
+            with self.subTest(row=row):
+                tests = re.findall(r'`(test_[a-z_]+\.py)`', row)
+                self.assertEqual(1, len(tests))
+                self.assertTrue((REPO / 'tests' / tests[0]).is_file())
 
     def test_copies_are_byte_identical_outside_the_declaration_block(self):
         reference, *others = CATALOGS

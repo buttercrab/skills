@@ -20,6 +20,11 @@ from types import ModuleType
 
 REPO = Path(__file__).resolve().parents[1]
 ANNOTATION = 'Compare repeated operations and preserve a usable correction route.'
+BACKTICKED_LIST = re.compile(r'`[^`\n]+`(?:(?:,\s*(?:(?:or|and)\s+)?|\s+(?:or|and)\s+)`[^`\n]+`)*')
+
+
+def backticked_lists(text):
+    return [tuple(re.findall(r'`([^`]+)`', match)) for match in BACKTICKED_LIST.findall(text)]
 
 
 def load_catalog(skill):
@@ -101,6 +106,47 @@ class CatalogContract:
 
     def test_committed_views_match_the_cards(self):
         self.catalog.build(self.LIBRARY.script.parents[1], check=True)
+
+    def find_options(self):
+        return set(re.findall(r'--[a-z-]+', self.run_catalog('find', '--help').stdout)) - {'--help', '--json'}
+
+    def test_index_names_every_find_filter(self):
+        self.card()
+        self.catalog.build(self.root)
+        sentence = next(line for line in (self.root / 'library/index.md').read_text().splitlines() if 'Local search' in line)
+        self.assertEqual(self.find_options(), set(re.findall(r'--[a-z-]+', sentence)))
+
+    def test_format_lists_the_declared_closed_values(self):
+        catalog = self.catalog
+        lists = backticked_lists((self.LIBRARY.script.parents[1] / 'library/FORMAT.md').read_text())
+        declared = {**catalog.CLOSED_FIELDS, 'facets': tuple(catalog.FACETS),
+                    'evidence.mode': catalog.MODES, 'evidence.freshness': catalog.FRESHNESS}
+        for field, values in declared.items():
+            with self.subTest(field=field):
+                self.assertIn(tuple(values), lists)
+
+    def test_format_names_the_kinds_that_require_each_section(self):
+        catalog = self.catalog
+        text = (self.LIBRARY.script.parents[1] / 'library/FORMAT.md').read_text()
+        sentences = re.split(r'(?<=\.)\s+|\n', text)
+        for section in catalog.SECTIONS:
+            self.assertIn(f'`## {section}`', text)
+        for section in {s for sections in catalog.KIND_SECTIONS.values() for s in sections}:
+            with self.subTest(section=section):
+                sentence = next(s for s in sentences if f'`## {section}`' in s)
+                named = {kind for kind in catalog.KINDS if re.search(rf'\b{kind}', sentence, re.IGNORECASE)}
+                self.assertEqual({kind for kind, sections in catalog.KIND_SECTIONS.items() if section in sections}, named)
+
+    def test_vocabulary_flag_lists_match_find_help(self):
+        catalog = self.catalog
+        lists = [flags for flags in backticked_lists((self.LIBRARY.script.parents[1] / 'library/VOCABULARY.md').read_text())
+                 if len(flags) > 1 and all(flag.startswith('--') for flag in flags)]
+        declared = {tuple('--' + flag for flag in catalog.FACETS.values()), tuple('--' + field for field in catalog.CLOSED_FIELDS)}
+        for flags in lists:
+            with self.subTest(flags=flags):
+                self.assertIn(flags, declared)
+        if lists:
+            self.assertEqual(self.find_options(), {flag for flags in lists for flag in flags})
 
     def test_deterministic_views_and_detected_annotation_or_metadata_drift(self):
         catalog = self.catalog
