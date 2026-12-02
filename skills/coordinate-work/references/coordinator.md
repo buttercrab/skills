@@ -13,7 +13,7 @@ Establish the outcome, what must be preserved, what "done" looks like, the autho
 For the with-lead shape, or work expected to outlive this conversation, keep a coordination folder outside every checkout and outside the worktrees root (for example `~/.coord/<repo>/<task>/`):
 
 - `plan.md` — written only by you: goal, scope, the user's standing rules and decisions (one line each; replace superseded lines in place), deferred list.
-- `lanes.md` — written only by the lead, when it needs one.
+- `lanes.md` — written only by the lead; [lead.md](lead.md#start) says when it keeps one and what it holds.
 
 No logs, receipts or check records. Direct work in one sitting keeps its state in the conversation.
 
@@ -36,7 +36,7 @@ Direct: dispatch workers, give them disjoint scopes, and tell editing workers th
 
 Relay new user instructions immediately. Each steer message stands alone: the instruction, the evidence (revision, path, worker), what to do now, what it supersedes, and whether running lanes need it. Interrupt only when running work became invalid or unsafe. Update `plan.md` in the same step.
 
-Mark superseded assignments explicitly so a late report cannot restore an old requirement. Keep partial work and reconcile it before reassigning; never put a replacement worker into a scope the old one is still editing.
+Mark superseded assignments explicitly so a late report cannot restore an old requirement. Reassign only as [look before destroying or reassigning](../SKILL.md#rules-for-every-shape) allows.
 
 Answer the lead's technical questions yourself when they fall within granted authority; bring the user only what needs them. If the user talks to the lead directly, the lead acts and tells you; you record it.
 
