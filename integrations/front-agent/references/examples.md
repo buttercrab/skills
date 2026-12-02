@@ -2,32 +2,43 @@
 
 # Examples
 
+A `text transcript` block is one command followed by what it prints. `"$FRONT_AGENT"` stands for the launcher path and `/repo` for the project root. `TestStartupExamplesAreCLIOutput` runs every transcript in order against the in-process mailbox and fails when the output differs or an identity is one the Agent Mail server cannot generate.
+
 ## Good Main Startup
 
-```text
-Main identity: steady-path-461
+```text transcript
+"$FRONT_AGENT" main --root "/repo"
+Detached pairing waiter PID: 48213
+Pairing waiter log: /repo/.front-agent/steady-path-4f1c9a2e.wait-ready.log
+Main identity: steady-path-4f1c9a2e
 
 Open the gateway session and say:
 
-$front-agent-orchestration gateway steady-path-461 --root "/repo"
+$front-agent-orchestration gateway steady-path-4f1c9a2e --root "/repo"
 
 Pairing waiter is detached; gateway should pair without another main-side command.
-After pairing, main should run:
-"$FRONT_AGENT" listen --identity steady-path-461 --root "/repo"
+Check until pairing_state is paired:
+"$FRONT_AGENT" state --identity steady-path-4f1c9a2e --root "/repo"
+Then main should run:
+"$FRONT_AGENT" listen --identity steady-path-4f1c9a2e --root "/repo"
 ```
 
-Good because main starts the waiter, gives gateway the tokenless command, and immediately listens after pairing.
+Good because main starts the waiter, gives gateway the tokenless command, and listens as soon as `state` reports the pairing.
 
 ## Good Gateway Startup
 
-```text
-$front-agent-orchestration gateway steady-path-461 --root "/repo"
-Gateway identity: clear-river-1234
-Paired with main identity: steady-path-461
+```text transcript
+"$FRONT_AGENT" gateway steady-path-4f1c9a2e --root "/repo"
+Main pairing waiter PID: 48213
+Gateway identity: clear-river-0b7d3e65
+Waiting for main acknowledgement...
+Paired with main identity: steady-path-4f1c9a2e
 Gateway is paired and ready for human input.
+At the start of each human-facing turn, drain pending main messages with:
+"$FRONT_AGENT" listen --timeout 0 --identity clear-river-0b7d3e65 --root "/repo"
 ```
 
-Gateway should return to the human after pairing. It should drain pending main mail with `listen --timeout 0` at the start of a later human-facing turn.
+Gateway should return to the human after pairing.
 
 ## Good Gateway Work Message
 
@@ -114,8 +125,8 @@ Good because gateway can relay the useful result without exposing raw implementa
 ## Bad Competing Listener
 
 ```text
-"$FRONT_AGENT" listen --identity steady-path-461 --root "/repo"
-"$FRONT_AGENT" listen --identity steady-path-461 --root "/repo"
+"$FRONT_AGENT" listen --identity steady-path-4f1c9a2e --root "/repo"
+"$FRONT_AGENT" listen --identity steady-path-4f1c9a2e --root "/repo"
 ```
 
 Bad because each identity has a single listener owner. The second command should fail clearly.
