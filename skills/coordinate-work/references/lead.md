@@ -37,6 +37,8 @@ If a lane is silent past expectation, ask for a one-line blocker, then narrow, r
 
 ## Integrate and gate
 
+The check budget in the brief ([coordinator.md](coordinator.md#brief)) governs. The cadence below is the default when the brief sets none.
+
 - Each lane runs its focused checks. After each integrated batch: boot the real entry point with the new work, run the changed flows, types, lint and format.
 - Full suites run once per milestone or in PR CI; once a PR exists, its CI is the authority. You own the PR and CI watches for PRs you merge.
 - Land first, verify the combined result, fix forward. If verification tooling fails twice, report it instead of repairing it indefinitely.
