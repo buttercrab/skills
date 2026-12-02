@@ -1,7 +1,7 @@
 use std::{convert::Infallible, sync::Arc};
 
 use axum::{
-    Json,
+    Json, Router,
     body::Bytes,
     extract::State,
     http::{HeaderMap, HeaderValue, StatusCode, header},
@@ -9,6 +9,7 @@ use axum::{
         IntoResponse, Response,
         sse::{Event, KeepAlive, Sse},
     },
+    routing::get,
 };
 use futures_util::StreamExt;
 use serde::Deserialize;
@@ -17,9 +18,9 @@ use tokio::sync::mpsc;
 use tokio_stream::wrappers::ReceiverStream;
 
 use crate::{
+    app::{AppState, authorize},
     domain::{SendMessage, Session, StartParticipant},
     error::{AppError, Result},
-    http::{AppState, authorize},
     hub::McpSession,
     id,
     resource::{PROJECTS_URI, inbox_uri, parse_inbox_uri, parse_message_uri},
@@ -38,7 +39,11 @@ struct RpcRequest {
     params: Value,
 }
 
-pub async fn mcp_get(State(state): State<Arc<AppState>>, headers: HeaderMap) -> Response {
+pub fn router() -> Router<Arc<AppState>> {
+    Router::new().route("/mcp", get(mcp_get).post(mcp_post).delete(mcp_delete))
+}
+
+async fn mcp_get(State(state): State<Arc<AppState>>, headers: HeaderMap) -> Response {
     if let Err(err) = authorize_mcp(&state, &headers) {
         return err.into_response();
     }
@@ -73,11 +78,7 @@ pub async fn mcp_get(State(state): State<Arc<AppState>>, headers: HeaderMap) -> 
         .into_response()
 }
 
-pub async fn mcp_post(
-    State(state): State<Arc<AppState>>,
-    headers: HeaderMap,
-    body: Bytes,
-) -> Response {
+async fn mcp_post(State(state): State<Arc<AppState>>, headers: HeaderMap, body: Bytes) -> Response {
     if let Err(err) = authorize_mcp(&state, &headers) {
         return err.into_response();
     }
@@ -125,7 +126,7 @@ pub async fn mcp_post(
     }
 }
 
-pub async fn mcp_delete(State(state): State<Arc<AppState>>, headers: HeaderMap) -> Response {
+async fn mcp_delete(State(state): State<Arc<AppState>>, headers: HeaderMap) -> Response {
     if let Err(err) = authorize_mcp(&state, &headers) {
         return err.into_response();
     }

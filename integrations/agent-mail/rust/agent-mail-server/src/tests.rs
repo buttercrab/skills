@@ -8,7 +8,7 @@ use tokio::{
     task::JoinHandle,
 };
 
-use crate::{http::AppState, hub::McpHub, store::Store, token::TokenDigest};
+use crate::{app::AppState, hub::McpHub, store::Store, token::TokenDigest};
 
 const TOKEN: &str = "test-token";
 const BOUND: Duration = Duration::from_secs(10);

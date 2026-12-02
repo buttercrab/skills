@@ -1,3 +1,4 @@
+mod app;
 mod config;
 mod domain;
 mod error;
@@ -12,6 +13,8 @@ mod tests;
 mod time;
 mod token;
 mod validation;
+
+use std::sync::Arc;
 
 use anyhow::Context;
 use config::Config;
@@ -32,7 +35,7 @@ async fn main() -> anyhow::Result<()> {
     let store = Store::connect(&config.database_url)
         .await
         .context("connect to postgres and migrate schema")?;
-    let state = http::AppState {
+    let state = app::AppState {
         store,
         token: token::TokenDigest::new(&config.token),
         credential_admin_token: config
@@ -51,17 +54,20 @@ async fn main() -> anyhow::Result<()> {
 
 async fn serve(
     listener: TcpListener,
-    state: http::AppState,
+    state: app::AppState,
     shutdown: impl Future<Output = ()> + Send + 'static,
 ) -> std::io::Result<()> {
-    let mcp = state.mcp.clone();
+    let hub = state.mcp.clone();
     axum::serve(
         listener,
-        http::router(state).layer(TraceLayer::new_for_http()),
+        http::router()
+            .merge(mcp::router())
+            .with_state(Arc::new(state))
+            .layer(TraceLayer::new_for_http()),
     )
     .with_graceful_shutdown(async move {
         shutdown.await;
-        mcp.shutdown();
+        hub.shutdown();
     })
     .await
 }
