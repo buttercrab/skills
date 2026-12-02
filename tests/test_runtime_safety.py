@@ -58,6 +58,23 @@ class StateManifestTests(unittest.TestCase):
                     receipts.build_manifest(root, [value])
 
 
+class AmbientWatchProfileTests(unittest.TestCase):
+    def test_shipped_profile_watches_every_installer_target(self):
+        spec = importlib.util.spec_from_file_location("install_skills_targets", ROOT / "scripts/install_skills.py")
+        installer = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(installer)
+        home = Path("/home/watched")
+        watched = receipts.resolve_ambient_watch_profile(
+            ROOT / "tools/validation/ambient-watches-v1.json",
+            repo=ROOT,
+            host_home=home,
+            host_tmpdir="/tmp/watched",
+        )
+        for target in installer.TARGETS:
+            with self.subTest(target=target.env_var):
+                self.assertIn(str(home / target.home_path), watched)
+
+
 class PreservationJournalTests(unittest.TestCase):
     def setUp(self):
         self.module = load_preservation_module()

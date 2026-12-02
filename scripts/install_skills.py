@@ -13,6 +13,7 @@ import signal
 import stat
 import sys
 import time
+from typing import NamedTuple
 import uuid
 
 
@@ -24,6 +25,19 @@ RETIRED_NAMES = frozenset({
     "responsive-coordinator",
 })
 NAME_RE = re.compile(r"^[a-z0-9][a-z0-9-]{0,63}$")
+
+
+class Target(NamedTuple):
+    env_var: str
+    home_path: str
+    label: str
+
+
+TARGETS = (
+    Target("AGENT_SKILLS_DIR", ".agents/skills", "Agent skill directory"),
+    Target("CODEX_SKILLS_DIR", ".codex/skills", "Codex skill directory"),
+    Target("CLAUDE_SKILLS_DIR", ".claude/skills", "Claude skill directory"),
+)
 TX_RE = re.compile(r"^[A-Za-z0-9][A-Za-z0-9-]{0,79}$")
 
 
@@ -495,19 +509,10 @@ def install(args) -> int:
         if source.is_symlink() or not source.is_dir() or not (source / "SKILL.md").is_file():
             raise InstallError(f"selected source failed preflight: {source}")
     home = canonical_absolute(os.environ.get("HOME", str(Path.home())), "HOME")
-    agent_dir = canonical_absolute(
-        os.environ.get("AGENT_SKILLS_DIR", str(home / ".agents" / "skills")),
-        "Agent skill directory",
-    )
-    codex_dir = canonical_absolute(
-        os.environ.get("CODEX_SKILLS_DIR", str(home / ".codex" / "skills")),
-        "Codex skill directory",
-    )
-    claude_dir = canonical_absolute(
-        os.environ.get("CLAUDE_SKILLS_DIR", str(home / ".claude" / "skills")),
-        "Claude skill directory",
-    )
-    target_dirs = [agent_dir, codex_dir, claude_dir]
+    target_dirs = [
+        canonical_absolute(os.environ.get(target.env_var, str(home / target.home_path)), target.label)
+        for target in TARGETS
+    ]
     for index, directory in enumerate(target_dirs):
         for other in target_dirs[:index]:
             if directory == other:
