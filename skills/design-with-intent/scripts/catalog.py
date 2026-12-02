@@ -312,17 +312,18 @@ def build(root, *, check=False):
     cards = load_cards(root)
     json_view, md_view = generated(cards)
     outputs = {'index.json': json_view, 'index.md': md_view}
+    # Validate every destination before reading or writing either view.
+    for name in outputs:
+        destination = root / 'library' / name
+        within(destination, root, name)
+        if destination.is_symlink():
+            raise CatalogError(f'generated destination must not be a symlink: {destination}')
     if check:
         stale = [name for name, text in outputs.items()
                  if not (root / 'library' / name).is_file() or (root / 'library' / name).read_text(encoding='utf-8') != text]
         if stale:
             raise CatalogError('generated views are missing or stale: ' + ', '.join(stale) + '; run build')
     else:
-        for name, text in outputs.items():
-            destination = root / 'library' / name
-            within(destination, root, name)
-            if destination.is_symlink():
-                raise CatalogError(f'generated destination must not be a symlink: {destination}')
         for name, text in outputs.items():
             (root / 'library' / name).write_text(text, encoding='utf-8')
     return cards

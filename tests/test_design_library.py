@@ -184,6 +184,8 @@ class CatalogTests(unittest.TestCase):
         (self.root / 'library/index.json').symlink_to(victim)
         with self.assertRaises(catalog.CatalogError):
             catalog.build(self.root)
+        with self.assertRaisesRegex(catalog.CatalogError, 'escapes package'):
+            catalog.build(self.root, check=True)
         self.assertEqual('unchanged', victim.read_text())
 
     def test_local_source_is_explicitly_local_only(self):
