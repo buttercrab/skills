@@ -1,9 +1,4 @@
-use std::{
-    collections::{HashMap, HashSet},
-    convert::Infallible,
-    sync::Arc,
-    time::{Duration, Instant},
-};
+use std::{convert::Infallible, sync::Arc};
 
 use axum::{
     Json,
@@ -17,52 +12,22 @@ use axum::{
 };
 use serde::Deserialize;
 use serde_json::{Value, json};
-use tokio::sync::{Mutex, mpsc};
+use tokio::sync::mpsc;
 use tokio_stream::{StreamExt, wrappers::ReceiverStream};
 
 use crate::{
-    domain::{SendMessage, StartParticipant},
+    domain::{SendMessage, Session, StartParticipant},
     error::{AppError, Result},
     http::{AppState, authorize},
+    hub::McpSession,
     id,
+    resource::{PROJECTS_URI, inbox_uri, parse_inbox_uri, parse_message_uri},
 };
 
 const PROTOCOL_VERSION: &str = "2025-11-25";
 const SUPPORTED_PROTOCOL_VERSIONS: &[&str] = &["2025-11-25", "2025-06-18", "2025-03-26"];
 const MCP_SESSION_ID: &str = "mcp-session-id";
 const MCP_PROTOCOL_VERSION: &str = "mcp-protocol-version";
-const MAX_SESSIONS: usize = 4096;
-const MAX_SUBSCRIPTIONS_PER_SESSION: usize = 256;
-const SESSION_IDLE_TTL: Duration = Duration::from_secs(24 * 60 * 60);
-
-#[derive(Clone, Default)]
-pub struct McpHub {
-    sessions: Arc<Mutex<HashMap<String, McpSession>>>,
-}
-
-struct McpSession {
-    identity: Option<String>,
-    role: Option<String>,
-    initialized: bool,
-    protocol_version: String,
-    subscriptions: HashSet<String>,
-    stream: Option<mpsc::Sender<Value>>,
-    last_used: Instant,
-}
-
-impl Default for McpSession {
-    fn default() -> Self {
-        Self {
-            identity: None,
-            role: None,
-            initialized: false,
-            protocol_version: String::new(),
-            subscriptions: HashSet::new(),
-            stream: None,
-            last_used: Instant::now(),
-        }
-    }
-}
 
 #[derive(Debug, Deserialize)]
 struct RpcRequest {
@@ -83,19 +48,12 @@ pub async fn mcp_get(State(state): State<Arc<AppState>>, headers: HeaderMap) -> 
         return (StatusCode::BAD_REQUEST, "missing Accept: text/event-stream").into_response();
     }
 
+    let session = match find_session(&state, &session_id, &headers) {
+        Ok(session) => session,
+        Err(err) => return err.into_response(),
+    };
     let (tx, rx) = mpsc::channel(256);
-    {
-        let mut sessions = state.mcp.sessions.lock().await;
-        prune_expired_sessions(&mut sessions);
-        let Some(session) = sessions.get_mut(&session_id) else {
-            return (StatusCode::NOT_FOUND, "unknown MCP session").into_response();
-        };
-        if let Err(err) = validate_session_protocol(session, &headers) {
-            return err.into_response();
-        }
-        session.last_used = Instant::now();
-        session.stream = Some(tx);
-    }
+    session.attach(tx);
 
     let initial = tokio_stream::once(Ok::<Event, Infallible>(
         Event::default().event("message").data(""),
@@ -134,26 +92,21 @@ pub async fn mcp_post(
         Err(err) => return json_rpc_http(None, rpc_error(None, -32600, &err.to_string())),
     };
 
-    let session_id = header_text(&headers, MCP_SESSION_ID);
-    if request.method != "initialize" && session_id.is_none() {
-        return (StatusCode::BAD_REQUEST, "missing MCP-Session-Id").into_response();
-    }
-    if request.method != "initialize" {
-        let id = session_id.as_deref().unwrap();
-        let mut sessions = state.mcp.sessions.lock().await;
-        prune_expired_sessions(&mut sessions);
-        let Some(session) = sessions.get_mut(id) else {
-            return (StatusCode::NOT_FOUND, "unknown MCP session").into_response();
+    let result = if request.method == "initialize" {
+        initialize(&state, &request).map(|(reply, session_id)| Some((reply, Some(session_id))))
+    } else {
+        let Some(session_id) = header_text(&headers, MCP_SESSION_ID) else {
+            return (StatusCode::BAD_REQUEST, "missing MCP-Session-Id").into_response();
         };
-        if let Err(err) = validate_session_protocol(session, &headers) {
-            return err.into_response();
-        }
-        session.last_used = Instant::now();
-    }
-
-    let is_notification = request.id.is_none();
-    let result = handle_rpc(&state, session_id.as_deref(), &request).await;
-    if is_notification {
+        let session = match find_session(&state, &session_id, &headers) {
+            Ok(session) => session,
+            Err(err) => return err.into_response(),
+        };
+        handle_rpc(&state, &session, &request)
+            .await
+            .map(|reply| reply.map(|reply| (reply, None)))
+    };
+    if request.id.is_none() {
         return StatusCode::ACCEPTED.into_response();
     }
     match result {
@@ -178,75 +131,84 @@ pub async fn mcp_delete(State(state): State<Arc<AppState>>, headers: HeaderMap) 
     let Some(session_id) = header_text(&headers, MCP_SESSION_ID) else {
         return (StatusCode::BAD_REQUEST, "missing MCP-Session-Id").into_response();
     };
-    let mut sessions = state.mcp.sessions.lock().await;
-    if sessions.remove(&session_id).is_some() {
+    if state.mcp.close(&session_id) {
         StatusCode::NO_CONTENT.into_response()
     } else {
         (StatusCode::NOT_FOUND, "unknown MCP session").into_response()
     }
 }
 
+enum SessionError {
+    Unknown,
+    Rejected(AppError),
+}
+
+impl IntoResponse for SessionError {
+    fn into_response(self) -> Response {
+        match self {
+            SessionError::Unknown => (StatusCode::NOT_FOUND, "unknown MCP session").into_response(),
+            SessionError::Rejected(err) => err.into_response(),
+        }
+    }
+}
+
+fn find_session(
+    state: &AppState,
+    session_id: &str,
+    headers: &HeaderMap,
+) -> std::result::Result<Arc<McpSession>, SessionError> {
+    let session = state.mcp.get(session_id).ok_or(SessionError::Unknown)?;
+    validate_session_protocol(&session.protocol_version, headers)
+        .map_err(SessionError::Rejected)?;
+    session.touch();
+    Ok(session)
+}
+
+fn initialize(state: &AppState, request: &RpcRequest) -> Result<(Value, String)> {
+    let protocol_version = requested_protocol_version(&request.params);
+    let id = id::session_id().map_err(|err| AppError::BadRequest(err.to_string()))?;
+    state.mcp.open(id.clone(), protocol_version.clone())?;
+    Ok((
+        rpc_result(
+            request.id.clone(),
+            json!({
+                "protocolVersion": protocol_version,
+                "capabilities": {
+                    "tools": {},
+                    "resources": { "subscribe": true, "listChanged": true }
+                },
+                "serverInfo": {
+                    "name": "agent-mail",
+                    "title": "Agent Mail",
+                    "version": env!("CARGO_PKG_VERSION")
+                },
+                "instructions": "Use tools only for mutations. Read inboxes and messages through MCP resources; resource reads do not mark mail read."
+            }),
+        ),
+        id,
+    ))
+}
+
 async fn handle_rpc(
-    state: &Arc<AppState>,
-    session_id: Option<&str>,
+    state: &AppState,
+    session: &McpSession,
     request: &RpcRequest,
-) -> Result<Option<(Value, Option<String>)>> {
+) -> Result<Option<Value>> {
     if !matches!(
         request.method.as_str(),
-        "initialize" | "notifications/initialized" | "ping"
+        "notifications/initialized" | "ping"
     ) {
-        require_initialized(state, session_id).await?;
+        require_initialized(session)?;
     }
     match request.method.as_str() {
-        "initialize" => {
-            let protocol_version = requested_protocol_version(&request.params);
-            let id = id::session_id().map_err(|err| AppError::BadRequest(err.to_string()))?;
-            let mut sessions = state.mcp.sessions.lock().await;
-            prune_expired_sessions(&mut sessions);
-            if sessions.len() >= MAX_SESSIONS {
-                return Err(AppError::Conflict("too many active MCP sessions".into()));
-            }
-            sessions.insert(
-                id.clone(),
-                McpSession {
-                    protocol_version: protocol_version.clone(),
-                    ..McpSession::default()
-                },
-            );
-            Ok(Some((
-                rpc_result(
-                    request.id.clone(),
-                    json!({
-                        "protocolVersion": protocol_version,
-                        "capabilities": {
-                            "tools": {},
-                            "resources": { "subscribe": true, "listChanged": true }
-                        },
-                        "serverInfo": {
-                            "name": "agent-mail",
-                            "title": "Agent Mail",
-                            "version": env!("CARGO_PKG_VERSION")
-                        },
-                        "instructions": "Use tools only for mutations. Read inboxes and messages through MCP resources; resource reads do not mark mail read."
-                    }),
-                ),
-                Some(id),
-            )))
-        }
         "notifications/initialized" => {
-            if let Some(id) = session_id {
-                let mut sessions = state.mcp.sessions.lock().await;
-                let session = sessions
-                    .get_mut(id)
-                    .ok_or_else(|| AppError::NotFound("unknown MCP session".into()))?;
-                session.initialized = true;
-            }
+            session.mark_initialized();
             Ok(None)
         }
-        "ping" => Ok(Some((rpc_result(request.id.clone(), json!({})), None))),
-        "tools/list" => Ok(Some((
-            rpc_result(request.id.clone(), json!({ "tools": tool_list() })),
-            None,
+        "ping" => Ok(Some(rpc_result(request.id.clone(), json!({})))),
+        "tools/list" => Ok(Some(rpc_result(
+            request.id.clone(),
+            json!({ "tools": tool_list() }),
         ))),
         "tools/call" => {
             let name = required_string(&request.params, "name")?;
@@ -255,82 +217,51 @@ async fn handle_rpc(
                 .get("arguments")
                 .cloned()
                 .unwrap_or_else(|| json!({}));
-            let output = call_tool(state, session_id, &name, args).await?;
-            Ok(Some((
-                rpc_result(
-                    request.id.clone(),
-                    json!({
-                        "content": [{
-                            "type": "text",
-                            "text": serde_json::to_string_pretty(&output).unwrap()
-                        }]
-                    }),
-                ),
-                None,
+            let output = call_tool(state, session, &name, args).await?;
+            Ok(Some(rpc_result(
+                request.id.clone(),
+                json!({
+                    "content": [{
+                        "type": "text",
+                        "text": serde_json::to_string_pretty(&output).unwrap()
+                    }]
+                }),
             )))
         }
-        "resources/list" => Ok(Some((
-            rpc_result(request.id.clone(), resource_list(state, session_id).await?),
-            None,
+        "resources/list" => Ok(Some(rpc_result(
+            request.id.clone(),
+            resource_list(state, session).await?,
         ))),
-        "resources/templates/list" => Ok(Some((
-            rpc_result(
-                request.id.clone(),
-                json!({ "resourceTemplates": resource_templates() }),
-            ),
-            None,
+        "resources/templates/list" => Ok(Some(rpc_result(
+            request.id.clone(),
+            json!({ "resourceTemplates": resource_templates() }),
         ))),
         "resources/read" => {
             let uri = required_string(&request.params, "uri")?;
-            let output = read_resource(state, session_id, &uri).await?;
-            Ok(Some((rpc_result(request.id.clone(), output), None)))
+            let output = read_resource(state, session, &uri).await?;
+            Ok(Some(rpc_result(request.id.clone(), output)))
         }
         "resources/subscribe" => {
             let uri = required_string(&request.params, "uri")?;
-            validate_session_resource(state, session_id, &uri).await?;
-            let id = require_session_id(session_id)?;
-            let mut sessions = state.mcp.sessions.lock().await;
-            let session = sessions
-                .get_mut(id)
-                .ok_or_else(|| AppError::NotFound("unknown MCP session".into()))?;
-            if !session.subscriptions.contains(&uri)
-                && session.subscriptions.len() >= MAX_SUBSCRIPTIONS_PER_SESSION
-            {
-                return Err(AppError::Conflict(
-                    "too many MCP resource subscriptions for session".into(),
-                ));
-            }
-            session.subscriptions.insert(uri);
-            Ok(Some((rpc_result(request.id.clone(), json!({})), None)))
+            validate_session_resource(session, &uri)?;
+            session.subscribe(uri)?;
+            Ok(Some(rpc_result(request.id.clone(), json!({}))))
         }
         "resources/unsubscribe" => {
             let uri = required_string(&request.params, "uri")?;
-            let id = require_session_id(session_id)?;
-            let mut sessions = state.mcp.sessions.lock().await;
-            let session = sessions
-                .get_mut(id)
-                .ok_or_else(|| AppError::NotFound("unknown MCP session".into()))?;
-            session.subscriptions.remove(&uri);
-            Ok(Some((rpc_result(request.id.clone(), json!({})), None)))
+            session.unsubscribe(&uri);
+            Ok(Some(rpc_result(request.id.clone(), json!({}))))
         }
-        _ => Ok(Some((
-            rpc_error(
-                request.id.clone(),
-                -32601,
-                &format!("method not found: {}", request.method),
-            ),
-            None,
+        _ => Ok(Some(rpc_error(
+            request.id.clone(),
+            -32601,
+            &format!("method not found: {}", request.method),
         ))),
     }
 }
 
-async fn require_initialized(state: &Arc<AppState>, session_id: Option<&str>) -> Result<()> {
-    let id = require_session_id(session_id)?;
-    let sessions = state.mcp.sessions.lock().await;
-    let session = sessions
-        .get(id)
-        .ok_or_else(|| AppError::NotFound("unknown MCP session".into()))?;
-    if session.initialized {
+fn require_initialized(session: &McpSession) -> Result<()> {
+    if session.is_initialized() {
         Ok(())
     } else {
         Err(AppError::BadRequest(
@@ -340,54 +271,37 @@ async fn require_initialized(state: &Arc<AppState>, session_id: Option<&str>) ->
 }
 
 async fn call_tool(
-    state: &Arc<AppState>,
-    session_id: Option<&str>,
+    state: &AppState,
+    session: &McpSession,
     name: &str,
     args: Value,
 ) -> Result<Value> {
     match name {
         "agent_mail_start" => {
             let role = required_string(&args, "role")?.trim().to_string();
-            let id = require_session_id(session_id)?;
-            let mut sessions = state.mcp.sessions.lock().await;
-            let mcp_session = sessions
-                .get_mut(id)
-                .ok_or_else(|| AppError::NotFound("unknown MCP session".into()))?;
-            if let (Some(identity), Some(existing_role)) =
-                (&mcp_session.identity, &mcp_session.role)
-            {
-                if existing_role != &role {
-                    return Err(AppError::Conflict(format!(
-                        "MCP session already started as role {existing_role:?}"
-                    )));
-                }
-                return Ok(serde_json::to_value(crate::domain::Session {
-                    identity: identity.clone(),
-                    role: existing_role.clone(),
-                })
-                .unwrap());
-            }
-            let session = state
-                .store
-                .start(StartParticipant {
+            let started = session
+                .start(state.store.start(StartParticipant {
                     identity: None,
                     role: role.clone(),
-                })
+                }))
                 .await?;
-            mcp_session.identity = Some(session.identity.clone());
-            mcp_session.role = Some(session.role.clone());
-            Ok(serde_json::to_value(session).unwrap())
+            if started.role != role {
+                return Err(AppError::Conflict(format!(
+                    "MCP session already started as role {:?}",
+                    started.role
+                )));
+            }
+            Ok(serde_json::to_value(started).unwrap())
         }
         "agent_mail_project_add" => {
             let alias = required_string(&args, "alias")?;
             let root = optional_string(&args, "root").unwrap_or_default();
             let project = state.store.add_project(&alias, &root).await?;
-            notify_resource(state, "agent-mail://projects").await;
-            notify_list_changed(state).await;
+            state.mcp.projects_changed();
             Ok(serde_json::to_value(project).unwrap())
         }
         "agent_mail_send" => {
-            let (identity, _) = session_participant(state, session_id).await?;
+            let identity = session_participant(session)?.identity.clone();
             let project = required_string(&args, "project")?;
             let to = required_string(&args, "to")?;
             let subject = required_string(&args, "subject")?;
@@ -404,33 +318,32 @@ async fn call_tool(
                     idempotency_key: String::new(),
                 })
                 .await?;
-            notify_matching_inboxes(state, &message.project).await;
+            state.mcp.mail_sent(&message.project);
             Ok(serde_json::to_value(message).unwrap())
         }
         "agent_mail_mark_read" => {
-            let (identity, _) = session_participant(state, session_id).await?;
+            let identity = &session_participant(session)?.identity;
             let project = required_string(&args, "project")?;
             let mail_id = required_string(&args, "mail_id")?;
-            state.store.mark_read(&project, &mail_id, &identity).await?;
-            notify_resource(state, &inbox_uri(&project, &identity)).await;
-            notify_matching_message_resources(state, &project, &mail_id).await;
+            state.store.mark_read(&project, &mail_id, identity).await?;
+            state.mcp.mail_read(&project, identity, &mail_id);
             Ok(json!({ "marked_read": mail_id }))
         }
         _ => Err(AppError::BadRequest(format!("unknown tool: {name}"))),
     }
 }
 
-async fn resource_list(state: &Arc<AppState>, session_id: Option<&str>) -> Result<Value> {
+async fn resource_list(state: &AppState, session: &McpSession) -> Result<Value> {
     let mut resources = vec![json!({
-        "uri": "agent-mail://projects",
+        "uri": PROJECTS_URI,
         "name": "projects",
         "title": "Agent Mail Projects",
         "mimeType": "application/json"
     })];
-    if let Ok((identity, _)) = session_participant(state, session_id).await {
+    if let Some(participant) = session.participant() {
         for project in state.store.projects().await? {
             resources.push(json!({
-                "uri": inbox_uri(&project.alias, &identity),
+                "uri": inbox_uri(&project.alias, &participant.identity),
                 "name": format!("{} inbox", project.alias),
                 "title": format!("{} inbox", project.alias),
                 "mimeType": "application/json"
@@ -440,18 +353,14 @@ async fn resource_list(state: &Arc<AppState>, session_id: Option<&str>) -> Resul
     Ok(json!({ "resources": resources }))
 }
 
-async fn read_resource(
-    state: &Arc<AppState>,
-    session_id: Option<&str>,
-    uri: &str,
-) -> Result<Value> {
-    let value = if uri == "agent-mail://projects" {
+async fn read_resource(state: &AppState, session: &McpSession, uri: &str) -> Result<Value> {
+    let value = if uri == PROJECTS_URI {
         json!({ "projects": state.store.projects().await? })
     } else if let Some((project, identity)) = parse_inbox_uri(uri)? {
-        require_resource_identity(state, session_id, &identity).await?;
+        require_resource_identity(session, &identity)?;
         serde_json::to_value(state.store.inbox(&project, &identity).await?).unwrap()
     } else if let Some((project, mail_id, identity)) = parse_message_uri(uri)? {
-        require_resource_identity(state, session_id, &identity).await?;
+        require_resource_identity(session, &identity)?;
         serde_json::to_value(state.store.message(&project, &mail_id, &identity).await?).unwrap()
     } else {
         return Err(AppError::NotFound(format!("unknown resource URI {uri:?}")));
@@ -540,204 +449,33 @@ fn resource_templates() -> Value {
     ])
 }
 
-async fn session_participant(
-    state: &Arc<AppState>,
-    session_id: Option<&str>,
-) -> Result<(String, String)> {
-    let id = require_session_id(session_id)?;
-    let sessions = state.mcp.sessions.lock().await;
-    let session = sessions
-        .get(id)
-        .ok_or_else(|| AppError::NotFound("unknown MCP session".into()))?;
-    match (&session.identity, &session.role) {
-        (Some(identity), Some(role)) => Ok((identity.clone(), role.clone())),
-        _ => Err(AppError::BadRequest(
-            "call agent_mail_start before using session-scoped tools".into(),
-        )),
-    }
+fn session_participant(session: &McpSession) -> Result<&Session> {
+    session.participant().ok_or_else(|| {
+        AppError::BadRequest("call agent_mail_start before using session-scoped tools".into())
+    })
 }
 
-pub(crate) async fn notify_matching_inboxes(state: &Arc<AppState>, project: &str) {
-    let subscriptions = subscribed_uris(state).await;
-    for uri in subscriptions {
-        if let Ok(Some((sub_project, _))) = parse_inbox_uri(&uri)
-            && sub_project == project
-        {
-            notify_resource(state, &uri).await;
-        }
-    }
-}
-
-pub(crate) async fn notify_matching_message_resources(
-    state: &Arc<AppState>,
-    project: &str,
-    mail_id: &str,
-) {
-    let subscriptions = subscribed_uris(state).await;
-    for uri in subscriptions {
-        if let Ok(Some((sub_project, sub_mail_id, _))) = parse_message_uri(&uri)
-            && sub_project == project
-            && sub_mail_id == mail_id
-        {
-            notify_resource(state, &uri).await;
-        }
-    }
-}
-
-async fn subscribed_uris(state: &Arc<AppState>) -> HashSet<String> {
-    let sessions = state.mcp.sessions.lock().await;
-    sessions
-        .values()
-        .flat_map(|session| session.subscriptions.iter().cloned())
-        .collect()
-}
-
-pub(crate) async fn notify_resource(state: &Arc<AppState>, uri: &str) {
-    let notification = json!({
-        "jsonrpc": "2.0",
-        "method": "notifications/resources/updated",
-        "params": { "uri": uri }
-    });
-    let mut sessions = state.mcp.sessions.lock().await;
-    for session in sessions.values_mut() {
-        if (session.subscriptions.contains(uri) || uri == "agent-mail://projects")
-            && let Some(stream) = &session.stream
-        {
-            let _ = stream.try_send(notification.clone());
-        }
-    }
-}
-
-pub(crate) async fn notify_list_changed(state: &Arc<AppState>) {
-    let notification = json!({
-        "jsonrpc": "2.0",
-        "method": "notifications/resources/list_changed"
-    });
-    let mut sessions = state.mcp.sessions.lock().await;
-    for session in sessions.values_mut() {
-        if let Some(stream) = &session.stream {
-            let _ = stream.try_send(notification.clone());
-        }
-    }
-}
-
-async fn validate_session_resource(
-    state: &Arc<AppState>,
-    session_id: Option<&str>,
-    uri: &str,
-) -> Result<()> {
-    if uri == "agent-mail://projects" {
+fn validate_session_resource(session: &McpSession, uri: &str) -> Result<()> {
+    if uri == PROJECTS_URI {
         return Ok(());
     }
     if let Some((_, identity)) = parse_inbox_uri(uri)? {
-        return require_resource_identity(state, session_id, &identity).await;
+        return require_resource_identity(session, &identity);
     }
     if let Some((_, _, identity)) = parse_message_uri(uri)? {
-        return require_resource_identity(state, session_id, &identity).await;
+        return require_resource_identity(session, &identity);
     }
     Err(AppError::BadRequest(format!(
         "resource is not subscribable: {uri}"
     )))
 }
 
-async fn require_resource_identity(
-    state: &Arc<AppState>,
-    session_id: Option<&str>,
-    requested_identity: &str,
-) -> Result<()> {
-    let (identity, _) = session_participant(state, session_id).await?;
-    if identity == requested_identity {
+fn require_resource_identity(session: &McpSession, requested_identity: &str) -> Result<()> {
+    if session_participant(session)?.identity == requested_identity {
         Ok(())
     } else {
         Err(AppError::Forbidden)
     }
-}
-
-fn parse_inbox_uri(uri: &str) -> Result<Option<(String, String)>> {
-    let Some(rest) = uri.strip_prefix("agent-mail://projects/") else {
-        return Ok(None);
-    };
-    let Some((project, query)) = rest.split_once("/inbox?") else {
-        return Ok(None);
-    };
-    let identity = query_param(query, "identity")
-        .ok_or_else(|| AppError::BadRequest("inbox resource requires identity query".into()))?;
-    Ok(Some((decode_component(project)?, identity)))
-}
-
-fn parse_message_uri(uri: &str) -> Result<Option<(String, String, String)>> {
-    let Some(rest) = uri.strip_prefix("agent-mail://projects/") else {
-        return Ok(None);
-    };
-    let Some((project, rest)) = rest.split_once("/messages/") else {
-        return Ok(None);
-    };
-    let Some((mail_id, query)) = rest.split_once('?') else {
-        return Err(AppError::BadRequest(
-            "message resource requires identity query".into(),
-        ));
-    };
-    let identity = query_param(query, "identity")
-        .ok_or_else(|| AppError::BadRequest("message resource requires identity query".into()))?;
-    Ok(Some((
-        decode_component(project)?,
-        decode_component(mail_id)?,
-        identity,
-    )))
-}
-
-pub(crate) fn inbox_uri(project: &str, identity: &str) -> String {
-    format!(
-        "agent-mail://projects/{}/inbox?identity={}",
-        encode_component(project),
-        encode_component(identity)
-    )
-}
-
-fn query_param(query: &str, name: &str) -> Option<String> {
-    query.split('&').find_map(|pair| {
-        let (key, value) = pair.split_once('=')?;
-        if key == name {
-            decode_component(value).ok()
-        } else {
-            None
-        }
-    })
-}
-
-fn encode_component(value: &str) -> String {
-    let mut encoded = String::new();
-    for byte in value.bytes() {
-        if byte.is_ascii_alphanumeric() || matches!(byte, b'-' | b'.' | b'_' | b'~') {
-            encoded.push(char::from(byte));
-        } else {
-            encoded.push_str(&format!("%{byte:02X}"));
-        }
-    }
-    encoded
-}
-
-fn decode_component(value: &str) -> Result<String> {
-    let mut bytes = Vec::new();
-    let raw = value.as_bytes();
-    let mut i = 0;
-    while i < raw.len() {
-        if raw[i] == b'%' {
-            if i + 2 >= raw.len() {
-                return Err(AppError::BadRequest("invalid percent encoding".into()));
-            }
-            let hex = std::str::from_utf8(&raw[i + 1..i + 3])
-                .map_err(|_| AppError::BadRequest("invalid percent encoding".into()))?;
-            let byte = u8::from_str_radix(hex, 16)
-                .map_err(|_| AppError::BadRequest("invalid percent encoding".into()))?;
-            bytes.push(byte);
-            i += 3;
-        } else {
-            bytes.push(raw[i]);
-            i += 1;
-        }
-    }
-    String::from_utf8(bytes).map_err(|_| AppError::BadRequest("invalid utf-8".into()))
 }
 
 fn required_string(params: &Value, name: &str) -> Result<String> {
@@ -750,10 +488,6 @@ fn required_string(params: &Value, name: &str) -> Result<String> {
 
 fn optional_string(params: &Value, name: &str) -> Option<String> {
     params.get(name).and_then(Value::as_str).map(str::to_string)
-}
-
-fn require_session_id(session_id: Option<&str>) -> Result<&str> {
-    session_id.ok_or_else(|| AppError::BadRequest("missing MCP session".into()))
 }
 
 fn rpc_result(id: Option<Value>, result: Value) -> Value {
@@ -850,10 +584,6 @@ fn validate_rpc_shape(input: &Value) -> std::result::Result<(), RpcShapeError> {
     Ok(())
 }
 
-fn prune_expired_sessions(sessions: &mut HashMap<String, McpSession>) {
-    sessions.retain(|_, session| session.last_used.elapsed() <= SESSION_IDLE_TTL);
-}
-
 fn requested_protocol_version(params: &Value) -> String {
     params
         .get("protocolVersion")
@@ -863,12 +593,12 @@ fn requested_protocol_version(params: &Value) -> String {
         .to_string()
 }
 
-fn validate_session_protocol(session: &McpSession, headers: &HeaderMap) -> Result<()> {
+fn validate_session_protocol(session_version: &str, headers: &HeaderMap) -> Result<()> {
     let Some(version) = header_text(headers, MCP_PROTOCOL_VERSION) else {
         return Ok(());
     };
     if SUPPORTED_PROTOCOL_VERSIONS.contains(&version.as_str())
-        && (session.protocol_version.is_empty() || version == session.protocol_version)
+        && (session_version.is_empty() || version == session_version)
     {
         Ok(())
     } else {

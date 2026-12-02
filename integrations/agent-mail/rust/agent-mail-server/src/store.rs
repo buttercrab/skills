@@ -26,6 +26,13 @@ impl Store {
         Ok(store)
     }
 
+    #[cfg(test)]
+    pub fn connect_lazy(database_url: &str) -> Result<Self> {
+        Ok(Self {
+            pool: PgPoolOptions::new().connect_lazy(database_url)?,
+        })
+    }
+
     pub async fn ready(&self) -> bool {
         matches!(
             tokio::time::timeout(

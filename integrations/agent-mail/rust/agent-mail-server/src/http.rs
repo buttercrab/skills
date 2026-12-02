@@ -13,7 +13,7 @@ use serde_json::json;
 use crate::{
     domain::{AddProject, MarkRead, SendMessage, StartParticipant},
     error::{AppError, Result},
-    mcp::McpHub,
+    hub::McpHub,
     store::Store,
     token::TokenDigest,
 };
@@ -116,8 +116,7 @@ async fn add_project(
 ) -> Result<impl IntoResponse> {
     authorize(&state, &headers)?;
     let project = state.store.add_project(&input.alias, &input.root).await?;
-    crate::mcp::notify_resource(&state, "agent-mail://projects").await;
-    crate::mcp::notify_list_changed(&state).await;
+    state.mcp.projects_changed();
     Ok(Json(project))
 }
 
@@ -142,7 +141,7 @@ async fn send_message(
     }
     input.sender_identity = participant.identity;
     let message = state.store.send(input).await?;
-    crate::mcp::notify_matching_inboxes(&state, &message.project).await;
+    state.mcp.mail_sent(&message.project);
     Ok(Json(message))
 }
 
@@ -210,8 +209,7 @@ async fn mark_read(
         .store
         .mark_read(&project, &mail_id, &input.identity)
         .await?;
-    crate::mcp::notify_resource(&state, &crate::mcp::inbox_uri(&project, &input.identity)).await;
-    crate::mcp::notify_matching_message_resources(&state, &project, &mail_id).await;
+    state.mcp.mail_read(&project, &input.identity, &mail_id);
     Ok(Json(json!({ "marked_read": mail_id })))
 }
 

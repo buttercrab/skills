@@ -2,9 +2,13 @@ mod config;
 mod domain;
 mod error;
 mod http;
+mod hub;
 mod id;
 mod mcp;
+mod resource;
 mod store;
+#[cfg(test)]
+mod tests;
 mod time;
 mod token;
 mod validation;
@@ -28,24 +32,34 @@ async fn main() -> anyhow::Result<()> {
     let store = Store::connect(&config.database_url)
         .await
         .context("connect to postgres and migrate schema")?;
-    let app = http::router(http::AppState {
+    let state = http::AppState {
         store,
         token: token::TokenDigest::new(&config.token),
         credential_admin_token: config
             .credential_admin_token
             .as_deref()
             .map(token::TokenDigest::new),
-        mcp: mcp::McpHub::default(),
-    })
-    .layer(TraceLayer::new_for_http());
+        mcp: hub::McpHub::default(),
+    };
     let listener = TcpListener::bind(config.bind)
         .await
         .with_context(|| format!("bind {}", config.bind))?;
     tracing::info!(addr = %config.bind, "agent-mail rust server listening");
-    axum::serve(listener, app)
-        .with_graceful_shutdown(shutdown_signal())
-        .await?;
+    serve(listener, state, shutdown_signal()).await?;
     Ok(())
+}
+
+async fn serve(
+    listener: TcpListener,
+    state: http::AppState,
+    shutdown: impl Future<Output = ()> + Send + 'static,
+) -> std::io::Result<()> {
+    axum::serve(
+        listener,
+        http::router(state).layer(TraceLayer::new_for_http()),
+    )
+    .with_graceful_shutdown(shutdown)
+    .await
 }
 
 async fn shutdown_signal() {
