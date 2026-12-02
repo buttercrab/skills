@@ -8,6 +8,7 @@ use serde_json::{Value, json};
 use tokio::sync::{
     OnceCell,
     mpsc::{self, error::TrySendError},
+    watch,
 };
 
 use crate::{
@@ -23,6 +24,7 @@ const SESSION_IDLE_TTL: Duration = Duration::from_secs(24 * 60 * 60);
 #[derive(Clone, Default)]
 pub struct McpHub {
     sessions: Arc<Mutex<HashMap<String, Arc<McpSession>>>>,
+    shutdown: watch::Sender<bool>,
 }
 
 pub struct McpSession {
@@ -57,6 +59,17 @@ impl McpHub {
 
     pub fn close(&self, id: &str) -> bool {
         self.sessions().remove(id).is_some()
+    }
+
+    pub fn shutdown(&self) {
+        self.shutdown.send_replace(true);
+    }
+
+    pub fn closed(
+        &self,
+    ) -> impl Future<Output = std::result::Result<(), watch::error::RecvError>> + use<> {
+        let mut shutdown = self.shutdown.subscribe();
+        async move { shutdown.wait_for(|closed| *closed).await.map(|_| ()) }
     }
 
     pub fn projects_changed(&self) {

@@ -1,9 +1,10 @@
-use std::{net::SocketAddr, time::Duration};
+use std::{net::SocketAddr, sync::Arc, time::Duration};
 
 use serde_json::{Value, json};
 use tokio::{
     io::{AsyncReadExt, AsyncWriteExt},
     net::{TcpListener, TcpStream},
+    sync::Notify,
     task::JoinHandle,
 };
 
@@ -15,6 +16,7 @@ const BOUND: Duration = Duration::from_secs(10);
 struct Server {
     client: Client,
     database: TcpListener,
+    stop: Arc<Notify>,
     task: JoinHandle<std::io::Result<()>>,
 }
 
@@ -47,10 +49,15 @@ impl Server {
         let client = Client {
             addr: listener.local_addr().unwrap(),
         };
-        let task = tokio::spawn(crate::serve(listener, state, std::future::pending()));
+        let stop = Arc::new(Notify::new());
+        let stopped = Arc::clone(&stop);
+        let task = tokio::spawn(crate::serve(listener, state, async move {
+            stopped.notified().await;
+        }));
         Server {
             client,
             database,
+            stop,
             task,
         }
     }
@@ -61,6 +68,14 @@ impl Server {
             .expect("the server never reached the database")
             .unwrap();
         connection
+    }
+
+    async fn stop(mut self) -> std::io::Result<()> {
+        self.stop.notify_one();
+        tokio::time::timeout(BOUND, &mut self.task)
+            .await
+            .expect("graceful shutdown did not finish")
+            .unwrap()
     }
 }
 
@@ -172,4 +187,19 @@ async fn a_start_waiting_on_the_database_does_not_block_other_sessions() {
     client.open_events(&other).await;
 
     start.abort();
+}
+
+#[tokio::test]
+async fn shutdown_ends_open_event_streams() {
+    let server = Server::start().await;
+    let session = server.client.initialize().await;
+    let mut events = server.client.open_events(&session).await;
+
+    server.stop().await.unwrap();
+
+    let mut rest = Vec::new();
+    tokio::time::timeout(BOUND, events.read_to_end(&mut rest))
+        .await
+        .expect("the event stream stayed open after shutdown")
+        .unwrap();
 }

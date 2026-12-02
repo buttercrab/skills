@@ -54,11 +54,15 @@ async fn serve(
     state: http::AppState,
     shutdown: impl Future<Output = ()> + Send + 'static,
 ) -> std::io::Result<()> {
+    let mcp = state.mcp.clone();
     axum::serve(
         listener,
         http::router(state).layer(TraceLayer::new_for_http()),
     )
-    .with_graceful_shutdown(shutdown)
+    .with_graceful_shutdown(async move {
+        shutdown.await;
+        mcp.shutdown();
+    })
     .await
 }
 

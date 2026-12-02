@@ -10,10 +10,11 @@ use axum::{
         sse::{Event, KeepAlive, Sse},
     },
 };
+use futures_util::StreamExt;
 use serde::Deserialize;
 use serde_json::{Value, json};
 use tokio::sync::mpsc;
-use tokio_stream::{StreamExt, wrappers::ReceiverStream};
+use tokio_stream::wrappers::ReceiverStream;
 
 use crate::{
     domain::{SendMessage, Session, StartParticipant},
@@ -65,7 +66,7 @@ pub async fn mcp_get(State(state): State<Arc<AppState>>, headers: HeaderMap) -> 
                 .unwrap_or_else(|_| Event::default().event("message").data("{}")),
         )
     });
-    let stream = initial.chain(messages);
+    let stream = initial.chain(messages).take_until(state.mcp.closed());
 
     Sse::new(stream)
         .keep_alive(KeepAlive::default())
