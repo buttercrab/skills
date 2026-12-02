@@ -9,13 +9,16 @@ import copy
 from dataclasses import dataclass
 import importlib.util
 import json
+import os
 from pathlib import Path
 import re
 import shutil
+import stat
 import subprocess
 import sys
 import tempfile
 from types import ModuleType
+from unittest import mock
 
 
 REPO = Path(__file__).resolve().parents[1]
@@ -288,6 +291,64 @@ class CatalogContract:
         with self.assertRaisesRegex(catalog.CatalogError, 'escapes package'):
             catalog.build(self.root, check=True)
         self.assertEqual('unchanged', victim.read_text())
+
+    def library_files(self):
+        return {path.name: path.read_bytes() for path in (self.root / 'library').iterdir() if path.is_file()}
+
+    def test_failed_build_leaves_the_previous_views_whole(self):
+        self.card()
+        self.catalog.build(self.root)
+        views = self.library_files()
+        self.card(self.metadata(self.LIBRARY.second, title='\ud800 cannot be encoded'))
+        result = self.run_catalog('build')
+        self.assertEqual(1, result.returncode)
+        self.assertIn('utf-8', result.stderr)
+        self.assertEqual(views, self.library_files())
+
+    def test_interrupted_build_leaves_the_previous_views_and_no_partial_file(self):
+        self.card()
+        self.catalog.build(self.root)
+        views = self.library_files()
+        self.card(self.metadata(summary='A rebuilt view that never lands.'))
+        with mock.patch('os.replace', side_effect=KeyboardInterrupt), self.assertRaises(KeyboardInterrupt):
+            self.catalog.build(self.root)
+        self.assertEqual(views, self.library_files())
+
+    def test_crash_between_the_two_renames_leaves_one_view_reported_stale(self):
+        self.card()
+        self.catalog.build(self.root)
+        self.card(self.metadata(summary='Only the first view lands.'))
+        replace, calls = os.replace, []
+        def interrupt_second(source, destination):
+            calls.append(destination)
+            if len(calls) == 2:
+                raise KeyboardInterrupt
+            replace(source, destination)
+        with mock.patch('os.replace', side_effect=interrupt_second), self.assertRaises(KeyboardInterrupt):
+            self.catalog.build(self.root)
+        self.assertEqual({'index.json', 'index.md'}, set(self.library_files()))
+        with self.assertRaisesRegex(self.catalog.CatalogError, rf'missing or stale: {re.escape(Path(calls[1]).name)};'):
+            self.catalog.build(self.root, check=True)
+
+    def test_rebuilt_views_keep_their_mode_and_new_views_are_world_readable(self):
+        self.card()
+        self.catalog.build(self.root)
+        library = self.root / 'library'
+        (library / 'index.json').chmod(0o640)
+        (library / 'index.md').unlink()
+        self.card(self.metadata(summary='A rebuilt view keeps its mode.'))
+        self.catalog.build(self.root)
+        self.assertEqual(0o640, stat.S_IMODE((library / 'index.json').stat().st_mode))
+        self.assertEqual(0o644, stat.S_IMODE((library / 'index.md').stat().st_mode))
+
+    def test_leftover_temporary_view_fails_validation(self):
+        self.card()
+        self.catalog.build(self.root)
+        leftover = self.root / 'library/.index.json.0123456789abcdef.tmp'
+        leftover.write_text('{}')
+        result = self.run_catalog('validate')
+        self.assertEqual(1, result.returncode)
+        self.assertIn(leftover.name, result.stderr)
 
     def test_search_runs_without_external_executables(self):
         self.card()

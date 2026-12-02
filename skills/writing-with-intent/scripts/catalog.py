@@ -7,8 +7,10 @@ from collections import Counter
 from datetime import date
 import hashlib
 import json
+import os
 from pathlib import Path
 import re
+import stat
 import sys
 from urllib.parse import urlsplit
 
@@ -332,14 +334,47 @@ def build(root, *, check=False):
         if destination.is_symlink():
             raise CatalogError(f'generated destination must not be a symlink: {destination}')
     if check:
+        leftovers = sorted(path.name for name in outputs
+                           for path in (root / 'library').glob(temporary_path(root / 'library' / name, '*').name))
+        if leftovers:
+            raise CatalogError('an interrupted build left temporary files: ' + ', '.join(leftovers) + '; delete them')
         stale = [name for name, text in outputs.items()
                  if not (root / 'library' / name).is_file() or (root / 'library' / name).read_text(encoding='utf-8') != text]
         if stale:
             raise CatalogError('generated views are missing or stale: ' + ', '.join(stale) + '; run build')
     else:
-        for name, text in outputs.items():
-            (root / 'library' / name).write_text(text, encoding='utf-8')
+        encoded = {name: text.encode('utf-8') for name, text in outputs.items()}
+        for name, data in encoded.items():
+            replace_file(root / 'library' / name, data)
     return cards
+
+
+def temporary_path(destination, token):
+    return destination.with_name(f'.{destination.name}.{token}.tmp')
+
+
+def replace_file(destination, data):
+    try:
+        mode = stat.S_IMODE(destination.stat().st_mode)
+    except FileNotFoundError:
+        mode = 0o644
+    temporary = temporary_path(destination, os.urandom(8).hex())
+    handle = open(temporary, 'xb')
+    try:
+        with handle:
+            handle.write(data)
+            handle.flush()
+            os.fsync(handle.fileno())
+        os.chmod(temporary, mode)
+        os.replace(temporary, destination)
+    finally:
+        temporary.unlink(missing_ok=True)
+    if hasattr(os, 'O_DIRECTORY'):
+        directory = os.open(destination.parent, os.O_RDONLY | os.O_DIRECTORY)
+        try:
+            os.fsync(directory)
+        finally:
+            os.close(directory)
 
 
 def searchable_fields(card):
