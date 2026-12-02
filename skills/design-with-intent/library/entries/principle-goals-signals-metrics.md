@@ -31,10 +31,10 @@
       "revision": "Rodden, Hutchinson and Fu, CHI 2010"
     },
     {
-      "url": "https://blog.kleros.io/content/files/pub-tools-public-publication-data/pdf/36299.pdf",
+      "url": "https://static.googleusercontent.com/media/research.google.com/en//pubs/archive/36299.pdf",
       "title": "HEART metrics author version",
       "locator": "PULSE comparison; HEART; Goals–Signals–Metrics process and cases",
-      "revision": "Author version linked by Google Research; 2010"
+      "revision": "Author version hosted by Google Research; 2010"
     }
   ],
   "evidence": {

@@ -15,7 +15,7 @@
     "contexts": [
       "consumer-app",
       "first-use",
-      "creative-tool"
+      "creative-tools"
     ],
     "platforms": [
       "ios",

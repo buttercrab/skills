@@ -16,7 +16,7 @@
     "contexts": [
       "commerce",
       "consumer",
-      "occasional"
+      "occasional-use"
     ],
     "platforms": [
       "web",

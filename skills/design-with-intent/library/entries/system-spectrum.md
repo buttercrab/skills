@@ -13,7 +13,7 @@
       "inspect"
     ],
     "contexts": [
-      "creative-tool",
+      "creative-tools",
       "professional-product",
       "design-system"
     ],

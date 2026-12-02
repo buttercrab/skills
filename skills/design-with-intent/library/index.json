@@ -534,7 +534,7 @@
         "pattern-govuk-error-summary"
       ],
       "path": "library/entries/flow-meetup-waitlist.md",
-      "card_sha256": "962abb8096b71d064500e90cce56bbae8a4c69af3c4fc13fc8575df6da6515af",
+      "card_sha256": "69566c8fda6a2928c4318c0527f9b184fafc10da2f1024ed7857259351449bdc",
       "sources": [
         {
           "url": "https://help.meetup.com/hc/en-us/articles/41229648295181-How-to-Join-an-Event-Waitlist-on-Meetup",
@@ -610,7 +610,7 @@
         "contexts": [
           "commerce",
           "consumer",
-          "occasional"
+          "occasional-use"
         ],
         "platforms": [
           "web",
@@ -632,7 +632,7 @@
         "flow-meetup-waitlist"
       ],
       "path": "library/entries/flow-shopify-checkout-layout.md",
-      "card_sha256": "018ae0109442cd558563522894addbdbaee3f7a9168b128580ab674e20cd7a92",
+      "card_sha256": "dc02c1e85bc501c71af6bc3301a12209de77d3c24435fb03334872aa84d1caae",
       "sources": [
         {
           "url": "https://help.shopify.com/en/manual/checkout-settings/customize-checkout-configurations/one-page-checkout",
@@ -999,7 +999,7 @@
         "contexts": [
           "consumer-app",
           "first-use",
-          "creative-tool"
+          "creative-tools"
         ],
         "platforms": [
           "ios",
@@ -1026,7 +1026,7 @@
         "pattern-carbon-empty-states"
       ],
       "path": "library/entries/pattern-apple-onboarding.md",
-      "card_sha256": "4e52daaf7058b4091d3a547e469dd21b511a203af2d698c78d52cd496bb0baef",
+      "card_sha256": "ffa7d1eaae3aa25cf938c2dd92a6fb0bc03bb0ad56040fe3d7ef506b2cac5f47",
       "sources": [
         {
           "url": "https://developer.apple.com/design/human-interface-guidelines/onboarding",
@@ -1908,7 +1908,7 @@
         "principle-human-ai-control"
       ],
       "path": "library/entries/principle-goals-signals-metrics.md",
-      "card_sha256": "11d04ce36e59e07d669c96e1bce6d4fd35e88ff6e60acf04aaec2fa78fab5098",
+      "card_sha256": "45da0eb2cb918250406505d0663410ac6a58e582f5669c9d34a5e0da8f8b9289",
       "sources": [
         {
           "url": "https://research.google/pubs/measuring-the-user-experience-on-a-large-scale-user-centered-metrics-for-web-applications/",
@@ -1917,10 +1917,10 @@
           "revision": "Rodden, Hutchinson and Fu, CHI 2010"
         },
         {
-          "url": "https://blog.kleros.io/content/files/pub-tools-public-publication-data/pdf/36299.pdf",
+          "url": "https://static.googleusercontent.com/media/research.google.com/en//pubs/archive/36299.pdf",
           "title": "HEART metrics author version",
           "locator": "PULSE comparison; HEART; Goals–Signals–Metrics process and cases",
-          "revision": "Author version linked by Google Research; 2010"
+          "revision": "Author version hosted by Google Research; 2010"
         }
       ]
     },
@@ -3055,7 +3055,7 @@
           "marketing",
           "commerce",
           "local-business",
-          "gaming"
+          "games"
         ],
         "platforms": [
           "web"
@@ -3075,7 +3075,7 @@
         "skill-taster"
       ],
       "path": "library/entries/skill-taste-frontend.md",
-      "card_sha256": "e0c30bc13432548ad1627db78e1acb8b2927c01e5b2cc2db4bb4e0b868a05788",
+      "card_sha256": "423dcc8a1c6fdbcc3c69ef6a76575432935fb6a4372e1b60faa10372792ec632",
       "sources": [
         {
           "url": "https://github.com/leonxlnx/taste-skill/blob/9b4bf937a1f69348126959c15d2f99a73e65699b/skills/taste-skill/SKILL.md",
@@ -4006,7 +4006,7 @@
           "inspect"
         ],
         "contexts": [
-          "creative-tool",
+          "creative-tools",
           "professional-product",
           "design-system"
         ],
@@ -4028,7 +4028,7 @@
         "system-apple-hig"
       ],
       "path": "library/entries/system-spectrum.md",
-      "card_sha256": "5d5f3cb7d208ef0e8846bccdd1ddb1acd73250d49e453403891b0f1156415a39",
+      "card_sha256": "0bc51e1c4dde8516e0a0556aa7b52e011508c3a041de81736fa1be7a7467100c",
       "sources": [
         {
           "url": "https://spectrum.adobe.com/",

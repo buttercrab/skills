@@ -80,7 +80,7 @@ Write separate status language for requested, waiting and confirmed. Explain whe
 
 ## Mismatches and limits
 
-The source was read, not the event experience tested. Do not infer a strict FIFO queue or copy paid-priority rules into an unrelated community. A queue notification is not proof that everyone has seen it. The Eventbrite discovery lead in this library is not yet inspected enough to serve as a vetted alternative.
+The source was read, not the event experience tested. Do not infer a strict FIFO queue or copy paid-priority rules into an unrelated community. A queue notification is not proof that everyone has seen it.
 
 ## Related resource roles
 

@@ -16,7 +16,7 @@
       "marketing",
       "commerce",
       "local-business",
-      "gaming"
+      "games"
     ],
     "platforms": [
       "web"
