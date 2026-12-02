@@ -99,16 +99,16 @@ class CatalogContract:
         path.write_text('---\n' + json.dumps(meta, indent=2) + '\n---\n' + (self.body(meta['kind']) if body is None else body))
         return path
 
-    def args(self, query='', **filters):
+    def query(self, text='', **filters):
         flags = [argument for flag, values in filters.items() for value in values for argument in ('--' + flag, value)]
-        return self.catalog.parser().parse_args(['find', query, *flags])
+        return self.catalog.Query.from_args(self.catalog.parser().parse_args(['find', text, *flags]))
 
     def run_catalog(self, *arguments, script=None, **options):
         return subprocess.run([sys.executable, '-B', str(script or self.root / 'scripts/catalog.py'), *arguments],
                               capture_output=True, text=True, **options)
 
     def test_committed_views_match_the_cards(self):
-        self.catalog.build(self.LIBRARY.script.parents[1], check=True)
+        self.catalog.verify(self.LIBRARY.script.parents[1])
 
     def find_options(self):
         return set(re.findall(r'--[a-z-]+', self.run_catalog('find', '--help').stdout)) - {'--help', '--json'}
@@ -158,17 +158,17 @@ class CatalogContract:
         original = (self.root / 'library/index.json').read_bytes()
         catalog.build(self.root)
         self.assertEqual(original, (self.root / 'library/index.json').read_bytes())
-        catalog.build(self.root, check=True)
+        catalog.verify(self.root)
         self.card(self.metadata(summary='A changed selection meaning must reach the index.'))
         with self.assertRaisesRegex(catalog.CatalogError, 'stale'):
-            catalog.build(self.root, check=True)
+            catalog.verify(self.root)
         catalog.build(self.root)
         self.assertNotEqual(original, (self.root / 'library/index.json').read_bytes())
         path.write_text(path.read_text().replace('preserve a usable correction route', 'retain the original user input'))
         with self.assertRaisesRegex(catalog.CatalogError, 'stale'):
-            catalog.build(self.root, check=True)
+            catalog.verify(self.root)
         catalog.build(self.root)
-        catalog.build(self.root, check=True)
+        catalog.verify(self.root)
         self.assertIn('retain the original user input', catalog.load_cards(self.root)[0]['body'])
 
     def test_declared_sections_are_required_for_their_kind_only(self):
@@ -289,7 +289,7 @@ class CatalogContract:
         with self.assertRaises(catalog.CatalogError):
             catalog.build(self.root)
         with self.assertRaisesRegex(catalog.CatalogError, 'escapes package'):
-            catalog.build(self.root, check=True)
+            catalog.verify(self.root)
         self.assertEqual('unchanged', victim.read_text())
 
     def library_files(self):
@@ -328,7 +328,7 @@ class CatalogContract:
             self.catalog.build(self.root)
         self.assertEqual({'index.json', 'index.md'}, set(self.library_files()))
         with self.assertRaisesRegex(self.catalog.CatalogError, rf'missing or stale: {re.escape(Path(calls[1]).name)};'):
-            self.catalog.build(self.root, check=True)
+            self.catalog.verify(self.root)
 
     def test_rebuilt_views_keep_their_mode_and_new_views_are_world_readable(self):
         self.card()
@@ -395,17 +395,28 @@ class CatalogContract:
         catalog = self.catalog
         self.card()
         cards = catalog.load_cards(self.root)
-        found = catalog.select(cards, self.args('example.org historical'))
+        found = catalog.select(cards, self.query('example.org historical'))
         self.assertEqual(['sources'], found[0][1]['example.org'])
         self.assertEqual(['evidence'], found[0][1]['historical'])
-        found = catalog.select(cards, self.args('example.org source-inspected'))
+        found = catalog.select(cards, self.query('example.org source-inspected'))
         self.assertEqual(['sources'], found[0][1]['example.org'])
         self.assertEqual(['evidence'], found[0][1]['source-inspected'])
+
+    def test_query_accepts_only_declared_filters_and_casefolds_terms(self):
+        catalog = self.catalog
+        field = next(iter(catalog.FACETS))
+        query = catalog.Query.parse('Compare  CORRECTION', {'kind': [self.LIBRARY.kind]}, {field: ['explore']})
+        self.assertEqual(('compare', 'correction'), query.terms)
+        self.assertEqual(query, catalog.Query.parse('compare correction', {'kind': (self.LIBRARY.kind,)}, {field: {'explore'}}))
+        self.assertEqual(1, len({query, catalog.Query.parse('compare correction', {'kind': [self.LIBRARY.kind]}, {field: ['explore']})}))
+        for closed, facets in (({'kinds': []}, {}), ({}, {'undeclared-facet': []}), ({'kind': ['unknown-kind']}, {})):
+            with self.subTest(closed=closed, facets=facets), self.assertRaises(catalog.CatalogError):
+                catalog.Query.parse('', closed, facets)
 
     def test_clean_build_can_bootstrap_internal_links_to_generated_views(self):
         self.card(body=self.body() + '\n[Browse related resources](../index.md)\n')
         self.catalog.build(self.root)
-        self.catalog.build(self.root, check=True)
+        self.catalog.verify(self.root)
         self.assertTrue((self.root / 'library/index.md').is_file())
 
     def test_source_url_cannot_embed_credentials_or_control_characters(self):
@@ -425,13 +436,13 @@ class CatalogContract:
         other['facets'][field] = ['explore']
         self.card(other, body=self.body().replace('Compare repeated operations', 'Explore unfamiliar material'))
         cards = catalog.load_cards(self.root)
-        found = catalog.select(cards, self.args('compare correction', **{flag: self.LIBRARY.facets[f] for f, flag in catalog.FACETS.items()}))
+        found = catalog.select(cards, self.query('compare correction', **{flag: self.LIBRARY.facets[f] for f, flag in catalog.FACETS.items()}))
         self.assertEqual([self.LIBRARY.first], [c['meta']['id'] for c, _ in found])
         self.assertIn('annotation', found[0][1]['correction'])
-        self.assertFalse(catalog.select(cards, self.args('compare illustration')))
-        self.assertFalse(catalog.select(cards, self.args(**{flag: [self.LIBRARY.facets[field][0], 'explore']})))
+        self.assertFalse(catalog.select(cards, self.query('compare illustration')))
+        self.assertFalse(catalog.select(cards, self.query(**{flag: [self.LIBRARY.facets[field][0], 'explore']})))
         other_kind = next(kind for kind in catalog.KINDS if kind != self.LIBRARY.kind)
-        self.assertEqual(2, len(catalog.select(cards, self.args(kind=[self.LIBRARY.kind, other_kind]))))
+        self.assertEqual(2, len(catalog.select(cards, self.query(kind=[self.LIBRARY.kind, other_kind]))))
 
     def test_repeated_facet_flags_require_every_value_through_the_cli(self):
         self.card()

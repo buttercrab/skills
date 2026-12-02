@@ -12,6 +12,7 @@ from pathlib import Path
 import re
 import stat
 import sys
+from typing import NamedTuple
 from urllib.parse import urlsplit
 
 DESCRIPTION = 'Build, validate and search the local annotated repository-quality library (stdlib only).'
@@ -327,29 +328,36 @@ def generated(cards):
     return json_view, '\n'.join(lines)
 
 
-def build(root, *, check=False):
+def views(root):
     cards = load_cards(root)
     json_view, md_view = generated(cards)
-    outputs = {'index.json': json_view, 'index.md': md_view}
+    outputs = {root / 'library' / 'index.json': json_view, root / 'library' / 'index.md': md_view}
     # Validate every destination before reading or writing either view.
-    for name in outputs:
-        destination = root / 'library' / name
-        within(destination, root, name)
+    for destination in outputs:
+        within(destination, root, destination.name)
         if destination.is_symlink():
             raise CatalogError(f'generated destination must not be a symlink: {destination}')
-    if check:
-        leftovers = sorted(path.name for name in outputs
-                           for path in (root / 'library').glob(temporary_path(root / 'library' / name, '*').name))
-        if leftovers:
-            raise CatalogError('an interrupted build left temporary files: ' + ', '.join(leftovers) + '; delete them')
-        stale = [name for name, text in outputs.items()
-                 if not (root / 'library' / name).is_file() or (root / 'library' / name).read_text(encoding='utf-8') != text]
-        if stale:
-            raise CatalogError('generated views are missing or stale: ' + ', '.join(stale) + '; run build')
-    else:
-        encoded = {name: text.encode('utf-8') for name, text in outputs.items()}
-        for name, data in encoded.items():
-            replace_file(root / 'library' / name, data)
+    return cards, outputs
+
+
+def build(root):
+    cards, outputs = views(root)
+    encoded = {destination: text.encode('utf-8') for destination, text in outputs.items()}
+    for destination, data in encoded.items():
+        replace_file(destination, data)
+    return cards
+
+
+def verify(root):
+    cards, outputs = views(root)
+    leftovers = sorted(path.name for destination in outputs
+                       for path in destination.parent.glob(temporary_path(destination, '*').name))
+    if leftovers:
+        raise CatalogError('an interrupted build left temporary files: ' + ', '.join(leftovers) + '; delete them')
+    stale = [destination.name for destination, text in outputs.items()
+             if not destination.is_file() or destination.read_text(encoding='utf-8') != text]
+    if stale:
+        raise CatalogError('generated views are missing or stale: ' + ', '.join(stale) + '; run build')
     return cards
 
 
@@ -392,23 +400,89 @@ def searchable_fields(card):
     return fields
 
 
-def select(cards, args):
+class Query(NamedTuple):
+    terms: tuple[str, ...]
+    closed: tuple[frozenset[str], ...]
+    facets: tuple[frozenset[str], ...]
+
+    @classmethod
+    def parse(cls, text='', closed=(), facets=()):
+        closed, facets = dict(closed), dict(facets)
+        undeclared = sorted(set(closed) - set(CLOSED_FIELDS)) + sorted(set(facets) - set(FACETS))
+        if undeclared:
+            raise CatalogError('undeclared query filters: ' + ', '.join(undeclared))
+        for field, values in closed.items():
+            if not set(values) <= set(CLOSED_FIELDS[field]):
+                raise CatalogError(f'{field} filter must be one of {", ".join(CLOSED_FIELDS[field])}')
+        return cls(tuple(re.findall(r'[^\s]+', text.casefold())),
+                   tuple(frozenset(closed.get(field, ())) for field in CLOSED_FIELDS),
+                   tuple(frozenset(facets.get(field, ())) for field in FACETS))
+
+    @classmethod
+    def from_args(cls, args):
+        return cls.parse(args.query, {field: getattr(args, field) for field in CLOSED_FIELDS},
+                         {field: getattr(args, flag) for field, flag in FACETS.items()})
+
+
+def select(cards, query):
     # Results retain deterministic ID order; no popularity or unexplained score.
-    terms = re.findall(r'[^\s]+', (getattr(args, 'query', '') or '').casefold())
     selected = []
     for card in cards:
         m = card['meta']
-        if any(getattr(args, field) and m[field] not in getattr(args, field) for field in CLOSED_FIELDS):
+        if any(allowed and m[field] not in allowed for field, allowed in zip(CLOSED_FIELDS, query.closed)):
             continue
-        if any(not all(v in m['facets'][field] for v in getattr(args, flag))
-               for field, flag in FACETS.items()):
+        if any(not all(v in m['facets'][field] for v in required) for field, required in zip(FACETS, query.facets)):
             continue
         fields = searchable_fields(card)
-        matches = {term: [name for name, value in fields.items() if term in value.casefold()] for term in terms}
+        matches = {term: [name for name, value in fields.items() if term in value.casefold()] for term in query.terms}
         if not all(matches.values()):
             continue
         selected.append((card, matches))
     return selected
+
+
+def run_build(root, args):
+    print(f'build: {len(build(root))} resource cards valid; views written')
+
+
+def run_validate(root, args):
+    print(f'validate: {len(verify(root))} resource cards valid; generated views current')
+
+
+def run_show(root, args):
+    entry_dir = entries(root)
+    if not ID_RE.fullmatch(args.id):
+        raise CatalogError('show expects a resource ID, not a path')
+    path = entry_dir / f'{args.id}.md'
+    if not (path.exists() or path.is_symlink()):
+        raise CatalogError(f'unknown resource ID: {args.id}')
+    print(parse_card(path, root)['text'], end='')
+
+
+def run_list(root, args):
+    selected = select(load_cards(root), Query.from_args(args))
+    if args.json:
+        print(json.dumps([compact(c) | {'matches': matches} for c, matches in selected], ensure_ascii=False, indent=2))
+    else:
+        for card, matches in selected:
+            m = card['meta']
+            print(f'{m["id"]} [{m["kind"]}; {m["status"]}; {m["availability"]}] {m["title"]}')
+            print(f'  {m["summary"]}\n  {card["path"]}')
+            if matches:
+                print('  matched: ' + '; '.join(f'{term} in {", ".join(fields)}' for term, fields in matches.items()))
+        print(f'{len(selected)} match(es)', file=sys.stderr)
+
+
+def run_facets(root, args):
+    selected = select(load_cards(root), Query.from_args(args))
+    counts = {field: dict(sorted(Counter(value for c, _ in selected for value in c['meta']['facets'][field]).items()))
+              for field in FACETS}
+    if args.json:
+        print(json.dumps({'resource_count': len(selected), 'facets': counts}, ensure_ascii=False, indent=2))
+    else:
+        print(f'{len(selected)} resource(s); counts are catalog occurrences, not evidence strength')
+        for field, values in counts.items():
+            print(field + ': ' + ', '.join(f'{value} ({count})' for value, count in values.items()))
 
 
 def parser():
@@ -416,10 +490,11 @@ def parser():
     p.add_argument('--root', type=Path, default=DEFAULT_ROOT,
                    help='skill package root (default: parent of this scripts directory)')
     sub = p.add_subparsers(dest='command', required=True)
-    sub.add_parser('build', help='validate cards and write deterministic browse/search views')
-    sub.add_parser('validate', help='validate cards, references and generated-view drift')
-    for command in ('list', 'find', 'facets'):
+    sub.add_parser('build', help='validate cards and write deterministic browse/search views').set_defaults(run=run_build)
+    sub.add_parser('validate', help='validate cards, references and generated-view drift').set_defaults(run=run_validate)
+    for command, run in (('list', run_list), ('find', run_list), ('facets', run_facets)):
         s = sub.add_parser(command, help='filter cards, match literal text, or summarize available facet labels')
+        s.set_defaults(run=run, query='')
         if command == 'find':
             s.add_argument('query', help='whitespace-separated, case-insensitive literal substrings; all must match')
         for name, choices in CLOSED_FIELDS.items():
@@ -428,6 +503,7 @@ def parser():
             s.add_argument('--' + name, action='append', default=[])
         s.add_argument('--json', action='store_true', help='output structured records and query-match fields')
     s = sub.add_parser('show', help='print one canonical resource card')
+    s.set_defaults(run=run_show)
     s.add_argument('id', help='exact resource ID, never a filesystem path')
     return p
 
@@ -436,39 +512,7 @@ def main(argv=None):
     args = parser().parse_args(argv)
     root = args.root.resolve()
     try:
-        if args.command in {'build', 'validate'}:
-            cards = build(root, check=args.command == 'validate')
-            print(f'{args.command}: {len(cards)} resource cards valid' + ('; generated views current' if args.command == 'validate' else '; views written'))
-            return 0
-        if args.command == 'show':
-            entry_dir = entries(root)
-            if not ID_RE.fullmatch(args.id):
-                raise CatalogError('show expects a resource ID, not a path')
-            path = entry_dir / f'{args.id}.md'
-            if not (path.exists() or path.is_symlink()):
-                raise CatalogError(f'unknown resource ID: {args.id}')
-            print(parse_card(path, root)['text'], end='')
-        else:
-            selected = select(load_cards(root), args)
-            if args.command == 'facets':
-                counts = {field: dict(sorted(Counter(value for c, _ in selected for value in c['meta']['facets'][field]).items()))
-                          for field in FACETS}
-                if args.json:
-                    print(json.dumps({'resource_count': len(selected), 'facets': counts}, ensure_ascii=False, indent=2))
-                else:
-                    print(f'{len(selected)} resource(s); counts are catalog occurrences, not evidence strength')
-                    for field, values in counts.items():
-                        print(field + ': ' + ', '.join(f'{value} ({count})' for value, count in values.items()))
-            elif args.json:
-                print(json.dumps([compact(c) | {'matches': matches} for c, matches in selected], ensure_ascii=False, indent=2))
-            else:
-                for card, matches in selected:
-                    m = card['meta']
-                    print(f'{m["id"]} [{m["kind"]}; {m["status"]}; {m["availability"]}] {m["title"]}')
-                    print(f'  {m["summary"]}\n  {card["path"]}')
-                    if matches:
-                        print('  matched: ' + '; '.join(f'{term} in {", ".join(fields)}' for term, fields in matches.items()))
-                print(f'{len(selected)} match(es)', file=sys.stderr)
+        args.run(root, args)
         return 0
     except (CatalogError, OSError, UnicodeError) as exc:
         print(f'catalog: {exc}', file=sys.stderr)
