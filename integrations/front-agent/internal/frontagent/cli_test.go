@@ -4,6 +4,7 @@ import (
 	"bytes"
 	"crypto/sha256"
 	"encoding/json"
+	"errors"
 	"fmt"
 	"io"
 	"net/http"
@@ -675,6 +676,20 @@ func TestDashLeadingSubjectUsesDoubleDash(t *testing.T) {
 	}
 	if got, want := meta["subject"], "-dash subject"; got != want {
 		t.Fatalf("subject = %q, want %q", got, want)
+	}
+}
+
+func TestRestartedWaitReadyResendsAckToWaitingGateway(t *testing.T) {
+	root := t.TempDir()
+	mainID, gatewayID := pairSessions(t, root)
+	release, _, err := acquireProcessLock(root, gatewayID, "gateway-ready", "front-agent gateway already waiting for identity %s with pid %d")
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer release()
+	out := runCLI(t, []string{"wait-ready", "--root", root, "--identity", mainID, "--timeout", "0"}, "")
+	if !strings.Contains(out, "Paired with gateway identity: "+gatewayID) {
+		t.Fatalf("restarted wait-ready did not resend the ack to the waiting gateway:\n%s", out)
 	}
 }
 
@@ -1482,6 +1497,61 @@ func TestHTTPInboxWaitBindsRequestsToOuterDeadline(t *testing.T) {
 	}
 }
 
+func TestHTTPListenReportsAgentMailFailureDuringWait(t *testing.T) {
+	for _, failure := range []string{"hang", "gateway-timeout"} {
+		t.Run(failure, func(t *testing.T) {
+			root := t.TempDir()
+			if err := saveParticipantCredential(root, mailSession{Identity: "main-id", Role: mainRole, ParticipantToken: "main-secret"}); err != nil {
+				t.Fatal(err)
+			}
+			if err := saveState(root, state{Mode: "main", Identity: "main-id", PeerIdentity: "gateway-id", Role: mainRole, StartedAt: nowText(), PairedAt: nowText()}); err != nil {
+				t.Fatal(err)
+			}
+			var mu sync.Mutex
+			inboxRequests := 0
+			server := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+				w.Header().Set("Content-Type", "application/json")
+				switch {
+				case r.URL.Path == "/v1/projects":
+					_, _ = w.Write([]byte(`{}`))
+				case strings.Contains(r.URL.Path, "/inbox"):
+					mu.Lock()
+					inboxRequests++
+					drained := inboxRequests > 1
+					mu.Unlock()
+					if !drained {
+						_ = json.NewEncoder(w).Encode(mailInbox{Identity: "main-id"})
+						return
+					}
+					if failure == "hang" {
+						<-r.Context().Done()
+						return
+					}
+					w.WriteHeader(http.StatusGatewayTimeout)
+				default:
+					http.NotFound(w, r)
+				}
+			}))
+			defer server.Close()
+			t.Setenv("FRONT_AGENT_MAIL_BACKEND", "")
+			t.Setenv("AGENT_MAIL_URL", server.URL)
+			t.Setenv("AGENT_MAIL_TOKEN", "admin-secret")
+			defaultRequestTimeout := agentMailRequestTimeout
+			agentMailRequestTimeout = 200 * time.Millisecond
+			t.Cleanup(func() { agentMailRequestTimeout = defaultRequestTimeout })
+			var stdout, stderr bytes.Buffer
+			err := Run([]string{"listen", "--root", root, "--identity", "main-id", "--timeout", "3s"}, strings.NewReader(""), &stdout, &stderr)
+			if err == nil || errors.Is(err, errNoMailBeforeDeadline) {
+				t.Fatalf("listen error=%v, want the Agent Mail failure; stderr=%q", err, stderr.String())
+			}
+			var statusErr *agentMailStatusError
+			if failure == "gateway-timeout" && (!errors.As(err, &statusErr) || statusErr.Status != http.StatusGatewayTimeout) {
+				t.Fatalf("listen error=%v, want HTTP status %d", err, http.StatusGatewayTimeout)
+			}
+		})
+	}
+}
+
 func TestIdempotentResponseRejectsConflictingPayload(t *testing.T) {
 	root := t.TempDir()
 	questionID := "mail-20260712-120000-deadbeef"
@@ -1685,6 +1755,9 @@ func pairSessions(t *testing.T, root string) (string, string) {
 		"--timeout", "5s",
 	}, "")
 	gatewayID := parseIdentity(t, gatewayOut, "Gateway identity:")
+	if _, err := selectState(root, mainID, "main", true); err != nil {
+		t.Fatalf("gateway paired before main recorded its pairing: %v", err)
+	}
 
 	return mainID, gatewayID
 }

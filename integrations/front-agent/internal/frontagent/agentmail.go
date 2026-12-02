@@ -23,8 +23,10 @@ import (
 )
 
 var (
-	mailIDPattern      = regexp.MustCompile(`mail-[0-9]{8}-[0-9]{6}-[a-f0-9]{8,16}`)
-	mailIDExactPattern = regexp.MustCompile(`^mail-[0-9]{8}-[0-9]{6}-[a-f0-9]{8,16}$`)
+	errNoMailBeforeDeadline = errors.New("timed out waiting for matching mail")
+	agentMailRequestTimeout = 15 * time.Second
+	mailIDPattern           = regexp.MustCompile(`mail-[0-9]{8}-[0-9]{6}-[a-f0-9]{8,16}`)
+	mailIDExactPattern      = regexp.MustCompile(`^mail-[0-9]{8}-[0-9]{6}-[a-f0-9]{8,16}$`)
 )
 
 const (
@@ -126,7 +128,7 @@ func newAgentMailClient() (*agentMailClient, error) {
 		baseURL: strings.TrimRight(baseURL, "/"),
 		token:   token,
 		httpClient: &http.Client{
-			Timeout: 15 * time.Second,
+			Timeout: agentMailRequestTimeout,
 			CheckRedirect: func(*http.Request, []*http.Request) error {
 				return http.ErrUseLastResponse
 			},
@@ -266,17 +268,17 @@ func (c *agentMailClient) inboxText(args []string) (string, error) {
 	timeout := parseTimeout(args)
 	waiting := hasArg(args, "--wait")
 	if waiting && timeout <= 0 {
-		return "", errors.New("timed out waiting for matching mail")
+		return "", errNoMailBeforeDeadline
 	}
 	requestBudget := timeout
 	if !waiting {
-		requestBudget = 15 * time.Second
+		requestBudget = agentMailRequestTimeout
 	}
 	ctx, cancel := context.WithTimeout(context.Background(), requestBudget)
 	defer cancel()
 	if err := c.ensureProjectContext(ctx, project, root); err != nil {
-		if waiting && errors.Is(err, context.DeadlineExceeded) {
-			return "", errors.New("timed out waiting for matching mail")
+		if waiting && errors.Is(err, context.DeadlineExceeded) && ctx.Err() != nil {
+			return "", errNoMailBeforeDeadline
 		}
 		return "", err
 	}
@@ -288,8 +290,8 @@ func (c *agentMailClient) inboxText(args []string) (string, error) {
 		for page := 0; page < maxPagesPerPoll; page++ {
 			out, found, nextCursor, err := c.filteredInbox(ctx, project, identity, participantToken, cursor, args)
 			if err != nil {
-				if waiting && errors.Is(err, context.DeadlineExceeded) {
-					return "", errors.New("timed out waiting for matching mail")
+				if waiting && errors.Is(err, context.DeadlineExceeded) && ctx.Err() != nil {
+					return "", errNoMailBeforeDeadline
 				}
 				return "", err
 			}
@@ -313,7 +315,7 @@ func (c *agentMailClient) inboxText(args []string) (string, error) {
 			return collected.String(), nil
 		}
 		if ctx.Err() != nil {
-			return "", errors.New("timed out waiting for matching mail")
+			return "", errNoMailBeforeDeadline
 		}
 		sleep := 200 * time.Millisecond
 		if deadline, ok := ctx.Deadline(); ok {
@@ -322,13 +324,13 @@ func (c *agentMailClient) inboxText(args []string) (string, error) {
 			}
 		}
 		if sleep <= 0 {
-			return "", errors.New("timed out waiting for matching mail")
+			return "", errNoMailBeforeDeadline
 		}
 		timer := time.NewTimer(sleep)
 		select {
 		case <-ctx.Done():
 			timer.Stop()
-			return "", errors.New("timed out waiting for matching mail")
+			return "", errNoMailBeforeDeadline
 		case <-timer.C:
 		}
 	}
@@ -438,6 +440,15 @@ func (c *agentMailClient) postJSONContext(ctx context.Context, path string, in, 
 	return c.do(req, out, token)
 }
 
+type agentMailStatusError struct {
+	Status  int
+	Message string
+}
+
+func (e *agentMailStatusError) Error() string {
+	return e.Message
+}
+
 func (c *agentMailClient) do(req *http.Request, out any, token string) error {
 	if strings.TrimSpace(token) == "" {
 		return errors.New("Agent Mail authorization credential is missing")
@@ -457,7 +468,7 @@ func (c *agentMailClient) do(req *http.Request, out any, token string) error {
 		if msg == "" {
 			msg = resp.Status
 		}
-		return errors.New(msg)
+		return &agentMailStatusError{Status: resp.StatusCode, Message: msg}
 	}
 	if out == nil || len(raw) == 0 {
 		return nil
@@ -901,7 +912,7 @@ func memoryInboxText(args []string) (string, error) {
 			return out, nil
 		}
 		if timeout <= 0 || time.Now().After(deadline) {
-			return "", errors.New("timed out waiting for matching mail")
+			return "", errNoMailBeforeDeadline
 		}
 		memoryMail.Unlock()
 		time.Sleep(20 * time.Millisecond)

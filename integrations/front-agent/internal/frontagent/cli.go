@@ -124,15 +124,18 @@ func cmdWaitReady(args []string, stdout, stderr io.Writer) error {
 	if err != nil {
 		return err
 	}
-	if st.PairedAt != "" {
-		return fmt.Errorf("main identity %s is already paired with gateway %s", st.Identity, st.PeerIdentity)
-	}
-	if st.PeerIdentity != "" && st.LastReadyID != "" {
+	resumable := st.PeerIdentity != "" && st.LastReadyID != ""
+	if resumable {
 		if _, alive, err := liveProcessLock(*root, st.PeerIdentity, "gateway-ready"); err != nil {
 			return err
 		} else if alive {
 			return sendMainReadyAck(stdout, *root, st, st.PeerIdentity, st.LastReadyID)
 		}
+	}
+	if st.PairedAt != "" {
+		return fmt.Errorf("main identity %s is already paired with gateway %s", st.Identity, st.PeerIdentity)
+	}
+	if resumable {
 		if gatewayState, err := selectState(*root, st.PeerIdentity, "gateway", true); err == nil && gatewayState.PeerIdentity == st.Identity && gatewayState.LastReadyID == st.LastReadyID {
 			st.PairedAt = gatewayState.PairedAt
 			if err := saveState(*root, st); err != nil {
@@ -172,11 +175,11 @@ func cmdWaitReady(args []string, stdout, stderr io.Writer) error {
 }
 
 func sendMainReadyAck(stdout io.Writer, root string, st state, gatewayID, readyID string) error {
-	ackBody := fmt.Sprintf("```yaml\nmode: main\nidentity: %s\npeer_identity: %s\nready: true\n```\n", st.Identity, gatewayID)
-	if _, err := runMail(ackBody, "send", "--to", gatewayID, "--subject", "Main ready", "--identity", st.Identity, "--type", "summary", "--contract", "front_ready", "--responds-to", readyID, rootArgs(root)); err != nil {
+	if err := saveState(root, state{Mode: "main", Identity: st.Identity, PeerIdentity: gatewayID, Role: mainRole, StartedAt: st.StartedAt, PairedAt: nowText(), LastReadyID: readyID}); err != nil {
 		return err
 	}
-	if err := saveState(root, state{Mode: "main", Identity: st.Identity, PeerIdentity: gatewayID, Role: mainRole, StartedAt: st.StartedAt, PairedAt: nowText(), LastReadyID: readyID}); err != nil {
+	ackBody := fmt.Sprintf("```yaml\nmode: main\nidentity: %s\npeer_identity: %s\nready: true\n```\n", st.Identity, gatewayID)
+	if _, err := runMail(ackBody, "send", "--to", gatewayID, "--subject", "Main ready", "--identity", st.Identity, "--type", "summary", "--contract", "front_ready", "--responds-to", readyID, rootArgs(root)); err != nil {
 		return err
 	}
 	fmt.Fprintf(stdout, "Paired with gateway identity: %s\n", gatewayID)
@@ -269,17 +272,13 @@ func waitForValidGatewayReady(stderr io.Writer, st state, root, timeoutText stri
 	}
 	deadline := time.Now().Add(timeout)
 	for time.Now().Before(deadline) {
-		remaining := time.Until(deadline)
-		wait := time.Second
-		if remaining < wait {
-			wait = remaining
-		}
+		wait := time.Until(deadline)
 		if wait <= 0 {
 			break
 		}
 		line, err := runMail("", "inbox", "--wait", "--identity", st.Identity, "--to", st.Identity, "--contract", contractReady, "--timeout", wait.String(), rootArgs(root))
 		if err != nil {
-			if isWaitTimeout(err) {
+			if errors.Is(err, errNoMailBeforeDeadline) {
 				continue
 			}
 			return "", nil, err
@@ -480,17 +479,13 @@ func waitForValidMainAck(stderr io.Writer, st state, readyID, root, timeoutText 
 	}
 	deadline := time.Now().Add(timeout)
 	for time.Now().Before(deadline) {
-		remaining := time.Until(deadline)
-		wait := time.Second
-		if remaining < wait {
-			wait = remaining
-		}
+		wait := time.Until(deadline)
 		if wait <= 0 {
 			break
 		}
 		line, err := runMail("", "inbox", "--wait", "--identity", st.Identity, "--to", st.Identity, "--contract", contractReady, "--responds-to", readyID, "--timeout", wait.String(), rootArgs(root))
 		if err != nil {
-			if isWaitTimeout(err) {
+			if errors.Is(err, errNoMailBeforeDeadline) {
 				continue
 			}
 			return "", "", err
@@ -815,17 +810,13 @@ func listenValidated(stdout, stderr io.Writer, st state, root, timeoutText strin
 	}
 	deadline := time.Now().Add(timeout)
 	for time.Now().Before(deadline) {
-		remaining := time.Until(deadline)
-		wait := time.Second
-		if remaining < wait {
-			wait = remaining
-		}
+		wait := time.Until(deadline)
 		if wait <= 0 {
 			break
 		}
 		line, err := runMail("", "inbox", "--wait", "--identity", st.Identity, "--contract", contractMessage, "--timeout", wait.String(), rootArgs(root))
 		if err != nil {
-			if isWaitTimeout(err) {
+			if errors.Is(err, errNoMailBeforeDeadline) {
 				continue
 			}
 			return err
@@ -844,11 +835,6 @@ func listenValidated(stdout, stderr io.Writer, st state, root, timeoutText strin
 		}
 	}
 	return nil
-}
-
-func isWaitTimeout(err error) bool {
-	text := strings.ToLower(err.Error())
-	return strings.Contains(text, "timeout") || strings.Contains(text, "timed out") || strings.Contains(text, "no matching")
 }
 
 func printValidatedMessage(stdout, stderr io.Writer, st state, id, contract, root string) (bool, error) {

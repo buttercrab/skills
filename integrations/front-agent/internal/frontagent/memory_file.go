@@ -122,14 +122,14 @@ func sharedMemoryInbox(root string, args []string) (string, error) {
 			return output, nil
 		}
 		if timeout <= 0 || !time.Now().Before(deadline) {
-			return "", errors.New("timed out waiting for matching mail")
+			return "", errNoMailBeforeDeadline
 		}
 		sleep := 20 * time.Millisecond
 		if remaining := time.Until(deadline); remaining < sleep {
 			sleep = remaining
 		}
 		if sleep <= 0 {
-			return "", errors.New("timed out waiting for matching mail")
+			return "", errNoMailBeforeDeadline
 		}
 		time.Sleep(sleep)
 	}
