@@ -1,7 +1,5 @@
 from __future__ import annotations
 
-import contextlib
-import io
 import json
 import os
 from pathlib import Path
@@ -273,27 +271,26 @@ class InstallerTests(unittest.TestCase):
         self.assertEqual(value, journal.to_json())
 
     def test_rollback_os_error_reports_the_recovery_journal(self):
+        if os.geteuid() == 0:
+            self.skipTest("root may unlink inside a read-only directory")
         environment, agent, codex, state = self.fixture("rollback-os-error")
-
-        def failing_apply(transaction, hooks):
-            raise skills_installer.InstallError("injected apply failure")
-
-        def failing_rollback(transaction, hooks):
-            raise PermissionError("injected rollback permission error")
-
-        stderr = io.StringIO()
-        with (
-            unittest.mock.patch.object(skills_installer.transaction, "apply_transaction", failing_apply),
-            unittest.mock.patch.object(skills_installer.transaction, "rollback", failing_rollback),
-            unittest.mock.patch.dict(os.environ, environment, clear=True),
-            unittest.mock.patch.object(skills_installer.cli.signal, "signal"),
-            contextlib.redirect_stderr(stderr),
-        ):
-            code = skills_installer.main(["--repo", str(ROOT), "--only", "audit-technical-work"])
-        self.assertEqual(1, code)
-        self.assertIn("rollback failed; recovery journal preserved at", stderr.getvalue())
-        self.assertIn(str(state / "journal.json"), stderr.getvalue())
+        process = self.start_held_after_first_link(environment)
+        agent.chmod(0o555)
+        try:
+            process.send_signal(signal.SIGTERM)
+            stdout, stderr = process.communicate(timeout=5)
+        finally:
+            agent.chmod(0o755)
+        self.assertEqual(1, process.returncode, stderr or stdout)
+        self.assertIn("rollback failed; recovery journal preserved at", stderr)
+        self.assertIn(str(state / "journal.json"), stderr)
+        self.assertIn("rollback=[Errno 13]", stderr)
         self.assertTrue((state / "journal.json").exists())
+
+        result = self.run_installer(["--only", "audit-technical-work"], environment=environment)
+        self.assertIn("Recovered interrupted installer transaction", result.stdout)
+        self.assert_link(agent, "audit-technical-work")
+        self.assertFalse((state / "journal.json").exists())
 
     def test_all_target_lock_rejects_concurrent_invocation(self):
         environment, agent, codex, state = self.fixture("concurrent")
@@ -455,33 +452,33 @@ class InstallerTests(unittest.TestCase):
         self.assert_link(codex, "audit-technical-work")
         self.assertFalse((state / "journal.json").exists())
 
-    def test_signal_after_first_link_rolls_back(self):
-        environment, agent, codex, state = self.fixture("signal")
-        self.original_links(agent, codex)
-        environment.update(
-            {
-                "SKILLS_INSTALL_TXID": "signal",
-                "SKILLS_INSTALL_HOLD_AT": "after-link:1",
-                "SKILLS_INSTALL_HOLD_SECONDS": "10",
-            }
-        )
+    def start_held_after_first_link(self, environment: dict):
+        held = environment.copy()
+        held.update({"SKILLS_INSTALL_HOLD_AT": "after-link:1", "SKILLS_INSTALL_HOLD_SECONDS": "10"})
         process = subprocess.Popen(
             [sys.executable, "-B", str(HELPER), "--repo", str(ROOT), "--only", "audit-technical-work"],
             cwd=ROOT,
-            env=environment,
+            env=held,
             text=True,
             stdout=subprocess.PIPE,
             stderr=subprocess.PIPE,
         )
+        link = Path(environment["AGENT_SKILLS_DIR"]) / "audit-technical-work"
         desired = str((ROOT / "skills" / "audit-technical-work").resolve())
         deadline = time.time() + 5
         while time.time() < deadline:
-            if (agent / "audit-technical-work").is_symlink() and os.readlink(agent / "audit-technical-work") == desired:
-                break
+            if link.is_symlink() and os.readlink(link) == desired:
+                return process
             time.sleep(0.01)
-        else:
-            process.kill()
-            self.fail("installer did not reach the held mutation boundary")
+        process.kill()
+        process.communicate()
+        self.fail("installer did not reach the held mutation boundary")
+
+    def test_signal_after_first_link_rolls_back(self):
+        environment, agent, codex, state = self.fixture("signal")
+        self.original_links(agent, codex)
+        environment["SKILLS_INSTALL_TXID"] = "signal"
+        process = self.start_held_after_first_link(environment)
         process.send_signal(signal.SIGTERM)
         stdout, stderr = process.communicate(timeout=5)
         self.assertEqual(1, process.returncode, stderr or stdout)
