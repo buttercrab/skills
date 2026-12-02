@@ -1,0 +1,368 @@
+"""One behavioral harness for the portable annotated resource catalogs.
+
+Each library's test module declares its fixture as a Library and mixes CatalogContract into its TestCase.
+The harness builds every card from the catalog's own declaration plus the library's kind and facet labels.
+"""
+from __future__ import annotations
+
+import copy
+from dataclasses import dataclass
+import importlib.util
+import json
+from pathlib import Path
+import re
+import shutil
+import subprocess
+import sys
+import tempfile
+from types import ModuleType
+
+
+REPO = Path(__file__).resolve().parents[1]
+ANNOTATION = 'Compare repeated operations and preserve a usable correction route.'
+
+
+def load_catalog(skill):
+    script = REPO / 'skills' / skill / 'scripts/catalog.py'
+    spec = importlib.util.spec_from_file_location(skill.replace('-', '_') + '_catalog', script)
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
+
+
+@dataclass(frozen=True)
+class Library:
+    catalog: ModuleType
+    kind: str
+    facets: dict[str, list[str]]
+
+    @property
+    def script(self):
+        return Path(self.catalog.__file__)
+
+    @property
+    def first(self):
+        return f'{self.kind}-one'
+
+    @property
+    def second(self):
+        return f'{self.kind}-two'
+
+
+class CatalogContract:
+    LIBRARY: Library
+
+    def setUp(self):
+        self.catalog = self.LIBRARY.catalog
+        self.temporary = tempfile.TemporaryDirectory(prefix=self.LIBRARY.script.parents[1].name + '-catalog-tests-')
+        self.root = Path(self.temporary.name) / 'package'
+        (self.root / 'library/entries').mkdir(parents=True)
+        (self.root / 'scripts').mkdir()
+        shutil.copyfile(self.LIBRARY.script, self.root / 'scripts/catalog.py')
+
+    def tearDown(self):
+        self.temporary.cleanup()
+
+    def metadata(self, identity=None, **updates):
+        identity = identity or self.LIBRARY.first
+        record = {
+            'id': identity, 'kind': self.LIBRARY.kind, 'title': identity.replace('-', ' ').title(),
+            'summary': 'Compare information together and recover from an empty result.',
+            'status': 'curated', 'availability': 'public',
+            'facets': copy.deepcopy(self.LIBRARY.facets),
+            'sources': [{'url': 'https://example.org/source', 'title': 'Test source',
+                         'locator': 'Correction section', 'revision': 'fixture-v1'}],
+            'evidence': {'mode': ['source-inspected'], 'inspected_at': '2026-11-07',
+                         'freshness': 'historical', 'scope': 'Synthetic integrity-test source, not a real recommendation.'},
+            'reuse': 'Original synthetic test annotation.', 'related': [],
+        }
+        record.update(updates)
+        return record
+
+    def body(self, kind=None, *, without=(), empty=()):
+        sections = self.catalog.SECTIONS + self.catalog.KIND_SECTIONS.get(kind or self.LIBRARY.kind, ())
+        return '# Synthetic resource\n' + ''.join(
+            f'\n## {section}\n' + ('' if section in empty else ANNOTATION + '\n')
+            for section in sections if section not in without)
+
+    def card(self, meta=None, body=None, *, filename=None):
+        meta = self.metadata() if meta is None else meta
+        path = self.root / 'library/entries' / (filename or (meta['id'] + '.md'))
+        path.write_text('---\n' + json.dumps(meta, indent=2) + '\n---\n' + (self.body(meta['kind']) if body is None else body))
+        return path
+
+    def args(self, query='', **filters):
+        flags = [argument for flag, values in filters.items() for value in values for argument in ('--' + flag, value)]
+        return self.catalog.parser().parse_args(['find', query, *flags])
+
+    def run_catalog(self, *arguments, script=None, **options):
+        return subprocess.run([sys.executable, '-B', str(script or self.root / 'scripts/catalog.py'), *arguments],
+                              capture_output=True, text=True, **options)
+
+    def test_committed_views_match_the_cards(self):
+        self.catalog.build(self.LIBRARY.script.parents[1], check=True)
+
+    def test_deterministic_views_and_detected_annotation_or_metadata_drift(self):
+        catalog = self.catalog
+        path = self.card()
+        catalog.build(self.root)
+        original = (self.root / 'library/index.json').read_bytes()
+        catalog.build(self.root)
+        self.assertEqual(original, (self.root / 'library/index.json').read_bytes())
+        catalog.build(self.root, check=True)
+        self.card(self.metadata(summary='A changed selection meaning must reach the index.'))
+        with self.assertRaisesRegex(catalog.CatalogError, 'stale'):
+            catalog.build(self.root, check=True)
+        catalog.build(self.root)
+        self.assertNotEqual(original, (self.root / 'library/index.json').read_bytes())
+        path.write_text(path.read_text().replace('preserve a usable correction route', 'retain the original user input'))
+        with self.assertRaisesRegex(catalog.CatalogError, 'stale'):
+            catalog.build(self.root, check=True)
+        catalog.build(self.root)
+        catalog.build(self.root, check=True)
+        self.assertIn('retain the original user input', catalog.load_cards(self.root)[0]['body'])
+
+    def test_declared_sections_are_required_for_their_kind_only(self):
+        catalog = self.catalog
+        for kind in catalog.KINDS:
+            for section in catalog.SECTIONS + catalog.KIND_SECTIONS.get(kind, ()):
+                with self.subTest(kind=kind, section=section):
+                    self.card(self.metadata(kind=kind), body=self.body(kind, without={section}))
+                    with self.assertRaisesRegex(catalog.CatalogError, f'body requires ## {re.escape(section)}'):
+                        catalog.load_cards(self.root)
+                    self.card(self.metadata(kind=kind), body=self.body(kind, empty={section}))
+                    with self.assertRaisesRegex(catalog.CatalogError, f'## {re.escape(section)} requires annotation'):
+                        catalog.load_cards(self.root)
+            with self.subTest(kind=kind):
+                self.card(self.metadata(kind=kind), body=self.body(kind))
+                self.assertEqual(kind, catalog.load_cards(self.root)[0]['meta']['kind'])
+
+    def test_source_inspection_does_not_claim_or_require_flow_receipts(self):
+        self.card()
+        card = self.catalog.load_cards(self.root)[0]
+        self.assertEqual(['source-inspected'], card['meta']['evidence']['mode'])
+        self.assertNotIn('flow_evidence', card['meta'])
+        self.assertNotIn('interaction_evidence', card['meta'])
+
+    def test_discovery_only_cannot_be_promoted_but_historical_evidence_can(self):
+        catalog = self.catalog
+        m = self.metadata()
+        m['evidence']['mode'] = ['discovery-only']
+        m['evidence']['inspected_at'] = None
+        self.card(m)
+        with self.assertRaisesRegex(catalog.CatalogError, 'curated'):
+            catalog.load_cards(self.root)
+        m['status'] = 'candidate'
+        self.card(m)
+        self.assertEqual('candidate', catalog.load_cards(self.root)[0]['meta']['status'])
+        self.card(self.metadata())
+        self.assertEqual('historical', catalog.load_cards(self.root)[0]['meta']['evidence']['freshness'])
+
+    def test_partial_only_is_not_a_curated_inspection(self):
+        m = self.metadata()
+        m['evidence']['mode'] = ['partial']
+        self.card(m)
+        with self.assertRaisesRegex(self.catalog.CatalogError, 'substantive evidence'):
+            self.catalog.load_cards(self.root)
+
+    def test_visual_and_interaction_claims_require_specific_receipts(self):
+        catalog = self.catalog
+        m = self.metadata()
+        m['evidence']['mode'] = ['visual-inspected', 'interaction-tested']
+        self.card(m)
+        with self.assertRaisesRegex(catalog.CatalogError, 'visual_evidence'):
+            catalog.load_cards(self.root)
+        m['visual_evidence'] = [{'url': 'https://example.org/screen', 'locator': 'Empty view',
+                                 'observed': 'A separate recovery button.', 'method': 'Synthetic test receipt.'}]
+        m['flow_evidence'] = [{'url': 'https://example.org/flow', 'locator': 'Correction',
+                               'sequence': ['Invalid', 'Corrected', 'Complete'], 'method': 'Synthetic test receipt.'}]
+        self.card(m)
+        with self.assertRaisesRegex(catalog.CatalogError, 'interaction_evidence'):
+            catalog.load_cards(self.root)
+        m['interaction_evidence'] = [{'url': 'https://example.org/flow', 'actions': ['Correct input'],
+                                      'observed': 'Completion shown.', 'method': 'Synthetic test receipt.'}]
+        self.card(m)
+        self.assertEqual(1, len(catalog.load_cards(self.root)))
+
+    def test_related_ids_must_resolve_and_not_self_reference(self):
+        catalog, first, second = self.catalog, self.LIBRARY.first, self.LIBRARY.second
+        self.card(self.metadata(related=['missing-resource']))
+        with self.assertRaisesRegex(catalog.CatalogError, 'unknown related ID'):
+            catalog.load_cards(self.root)
+        self.card(self.metadata(related=[first]))
+        with self.assertRaisesRegex(catalog.CatalogError, 'itself'):
+            catalog.load_cards(self.root)
+        self.card(self.metadata(related=[second]))
+        self.card(self.metadata(second))
+        self.assertEqual(2, len(catalog.load_cards(self.root)))
+
+    def test_duplicate_json_keys_are_rejected_not_silently_overwritten(self):
+        first = self.LIBRARY.first
+        path = self.card()
+        path.write_text(path.read_text().replace(f'"id": "{first}",', f'"id": "{first}", "id": "replacement",'))
+        with self.assertRaisesRegex(self.catalog.CatalogError, 'duplicate JSON key'):
+            self.catalog.load_cards(self.root)
+
+    def test_non_json_constants_and_file_urls_are_rejected(self):
+        catalog = self.catalog
+        path = self.card()
+        path.write_text(path.read_text().replace('"related": []', '"related": [], "extra": NaN'))
+        with self.assertRaisesRegex(catalog.CatalogError, 'non-JSON numeric constant'):
+            catalog.load_cards(self.root)
+        self.card(body=self.body() + '\n[private](file:///private/tmp/private.md)\n')
+        with self.assertRaisesRegex(catalog.CatalogError, 'unsupported Markdown link scheme'):
+            catalog.load_cards(self.root)
+
+    def test_card_identity_and_filename_agree(self):
+        self.card(filename='different-name.md')
+        with self.assertRaisesRegex(self.catalog.CatalogError, 'filename'):
+            self.catalog.load_cards(self.root)
+
+    def test_internal_links_and_symlinks_cannot_escape_portable_package(self):
+        catalog = self.catalog
+        outside = self.root.parent / 'private.md'
+        outside.write_text('outside package')
+        self.card(body=self.body() + '\n[private](../../../private.md)\n')
+        with self.assertRaisesRegex(catalog.CatalogError, 'escapes package'):
+            catalog.load_cards(self.root)
+        path = self.card()
+        path.unlink()
+        path.symlink_to(outside)
+        with self.assertRaises(catalog.CatalogError):
+            catalog.load_cards(self.root)
+
+    def test_generated_destination_symlink_cannot_overwrite_another_file(self):
+        catalog = self.catalog
+        self.card()
+        victim = self.root.parent / 'victim.json'
+        victim.write_text('unchanged')
+        (self.root / 'library/index.json').symlink_to(victim)
+        with self.assertRaises(catalog.CatalogError):
+            catalog.build(self.root)
+        with self.assertRaisesRegex(catalog.CatalogError, 'escapes package'):
+            catalog.build(self.root, check=True)
+        self.assertEqual('unchanged', victim.read_text())
+
+    def test_search_runs_without_external_executables(self):
+        self.card()
+        result = self.run_catalog('find', 'example.org', '--kind', self.LIBRARY.kind, '--json', env={'PATH': ''})
+        self.assertEqual(0, result.returncode, result.stderr)
+        records = json.loads(result.stdout)
+        self.assertEqual([self.LIBRARY.first], [r['id'] for r in records])
+        self.assertIn('sources', records[0]['matches']['example.org'])
+
+    def test_local_source_is_explicitly_local_only(self):
+        catalog = self.catalog
+        m = self.metadata()
+        m['sources'][0]['url'] = 'local:optional-user-reference'
+        self.card(m)
+        with self.assertRaisesRegex(catalog.CatalogError, 'local-only'):
+            catalog.load_cards(self.root)
+        m['availability'] = 'local-only'
+        self.card(m)
+        catalog.build(self.root)
+        self.assertIn('local source', (self.root / 'library/index.md').read_text())
+
+    def test_sources_and_evidence_are_searchable_with_explicit_match_fields(self):
+        catalog = self.catalog
+        self.card()
+        cards = catalog.load_cards(self.root)
+        found = catalog.select(cards, self.args('example.org historical'))
+        self.assertEqual(['sources'], found[0][1]['example.org'])
+        self.assertEqual(['evidence'], found[0][1]['historical'])
+        found = catalog.select(cards, self.args('example.org source-inspected'))
+        self.assertEqual(['sources'], found[0][1]['example.org'])
+        self.assertEqual(['evidence'], found[0][1]['source-inspected'])
+
+    def test_clean_build_can_bootstrap_internal_links_to_generated_views(self):
+        self.card(body=self.body() + '\n[Browse related resources](../index.md)\n')
+        self.catalog.build(self.root)
+        self.catalog.build(self.root, check=True)
+        self.assertTrue((self.root / 'library/index.md').is_file())
+
+    def test_source_url_cannot_embed_credentials_or_control_characters(self):
+        for url in ['https://user:secret@example.org/source', 'https://example.org/\nsource', 'https://[invalid']:
+            with self.subTest(url=url):
+                m = self.metadata()
+                m['sources'][0]['url'] = url
+                self.card(m)
+                with self.assertRaises(self.catalog.CatalogError):
+                    self.catalog.load_cards(self.root)
+
+    def test_filters_use_all_query_terms_and_all_repeated_facet_values(self):
+        catalog = self.catalog
+        field, flag = next(iter(catalog.FACETS.items()))
+        self.card()
+        other = self.metadata(self.LIBRARY.second, summary='Explore quiet illustration.')
+        other['facets'][field] = ['explore']
+        self.card(other, body=self.body().replace('Compare repeated operations', 'Explore unfamiliar material'))
+        cards = catalog.load_cards(self.root)
+        found = catalog.select(cards, self.args('compare correction', **{flag: self.LIBRARY.facets[f] for f, flag in catalog.FACETS.items()}))
+        self.assertEqual([self.LIBRARY.first], [c['meta']['id'] for c, _ in found])
+        self.assertIn('annotation', found[0][1]['correction'])
+        self.assertFalse(catalog.select(cards, self.args('compare illustration')))
+        self.assertFalse(catalog.select(cards, self.args(**{flag: [self.LIBRARY.facets[field][0], 'explore']})))
+        other_kind = next(kind for kind in catalog.KINDS if kind != self.LIBRARY.kind)
+        self.assertEqual(2, len(catalog.select(cards, self.args(kind=[self.LIBRARY.kind, other_kind]))))
+
+    def test_repeated_facet_flags_require_every_value_through_the_cli(self):
+        self.card()
+        for field, flag in self.catalog.FACETS.items():
+            values = self.LIBRARY.facets[field]
+            if not values:
+                continue
+            with self.subTest(flag=flag):
+                other = self.metadata(self.LIBRARY.second)
+                other['facets'][field] = ['other-label', *values[:-1]]
+                self.card(other)
+                def listed(*labels):
+                    result = self.run_catalog('list', *[a for label in labels for a in ('--' + flag, label)], '--json')
+                    self.assertEqual(0, result.returncode, result.stderr)
+                    return [r['id'] for r in json.loads(result.stdout)]
+                self.assertEqual([self.LIBRARY.first], listed(*values))
+                self.assertEqual([self.LIBRARY.second], listed('other-label'))
+                self.assertEqual([], listed(values[-1], 'other-label'))
+
+    def test_relocated_copy_runs_without_original_repository_or_dependencies(self):
+        self.card()
+        self.catalog.build(self.root)
+        relocated = self.root.parent / 'relocated'
+        shutil.copytree(self.root, relocated)
+        shutil.rmtree(self.root)
+        result = self.run_catalog('find', 'correction', '--json', script=relocated / 'scripts/catalog.py', cwd=self.root.parent)
+        self.assertEqual(0, result.returncode, result.stderr)
+        self.assertEqual(self.LIBRARY.first, json.loads(result.stdout)[0]['id'])
+        shown = self.run_catalog('show', '../private', script=relocated / 'scripts/catalog.py')
+        self.assertEqual(1, shown.returncode)
+        self.assertIn('not a path', shown.stderr)
+
+    def test_facet_summary_discovers_exact_filter_vocabulary(self):
+        self.card()
+        self.card(self.metadata(self.LIBRARY.second, status='candidate'))
+        result = self.run_catalog('facets', '--status', 'curated', '--json')
+        self.assertEqual(0, result.returncode, result.stderr)
+        summary = json.loads(result.stdout)
+        self.assertEqual(1, summary['resource_count'])
+        self.assertEqual({field: {value: 1 for value in values} for field, values in self.LIBRARY.facets.items()},
+                         summary['facets'])
+
+    def test_unicode_annotations_survive_generation_and_search(self):
+        field, flag = next(iter(self.catalog.FACETS.items()))
+        self.card(self.metadata(title='근거와 핵심 주장'), body=self.body() + '\n핵심 주장을 근거와 연결합니다.\n')
+        self.catalog.build(self.root)
+        self.assertIn('근거와 핵심 주장', (self.root / 'library/index.json').read_text())
+        self.assertIn('근거와 핵심 주장', (self.root / 'library/index.md').read_text())
+        result = self.run_catalog('find', '핵심 주장', '--' + flag, self.LIBRARY.facets[field][0], '--json')
+        self.assertEqual(0, result.returncode, result.stderr)
+        records = json.loads(result.stdout)
+        self.assertEqual([self.LIBRARY.first], [r['id'] for r in records])
+        self.assertIn('annotation', records[0]['matches']['핵심'])
+
+    def test_malformed_metadata_reports_error_instead_of_type_traceback(self):
+        m = self.metadata()
+        m['evidence']['freshness'] = ['historical']
+        self.card(m)
+        result = self.run_catalog('validate')
+        self.assertEqual(1, result.returncode)
+        self.assertIn('freshness', result.stderr)
+        self.assertNotIn('Traceback', result.stderr)
