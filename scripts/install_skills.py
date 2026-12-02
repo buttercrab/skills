@@ -528,6 +528,7 @@ def install(args) -> int:
         boundary("after-lock")
         hold = os.environ.get("SKILLS_INSTALL_HOLD_LOCK_SECONDS")
         if hold:
+            print("installer lock held", file=sys.stderr, flush=True)
             time.sleep(float(hold))
 
         if lexists(journal_path):
@@ -557,17 +558,21 @@ def install(args) -> int:
         except BaseException as original_error:
             try:
                 rollback(transaction, inject_failure=True)
-                archived = archive_journal(journal_path, "failed", txid)
-                raise InstallError(
-                    f"transaction failed; rollback completed; journal preserved at {archived}: {original_error}"
-                ) from original_error
-            except InstallError as rollback_error:
-                if "rollback completed" in str(rollback_error):
-                    raise
+            except (InstallError, OSError) as rollback_error:
                 raise InstallError(
                     f"transaction failed and rollback failed; recovery journal preserved at {journal_path}: "
                     f"original={original_error}; rollback={rollback_error}"
                 ) from rollback_error
+            try:
+                archived = archive_journal(journal_path, "failed", txid)
+            except (InstallError, OSError) as archive_error:
+                raise InstallError(
+                    f"transaction failed; rollback completed; journal left at {journal_path}: "
+                    f"original={original_error}; archive={archive_error}"
+                ) from original_error
+            raise InstallError(
+                f"transaction failed; rollback completed; journal preserved at {archived}: {original_error}"
+            ) from original_error
 
         for text in transaction["backup_roots"]:
             root = Path(text)

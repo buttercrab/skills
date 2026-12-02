@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+import contextlib
+import importlib.util
+import io
 import json
 import os
 from pathlib import Path
@@ -9,6 +12,7 @@ import sys
 import tempfile
 import time
 import unittest
+import unittest.mock
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -18,6 +22,13 @@ CATALOG = sorted(
     for path in (ROOT / "skills").iterdir()
     if path.is_dir() and (path / "SKILL.md").is_file()
 )
+
+
+def load_installer():
+    spec = importlib.util.spec_from_file_location("install_skills_under_test", HELPER)
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
 
 
 class InstallerTests(unittest.TestCase):
@@ -249,6 +260,30 @@ class InstallerTests(unittest.TestCase):
                 self.assertFalse(codex.exists())
                 self.assertFalse((state / "journal.json").exists())
 
+    def test_rollback_os_error_reports_the_recovery_journal(self):
+        environment, agent, codex, state = self.fixture("rollback-os-error")
+        installer = load_installer()
+
+        def failing_apply(transaction, boundary):
+            raise installer.InstallError("injected apply failure")
+
+        def failing_rollback(transaction, *, inject_failure):
+            raise PermissionError("injected rollback permission error")
+
+        installer.apply_transaction = failing_apply
+        installer.rollback = failing_rollback
+        stderr = io.StringIO()
+        with (
+            unittest.mock.patch.dict(os.environ, environment, clear=True),
+            unittest.mock.patch.object(installer.signal, "signal"),
+            contextlib.redirect_stderr(stderr),
+        ):
+            code = installer.main(["--repo", str(ROOT), "--only", "audit-technical-work"])
+        self.assertEqual(1, code)
+        self.assertIn("rollback failed; recovery journal preserved at", stderr.getvalue())
+        self.assertIn(str(state / "journal.json"), stderr.getvalue())
+        self.assertTrue((state / "journal.json").exists())
+
     def test_all_target_lock_rejects_concurrent_invocation(self):
         environment, agent, codex, state = self.fixture("concurrent")
         first_env = environment.copy()
@@ -261,10 +296,7 @@ class InstallerTests(unittest.TestCase):
             stdout=subprocess.PIPE,
             stderr=subprocess.PIPE,
         )
-        deadline = time.time() + 2
-        while not (state / "lock").exists() and time.time() < deadline:
-            time.sleep(0.01)
-        time.sleep(0.05)
+        self.assertEqual("installer lock held\n", process.stderr.readline())
         second = self.run_installer(
             ["--only", "audit-technical-work"], environment=environment, expected=1
         )
