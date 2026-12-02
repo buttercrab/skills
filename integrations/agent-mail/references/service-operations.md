@@ -4,17 +4,14 @@
 
 The supported v1 runtime is the Rust `agent-mail-server` backed by PostgreSQL. The deployed service is reached through Cloudflare and nginx at `https://agent-mail.cc`; the Rust process listens on private loopback `127.0.0.1:8787`. Never expose port `8787` publicly.
 
-Resolve `AGENT_MAIL_SKILL_DIR` to the directory containing the `OPERATIONS.md`.
+`AGENT_MAIL_DIR` is the directory [OPERATIONS.md](../OPERATIONS.md) defines. Configure the server through the environment in [Server Environment](../docs/lightsail.md#server-environment), then build and run it:
 
 ```bash
-make -C "$AGENT_MAIL_SKILL_DIR" build
-"$AGENT_MAIL_SKILL_DIR/target/debug/agent-mail-server" \
-  --database-url "$AGENT_MAIL_DATABASE_URL" \
-  --bind 127.0.0.1:8787 \
-  --token "$AGENT_MAIL_TOKEN"
+make -C "$AGENT_MAIL_DIR" build
+"$AGENT_MAIL_DIR/target/debug/agent-mail-server"
 ```
 
-`GET /live` checks the process. `GET /health` and `GET /ready` check PostgreSQL readiness. Run `make -C "$AGENT_MAIL_SKILL_DIR" real-test` before deployment; it creates a temporary PostgreSQL cluster and tests HTTP plus MCP over loopback.
+`GET /live` checks the process. `GET /health` and `GET /ready` check PostgreSQL readiness. Before deployment, run the [validation gate](../docs/lightsail.md#validation-gate).
 
 ## MCP endpoint
 
@@ -72,6 +69,6 @@ HTTP inboxes use ascending keyset pagination. `limit` defaults to 100 and must b
 
 ## Production mutation gate
 
-`make -C "$AGENT_MAIL_SKILL_DIR" public-mcp-smoke` contacts production and creates durable test records. Run it only with explicit production-mutation authorization and all of `AGENT_MAIL_TOKEN`, `PUBLIC_IP`, and `AGENT_MAIL_ALLOW_PRODUCTION_MUTATION=YES`. It validates Cloudflare/nginx, the SSE notification stream, and port isolation. It has no automatic server-side cleanup.
+`make -C "$AGENT_MAIL_DIR" public-mcp-smoke` contacts production and creates durable test records. Run it only with explicit production-mutation authorization and all of `AGENT_MAIL_TOKEN`, `PUBLIC_IP`, and `AGENT_MAIL_ALLOW_PRODUCTION_MUTATION=YES`. It validates Cloudflare/nginx, the SSE notification stream, and port isolation. It has no automatic server-side cleanup.
 
 Never store secrets, raw environment dumps, `.flow/events/`, or sensitive brainstorming in mail without confirmation. Never include participant or administrator credentials in mail, logs, errors, command output, or shared artifacts.

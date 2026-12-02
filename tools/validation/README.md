@@ -29,3 +29,19 @@ The runner restricts writes and networking, but does not restrict reads. Receipt
 include command arguments, so do not pass credentials in arguments. Redaction of
 failure summaries is best effort. Ordinary skill tests need no sandbox runner;
 use it for integration checks that must demonstrate isolation.
+
+## Agent Mail PostgreSQL gate
+
+`make real-test` needs loopback networking for PostgreSQL and the server, and an
+offline Cargo home seeded from the host, because the runner sets
+`CARGO_NET_OFFLINE` and a private `CARGO_HOME`. The runner also moves `HOME`, so a
+rustup toolchain needs `RUSTUP_HOME` pointing at the host's. From the repository
+root:
+
+```sh
+RUSTUP_HOME="${RUSTUP_HOME:-$HOME/.rustup}" tools/validation/hermetic_run.sh \
+  --repo "$PWD" --receipt /tmp/agent-mail-real-test.json \
+  --watch-profile tools/validation/ambient-watches-v1.json \
+  --network loopback --seed-cargo-home "$HOME/.cargo" \
+  -- make -C integrations/agent-mail real-test
+```

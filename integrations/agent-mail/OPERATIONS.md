@@ -5,7 +5,7 @@ This is preserved service operating documentation, not an installed skill. Nativ
 
 Agent Mail is a durable Rust/PostgreSQL mailbox and remote MCP service. Use it for durable cross-session coordination, not routine logs or locks. Routine current-task subagent coordination belongs to built-in collaboration. Front Agent uses Agent Mail only when the user explicitly selected that gateway architecture.
 
-Resolve `AGENT_MAIL_SKILL_DIR` to the directory containing this `OPERATIONS.md`; never assume the caller's current working directory is this repository.
+Resolve `AGENT_MAIL_DIR` to the directory containing this `OPERATIONS.md`; never assume the caller's current working directory is this repository.
 
 ## Choose the interface
 

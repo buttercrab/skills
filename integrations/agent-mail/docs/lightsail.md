@@ -53,35 +53,29 @@ Open only SSH, HTTP, and HTTPS on the instance firewall. Do not expose port `878
 export AGENT_MAIL_DATABASE_URL='postgres://USER:PASSWORD@HOST:5432/DBNAME?sslmode=require'
 export AGENT_MAIL_BIND='127.0.0.1:8787'
 export AGENT_MAIL_TOKEN='replace-with-random-token'
-export AGENT_MAIL_URL='https://agent-mail.cc'
 # Set only during an authorized legacy migration or credential rotation:
 # export AGENT_MAIL_CREDENTIAL_ADMIN_TOKEN='replace-with-separate-random-token'
 ```
 
 `AGENT_MAIL_TOKEN` is a required, non-empty service-administrator credential. The server must not start in production without it. Participant HTTP operations use separate one-time participant tokens returned by participant creation; do not share the administrator token with participants.
 
+`AGENT_MAIL_URL` is not a server variable. Front Agent's Agent Mail client reads it on the client host; see [Front Agent operations](../../front-agent/OPERATIONS.md).
+
 Legacy participants created before participant-scoped credentials must be migrated deliberately. During a controlled window, set a separate `AGENT_MAIL_CREDENTIAL_ADMIN_TOKEN` that differs from `AGENT_MAIL_TOKEN`; startup rejects equal values. Restart the service, call `POST /v1/participants/{identity}/credential` with that bearer, store the returned participant token in a user-owned `0600` state file, then unset the credential-administration token and restart again. Rotation revokes the previous participant token immediately. The normal `AGENT_MAIL_TOKEN` is never accepted by the credential route.
 
 Run:
 
 ```bash
-/opt/agent-mail/bin/agent-mail-server \
-  --database-url "$AGENT_MAIL_DATABASE_URL" \
-  --bind "$AGENT_MAIL_BIND" \
-  --token "$AGENT_MAIL_TOKEN"
+/opt/agent-mail/bin/agent-mail-server
 ```
+
+The server reads the variables above from its environment. Do not pass the database URL or tokens as arguments, because arguments are visible in the process list.
 
 ## Validation Gate
 
-Before deploying, run:
+Before deploying, run `make build` and `make check` from `integrations/agent-mail`. `make check` runs formatting, clippy with warnings denied, and Rust unit tests.
 
-```bash
-make build
-make check
-make real-test
-```
-
-`make check` runs formatting, clippy with warnings denied, and Rust unit tests. The meaningful end-to-end gate is `make real-test`.
+The meaningful end-to-end gate is `make real-test`, run inside `tools/validation/hermetic_run.sh` with the command in [tools/validation/README.md](../../../tools/validation/README.md#agent-mail-postgresql-gate). The runner needs macOS `sandbox-exec` and local PostgreSQL tools (repository [README](../../../README.md#validate)); started directly, `make real-test` exits 2. A host without `sandbox-exec`, such as Linux, has no local end-to-end gate: run `make check` there, and after deployment verify the public endpoint and MCP behavior as described below.
 
 `make real-test` starts a real temporary PostgreSQL cluster, starts the Rust HTTP server, verifies bearer auth, sends cross-project mail, reads full message bodies, marks one project read, and verifies the other project remains unread.
 
