@@ -6,6 +6,7 @@ mod id;
 mod mcp;
 mod store;
 mod time;
+mod token;
 mod validation;
 
 use anyhow::Context;
@@ -29,8 +30,11 @@ async fn main() -> anyhow::Result<()> {
         .context("connect to postgres and migrate schema")?;
     let app = http::router(http::AppState {
         store,
-        token: config.token,
-        credential_admin_token: config.credential_admin_token,
+        token: token::TokenDigest::new(&config.token),
+        credential_admin_token: config
+            .credential_admin_token
+            .as_deref()
+            .map(token::TokenDigest::new),
         mcp: mcp::McpHub::default(),
     })
     .layer(TraceLayer::new_for_http());

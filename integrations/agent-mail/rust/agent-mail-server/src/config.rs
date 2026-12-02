@@ -3,16 +3,20 @@ use std::net::SocketAddr;
 
 #[derive(Debug, Clone, Parser)]
 pub struct Config {
-    #[arg(long, env = "AGENT_MAIL_DATABASE_URL")]
+    #[arg(long, env = "AGENT_MAIL_DATABASE_URL", hide_env_values = true)]
     pub database_url: String,
 
     #[arg(long, env = "AGENT_MAIL_BIND", default_value = "127.0.0.1:8787")]
     pub bind: SocketAddr,
 
-    #[arg(long, env = "AGENT_MAIL_TOKEN")]
+    #[arg(long, env = "AGENT_MAIL_TOKEN", hide_env_values = true)]
     pub token: String,
 
-    #[arg(long, env = "AGENT_MAIL_CREDENTIAL_ADMIN_TOKEN")]
+    #[arg(
+        long,
+        env = "AGENT_MAIL_CREDENTIAL_ADMIN_TOKEN",
+        hide_env_values = true
+    )]
     pub credential_admin_token: Option<String>,
 }
 

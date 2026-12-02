@@ -15,13 +15,14 @@ use crate::{
     error::{AppError, Result},
     mcp::McpHub,
     store::Store,
+    token::TokenDigest,
 };
 
 #[derive(Clone)]
 pub struct AppState {
     pub store: Store,
-    pub token: String,
-    pub credential_admin_token: Option<String>,
+    pub token: TokenDigest,
+    pub credential_admin_token: Option<TokenDigest>,
     pub mcp: McpHub,
 }
 
@@ -215,13 +216,11 @@ async fn mark_read(
 }
 
 pub(crate) fn authorize(state: &AppState, headers: &HeaderMap) -> Result<()> {
-    let Some(value) = headers.get(axum::http::header::AUTHORIZATION) else {
-        return Err(AppError::Unauthorized);
-    };
-    let Ok(text) = value.to_str() else {
-        return Err(AppError::Unauthorized);
-    };
-    if text == format!("Bearer {}", state.token) {
+    authorize_bearer(headers, &state.token)
+}
+
+fn authorize_bearer(headers: &HeaderMap, expected: &TokenDigest) -> Result<()> {
+    if expected.matches(bearer_token(headers)?) {
         Ok(())
     } else {
         Err(AppError::Unauthorized)
@@ -256,9 +255,45 @@ fn authorize_credential_admin(state: &AppState, headers: &HeaderMap) -> Result<(
     let Some(expected) = &state.credential_admin_token else {
         return Err(AppError::Forbidden);
     };
-    if bearer_token(headers)? == expected {
-        Ok(())
-    } else {
-        Err(AppError::Unauthorized)
+    authorize_bearer(headers, expected)
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    fn headers_with(authorization: &str) -> HeaderMap {
+        let mut headers = HeaderMap::new();
+        headers.insert(
+            header::AUTHORIZATION,
+            HeaderValue::from_str(authorization).unwrap(),
+        );
+        headers
+    }
+
+    #[test]
+    fn authorize_bearer_accepts_only_the_exact_token() {
+        let expected = &TokenDigest::new("s3cret-token");
+        assert!(authorize_bearer(&headers_with("Bearer s3cret-token"), expected).is_ok());
+        for presented in [
+            "Bearer s3cret-tokem",
+            "Bearer s3cret-toke",
+            "Bearer s3cret-token2",
+            "Bearer ",
+            "bearer s3cret-token",
+            "s3cret-token",
+        ] {
+            assert!(
+                matches!(
+                    authorize_bearer(&headers_with(presented), expected),
+                    Err(AppError::Unauthorized)
+                ),
+                "{presented}"
+            );
+        }
+        assert!(matches!(
+            authorize_bearer(&HeaderMap::new(), expected),
+            Err(AppError::Unauthorized)
+        ));
     }
 }
