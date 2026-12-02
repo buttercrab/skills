@@ -1,0 +1,4 @@
+interface:
+  display_name: "Code Style"
+  short_description: "One source of truth, one mechanism, typed design"
+  default_prompt: "Use $code-style to write or review this code so each fact has one source and types carry the design."
