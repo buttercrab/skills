@@ -260,6 +260,18 @@ class InstallerTests(unittest.TestCase):
                 self.assertFalse(codex.exists())
                 self.assertFalse((state / "journal.json").exists())
 
+    def test_journal_decodes_to_the_value_it_encodes(self):
+        environment, agent, codex, state = self.fixture("round-trip")
+        self.original_links(agent, codex)
+        self.retired_links(agent, codex)
+        crashed = environment.copy()
+        crashed["SKILLS_INSTALL_CRASH_AT"] = "after-journal"
+        self.run_installer(["--only", "audit-technical-work,writing-with-intent", "--migrate"],
+                           environment=crashed, expected=97)
+        value = json.loads((state / "journal.json").read_text())
+        journal = load_installer().Journal.from_json(value, ROOT)
+        self.assertEqual(value, journal.to_json())
+
     def test_rollback_os_error_reports_the_recovery_journal(self):
         environment, agent, codex, state = self.fixture("rollback-os-error")
         installer = load_installer()

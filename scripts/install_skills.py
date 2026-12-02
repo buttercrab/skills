@@ -4,6 +4,7 @@
 from __future__ import annotations
 
 import argparse
+from enum import Enum
 import fcntl
 import json
 import os
@@ -131,8 +132,8 @@ def strict_json(path: Path) -> dict:
     return value
 
 
-def write_journal(path: Path, value: dict) -> None:
-    payload = (json.dumps(value, sort_keys=True, separators=(",", ":")) + "\n").encode("utf-8")
+def write_journal(path: Path, journal: Journal) -> None:
+    payload = (json.dumps(journal.to_json(), sort_keys=True, separators=(",", ":")) + "\n").encode("utf-8")
     temporary = path.parent / f".{path.name}.{uuid.uuid4().hex}.tmp"
     flags = os.O_WRONLY | os.O_CREAT | os.O_EXCL | getattr(os, "O_NOFOLLOW", 0)
     descriptor = os.open(temporary, flags, 0o600)
@@ -167,93 +168,171 @@ def owned_retired_link(path: Path, source: str) -> bool:
     return canonical_absolute(path.parent / os.readlink(path), "retired link") == Path(source)
 
 
-def validate_journal(value: dict, repo: Path) -> None:
-    expected = {
-        "schema_version", "transaction_id", "repository_root",
-        "created_directories", "backup_roots", "operations",
-    }
-    version = value.get("schema_version")
-    if set(value) != expected or not isinstance(version, str) or version not in {JOURNAL_VERSION, LEGACY_JOURNAL_VERSION}:
-        raise InstallError("closed transaction journal fields differ")
-    if value.get("repository_root") != str(repo):
-        raise InstallError("pending transaction belongs to another repository")
-    txid = value.get("transaction_id")
-    if not isinstance(txid, str) or TX_RE.fullmatch(txid) is None:
-        raise InstallError("invalid journal transaction ID")
-    for field in ("created_directories", "backup_roots", "operations"):
-        if not isinstance(value.get(field), list):
-            raise InstallError(f"journal {field} must be a list")
-    targets = set()
-    roots = set()
-    parents = set()
-    for operation in value["operations"]:
-        fields = {"name", "source", "target", "backup", "original"}
-        if version == JOURNAL_VERSION:
-            fields.add("action")
-        if not isinstance(operation, dict) or set(operation) != fields:
-            raise InstallError("invalid journal operation")
-        name = operation.get("name")
-        if not isinstance(name, str) or NAME_RE.fullmatch(name) is None:
-            raise InstallError("invalid journal skill name")
-        action = operation.get("action", "install")
-        if not isinstance(action, str) or action not in {"install", "retire"}:
-            raise InstallError("invalid journal operation action")
-        original = operation.get("original")
-        if (not isinstance(original, dict) or not isinstance(original.get("kind"), str)
-                or original.get("kind") not in {"absent", "symlink"}):
-            raise InstallError("invalid journal original target")
-        if original["kind"] == "absent" and set(original) != {"kind"}:
-            raise InstallError("invalid absent journal target")
-        if original["kind"] == "symlink" and (
-            set(original) != {"kind", "target"} or not isinstance(original["target"], str)
-            or "\x00" in original["target"]
-        ):
-            raise InstallError("invalid symlink journal target")
-        for field in ("source", "target", "backup"):
-            if not isinstance(operation[field], str):
-                raise InstallError(f"journal {field} must be a string")
-            path = canonical_absolute(operation[field], f"journal {field}")
-            if str(path) != operation[field]:
-                raise InstallError(f"journal {field} is not normalized")
-        target = Path(operation["target"])
-        root = target.parent / f".skills-install-backup-{txid}"
-        if target.name != name or operation["source"] != str(repo / "skills" / name):
-            raise InstallError("journal skill paths differ")
-        if operation["backup"] != str(root / name) or target in targets:
-            raise InstallError("journal backup path or duplicate target differs")
-        if action == "retire" and (
-            name not in RETIRED_NAMES or original["kind"] != "symlink"
-            or canonical_absolute(target.parent / original["target"], "retired original")
-            != Path(operation["source"])
-        ):
-            raise InstallError("journal retirement is not an owned retired link")
-        targets.add(target)
-        roots.add(str(root))
-        parents.add(target.parent)
-    for field in ("created_directories", "backup_roots"):
-        items = value[field]
-        if any(not isinstance(item, str) for item in items) or len(set(items)) != len(items):
-            raise InstallError(f"invalid journal {field}")
-        for item in items:
-            if str(canonical_absolute(item, field)) != item:
-                raise InstallError(f"journal {field} is not normalized")
-    if set(value["backup_roots"]) != roots:
-        raise InstallError("journal backup roots differ from operations")
-    if any(not any(Path(item) == parent or Path(item) in parent.parents for parent in parents)
-           for item in value["created_directories"]):
-        raise InstallError("journal created directory is outside target ancestors")
+def skill_source(repo: Path, name: str) -> str:
+    return str(repo / "skills" / name)
 
 
-def rollback(value: dict, *, inject_failure: bool) -> None:
+def backup_root(target_dir: Path, txid: str) -> Path:
+    return target_dir / f".skills-install-backup-{txid}"
+
+
+class Action(Enum):
+    INSTALL = "install"
+    RETIRE = "retire"
+
+
+class Original(NamedTuple):
+    link: str | None
+
+    def to_json(self) -> dict:
+        if self.link is None:
+            return {"kind": "absent"}
+        return {"kind": "symlink", "target": self.link}
+
+    def is_at(self, target: Path) -> bool:
+        if self.link is None:
+            return not lexists(target)
+        return exact_link(target, self.link)
+
+
+class Operation(NamedTuple):
+    action: Action
+    target: Path
+    original: Original
+
+    @property
+    def name(self) -> str:
+        return self.target.name
+
+
+class Journal(NamedTuple):
+    transaction_id: str
+    repo: Path
+    created_directories: tuple[Path, ...]
+    operations: tuple[Operation, ...]
+
+    def source(self, operation: Operation) -> str:
+        return skill_source(self.repo, operation.name)
+
+    def backup(self, operation: Operation) -> Path:
+        return backup_root(operation.target.parent, self.transaction_id) / operation.name
+
+    def backup_roots(self) -> list[Path]:
+        return list(dict.fromkeys(
+            backup_root(operation.target.parent, self.transaction_id) for operation in self.operations
+        ))
+
+    def to_json(self) -> dict:
+        return {
+            "schema_version": JOURNAL_VERSION,
+            "transaction_id": self.transaction_id,
+            "repository_root": str(self.repo),
+            "created_directories": [str(path) for path in self.created_directories],
+            "backup_roots": [str(path) for path in self.backup_roots()],
+            "operations": [
+                {
+                    "name": operation.name,
+                    "action": operation.action.value,
+                    "source": self.source(operation),
+                    "target": str(operation.target),
+                    "backup": str(self.backup(operation)),
+                    "original": operation.original.to_json(),
+                }
+                for operation in self.operations
+            ],
+        }
+
+    @classmethod
+    def from_json(cls, value: dict, repo: Path) -> Journal:
+        expected = {
+            "schema_version", "transaction_id", "repository_root",
+            "created_directories", "backup_roots", "operations",
+        }
+        version = value.get("schema_version")
+        if set(value) != expected or not isinstance(version, str) or version not in {JOURNAL_VERSION, LEGACY_JOURNAL_VERSION}:
+            raise InstallError("closed transaction journal fields differ")
+        if value.get("repository_root") != str(repo):
+            raise InstallError("pending transaction belongs to another repository")
+        txid = value.get("transaction_id")
+        if not isinstance(txid, str) or TX_RE.fullmatch(txid) is None:
+            raise InstallError("invalid journal transaction ID")
+        for field in ("created_directories", "backup_roots", "operations"):
+            if not isinstance(value.get(field), list):
+                raise InstallError(f"journal {field} must be a list")
+        operations: list[Operation] = []
+        targets = set()
+        roots = set()
+        parents = set()
+        for item in value["operations"]:
+            fields = {"name", "source", "target", "backup", "original"}
+            if version == JOURNAL_VERSION:
+                fields.add("action")
+            if not isinstance(item, dict) or set(item) != fields:
+                raise InstallError("invalid journal operation")
+            name = item.get("name")
+            if not isinstance(name, str) or NAME_RE.fullmatch(name) is None:
+                raise InstallError("invalid journal skill name")
+            action = item.get("action", Action.INSTALL.value)
+            if not isinstance(action, str) or action not in {member.value for member in Action}:
+                raise InstallError("invalid journal operation action")
+            original = item.get("original")
+            if (not isinstance(original, dict) or not isinstance(original.get("kind"), str)
+                    or original.get("kind") not in {"absent", "symlink"}):
+                raise InstallError("invalid journal original target")
+            if original["kind"] == "absent" and set(original) != {"kind"}:
+                raise InstallError("invalid absent journal target")
+            if original["kind"] == "symlink" and (
+                set(original) != {"kind", "target"} or not isinstance(original["target"], str)
+                or "\x00" in original["target"]
+            ):
+                raise InstallError("invalid symlink journal target")
+            for field in ("source", "target", "backup"):
+                if not isinstance(item[field], str):
+                    raise InstallError(f"journal {field} must be a string")
+                path = canonical_absolute(item[field], f"journal {field}")
+                if str(path) != item[field]:
+                    raise InstallError(f"journal {field} is not normalized")
+            operation = Operation(Action(action), Path(item["target"]), Original(original.get("target")))
+            root = backup_root(operation.target.parent, txid)
+            if operation.name != name or item["source"] != skill_source(repo, name):
+                raise InstallError("journal skill paths differ")
+            if item["backup"] != str(root / name) or operation.target in targets:
+                raise InstallError("journal backup path or duplicate target differs")
+            if operation.action is Action.RETIRE and (
+                name not in RETIRED_NAMES or operation.original.link is None
+                or canonical_absolute(operation.target.parent / operation.original.link, "retired original")
+                != Path(item["source"])
+            ):
+                raise InstallError("journal retirement is not an owned retired link")
+            operations.append(operation)
+            targets.add(operation.target)
+            roots.add(str(root))
+            parents.add(operation.target.parent)
+        for field in ("created_directories", "backup_roots"):
+            items = value[field]
+            if any(not isinstance(item, str) for item in items) or len(set(items)) != len(items):
+                raise InstallError(f"invalid journal {field}")
+            for item in items:
+                if str(canonical_absolute(item, field)) != item:
+                    raise InstallError(f"journal {field} is not normalized")
+        if set(value["backup_roots"]) != roots:
+            raise InstallError("journal backup roots differ from operations")
+        if any(not any(Path(item) == parent or Path(item) in parent.parents for parent in parents)
+               for item in value["created_directories"]):
+            raise InstallError("journal created directory is outside target ancestors")
+        return cls(txid, repo, tuple(Path(item) for item in value["created_directories"]), tuple(operations))
+
+
+def rollback(journal: Journal, *, inject_failure: bool) -> None:
     fail_at = os.environ.get("SKILLS_INSTALL_FAIL_ROLLBACK_AT") if inject_failure else None
-    for index, operation in enumerate(reversed(value["operations"]), 1):
+    for index, operation in enumerate(reversed(journal.operations), 1):
         if fail_at == str(index):
             raise InstallError(f"injected rollback failure at operation {index}")
-        target = Path(operation["target"])
-        source = operation["source"]
-        backup = Path(operation["backup"])
-        original = operation["original"]
-        if original["kind"] == "absent":
+        target = operation.target
+        source = journal.source(operation)
+        backup = journal.backup(operation)
+        original_target = operation.original.link
+        if original_target is None:
             if exact_link(target, source):
                 target.unlink()
                 fsync_directory(target.parent)
@@ -263,11 +342,10 @@ def rollback(value: dict, *, inject_failure: bool) -> None:
                 raise InstallError(f"unexpected backup for originally absent target: {backup}")
             continue
 
-        original_target = original["target"]
         if lexists(backup):
             if not backup.is_symlink() or os.readlink(backup) != original_target:
                 raise InstallError(f"rollback backup changed: {backup}")
-            if operation.get("action", "install") == "install" and exact_link(target, source):
+            if operation.action is Action.INSTALL and exact_link(target, source):
                 target.unlink()
             elif lexists(target):
                 if exact_link(target, original_target):
@@ -279,8 +357,7 @@ def rollback(value: dict, *, inject_failure: bool) -> None:
         elif not exact_link(target, original_target):
             raise InstallError(f"rollback cannot reconstruct original target: {target}")
 
-    for text in reversed(value["backup_roots"]):
-        path = Path(text)
+    for path in reversed(journal.backup_roots()):
         if path.is_dir() and not path.is_symlink():
             try:
                 path.rmdir()
@@ -289,8 +366,7 @@ def rollback(value: dict, *, inject_failure: bool) -> None:
                 raise InstallError(f"rollback backup directory is not empty: {path}") from exc
         elif lexists(path):
             raise InstallError(f"unsafe rollback backup root: {path}")
-    for text in reversed(value["created_directories"]):
-        path = Path(text)
+    for path in reversed(journal.created_directories):
         if path.is_dir() and not path.is_symlink():
             try:
                 path.rmdir()
@@ -313,11 +389,11 @@ def parse_names(values: list[str], option: str, catalog: set[str]) -> set[str]:
     return result
 
 
-def discover_catalog(repo: Path) -> dict[str, Path]:
+def discover_catalog(repo: Path) -> list[str]:
     skills = repo / "skills"
     if skills.is_symlink() or not skills.is_dir():
         raise InstallError(f"unsafe repository skill directory: {skills}")
-    result: dict[str, Path] = {}
+    result: list[str] = []
     for child in sorted(skills.iterdir(), key=lambda item: os.fsencode(item.name)):
         if NAME_RE.fullmatch(child.name) is None:
             continue
@@ -326,7 +402,7 @@ def discover_catalog(repo: Path) -> dict[str, Path]:
         entry = child / "SKILL.md"
         if entry.is_symlink() or not entry.is_file():
             continue
-        result[child.name] = child.resolve(strict=True)
+        result.append(child.name)
     if not result:
         raise InstallError("repository contains no installable skills")
     return result
@@ -370,93 +446,51 @@ def acquire_lock(state_dir: Path):
     return descriptor
 
 
+
 def build_transaction(
     repo: Path,
     selected: list[str],
-    catalog: dict[str, Path],
     target_dirs: list[Path],
     txid: str,
     *,
     migrate: bool = False,
-) -> dict:
+) -> Journal:
     created: list[Path] = []
-    operations: list[dict] = []
-    backup_roots: list[Path] = []
+    operations: list[Operation] = []
     for target_dir in target_dirs:
         missing = inspect_directory_chain(target_dir, "skill target directory")
-        backup_root = target_dir / f".skills-install-backup-{txid}"
-        if lexists(backup_root):
-            raise InstallError(f"backup collision: {backup_root}")
-        target_operations: list[dict] = []
+        root = backup_root(target_dir, txid)
+        if lexists(root):
+            raise InstallError(f"backup collision: {root}")
+        target_operations: list[Operation] = []
         for name in selected:
-            source = str(catalog[name])
             target = target_dir / name
-            if exact_link(target, source):
+            if exact_link(target, skill_source(repo, name)):
                 continue
             if lexists(target) and not target.is_symlink():
                 raise InstallError(f"refusing to replace user-owned non-link target: {target}")
-            original = (
-                {"kind": "symlink", "target": os.readlink(target)}
-                if target.is_symlink()
-                else {"kind": "absent"}
-            )
-            target_operations.append(
-                {
-                    "name": name,
-                    "action": "install",
-                    "source": source,
-                    "target": str(target),
-                    "backup": str(backup_root / name),
-                    "original": original,
-                }
-            )
+            original = Original(os.readlink(target) if target.is_symlink() else None)
+            target_operations.append(Operation(Action.INSTALL, target, original))
         if migrate:
             for name in sorted(RETIRED_NAMES):
                 target = target_dir / name
                 if not lexists(target):
                     continue
-                source = str(repo / "skills" / name)
-                if not owned_retired_link(target, source):
+                if not owned_retired_link(target, skill_source(repo, name)):
                     print(f"Skipping retirement of user-owned target: {target}", file=sys.stderr)
                     continue
-                target_operations.append({
-                    "name": name,
-                    "action": "retire",
-                    "source": source,
-                    "target": str(target),
-                    "backup": str(backup_root / name),
-                    "original": {"kind": "symlink", "target": os.readlink(target)},
-                })
+                target_operations.append(Operation(Action.RETIRE, target, Original(os.readlink(target))))
         if target_operations:
             for path in missing:
                 if path not in created:
                     created.append(path)
-            backup_roots.append(backup_root)
             operations.extend(target_operations)
-    return {
-        "schema_version": JOURNAL_VERSION,
-        "transaction_id": txid,
-        "repository_root": str(repo),
-        "created_directories": [str(path) for path in created],
-        "backup_roots": [str(path) for path in backup_roots],
-        "operations": operations,
-    }
+    return Journal(txid, repo, tuple(created), tuple(operations))
 
 
-def verify_original(operation: dict) -> None:
-    target = Path(operation["target"])
-    original = operation["original"]
-    if original["kind"] == "absent":
-        if lexists(target):
-            raise InstallError(f"target changed after preflight: {target}")
-    elif not exact_link(target, original["target"]):
-        raise InstallError(f"target changed after preflight: {target}")
-
-
-def apply_transaction(value: dict, boundary) -> None:
-    make_missing_directories([Path(item) for item in value["created_directories"]], boundary)
-    for index, text in enumerate(value["backup_roots"], 1):
-        root = Path(text)
+def apply_transaction(journal: Journal, boundary) -> None:
+    make_missing_directories(list(journal.created_directories), boundary)
+    for index, root in enumerate(journal.backup_roots(), 1):
         if lexists(root):
             raise InstallError(f"backup root appeared during transaction: {root}")
         root.mkdir(mode=0o700)
@@ -465,21 +499,22 @@ def apply_transaction(value: dict, boundary) -> None:
         fsync_directory(root.parent)
         boundary(f"after-backup-dir:{index}")
 
-    for index, operation in enumerate(value["operations"], 1):
-        verify_original(operation)
-        target = Path(operation["target"])
-        backup = Path(operation["backup"])
-        if operation["original"]["kind"] == "symlink":
+    for index, operation in enumerate(journal.operations, 1):
+        target = operation.target
+        if not operation.original.is_at(target):
+            raise InstallError(f"target changed after preflight: {target}")
+        backup = journal.backup(operation)
+        if operation.original.link is not None:
             os.replace(target, backup)
             fsync_directory(backup.parent)
             fsync_directory(target.parent)
         boundary(f"after-backup:{index}")
         if lexists(target):
             raise InstallError(f"target unexpectedly exists before linking: {target}")
-        if operation.get("action", "install") == "retire":
+        if operation.action is Action.RETIRE:
             boundary(f"after-retire:{index}")
             continue
-        os.symlink(operation["source"], target)
+        os.symlink(journal.source(operation), target)
         fsync_directory(target.parent)
         boundary(f"after-link:{index}")
     boundary("before-cleanup")
@@ -487,8 +522,7 @@ def apply_transaction(value: dict, boundary) -> None:
 
 def install(args) -> int:
     repo = Path(args.repo).resolve(strict=True)
-    catalog = discover_catalog(repo)
-    names = set(catalog)
+    names = set(discover_catalog(repo))
     if args.list_mode:
         if args.only or args.exclude or args.migrate:
             raise InstallError("--list cannot be combined with --only, --exclude, or --migrate")
@@ -505,7 +539,7 @@ def install(args) -> int:
         return 0
 
     for name in selected:
-        source = catalog[name]
+        source = repo / "skills" / name
         if source.is_symlink() or not source.is_dir() or not (source / "SKILL.md").is_file():
             raise InstallError(f"selected source failed preflight: {source}")
     home = canonical_absolute(os.environ.get("HOME", str(Path.home())), "HOME")
@@ -537,25 +571,19 @@ def install(args) -> int:
             time.sleep(float(hold))
 
         if lexists(journal_path):
-            pending = strict_json(journal_path)
-            validate_journal(pending, repo)
+            pending = Journal.from_json(strict_json(journal_path), repo)
             rollback(pending, inject_failure=False)
-            archived = archive_journal(
-                journal_path, "recovered", pending["transaction_id"]
-            )
+            archived = archive_journal(journal_path, "recovered", pending.transaction_id)
             print(f"Recovered interrupted installer transaction; journal: {archived}")
 
         txid = os.environ.get("SKILLS_INSTALL_TXID", str(uuid.uuid4()))
         if TX_RE.fullmatch(txid) is None:
             raise InstallError("SKILLS_INSTALL_TXID is invalid")
-        transaction = build_transaction(
-            repo, selected, catalog, target_dirs, txid, migrate=migrate
-        )
-        if not transaction["operations"]:
+        transaction = build_transaction(repo, selected, target_dirs, txid, migrate=migrate)
+        if not transaction.operations:
             print("Selected skills are already installed; no migration operations requested or needed.")
             return 0
 
-        validate_journal(transaction, repo)
         write_journal(journal_path, transaction)
         try:
             boundary("after-journal")
@@ -579,8 +607,7 @@ def install(args) -> int:
                 f"transaction failed; rollback completed; journal preserved at {archived}: {original_error}"
             ) from original_error
 
-        for text in transaction["backup_roots"]:
-            root = Path(text)
+        for root in transaction.backup_roots():
             if root.is_dir() and not any(root.iterdir()):
                 root.rmdir()
                 fsync_directory(root.parent)
@@ -588,9 +615,9 @@ def install(args) -> int:
         fsync_directory(journal_path.parent)
         print(
             f"Installed {len(selected)} selected skills into {', '.join(map(str, target_dirs))}. "
-            f"Retired {sum(op['action'] == 'retire' for op in transaction['operations'])} owned links."
+            f"Retired {sum(op.action is Action.RETIRE for op in transaction.operations)} owned links."
         )
-        retained = [path for path in transaction["backup_roots"] if Path(path).is_dir()]
+        retained = [path for path in transaction.backup_roots() if path.is_dir()]
         for path in retained:
             print(f"Retained same-filesystem backup: {path}")
         return 0
