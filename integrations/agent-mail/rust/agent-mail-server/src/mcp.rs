@@ -167,10 +167,7 @@ pub async fn mcp_post(
             response
         }
         Ok(None) => json_rpc_http(request.id.clone(), rpc_result(request.id, json!({}))),
-        Err(err) => json_rpc_http(
-            request.id.clone(),
-            rpc_error(request.id, -32000, &err.to_string()),
-        ),
+        Err(err) => json_rpc_http(request.id.clone(), rpc_app_error(request.id, err)),
     }
 }
 
@@ -767,6 +764,11 @@ fn rpc_error(id: Option<Value>, code: i64, message: &str) -> Value {
     json!({ "jsonrpc": "2.0", "id": id, "error": { "code": code, "message": message } })
 }
 
+fn rpc_app_error(id: Option<Value>, err: AppError) -> Value {
+    let (_, message) = err.render();
+    rpc_error(id, -32000, &message)
+}
+
 fn json_rpc_http(_id: Option<Value>, body: Value) -> Response {
     (StatusCode::OK, Json(body)).into_response()
 }
@@ -900,6 +902,29 @@ mod tests {
                 .unwrap_err()
                 .code,
             -32600
+        );
+    }
+
+    #[test]
+    fn rpc_app_error_hides_database_errors() {
+        let reply = rpc_app_error(
+            Some(json!(7)),
+            AppError::Database(sqlx::Error::Protocol(
+                "relation \"mail_secret\" does not exist".into(),
+            )),
+        );
+        assert_eq!(
+            reply,
+            json!({"jsonrpc":"2.0","id":7,"error":{"code":-32000,"message":"internal server error"}})
+        );
+    }
+
+    #[test]
+    fn rpc_app_error_keeps_request_errors() {
+        let reply = rpc_app_error(Some(json!(7)), AppError::BadRequest("missing uri".into()));
+        assert_eq!(
+            reply,
+            json!({"jsonrpc":"2.0","id":7,"error":{"code":-32000,"message":"missing uri"}})
         );
     }
 }

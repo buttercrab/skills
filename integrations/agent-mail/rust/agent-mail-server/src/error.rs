@@ -22,8 +22,8 @@ pub enum AppError {
     Database(#[from] sqlx::Error),
 }
 
-impl IntoResponse for AppError {
-    fn into_response(self) -> Response {
+impl AppError {
+    pub fn render(self) -> (StatusCode, String) {
         let status = match &self {
             AppError::BadRequest(_) => StatusCode::BAD_REQUEST,
             AppError::NotFound(_) => StatusCode::NOT_FOUND,
@@ -39,6 +39,13 @@ impl IntoResponse for AppError {
             }
             err => err.to_string(),
         };
+        (status, message)
+    }
+}
+
+impl IntoResponse for AppError {
+    fn into_response(self) -> Response {
+        let (status, message) = self.render();
         (status, Json(json!({ "error": message }))).into_response()
     }
 }
