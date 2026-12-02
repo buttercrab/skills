@@ -350,6 +350,27 @@ class CatalogContract:
         self.assertEqual(1, result.returncode)
         self.assertIn(leftover.name, result.stderr)
 
+    def test_show_reads_only_the_requested_card(self):
+        shown_card = self.card()
+        self.card(self.metadata(self.LIBRARY.second, status='unreviewed'))
+        shown = self.run_catalog('show', self.LIBRARY.first)
+        self.assertEqual(0, shown.returncode, shown.stderr)
+        self.assertEqual(shown_card.read_text(), shown.stdout)
+        for command in (['show', self.LIBRARY.second], ['validate'], ['list']):
+            with self.subTest(command=command):
+                result = self.run_catalog(*command)
+                self.assertEqual(1, result.returncode)
+                self.assertIn(f'{self.LIBRARY.second}.md:\n  - status must be one of', result.stderr)
+
+    def test_show_checks_the_card_alone_and_validate_checks_its_related_ids(self):
+        shown_card = self.card(self.metadata(related=['missing-resource']))
+        shown = self.run_catalog('show', self.LIBRARY.first)
+        self.assertEqual(0, shown.returncode, shown.stderr)
+        self.assertEqual(shown_card.read_text(), shown.stdout)
+        result = self.run_catalog('validate')
+        self.assertEqual(1, result.returncode)
+        self.assertIn('unknown related ID missing-resource', result.stderr)
+
     def test_search_runs_without_external_executables(self):
         self.card()
         result = self.run_catalog('find', 'example.org', '--kind', self.LIBRARY.kind, '--json', env={'PATH': ''})

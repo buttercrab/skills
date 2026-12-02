@@ -232,18 +232,22 @@ def parse_card(path, root):
                 errors.append(f'internal Markdown resource missing: {target}')
     if errors:
         raise CatalogError(path.name + ':\n  - ' + '\n  - '.join(errors))
-    return {'meta': meta, 'body': body, 'path': path.relative_to(root).as_posix(),
+    return {'meta': meta, 'body': body, 'text': text, 'path': path.relative_to(root).as_posix(),
             'sha256': hashlib.sha256(raw).hexdigest()}
+
+
+def entries(root):
+    entry_dir = root / 'library' / 'entries'
+    within(entry_dir, root, 'entries directory')
+    if not entry_dir.is_dir():
+        raise CatalogError(f'missing entries directory: {entry_dir}')
+    return entry_dir
 
 
 def load_cards(root):
     root = root.resolve()
-    entry_dir = root / 'library' / 'entries'
-    within(entry_dir, root, 'entries directory')
     cards, errors = [], []
-    if not entry_dir.is_dir():
-        raise CatalogError(f'missing entries directory: {entry_dir}')
-    for path in sorted(entry_dir.glob('*.md')):
+    for path in sorted(entries(root).glob('*.md')):
         try:
             cards.append(parse_card(path, root))
         except (CatalogError, OSError, UnicodeError) as exc:
@@ -436,16 +440,16 @@ def main(argv=None):
             cards = build(root, check=args.command == 'validate')
             print(f'{args.command}: {len(cards)} resource cards valid' + ('; generated views current' if args.command == 'validate' else '; views written'))
             return 0
-        cards = load_cards(root)
         if args.command == 'show':
+            entry_dir = entries(root)
             if not ID_RE.fullmatch(args.id):
                 raise CatalogError('show expects a resource ID, not a path')
-            card = next((c for c in cards if c['meta']['id'] == args.id), None)
-            if card is None:
+            path = entry_dir / f'{args.id}.md'
+            if not (path.exists() or path.is_symlink()):
                 raise CatalogError(f'unknown resource ID: {args.id}')
-            print((root / card['path']).read_text(encoding='utf-8'), end='')
+            print(parse_card(path, root)['text'], end='')
         else:
-            selected = select(cards, args)
+            selected = select(load_cards(root), args)
             if args.command == 'facets':
                 counts = {field: dict(sorted(Counter(value for c, _ in selected for value in c['meta']['facets'][field]).items()))
                           for field in FACETS}
