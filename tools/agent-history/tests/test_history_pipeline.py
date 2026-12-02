@@ -292,6 +292,13 @@ class HistoryPipelineTests(unittest.TestCase):
         with self.assertRaises(indexer.ContractError):
             indexer.build(source_path, campaign_path, self.key, self.base / "symlink-index")
 
+    def test_indexer_identifiers_reject_every_token_the_validator_rejects(self):
+        for token in ("ghp_" + "A" * 20, "sk_" + "b" * 20, "xoxb_" + "c" * 20, "ghp-" + "D" * 20, "token=abcdefgh1234"):
+            with self.subTest(token=token):
+                self.assertTrue(validator.SECRET_RE.search(token))
+                with self.assertRaises(indexer.ContractError):
+                    indexer.validate_identifier(f"session-{token}", "native id")
+
     def test_unhashable_alias_is_a_contract_error(self):
         rows = self.default_rows()
         rows[0]["native_aliases"] = [{"not": "a-string"}]

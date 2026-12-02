@@ -24,6 +24,7 @@ SCRIPT_DIR = Path(__file__).resolve().parent
 if str(SCRIPT_DIR) not in sys.path:
     sys.path.insert(0, str(SCRIPT_DIR))
 from strict_json import StrictJSONError, loads_strict
+from secret_patterns import SECRET_RE
 
 
 SOURCE_SCHEMA = "history-sources/v2"
@@ -31,11 +32,6 @@ CAMPAIGN_SCHEMA = "active-campaign/v2"
 INDEX_SCHEMA = "history-index/v2"
 ID_RE = re.compile(r"^[a-z][a-z0-9-]{0,63}$")
 HEX_RE = re.compile(r"^[0-9a-f]{16,64}$")
-SECRET_RE = re.compile(
-    r"(?:-----BEGIN [A-Z ]*PRIVATE KEY-----|github_pat_[A-Za-z0-9_]{16,}|"
-    r"(?:sk|ghp|xox[baprs])-[A-Za-z0-9_-]{16,}|AKIA[0-9A-Z]{16})",
-    re.I,
-)
 MAX_SOURCE_BYTES = 64 * 1024 * 1024
 MAX_LINE_BYTES = 1024 * 1024
 MAX_ROWS = 1_000_000

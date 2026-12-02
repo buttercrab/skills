@@ -18,6 +18,7 @@ SCRIPT_DIR = Path(__file__).resolve().parent
 if str(SCRIPT_DIR) not in sys.path:
     sys.path.insert(0, str(SCRIPT_DIR))
 from strict_json import loads_strict
+from secret_patterns import SECRET_RE
 
 
 INDEX_SCHEMA = "history-index/v2"
@@ -36,12 +37,6 @@ URL_RE = re.compile(r"(?:https?|s3|r2|file|ssh|slack|gs)://\S+", re.I)
 URI_SCHEME_RE = re.compile(r"\b[A-Za-z][A-Za-z0-9+.-]{0,31}:[^\s]", re.I)
 ABS_PATH_RE = re.compile(r"(?<![:A-Za-z0-9_.-])/(?:[A-Za-z0-9_.~%-]+(?:/[A-Za-z0-9_.~% -]+)*)")
 WINDOWS_PATH_RE = re.compile(r"(?:\b[A-Za-z]:\\|\\\\[^\\\s]+\\[^\\\s]+)")
-SECRET_RE = re.compile(
-    r"(?:-----BEGIN [A-Z ]*PRIVATE KEY-----|github_pat_[A-Za-z0-9_]{16,}|"
-    r"(?:sk|ghp|xox[baprs])[-_][A-Za-z0-9_-]{16,}|AKIA[0-9A-Z]{16}|"
-    r"(?:token|password|secret|api[_-]?key)\s*[:=]\s*[^\s,}]{8,})",
-    re.I,
-)
 EMAIL_RE = re.compile(r"\b[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}\b", re.I)
 PHONE_RE = re.compile(r"(?<!\w)(?:\+\d{7,15}|\+\d[\d ()-]{6,}\d|\(\d{2,4}\)[\d -]{5,}\d|\d{3}[- .]\d{3}[- .]\d{4})(?!\w)")
 JWT_RE = re.compile(r"\beyJ[A-Za-z0-9_-]{8,}\.[A-Za-z0-9_-]{8,}\.[A-Za-z0-9_-]{8,}\b")
