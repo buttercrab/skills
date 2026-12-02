@@ -42,29 +42,7 @@ FRONT_AGENT="<repository>/integrations/front-agent/scripts/front-agent"
 
 ## Pairing
 
-Main starts first:
-
-```bash
-"$FRONT_AGENT" main --root <project-root>
-```
-
-Main prints a gateway command and starts a detached pairing waiter. The gateway runs the printed command with the same root:
-
-```bash
-"$FRONT_AGENT" gateway <main-id> --root <project-root>
-```
-
-Main checks pairing completion with `state`; wait until `pairing_state` is `paired`, then immediately run:
-
-```bash
-"$FRONT_AGENT" listen --identity <main-id> --root <project-root>
-```
-
-Gateway should return control to the human after pairing. At the start of each human-facing turn, gateway drains pending main messages with:
-
-```bash
-"$FRONT_AGENT" listen --timeout 0 --identity <gateway-id> --root <project-root>
-```
+Main starts first, and gateway pairs with main's identity and the same `--root`. [Good Main Startup](references/examples.md#good-main-startup) and [Good Gateway Startup](references/examples.md#good-gateway-startup) show each command and what it prints. Main runs its `listen` as soon as `state` reports `pairing_state` as `paired`. Gateway returns control to the human after pairing.
 
 ## Message Body
 
