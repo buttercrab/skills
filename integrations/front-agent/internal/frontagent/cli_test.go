@@ -266,7 +266,7 @@ func TestListenRejectsConcurrentListenerForSameIdentity(t *testing.T) {
 		done <- err
 	}()
 
-	waitForListenerLock(t, root, mainID)
+	waitForListenerRecord(t, root, mainID)
 
 	var stdout, stderr bytes.Buffer
 	err := Run([]string{
@@ -332,11 +332,11 @@ func TestListenReusesStaleListenerLock(t *testing.T) {
 		"--timeout", "0",
 	}, "")
 
-	if lock, alive, err := liveProcessLock(root, mainID, "listeners"); err != nil {
-		t.Fatal(err)
-	} else if alive {
-		t.Fatalf("listener lock remained live after listen: %+v", lock)
+	release, err := acquireListenerLock(root, mainID)
+	if err != nil {
+		t.Fatalf("listener lock remained held after listen: %v", err)
 	}
+	release()
 }
 
 func TestNestedProtocolFieldsDoNotSatisfyTopLevelContract(t *testing.T) {
@@ -422,7 +422,7 @@ func TestListenWaitsForOneValidMessageThenExits(t *testing.T) {
 		done <- result{out: stdout.String(), err: err}
 	}()
 
-	waitForListenerLock(t, root, mainID)
+	waitForListenerRecord(t, root, mainID)
 	workID := strings.TrimSpace(runCLI(t, []string{
 		"send", "Start work",
 		"--root", root,
@@ -542,7 +542,7 @@ func TestStreamPrintsMultipleDeliveriesUntilTimeout(t *testing.T) {
 		}
 		done <- result{out: stdout.String(), err: err}
 	}()
-	waitForListenerLock(t, root, mainID)
+	waitForListenerRecord(t, root, mainID)
 	firstID := strings.TrimSpace(runCLI(t, []string{"send", "First", "--root", root, "--identity", gatewayID}, gatewayWorkBody(root)))
 	secondBody := "```yaml\nmethod: note\nfrom_role: gateway\nto_role: main\nsummary: Second delivery.\nhuman_confirmed: true\n```\n"
 	secondID := strings.TrimSpace(runCLI(t, []string{"send", "Second", "--root", root, "--identity", gatewayID}, secondBody))
@@ -682,7 +682,7 @@ func TestDashLeadingSubjectUsesDoubleDash(t *testing.T) {
 func TestRestartedWaitReadyResendsAckToWaitingGateway(t *testing.T) {
 	root := t.TempDir()
 	mainID, gatewayID := pairSessions(t, root)
-	release, _, err := acquireProcessLock(root, gatewayID, "gateway-ready", "front-agent gateway already waiting for identity %s with pid %d")
+	release, _, err := acquireLiveProcessLock(root, gatewayID, gatewayReadyProcess, "front-agent gateway already waiting for identity %s with pid %d")
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -714,7 +714,7 @@ func TestMainPrintsRootAndStartsPairingWaiter(t *testing.T) {
 	if !strings.Contains(out, fmt.Sprintf("$front-agent-orchestration gateway %s --root %q", mainID, root)) {
 		t.Fatalf("main output missing rooted gateway command:\n%s", out)
 	}
-	if lock, alive, err := liveProcessLock(root, mainID, "wait-ready"); err != nil {
+	if lock, alive, err := liveProcessLock(root, mainID, waitReadyProcess); err != nil {
 		t.Fatal(err)
 	} else if !alive || lock.PID == 0 {
 		t.Fatalf("main did not start live pairing waiter: %+v alive=%v", lock, alive)
@@ -768,7 +768,7 @@ func TestGatewayFailsClearlyWithoutLivePairingWaiter(t *testing.T) {
 	root := t.TempDir()
 	mainOut := runCLI(t, []string{"main", "--root", root}, "")
 	mainID := parseIdentity(t, mainOut, "Main identity:")
-	waitDir, err := processLockDir(root, "wait-ready")
+	waitDir, err := processLockDir(root, string(waitReadyProcess))
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -805,7 +805,7 @@ func TestRestartedWaitReadyConsumesExistingGatewayReady(t *testing.T) {
 	if err := saveState(root, state{Mode: "gateway", Identity: gatewayID, PeerIdentity: mainID, Role: gatewayRole, StartedAt: nowText()}); err != nil {
 		t.Fatal(err)
 	}
-	release, _, err := acquireProcessLock(root, gatewayID, "gateway-ready", "front-agent gateway already waiting for identity %s with pid %d")
+	release, _, err := acquireLiveProcessLock(root, gatewayID, gatewayReadyProcess, "front-agent gateway already waiting for identity %s with pid %d")
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -1600,6 +1600,133 @@ func TestCompletedIdenticalNonResponseStartsNewLogicalSend(t *testing.T) {
 	}
 }
 
+func TestConcurrentLedgerUpdatesUnderOneIdentityAllSurvive(t *testing.T) {
+	const writers = 16
+	updates := map[string]func(root string, i int) error{
+		"send": func(root string, i int) error {
+			env := envelope{Contract: contractMessage, Body: fmt.Sprintf("note %d", i)}
+			_, release, err := prepareIdempotentSend(root, "main-id", "gateway-id", "Note", env)
+			if err == nil {
+				release()
+			}
+			return err
+		},
+		"answer": func(root string, i int) error {
+			return recordAnswer(root, "gateway-id", fmt.Sprintf("mail-20260712-120000-%08x", i), fmt.Sprintf("mail-20260712-130000-%08x", i))
+		},
+	}
+	records := map[string]func(root string) (int, error){
+		"send": func(root string) (int, error) {
+			ledger, err := loadIdempotencyLedger(root, "main-id")
+			return len(ledger.Records), err
+		},
+		"answer": func(root string) (int, error) {
+			ledger, err := loadAnswerLedger(root, "gateway-id")
+			return len(ledger.Answers), err
+		},
+	}
+	for name, update := range updates {
+		t.Run(name, func(t *testing.T) {
+			root := t.TempDir()
+			start := make(chan struct{})
+			errs := make(chan error, writers)
+			for i := range writers {
+				go func() {
+					<-start
+					errs <- update(root, i)
+				}()
+			}
+			close(start)
+			for range writers {
+				if err := <-errs; err != nil {
+					t.Fatal(err)
+				}
+			}
+			got, err := records[name](root)
+			if err != nil {
+				t.Fatal(err)
+			}
+			if got != writers {
+				t.Fatalf("%s ledger kept %d of %d concurrent records", name, got, writers)
+			}
+		})
+	}
+}
+
+func TestLivenessProbeNeverBlocksAcquisition(t *testing.T) {
+	root := t.TempDir()
+	release, _, err := acquireLiveProcessLock(root, "main-id", waitReadyProcess, "live %s %d")
+	if err != nil {
+		t.Fatal(err)
+	}
+	release()
+	dir, err := processLockDir(root, string(waitReadyProcess))
+	if err != nil {
+		t.Fatal(err)
+	}
+	stop := make(chan struct{})
+	probeErrs := make(chan error, 2)
+	var probes sync.WaitGroup
+	for range 2 {
+		probes.Add(1)
+		go func() {
+			defer probes.Done()
+			for {
+				select {
+				case <-stop:
+					return
+				default:
+				}
+				if _, err := livenessHeld(livenessPath(dir, "main-id")); err != nil {
+					probeErrs <- err
+					return
+				}
+			}
+		}()
+	}
+	for range 200 {
+		release, _, err := acquireLiveProcessLock(root, "main-id", waitReadyProcess, "live %s %d")
+		if err != nil {
+			t.Fatalf("probe made acquisition fail: %v", err)
+		}
+		lock, alive, err := liveProcessLock(root, "main-id", waitReadyProcess)
+		release()
+		if err != nil {
+			t.Fatal(err)
+		}
+		if !alive || lock.PID != os.Getpid() {
+			t.Fatalf("held lock probed as alive=%v pid=%d", alive, lock.PID)
+		}
+	}
+	close(stop)
+	probes.Wait()
+	select {
+	case err := <-probeErrs:
+		t.Fatal(err)
+	default:
+	}
+	start := make(chan struct{})
+	results := make(chan error, 2*200)
+	for range 2 {
+		go func() {
+			<-start
+			for range 200 {
+				_, alive, err := liveProcessLock(root, "main-id", waitReadyProcess)
+				if err == nil && alive {
+					err = fmt.Errorf("concurrent probe read another probe as a live holder")
+				}
+				results <- err
+			}
+		}()
+	}
+	close(start)
+	for range 2 * 200 {
+		if err := <-results; err != nil {
+			t.Fatal(err)
+		}
+	}
+}
+
 func TestSendRejectsUnpairedState(t *testing.T) {
 	root := t.TempDir()
 	if err := saveState(root, state{Mode: "gateway", Identity: "gateway-id", PeerIdentity: "main-id", Role: gatewayRole}); err != nil {
@@ -1747,7 +1874,7 @@ func pairSessions(t *testing.T, root string) (string, string) {
 
 	mainOut := runCLI(t, []string{"main", "--root", root}, "")
 	mainID := parseIdentity(t, mainOut, "Main identity:")
-	waitForWaitReadyLock(t, root, mainID)
+	waitForLiveProcessLock(t, root, mainID, waitReadyProcess)
 
 	gatewayOut := runCLI(t, []string{
 		"gateway", mainID,
@@ -1778,21 +1905,37 @@ func createMainWithoutWaiter(t *testing.T, root string) string {
 	return mainID
 }
 
-func waitForWaitReadyLock(t *testing.T, root, identity string) {
+func waitForLiveProcessLock(t *testing.T, root, identity string, kind liveProcessKind) {
 	t.Helper()
-	dir, err := processLockDir(root, "wait-ready")
+	deadline := time.Now().Add(2 * time.Second)
+	for time.Now().Before(deadline) {
+		_, alive, err := liveProcessLock(root, identity, kind)
+		if err != nil {
+			t.Fatal(err)
+		}
+		if alive {
+			return
+		}
+		time.Sleep(10 * time.Millisecond)
+	}
+	t.Fatalf("%s lock for %s was not held", kind, identity)
+}
+
+func waitForListenerRecord(t *testing.T, root, identity string) {
+	t.Helper()
+	dir, err := listenerLockDir(root)
 	if err != nil {
 		t.Fatal(err)
 	}
 	path := filepath.Join(dir, identity+".json")
 	deadline := time.Now().Add(2 * time.Second)
 	for time.Now().Before(deadline) {
-		if _, err := os.Stat(path); err == nil {
+		if _, err := readListenerLock(path); err == nil {
 			return
 		}
 		time.Sleep(10 * time.Millisecond)
 	}
-	t.Fatalf("wait-ready lock %s was not created", path)
+	t.Fatalf("listener lock %s was not taken", path)
 }
 
 func runCLI(t *testing.T, args []string, stdin string) string {
@@ -1817,23 +1960,6 @@ func parseIdentity(t *testing.T, out, prefix string) string {
 	}
 	t.Fatalf("missing %q in output:\n%s", prefix, out)
 	return ""
-}
-
-func waitForListenerLock(t *testing.T, root, identity string) {
-	t.Helper()
-	dir, err := listenerLockDir(root)
-	if err != nil {
-		t.Fatal(err)
-	}
-	path := filepath.Join(dir, identity+".json")
-	deadline := time.Now().Add(2 * time.Second)
-	for time.Now().Before(deadline) {
-		if _, err := os.Stat(path); err == nil {
-			return
-		}
-		time.Sleep(10 * time.Millisecond)
-	}
-	t.Fatalf("listener lock %s was not created", path)
 }
 
 func mainQuestionBody() string {

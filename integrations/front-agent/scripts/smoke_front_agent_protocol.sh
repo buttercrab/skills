@@ -40,17 +40,6 @@ if [[ -z "$main_id" ]]; then
   exit 1
 fi
 
-wait_lock="$ROOT/.front-agent/wait-ready/$main_id.json"
-for _ in {1..100}; do
-  [[ -f "$wait_lock" ]] && break
-  sleep 0.01
-done
-if [[ ! -f "$wait_lock" ]]; then
-  echo "detached wait-ready lock was not created" >&2
-  cat "$main_log" >&2
-  exit 1
-fi
-
 if ! "$BIN" gateway "$main_id" --root "$ROOT" --timeout 10s >"$gateway_log" 2>&1; then
   cat "$gateway_log" >&2
   exit 1

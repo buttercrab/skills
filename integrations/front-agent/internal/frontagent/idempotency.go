@@ -35,30 +35,25 @@ func prepareIdempotentSend(root, identity, to, subject string, env envelope) (st
 	if err != nil {
 		return "", nil, err
 	}
-	ledger, err := loadIdempotencyLedger(root, identity)
-	if err != nil {
-		release()
-		return "", nil, err
-	}
-	if existing, ok := ledger.Records[locator]; ok {
+	err = updateIdempotencyLedger(root, identity, func(ledger *idempotencyLedger) error {
+		existing, ok := ledger.Records[locator]
+		if !ok {
+			ledger.Records[locator] = idempotencyRecord{Key: key, PayloadHash: payloadHash, Status: "prepared"}
+			return nil
+		}
 		if existing.PayloadHash != payloadHash {
-			release()
-			return "", nil, fmt.Errorf("idempotent send %s was already prepared with different payload", locator)
+			return fmt.Errorf("idempotent send %s was already prepared with different payload", locator)
 		}
 		if env.RespondsTo == "" && existing.Status == "complete" {
 			existing.Generation++
 			existing.Status = "prepared"
 			existing.Key = "message:" + payloadHash[:24] + ":" + strconv.Itoa(existing.Generation)
 			ledger.Records[locator] = existing
-			if err := saveIdempotencyLedger(root, identity, ledger); err != nil {
-				release()
-				return "", nil, err
-			}
 		}
-		return ledger.Records[locator].Key, release, nil
-	}
-	ledger.Records[locator] = idempotencyRecord{Key: key, PayloadHash: payloadHash, Status: "prepared"}
-	if err := saveIdempotencyLedger(root, identity, ledger); err != nil {
+		key = existing.Key
+		return nil
+	})
+	if err != nil {
 		release()
 		return "", nil, err
 	}
@@ -77,20 +72,31 @@ func completeIdempotentSend(root, identity, to, subject string, env envelope) er
 		return err
 	}
 	defer release()
-	ledger, err := loadIdempotencyLedger(root, identity)
-	if err != nil {
-		return err
-	}
-	record, ok := ledger.Records[locator]
-	if !ok {
+	return updateIdempotencyLedger(root, identity, func(ledger *idempotencyLedger) error {
+		record, ok := ledger.Records[locator]
+		if !ok {
+			return nil
+		}
+		if record.PayloadHash != payloadHash {
+			return fmt.Errorf("idempotent send %s completion payload does not match", locator)
+		}
+		record.Status = "complete"
+		ledger.Records[locator] = record
 		return nil
-	}
-	if record.PayloadHash != payloadHash {
-		return fmt.Errorf("idempotent send %s completion payload does not match", locator)
-	}
-	record.Status = "complete"
-	ledger.Records[locator] = record
-	return saveIdempotencyLedger(root, identity, ledger)
+	})
+}
+
+func updateIdempotencyLedger(root, identity string, update func(*idempotencyLedger) error) error {
+	return withLedgerLock(root, identity, func() error {
+		ledger, err := loadIdempotencyLedger(root, identity)
+		if err != nil {
+			return err
+		}
+		if err := update(&ledger); err != nil {
+			return err
+		}
+		return saveIdempotencyLedger(root, identity, ledger)
+	})
 }
 
 func idempotentSendIdentity(to, subject string, env envelope) (string, string, string, error) {

@@ -43,15 +43,26 @@ func recordAnswer(root, identity, questionID, answerID string) error {
 	if err := validateMailID(answerID); err != nil {
 		return err
 	}
-	ledger, err := loadAnswerLedger(root, identity)
-	if err != nil {
-		return err
-	}
-	if previous := ledger.Answers[questionID]; previous != "" && previous != answerID {
-		return fmt.Errorf("question %s already has answer %s", questionID, previous)
-	}
-	ledger.Answers[questionID] = answerID
-	return saveAnswerLedger(root, identity, ledger)
+	return updateAnswerLedger(root, identity, func(ledger *answerLedger) error {
+		if previous := ledger.Answers[questionID]; previous != "" && previous != answerID {
+			return fmt.Errorf("question %s already has answer %s", questionID, previous)
+		}
+		ledger.Answers[questionID] = answerID
+		return nil
+	})
+}
+
+func updateAnswerLedger(root, identity string, update func(*answerLedger) error) error {
+	return withLedgerLock(root, identity, func() error {
+		ledger, err := loadAnswerLedger(root, identity)
+		if err != nil {
+			return err
+		}
+		if err := update(&ledger); err != nil {
+			return err
+		}
+		return saveAnswerLedger(root, identity, ledger)
+	})
 }
 
 func loadAnswerLedger(root, identity string) (answerLedger, error) {

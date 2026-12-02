@@ -126,7 +126,7 @@ func cmdWaitReady(args []string, stdout, stderr io.Writer) error {
 	}
 	resumable := st.PeerIdentity != "" && st.LastReadyID != ""
 	if resumable {
-		if _, alive, err := liveProcessLock(*root, st.PeerIdentity, "gateway-ready"); err != nil {
+		if _, alive, err := liveProcessLock(*root, st.PeerIdentity, gatewayReadyProcess); err != nil {
 			return err
 		} else if alive {
 			return sendMainReadyAck(stdout, *root, st, st.PeerIdentity, st.LastReadyID)
@@ -153,7 +153,7 @@ func cmdWaitReady(args []string, stdout, stderr io.Writer) error {
 	if *detach {
 		return detachWaitReady(stdout, *root, st.Identity, *timeout)
 	}
-	release, lock, err := acquireProcessLock(*root, st.Identity, "wait-ready", "front-agent wait-ready already running for identity %s with pid %d")
+	release, lock, err := acquireLiveProcessLock(*root, st.Identity, waitReadyProcess, "front-agent wait-ready already running for identity %s with pid %d")
 	if err != nil {
 		return err
 	}
@@ -189,7 +189,7 @@ func sendMainReadyAck(stdout io.Writer, root string, st state, gatewayID, readyI
 }
 
 func detachWaitReady(stdout io.Writer, root, identity, timeout string) error {
-	if lock, alive, err := liveProcessLock(root, identity, "wait-ready"); err != nil {
+	if lock, alive, err := liveProcessLock(root, identity, waitReadyProcess); err != nil {
 		return err
 	} else if alive {
 		return fmt.Errorf("front-agent wait-ready already running for identity %s with pid %d", identity, lock.PID)
@@ -245,7 +245,7 @@ func detachWaitReady(stdout io.Writer, root, identity, timeout string) error {
 func waitForDetachedWaitReady(pid int, root, identity string, timeout time.Duration) error {
 	deadline := time.Now().Add(timeout)
 	for time.Now().Before(deadline) {
-		if lock, alive, err := liveProcessLock(root, identity, "wait-ready"); err != nil {
+		if lock, alive, err := liveProcessLock(root, identity, waitReadyProcess); err != nil {
 			return err
 		} else if alive && lock.PID == pid {
 			return nil
@@ -316,7 +316,7 @@ func validateReadyIDs(stderr io.Writer, st state, root string, ids []string) (st
 			}
 			continue
 		}
-		if _, alive, err := liveProcessLock(root, meta["from"], "gateway-ready"); err != nil {
+		if _, alive, err := liveProcessLock(root, meta["from"], gatewayReadyProcess); err != nil {
 			return "", nil, false, err
 		} else if !alive {
 			fmt.Fprintf(stderr, "Rejected %s: gateway readiness sender %s is not live\n", readyID, meta["from"])
@@ -384,7 +384,7 @@ func cmdGateway(args []string, stdout, stderr io.Writer) error {
 		}
 		return resumeGatewayPairing(stdout, stderr, gatewayState, *root, *timeout)
 	}
-	if waiter, alive, err := liveProcessLock(*root, mainID, "wait-ready"); err != nil {
+	if waiter, alive, err := liveProcessLock(*root, mainID, waitReadyProcess); err != nil {
 		return err
 	} else if !alive {
 		return fmt.Errorf("main pairing waiter is not running for %s; rerun front-agent main%s before running gateway", mainID, displayRootArg(*root))
@@ -395,7 +395,7 @@ func cmdGateway(args []string, stdout, stderr io.Writer) error {
 	if err != nil {
 		return err
 	}
-	if _, alive, err := liveProcessLock(*root, mainID, "wait-ready"); err != nil {
+	if _, alive, err := liveProcessLock(*root, mainID, waitReadyProcess); err != nil {
 		return err
 	} else if !alive {
 		return fmt.Errorf("main wait-ready stopped before gateway readiness could be sent for %s", mainID)
@@ -408,7 +408,7 @@ func cmdGateway(args []string, stdout, stderr io.Writer) error {
 	if err := saveState(*root, state{Mode: "gateway", Identity: identity, PeerIdentity: mainID, Role: gatewayRole, StartedAt: startedAt}); err != nil {
 		return err
 	}
-	release, _, err := acquireProcessLock(*root, identity, "gateway-ready", "front-agent gateway already waiting for identity %s with pid %d")
+	release, _, err := acquireLiveProcessLock(*root, identity, gatewayReadyProcess, "front-agent gateway already waiting for identity %s with pid %d")
 	if err != nil {
 		return err
 	}
@@ -442,7 +442,7 @@ func cmdGateway(args []string, stdout, stderr io.Writer) error {
 }
 
 func resumeGatewayPairing(stdout, stderr io.Writer, st state, root, timeoutText string) error {
-	release, _, err := acquireProcessLock(root, st.Identity, "gateway-ready", "front-agent gateway already waiting for identity %s with pid %d")
+	release, _, err := acquireLiveProcessLock(root, st.Identity, gatewayReadyProcess, "front-agent gateway already waiting for identity %s with pid %d")
 	if err != nil {
 		return err
 	}
@@ -730,7 +730,7 @@ func cmdState(args []string, stdout, stderr io.Writer) error {
 		PairingState: pairingState(st),
 	}
 	if st.Mode == "main" {
-		lock, alive, err := liveProcessLock(*root, st.Identity, "wait-ready")
+		lock, alive, err := liveProcessLock(*root, st.Identity, waitReadyProcess)
 		if err != nil {
 			return err
 		}
