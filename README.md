@@ -1,6 +1,6 @@
 # Personal agent skills
 
-Fifteen task-focused skills, including catalog-backed design, repository-quality, system-architecture and writing libraries. Each works independently; there is no portfolio router or required planning framework.
+Task-focused skills, including catalog-backed design, repository-quality, system-architecture and writing libraries. Each works independently; there is no portfolio router or required planning framework.
 
 | Skill | Purpose | Invocation |
 | --- | --- | --- |
@@ -76,7 +76,7 @@ The [cross-library integration review](docs/research/fundamentals-library-consis
 
 Invoke `$coordinate-work` or ask to turn coordinator mode on. The mode stays active in that chat until you turn it off; creating, reviewing or discussing the skill does not activate it.
 
-The conversation handles intent, authority, briefs, steering, verification and plain reports; workers execute. Short work runs **direct** (the coordinator dispatches workers). Wide or long work runs **with a lead**: a separate long-lived session that dispatches parallel lanes, integrates their results and reports back. T3 Code supports both shapes; Claude Code supports a lead as a second local session; Codex lead support is unverified. See [host mappings](skills/coordinate-work/references/hosts.md).
+The conversation handles intent, authority, briefs, steering, verification and plain reports; workers execute. Short work runs **direct** (the coordinator dispatches workers). Wide or long work runs **with a lead**: a separate long-lived session that dispatches parallel lanes, integrates their results and reports back. Which hosts support each shape is recorded in [host mappings](skills/coordinate-work/references/hosts.md).
 
 ## Maintain the libraries
 
@@ -91,7 +91,7 @@ To add or refresh a resource, follow the [library maintenance path](docs/library
 ./install.sh --exclude coordinate-work
 ```
 
-Python 3 is the only installer prerequisite. Full installation links the fifteen available skills into `~/.agents/skills`, `~/.codex/skills` and `~/.claude/skills` and retires known links owned by this repository for the eight removed skill names. Selective `--only` or `--exclude` installations do not retire old links unless `--migrate` is supplied:
+Python 3 is the only installer prerequisite. Full installation links every skill under `skills/` into `~/.agents/skills`, `~/.codex/skills` and `~/.claude/skills` and retires known links owned by this repository for removed skill names. Selective `--only` or `--exclude` installations do not retire old links unless `--migrate` is supplied:
 
 ```bash
 ./install.sh --only research-with-evidence --migrate

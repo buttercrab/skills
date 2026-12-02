@@ -597,7 +597,7 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--exclude", action="append", default=[], metavar="NAME[,NAME]", help="exclude named skills")
     parser.add_argument(
         "--migrate", action="store_true",
-        help="also retire links owned by this repository for the eight retired skills; "
+        help="also retire links owned by this repository for retired skills; "
              "enabled by default only when neither --only nor --exclude is given; "
              "foreign links and real directories are preserved",
     )
