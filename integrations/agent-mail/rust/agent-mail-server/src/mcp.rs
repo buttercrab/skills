@@ -23,7 +23,7 @@ use crate::{
     error::{AppError, Result},
     hub::McpSession,
     id,
-    resource::{PROJECTS_URI, inbox_uri, parse_inbox_uri, parse_message_uri},
+    resource::{Resource, ResourceError},
 };
 
 const PROTOCOL_VERSION: &str = "2025-11-25";
@@ -162,7 +162,6 @@ fn find_session(
     let session = state.mcp.get(session_id).ok_or(SessionError::Unknown)?;
     validate_session_protocol(&session.protocol_version, headers)
         .map_err(SessionError::Rejected)?;
-    session.touch();
     Ok(session)
 }
 
@@ -245,13 +244,18 @@ async fn handle_rpc(
         }
         "resources/subscribe" => {
             let uri = required_string(&request.params, "uri")?;
-            validate_session_resource(session, &uri)?;
-            session.subscribe(uri)?;
+            let resource = parse_resource(&uri, || {
+                AppError::BadRequest(format!("resource is not subscribable: {uri}"))
+            })?;
+            require_resource_identity(session, &resource)?;
+            state.mcp.subscribe(session, resource, uri)?;
             Ok(Some(rpc_result(request.id.clone(), json!({}))))
         }
         "resources/unsubscribe" => {
             let uri = required_string(&request.params, "uri")?;
-            session.unsubscribe(&uri);
+            if let Ok(resource) = uri.parse() {
+                state.mcp.unsubscribe(session, &resource);
+            }
             Ok(Some(rpc_result(request.id.clone(), json!({}))))
         }
         _ => Ok(Some(rpc_error(
@@ -337,7 +341,7 @@ async fn call_tool(
 
 async fn resource_list(state: &AppState, session: &McpSession) -> Result<Value> {
     let mut resources = vec![json!({
-        "uri": PROJECTS_URI,
+        "uri": Resource::Projects.to_string(),
         "name": "projects",
         "title": "Agent Mail Projects",
         "mimeType": "application/json"
@@ -345,7 +349,11 @@ async fn resource_list(state: &AppState, session: &McpSession) -> Result<Value> 
     if let Some(participant) = session.participant() {
         for project in state.store.projects().await? {
             resources.push(json!({
-                "uri": inbox_uri(&project.alias, &participant.identity),
+                "uri": Resource::Inbox {
+                    project: project.alias.clone(),
+                    identity: participant.identity.clone(),
+                }
+                .to_string(),
                 "name": format!("{} inbox", project.alias),
                 "title": format!("{} inbox", project.alias),
                 "mimeType": "application/json"
@@ -356,16 +364,22 @@ async fn resource_list(state: &AppState, session: &McpSession) -> Result<Value> 
 }
 
 async fn read_resource(state: &AppState, session: &McpSession, uri: &str) -> Result<Value> {
-    let value = if uri == PROJECTS_URI {
-        json!({ "projects": state.store.projects().await? })
-    } else if let Some((project, identity)) = parse_inbox_uri(uri)? {
-        require_resource_identity(session, &identity)?;
-        serde_json::to_value(state.store.inbox(&project, &identity).await?).unwrap()
-    } else if let Some((project, mail_id, identity)) = parse_message_uri(uri)? {
-        require_resource_identity(session, &identity)?;
-        serde_json::to_value(state.store.message(&project, &mail_id, &identity).await?).unwrap()
-    } else {
-        return Err(AppError::NotFound(format!("unknown resource URI {uri:?}")));
+    let resource = parse_resource(uri, || {
+        AppError::NotFound(format!("unknown resource URI {uri:?}"))
+    })?;
+    require_resource_identity(session, &resource)?;
+    let value = match resource {
+        Resource::Projects => json!({ "projects": state.store.projects().await? }),
+        Resource::Inbox { project, identity } => {
+            serde_json::to_value(state.store.inbox(&project, &identity).await?).unwrap()
+        }
+        Resource::Message {
+            project,
+            mail_id,
+            identity,
+        } => {
+            serde_json::to_value(state.store.message(&project, &mail_id, &identity).await?).unwrap()
+        }
     };
     Ok(json!({
         "contents": [{
@@ -457,22 +471,17 @@ fn session_participant(session: &McpSession) -> Result<&Session> {
     })
 }
 
-fn validate_session_resource(session: &McpSession, uri: &str) -> Result<()> {
-    if uri == PROJECTS_URI {
-        return Ok(());
-    }
-    if let Some((_, identity)) = parse_inbox_uri(uri)? {
-        return require_resource_identity(session, &identity);
-    }
-    if let Some((_, _, identity)) = parse_message_uri(uri)? {
-        return require_resource_identity(session, &identity);
-    }
-    Err(AppError::BadRequest(format!(
-        "resource is not subscribable: {uri}"
-    )))
+fn parse_resource(uri: &str, unknown: impl FnOnce() -> AppError) -> Result<Resource> {
+    uri.parse().map_err(|err| match err {
+        ResourceError::Unknown => unknown(),
+        err => AppError::BadRequest(err.to_string()),
+    })
 }
 
-fn require_resource_identity(session: &McpSession, requested_identity: &str) -> Result<()> {
+fn require_resource_identity(session: &McpSession, resource: &Resource) -> Result<()> {
+    let Some(requested_identity) = resource.identity() else {
+        return Ok(());
+    };
     if session_participant(session)?.identity == requested_identity {
         Ok(())
     } else {
