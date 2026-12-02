@@ -75,4 +75,4 @@ Read-only discovery is:
 ./install.sh --list
 ```
 
-The [installer](../scripts/install_skills.py) creates directory symlinks into this checkout. An existing link to the same checkout exposes edited files on a fresh filesystem read; it does not establish that an already-running agent has reloaded its instructions. A copied package or a link to another checkout does not receive these edits. Installation and migration change user-level directories; they are separate from maintaining a card. See [installation behavior](../README.md#install-and-migrate) before deliberately changing those links.
+The [installer](../scripts/skills_installer/) creates directory symlinks into this checkout. An existing link to the same checkout exposes edited files on a fresh filesystem read; it does not establish that an already-running agent has reloaded its instructions. A copied package or a link to another checkout does not receive these edits. Installation and migration change user-level directories; they are separate from maintaining a card. See [installation behavior](../README.md#install-and-migrate) before deliberately changing those links.

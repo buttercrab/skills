@@ -1,7 +1,6 @@
 from __future__ import annotations
 
 import contextlib
-import importlib.util
 import io
 import json
 import os
@@ -14,6 +13,8 @@ import time
 import unittest
 import unittest.mock
 
+from installer_package import skills_installer
+
 
 ROOT = Path(__file__).resolve().parents[1]
 HELPER = ROOT / "scripts" / "install_skills.py"
@@ -22,13 +23,6 @@ CATALOG = sorted(
     for path in (ROOT / "skills").iterdir()
     if path.is_dir() and (path / "SKILL.md").is_file()
 )
-
-
-def load_installer():
-    spec = importlib.util.spec_from_file_location("install_skills_under_test", HELPER)
-    module = importlib.util.module_from_spec(spec)
-    spec.loader.exec_module(module)
-    return module
 
 
 class InstallerTests(unittest.TestCase):
@@ -112,6 +106,12 @@ class InstallerTests(unittest.TestCase):
         invalid, *_ = self.fixture("invalid")
         result = self.run_installer(["--only", "unknown-skill"], environment=invalid, expected=1)
         self.assertIn("unknown skill", result.stderr)
+
+    def test_list_finds_the_package_under_safe_path(self):
+        environment = os.environ.copy()
+        environment["PYTHONSAFEPATH"] = "1"
+        result = self.run_installer(["--list"], environment=environment)
+        self.assertEqual(CATALOG, result.stdout.splitlines())
 
     def test_no_go_dependency_and_default_install_all(self):
         environment, agent, codex, _ = self.fixture("no-go-default")
@@ -269,28 +269,27 @@ class InstallerTests(unittest.TestCase):
         self.run_installer(["--only", "audit-technical-work,writing-with-intent", "--migrate"],
                            environment=crashed, expected=97)
         value = json.loads((state / "journal.json").read_text())
-        journal = load_installer().Journal.from_json(value, ROOT)
+        journal = skills_installer.Journal.from_json(value, ROOT)
         self.assertEqual(value, journal.to_json())
 
     def test_rollback_os_error_reports_the_recovery_journal(self):
         environment, agent, codex, state = self.fixture("rollback-os-error")
-        installer = load_installer()
 
-        def failing_apply(transaction, boundary):
-            raise installer.InstallError("injected apply failure")
+        def failing_apply(transaction, hooks):
+            raise skills_installer.InstallError("injected apply failure")
 
-        def failing_rollback(transaction, *, inject_failure):
+        def failing_rollback(transaction, hooks):
             raise PermissionError("injected rollback permission error")
 
-        installer.apply_transaction = failing_apply
-        installer.rollback = failing_rollback
         stderr = io.StringIO()
         with (
+            unittest.mock.patch.object(skills_installer.transaction, "apply_transaction", failing_apply),
+            unittest.mock.patch.object(skills_installer.transaction, "rollback", failing_rollback),
             unittest.mock.patch.dict(os.environ, environment, clear=True),
-            unittest.mock.patch.object(installer.signal, "signal"),
+            unittest.mock.patch.object(skills_installer.cli.signal, "signal"),
             contextlib.redirect_stderr(stderr),
         ):
-            code = installer.main(["--repo", str(ROOT), "--only", "audit-technical-work"])
+            code = skills_installer.main(["--repo", str(ROOT), "--only", "audit-technical-work"])
         self.assertEqual(1, code)
         self.assertIn("rollback failed; recovery journal preserved at", stderr.getvalue())
         self.assertIn(str(state / "journal.json"), stderr.getvalue())

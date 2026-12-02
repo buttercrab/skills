@@ -1,16 +1,14 @@
 """Check discovery and resource integrity; behavior is evaluated with real agent trials."""
 from pathlib import Path
-import importlib.util
 import re
 import unittest
 import yaml
 
+from installer_package import skills_installer
+
 ROOT = Path(__file__).resolve().parents[1]
 SKILLS = ROOT / 'skills'
-_spec = importlib.util.spec_from_file_location('install_skills', ROOT / 'scripts/install_skills.py')
-install_skills = importlib.util.module_from_spec(_spec)
-_spec.loader.exec_module(install_skills)
-EXPECTED = set(install_skills.discover_catalog(ROOT))
+EXPECTED = set(skills_installer.discover_catalog(ROOT))
 README_ROW = re.compile(r'^\| `([a-z0-9-]+)` \| .+ \| (Normal discovery|Explicit opt-in only) \|$', re.MULTILINE)
 
 class SkillPackageTests(unittest.TestCase):

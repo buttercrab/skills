@@ -9,6 +9,8 @@ import sys
 import tempfile
 import unittest
 import uuid
+
+from installer_package import skills_installer
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "tools/validation"))
 import state_manifest as receipts
@@ -60,9 +62,6 @@ class StateManifestTests(unittest.TestCase):
 
 class AmbientWatchProfileTests(unittest.TestCase):
     def test_shipped_profile_watches_every_installer_target(self):
-        spec = importlib.util.spec_from_file_location("install_skills_targets", ROOT / "scripts/install_skills.py")
-        installer = importlib.util.module_from_spec(spec)
-        spec.loader.exec_module(installer)
         home = Path("/home/watched")
         watched = receipts.resolve_ambient_watch_profile(
             ROOT / "tools/validation/ambient-watches-v1.json",
@@ -70,7 +69,7 @@ class AmbientWatchProfileTests(unittest.TestCase):
             host_home=home,
             host_tmpdir="/tmp/watched",
         )
-        for target in installer.TARGETS:
+        for target in skills_installer.TARGETS:
             with self.subTest(target=target.env_var):
                 self.assertIn(str(home / target.home_path), watched)
 
