@@ -91,6 +91,8 @@ To add or refresh a resource, follow the [library maintenance path](docs/library
 ./install.sh --exclude coordinate-work
 ```
 
+In Capy, add `https://github.com/buttercrab/skills` under Settings → MCP & plugins → From GitHub repository, and click **Sync** on the plugin page after each update. `plugin.json` and `mcp.json` make the repository an [Agent Plugins](https://agent-plugins.org/specification) 1.1.0 plugin with no MCP servers.
+
 Python 3 is the only installer prerequisite. Full installation links every skill under `skills/` into `~/.agents/skills`, `~/.codex/skills` and `~/.claude/skills`. A skill declares the skills it needs as `metadata.dependencies` in its `SKILL.md` frontmatter. `--only` also installs the dependencies of the named skills and reports what it added, and `--exclude` refuses to remove a dependency of a skill that stays included.
 
 Claude Code discovers personal skills in `~/.claude/skills` and supports symlinked skill folders ([official documentation](https://code.claude.com/docs/en/skills#choose-where-skills-load)). The installer links each complete skill directory, including its reference library. Override target paths with `AGENT_SKILLS_DIR`, `CODEX_SKILLS_DIR` or `CLAUDE_SKILLS_DIR` when needed.
