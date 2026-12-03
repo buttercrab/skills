@@ -33,7 +33,8 @@
       "url": "https://developer.apple.com/design/human-interface-guidelines/onboarding",
       "title": "Onboarding",
       "locator": "Best practices; tutorials; tips; setup and permissions",
-      "revision": "Visible change log: 2024-06-10 clarification; 2023-06-21 visionOS"
+      "revision": "Visible change log: 2024-06-10 clarification; 2023-06-21 visionOS",
+      "pinned": true
     }
   ],
   "evidence": {
@@ -43,7 +44,7 @@
     ],
     "inspected_at": "2026-11-07",
     "freshness": "live-at-inspection",
-    "scope": "Onboarding text inspected in native Chrome; source-described learning paths only; no native tutorial or permission interaction."
+    "scope": "Onboarding text inspected in a desktop browser; source-described learning paths only; no native tutorial or permission interaction."
   },
   "reuse": "Original annotation and source links only. No third-party code, fonts, brand assets or screenshots redistributed. License and asset-specific reuse terms were not verified; inspect the applicable upstream terms before copying.",
   "related": [
@@ -61,7 +62,7 @@
         "Try a safe task",
         "Continue independently; find help again later"
       ],
-      "method": "Native Chrome accessibility-tree reading of maintainer guidance; sequence synthesized from documented options, not one executed app."
+      "method": "Accessibility-tree reading of maintainer guidance in a desktop browser; sequence synthesized from documented options, not one executed app."
     }
   ]
 }
@@ -83,4 +84,4 @@ Borrow a sequence organized around a person doing something meaningful. A drawin
 
 ## Mismatches and limits
 
-This is maintainer guidance, not a comparative study of onboarding conversion. A regulated or safety-critical tool may require mandatory training whose conditions must be established separately. Native Chrome inspection read the text and saw an introductory illustration; it did not exercise a native tutorial or permission prompt. No claim about a particular app’s retention, accessibility or visual character follows.
+This is maintainer guidance, not a comparative study of onboarding conversion. A regulated or safety-critical tool may require mandatory training whose conditions must be established separately. The inspection read the text and saw an introductory illustration; it did not exercise a native tutorial or permission prompt. No claim about a particular app’s retention, accessibility or visual character follows.

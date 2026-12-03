@@ -31,19 +31,22 @@
       "url": "https://github.com/etcd-io/raft/blob/c51f010c851edd0dada5af41bafbf68e54617767/README.md",
       "title": "etcd-io/raft: README.md",
       "locator": "Minimal core philosophy; Node.Ready host responsibilities, persistence/message/apply/Advance ordering; clock-dependent lease-read caveat",
-      "revision": "c51f010c851edd0dada5af41bafbf68e54617767"
+      "revision": "c51f010c851edd0dada5af41bafbf68e54617767",
+      "pinned": true
     },
     {
       "url": "https://github.com/etcd-io/raft/blob/c51f010c851edd0dada5af41bafbf68e54617767/node.go",
       "title": "etcd-io/raft: node.go",
       "locator": "Ready fields, Messages/CommittedEntries/MustSync and AsyncStorageWrites exceptions, around lines 52–122",
-      "revision": "c51f010c851edd0dada5af41bafbf68e54617767"
+      "revision": "c51f010c851edd0dada5af41bafbf68e54617767",
+      "pinned": true
     },
     {
       "url": "https://github.com/etcd-io/raft/blob/c51f010c851edd0dada5af41bafbf68e54617767/storage.go",
       "title": "etcd-io/raft: storage.go",
       "locator": "Storage interface error/recovery and ownership contracts, selected lines 38–100",
-      "revision": "c51f010c851edd0dada5af41bafbf68e54617767"
+      "revision": "c51f010c851edd0dada5af41bafbf68e54617767",
+      "pinned": true
     }
   ],
   "evidence": {
@@ -52,7 +55,7 @@
     ],
     "inspected_at": "2026-11-07",
     "freshness": "versioned",
-    "scope": "Fresh pinned README, Ready and Storage contracts inspected. No algorithm execution, formal proof reproduction, transport/storage integration or runtime fault testing."
+    "scope": "Pinned README, Ready and Storage contracts inspected. No algorithm execution, formal proof reproduction, transport/storage integration or runtime fault testing."
   },
   "reuse": "Original contextual annotations and exact source links only. No upstream code, diagrams, assets or packages redistributed; no license or operational assurance inferred.",
   "related": []

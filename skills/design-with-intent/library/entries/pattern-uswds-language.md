@@ -27,19 +27,22 @@
       "url": "https://designsystem.digital.gov/patterns/select-a-language/",
       "title": "Select a language",
       "locator": "Two languages; three or more; selected content; preferred-language routes",
-      "revision": "live documentation; not pinned to a source commit"
+      "revision": "live documentation; not pinned to a source commit",
+      "pinned": false
     },
     {
       "url": "https://designsystem.digital.gov/patterns/select-a-language/three-or-more-languages/",
       "title": "Three or more languages",
       "locator": "When to use; guidance; accessibility; latest updates",
-      "revision": "Published 2022-11-14; preview-link update 2024-04-11; live page read"
+      "revision": "Published 2022-11-14; preview-link update 2024-04-11; live page read",
+      "pinned": false
     },
     {
       "url": "https://designsystem.digital.gov/patterns/select-a-language/selected-content/",
       "title": "Selected multilingual content",
       "locator": "When to use; coverage distinction; meaningful destination and menu guidance",
-      "revision": "live documentation; not pinned to a source commit"
+      "revision": "live documentation; not pinned to a source commit",
+      "pinned": false
     }
   ],
   "evidence": {

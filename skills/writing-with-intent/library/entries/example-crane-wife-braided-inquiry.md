@@ -29,7 +29,8 @@
       "url": "https://www.theparisreview.org/blog/2019/07/16/the-crane-wife/",
       "title": "CJ Hauser — The Crane Wife",
       "locator": "Whole essay; opening trip/engagement contrast, resource-counting hinge, final boat scene",
-      "revision": "2019-07-16; inspected 2026-11-08"
+      "revision": "2019-07-16; inspected 2026-11-08",
+      "pinned": true
     }
   ],
   "evidence": {

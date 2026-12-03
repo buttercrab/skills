@@ -25,13 +25,15 @@
       "url": "https://www.cs.toronto.edu/~sme/papers/2000/ICSE2000.pdf",
       "title": "Requirements Engineering: A Roadmap",
       "locator": "Sections 4.1–4.3 elicitation; section 7 agreement; section 8 evolution",
-      "revision": "Nuseibeh and Easterbrook, 2000"
+      "revision": "Nuseibeh and Easterbrook, 2000",
+      "pinned": true
     },
     {
       "url": "https://www.gov.uk/service-manual/user-research/using-in-depth-interviews",
       "title": "Using in-depth interviews",
       "locator": "Design the interview; Do the interview; After the interview",
-      "revision": "Live guidance; refreshed same-day research snapshot"
+      "revision": "Live guidance accessed 2026-11-07",
+      "pinned": false
     }
   ],
   "evidence": {
@@ -40,8 +42,8 @@
       "conceptual"
     ],
     "inspected_at": "2026-11-07",
-    "freshness": "historical",
-    "scope": "Original roadmap and same-day inspected interview guidance; methodological/practitioner advice, not a trial of this catalog workflow."
+    "freshness": "live-at-inspection",
+    "scope": "Original roadmap and live interview guidance inspected; methodological/practitioner advice, not a trial of this catalog workflow."
   },
   "reuse": "Original annotation and source links only; no papers, figures or third-party assets redistributed. Check source-specific terms before substantial reproduction.",
   "related": [

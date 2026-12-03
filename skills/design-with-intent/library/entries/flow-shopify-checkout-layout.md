@@ -29,7 +29,8 @@
       "url": "https://help.shopify.com/en/manual/checkout-settings/customize-checkout-configurations/one-page-checkout",
       "title": "Shopify Help: One-page checkout",
       "locator": "Comparing layouts; Change your checkout layout; language customizations",
-      "revision": "not-versioned; documentation inspected 2026-11-07"
+      "revision": "not-versioned; documentation inspected 2026-11-07",
+      "pinned": false
     }
   ],
   "evidence": {

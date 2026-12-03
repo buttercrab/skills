@@ -24,7 +24,8 @@
       "url": "https://www.w3.org/TR/2024/REC-WCAG22-20241212/",
       "title": "Web Content Accessibility Guidelines 2.2",
       "locator": "Introduction; Conformance Requirements 5.2.1–5.2.5; full-pages responsive-variation Note 3; Conformance Claims",
-      "revision": "W3C Recommendation, 12 December 2024"
+      "revision": "W3C Recommendation, 12 December 2024",
+      "pinned": true
     }
   ],
   "evidence": {

@@ -29,13 +29,15 @@
       "url": "https://github.com/programminghistorian/jekyll/commit/3aef10a619b0a20f4b9ee5ab8110c371c710b8f2",
       "title": "Programming Historian — Counting Word Frequencies with Python revision",
       "locator": "en/lessons/counting-frequencies.md two diff hunks at old lines 254 and 376; surrounding integration instructions",
-      "revision": "3aef10a619b0a20f4b9ee5ab8110c371c710b8f2 versus parent 30ee8a59e8a66eca851ae5402d1b80e5f192058c; 2021-11-17"
+      "revision": "3aef10a619b0a20f4b9ee5ab8110c371c710b8f2 versus parent 30ee8a59e8a66eca851ae5402d1b80e5f192058c; 2021-11-17",
+      "pinned": true
     },
     {
       "url": "https://github.com/programminghistorian/jekyll/blob/3aef10a619b0a20f4b9ee5ab8110c371c710b8f2/en/lessons/counting-frequencies.md",
       "title": "Pinned revised lesson source",
       "locator": "Lesson Goals; source lines 226–275 and 346–397 around the two integrated examples",
-      "revision": "3aef10a619b0a20f4b9ee5ab8110c371c710b8f2"
+      "revision": "3aef10a619b0a20f4b9ee5ab8110c371c710b8f2",
+      "pinned": true
     }
   ],
   "evidence": {

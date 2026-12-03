@@ -32,7 +32,8 @@
       "url": "https://gentlerstories.com/gentlerstreak",
       "title": "Gentler Streak primary public page",
       "locator": "Desktop hero and embedded iPhone dashboard preview",
-      "revision": "not-versioned; live page inspected 2026-11-07"
+      "revision": "not-versioned; live page inspected 2026-11-07",
+      "pinned": false
     }
   ],
   "evidence": {
@@ -49,7 +50,7 @@
       "url": "https://gentlerstories.com/gentlerstreak",
       "locator": "Desktop hero and embedded iPhone dashboard preview",
       "observed": "A large outdoor photograph frames a phone image whose screen shows an illustrated runner, greeting, explanatory text, green trend chart, dated points, an activity row and bottom navigation.",
-      "method": "CUA Chrome screenshot viewed directly on 2026-11-07; approximately 1552px-wide desktop viewport."
+      "method": "Desktop browser screenshot viewed directly on 2026-11-07; approximately 1552px-wide viewport."
     }
   ],
   "reuse": "Source links and original annotations only. No third-party images, fonts, logos, source packages or media redistributed; asset reuse rights not established.",

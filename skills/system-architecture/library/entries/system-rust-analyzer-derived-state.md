@@ -32,19 +32,22 @@
       "url": "https://github.com/rust-lang/rust-analyzer/blob/55effabb762bbd0a21c5af530ea447bd6772881d/docs/book/src/contributing/architecture.md",
       "title": "rust-lang/rust-analyzer: docs/book/src/contributing/architecture.md",
       "locator": "Bird’s Eye View; parser/syntax/base-db/hir/ide invariants and API boundaries, selected first 220 lines",
-      "revision": "55effabb762bbd0a21c5af530ea447bd6772881d"
+      "revision": "55effabb762bbd0a21c5af530ea447bd6772881d",
+      "pinned": true
     },
     {
       "url": "https://github.com/rust-lang/rust-analyzer/blob/55effabb762bbd0a21c5af530ea447bd6772881d/crates/syntax/src/lib.rs",
       "title": "rust-lang/rust-analyzer: crates/syntax/src/lib.rs",
       "locator": "Module contract and Parse tree-plus-errors representation, lines 1–140",
-      "revision": "55effabb762bbd0a21c5af530ea447bd6772881d"
+      "revision": "55effabb762bbd0a21c5af530ea447bd6772881d",
+      "pinned": true
     },
     {
       "url": "https://github.com/rust-lang/rust-analyzer/blob/55effabb762bbd0a21c5af530ea447bd6772881d/crates/ide/src/lib.rs",
       "title": "rust-lang/rust-analyzer: crates/ide/src/lib.rs",
       "locator": "IDE-centric API contract; AnalysisHost::analysis/apply_change and snapshot cancellation",
-      "revision": "55effabb762bbd0a21c5af530ea447bd6772881d"
+      "revision": "55effabb762bbd0a21c5af530ea447bd6772881d",
+      "pinned": true
     }
   ],
   "evidence": {
@@ -53,7 +56,7 @@
     ],
     "inspected_at": "2026-11-07",
     "freshness": "versioned",
-    "scope": "Fresh pinned architecture prose and selected syntax/IDE implementation contracts inspected. Referenced image not viewed; no runtime, query-performance or diagram-rendering observation."
+    "scope": "Pinned architecture prose and selected syntax/IDE implementation contracts inspected. Referenced image not viewed; no runtime, query-performance or diagram-rendering observation."
   },
   "reuse": "Original contextual annotations and exact source links only. No upstream code, diagrams, assets or packages redistributed; no license or operational assurance inferred.",
   "related": []

@@ -27,13 +27,15 @@
       "url": "https://mermaid.js.org/config/usage.html",
       "title": "Mermaid Usage",
       "locator": "Advanced usage: Syntax validation without rendering; initialize configuration",
-      "revision": "Official docs display Mermaid 12.3.0; mutable page inspected 2026-11-07, not an installed-version observation"
+      "revision": "Official docs display Mermaid 12.3.0; mutable page inspected 2026-11-07, not an installed-version observation",
+      "pinned": false
     },
     {
       "url": "https://mermaid.js.org/syntax/flowchart.html",
       "title": "Mermaid Flowchart syntax",
       "locator": "Escaping warnings and subgraph-direction limitation",
-      "revision": "Official docs display Mermaid 12.3.0; mutable page inspected 2026-11-07, not an installed-version observation"
+      "revision": "Official docs display Mermaid 12.3.0; mutable page inspected 2026-11-07, not an installed-version observation",
+      "pinned": false
     }
   ],
   "evidence": {
@@ -42,7 +44,7 @@
     ],
     "inspected_at": "2026-11-07",
     "freshness": "live-at-inspection",
-    "scope": "Fresh official documentation text and selected source examples inspected. No source diagram image was visually viewed, and no parser, renderer, installed tool, generated output or system interaction was executed in this curation."
+    "scope": "Official documentation text and selected source examples inspected. No source diagram image was visually viewed, and no parser, renderer, installed tool, generated output or system interaction was executed in this curation."
   },
   "reuse": "Original annotations and source links only. No upstream images, manuals, implementations or packages redistributed; source-specific asset reuse rights must be checked before copying.",
   "related": [

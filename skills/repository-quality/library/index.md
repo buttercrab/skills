@@ -2,7 +2,7 @@
 
 Generated from authoritative resource cards. Edit a card and rebuild; do not edit this index.
 
-48 resources: 48 curated.
+48 resources: 47 curated, 1 needs-review.
 
 Browse by resource role, then read the relevant cards for transfer, mismatches and source receipts. Inspected source and configured checks are not an executed test, protected branch or shipped release. Candidate, needs-review and retired entries are not ready recommendations.
 
@@ -70,9 +70,9 @@ Inspect actual labels with `python3 scripts/catalog.py facets --status curated`.
 
 | Resource | Helps with / applicability | Evidence and access | Related |
 | --- | --- | --- | --- |
-| [Inozemtseva and Holmes: coverage is an incomplete quality signal](entries/docs-study-coverage-limits.md) · [source](<https://cs.uwaterloo.ca/~rtholmes/papers/icse_2014_inozemtseva.pdf>) | Keep coverage, test-suite size and fault-detection evidence separate when deciding which tests a repository needs. Tasks: metrics, test-selection, quality; languages: java; scale: large-project | curated; public; source-inspected, empirical; 2026-11-07; historical | [quality-python-distribution-checks](entries/quality-python-distribution-checks.md), [repo-large-cpython](entries/repo-large-cpython.md), [repo-large-django](entries/repo-large-django.md), [repo-small-go-cmp](entries/repo-small-go-cmp.md), [repo-small-pytest](entries/repo-small-pytest.md) |
 | [Sadowski et al.: review practices and tools co-evolve](entries/docs-study-google-review.md) · [source](<https://storage.googleapis.com/gweb-research2023-media/pubtools/4476.pdf>) | Use the Google case to examine review context and analyzer feedback, without copying reviewer counts or turnaround targets as universal standards. Tasks: review, quality, ownership; languages: language-agnostic; scale: large-project | curated; public; source-inspected, empirical; 2026-11-07; historical | [docs-github-codeowners](entries/docs-github-codeowners.md), [docs-google-change-review](entries/docs-google-change-review.md) |
 | [Sillito et al.: inspect connected change questions, not just the tree](entries/docs-study-change-questions.md) · [source](<https://www.cs.ubc.ca/~murphy/papers/other/asking-answering-fse06.pdf>) | Use qualitative observations of maintenance work to probe whether contributors can locate and connect the information a real change requires. Tasks: navigate, contribute, quality; languages: language-agnostic, java; scale: large-project | curated; public; source-inspected, empirical; 2026-11-07; historical | [docs-docs-as-code](entries/docs-docs-as-code.md), [docs-github-contribution-entry](entries/docs-github-contribution-entry.md), [repo-small-p-limit](entries/repo-small-p-limit.md) |
+| [Inozemtseva and Holmes: coverage is an incomplete quality signal](entries/docs-study-coverage-limits.md) · [source](<https://cs.uwaterloo.ca/~rtholmes/papers/icse_2014_inozemtseva.pdf>) | Keep coverage, test-suite size and fault-detection evidence separate when deciding which tests a repository needs. Tasks: metrics, test-selection, quality; languages: java; scale: large-project | needs-review; public; source-inspected, empirical; 2026-11-07; historical | [quality-python-distribution-checks](entries/quality-python-distribution-checks.md), [repo-large-cpython](entries/repo-large-cpython.md), [repo-large-django](entries/repo-large-django.md), [repo-small-go-cmp](entries/repo-small-go-cmp.md), [repo-small-pytest](entries/repo-small-pytest.md) |
 
 ## Tool resources
 

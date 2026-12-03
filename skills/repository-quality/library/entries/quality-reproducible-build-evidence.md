@@ -28,13 +28,15 @@
       "url": "https://reproducible-builds.org/docs/definition/",
       "title": "Reproducible Builds: Definitions",
       "locator": "Same source/environment/instructions; specified artifacts; bitwise comparison",
-      "revision": "Live documentation read 2026-11-07; not a pinned implementation revision"
+      "revision": "Live documentation read 2026-11-07; not a pinned implementation revision",
+      "pinned": false
     },
     {
       "url": "https://reproducible-builds.org/docs/source-date-epoch/",
       "title": "Reproducible Builds: SOURCE_DATE_EPOCH",
       "locator": "Purpose; tool support and standardized-variable guidance",
-      "revision": "Live documentation read 2026-11-07; not a pinned implementation revision"
+      "revision": "Live documentation read 2026-11-07; not a pinned implementation revision",
+      "pinned": false
     }
   ],
   "evidence": {

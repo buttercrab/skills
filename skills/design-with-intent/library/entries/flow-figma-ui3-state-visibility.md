@@ -27,7 +27,8 @@
       "url": "https://www.figma.com/blog/our-approach-to-designing-ui3/",
       "title": "Figma on Figma: Our approach to designing UI3",
       "locator": "Docked panels; Blend modes: Bridging past and present; clip-content discussion",
-      "revision": "2024-10-01 first-party account"
+      "revision": "2024-10-01 first-party account",
+      "pinned": true
     }
   ],
   "evidence": {
@@ -62,7 +63,7 @@
       "url": "https://www.figma.com/blog/our-approach-to-designing-ui3/",
       "locator": "Blend modes: Bridging past and present; clip-content exploration images",
       "observed": "Early blend-mode droplet control shown with an open menu; four clip-content exploratory panels compare dropdown, toggle and icon treatments. These are historical design explorations.",
-      "method": "Own approved public HTTPS Chrome tab; CUA screenshots visually inspected 2026-11-07."
+      "method": "Public HTTPS page screenshots visually inspected in a desktop browser on 2026-11-07."
     }
   ]
 }

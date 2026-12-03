@@ -32,19 +32,22 @@
       "url": "https://sqlite.org/atomiccommit.html",
       "title": "Atomic Commit in SQLite",
       "locator": "Introduction and hardware assumptions; single-file commit 3.7–3.11; rollback; persistent journals",
-      "revision": "Live documentation read 2026-11-07; not a frozen release"
+      "revision": "Live documentation read 2026-11-07; not a frozen release",
+      "pinned": false
     },
     {
       "url": "https://github.com/sqlite/sqlite/blob/425bfb8aa82e2fd7829d055335f164eaf617eae0/src/pager.c",
       "title": "sqlite/sqlite: src/pager.c",
       "locator": "Pager state comments around WRITER_FINISHED/ERROR and UNKNOWN_LOCK, selected lines 260–410",
-      "revision": "425bfb8aa82e2fd7829d055335f164eaf617eae0"
+      "revision": "425bfb8aa82e2fd7829d055335f164eaf617eae0",
+      "pinned": true
     },
     {
       "url": "https://github.com/sqlite/sqlite/blob/425bfb8aa82e2fd7829d055335f164eaf617eae0/src/wal.c",
       "title": "sqlite/sqlite: src/wal.c",
       "locator": "File-format/commit-marker, checkpoint barrier and reader algorithm comments, lines 13–150",
-      "revision": "425bfb8aa82e2fd7829d055335f164eaf617eae0"
+      "revision": "425bfb8aa82e2fd7829d055335f164eaf617eae0",
+      "pinned": true
     }
   ],
   "evidence": {
@@ -52,8 +55,8 @@
       "source-inspected"
     ],
     "inspected_at": "2026-11-07",
-    "freshness": "versioned",
-    "scope": "Fresh selected pinned pager/WAL comments and live first-party rollback documentation inspected. Source-contract interpretation only; no code, crash test, storage experiment or diagram rendering."
+    "freshness": "live-at-inspection",
+    "scope": "Selected pinned pager/WAL comments and live first-party rollback documentation inspected. Source-contract interpretation only; no code, crash test, storage experiment or diagram rendering."
   },
   "reuse": "Original contextual annotations and exact source links only. No upstream code, diagrams, assets or packages redistributed; no license or operational assurance inferred.",
   "related": []

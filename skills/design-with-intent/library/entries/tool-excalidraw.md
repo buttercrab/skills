@@ -28,13 +28,15 @@
       "url": "https://github.com/excalidraw/excalidraw/blob/master/README.md",
       "title": "Excalidraw README",
       "locator": "Editor features versus Excalidraw.com; exports and integrations",
-      "revision": "master inspected 2026-11-07; not-pinned"
+      "revision": "master inspected 2026-11-07; not-pinned",
+      "pinned": false
     },
     {
       "url": "https://plus.excalidraw.com/docs/sdk/excalidraw/faq",
       "title": "Excalidraw SDK FAQ",
       "locator": "Package collaboration support",
-      "revision": "live documentation inspected 2026-11-07"
+      "revision": "live documentation inspected 2026-11-07",
+      "pinned": false
     }
   ],
   "evidence": {

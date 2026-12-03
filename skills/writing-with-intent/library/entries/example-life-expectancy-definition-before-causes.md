@@ -30,7 +30,8 @@
       "url": "https://ourworldindata.org/why-do-women-live-longer-than-men",
       "title": "Saloni Dattani and Lucas Rodés-Guirao — Why do women live longer than men?",
       "locator": "Body through conclusion; period-life-expectancy definition and age-group decomposition",
-      "revision": "2023-11-27; inspected 2026-11-08"
+      "revision": "2023-11-27; inspected 2026-11-08",
+      "pinned": true
     }
   ],
   "evidence": {

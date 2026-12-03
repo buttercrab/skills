@@ -26,7 +26,8 @@
       "url": "https://www.radix-ui.com/primitives/docs/overview/introduction",
       "title": "Radix Primitives introduction",
       "locator": "Unstyled primitives; composition; controlled state; accessibility design goals",
-      "revision": "live documentation; not pinned to a source commit"
+      "revision": "live documentation; not pinned to a source commit",
+      "pinned": false
     }
   ],
   "evidence": {

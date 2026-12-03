@@ -29,7 +29,8 @@
       "url": "https://rust-lang.github.io/api-guidelines/documentation.html",
       "title": "Rust API Guidelines: Documentation",
       "locator": "C-CRATE-DOC, C-EXAMPLE, C-QUESTION-MARK, C-FAILURE and C-RELNOTES",
-      "revision": "Live primary guidelines inspected 2026-11-07"
+      "revision": "Live primary guidelines inspected 2026-11-07",
+      "pinned": false
     }
   ],
   "evidence": {
@@ -38,7 +39,7 @@
     ],
     "inspected_at": "2026-11-07",
     "freshness": "live-at-inspection",
-    "scope": "Primary Rust API documentation guidance freshly read; no compilation, current Cargo-metadata audit or API completeness measurement."
+    "scope": "Primary Rust API documentation guidance read; no compilation, current Cargo-metadata audit or API completeness measurement."
   },
   "reuse": "Original annotation and source links only; no upstream files, screenshots, paper figures or tooling redistributed. Source-specific reuse terms must be checked before copying.",
   "related": [

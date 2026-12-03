@@ -29,7 +29,8 @@
       "url": "https://www.norvig.com/21-days.html",
       "title": "Peter Norvig — Teach Yourself Programming in Ten Years",
       "locator": "Whole main argument, references and appendices; title decomposition, timescale qualification, practical recipe",
-      "revision": "Mutable author page, copyright 2001–2014; inspected 2026-11-08"
+      "revision": "Mutable author page, copyright 2001–2014; inspected 2026-11-08",
+      "pinned": false
     }
   ],
   "evidence": {

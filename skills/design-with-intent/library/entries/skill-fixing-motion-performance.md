@@ -27,7 +27,8 @@
       "url": "https://github.com/ibelick/ui-skills/blob/00db7d656719c399c091f3ea138c6f42a7fa4d98/skills/fixing-motion-performance/SKILL.md",
       "title": "skills/fixing-motion-performance/SKILL.md",
       "locator": "Rendering glossary; choose mechanism; measurement; scroll; layers; tool boundaries",
-      "revision": "00db7d656719c399c091f3ea138c6f42a7fa4d98"
+      "revision": "00db7d656719c399c091f3ea138c6f42a7fa4d98",
+      "pinned": true
     }
   ],
   "evidence": {

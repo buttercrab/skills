@@ -28,13 +28,15 @@
       "url": "https://google.github.io/eng-practices/review/reviewer/looking-for.html",
       "title": "What to look for in a code review",
       "locator": "Design; Complexity; Tests; Style; Documentation; Exceptions",
-      "revision": "Live primary guidance inspected 2026-11-07"
+      "revision": "Live primary guidance inspected 2026-11-07",
+      "pinned": false
     },
     {
       "url": "https://google.github.io/eng-practices/review/reviewer/standard.html",
       "title": "The standard of code review",
       "locator": "Continuous code-health improvement; Principles; Resolving Conflicts",
-      "revision": "Live primary guidance inspected 2026-11-07"
+      "revision": "Live primary guidance inspected 2026-11-07",
+      "pinned": false
     }
   ],
   "evidence": {
@@ -43,7 +45,7 @@
     ],
     "inspected_at": "2026-11-07",
     "freshness": "live-at-inspection",
-    "scope": "Two official review-guidance pages freshly read; no change review or organizational rollout executed."
+    "scope": "Two official review-guidance pages read; no change review or organizational rollout executed."
   },
   "reuse": "Original annotation and source links only; no upstream files, screenshots, paper figures or tooling redistributed. Source-specific reuse terms must be checked before copying.",
   "related": [

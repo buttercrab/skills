@@ -30,19 +30,22 @@
       "url": "https://www.postgresql.org/docs/current/tutorial-arch.html",
       "title": "PostgreSQL Architectural Fundamentals",
       "locator": "Client/server placement and per-connection process explanation",
-      "revision": "Page resolved to PostgreSQL 18 documentation on 2026-11-07; distinct from source HEAD"
+      "revision": "Page resolved to PostgreSQL 18 documentation on 2026-11-07; distinct from source HEAD",
+      "pinned": true
     },
     {
       "url": "https://github.com/postgres/postgres/blob/0607aa61090ac1b574f8bafe854c684195b31e16/src/backend/postmaster/postmaster.c",
       "title": "postgres/postgres: src/backend/postmaster/postmaster.c",
       "locator": "Opening architectural rationale, initialization/synchronization/recovery notes, lines 1–65",
-      "revision": "0607aa61090ac1b574f8bafe854c684195b31e16"
+      "revision": "0607aa61090ac1b574f8bafe854c684195b31e16",
+      "pinned": true
     },
     {
       "url": "https://github.com/postgres/postgres/blob/0607aa61090ac1b574f8bafe854c684195b31e16/src/backend/tcop/backend_startup.c",
       "title": "postgres/postgres: src/backend/tcop/backend_startup.c",
       "locator": "BackendMain/BackendInitialize; startup packet, shared-memory process registration and PostgresMain handoff",
-      "revision": "0607aa61090ac1b574f8bafe854c684195b31e16"
+      "revision": "0607aa61090ac1b574f8bafe854c684195b31e16",
+      "pinned": true
     }
   ],
   "evidence": {
@@ -51,7 +54,7 @@
     ],
     "inspected_at": "2026-11-07",
     "freshness": "versioned",
-    "scope": "Fresh pinned supervisor/startup source and first-party version-18 tutorial text inspected. No operating-system process or deployed server observed; no rendered upstream diagram."
+    "scope": "Pinned supervisor/startup source and first-party version-18 tutorial text inspected. No operating-system process or deployed server observed; no rendered upstream diagram."
   },
   "reuse": "Original contextual annotations and exact source links only. No upstream code, diagrams, assets or packages redistributed; no license or operational assurance inferred.",
   "related": []

@@ -26,13 +26,15 @@
       "url": "https://spectrum.adobe.com/",
       "title": "Spectrum",
       "locator": "System overview; React/Web Components status; iOS/Android availability routes",
-      "revision": "live documentation; not pinned to a source commit"
+      "revision": "live documentation; not pinned to a source commit",
+      "pinned": false
     },
     {
       "url": "https://spectrum.adobe.com/web/rsp/components/accordion",
       "title": "Accordion component route",
       "locator": "Anatomy/options/states/behaviors/usage navigation only",
-      "revision": "Current routed documentation; implementation not pinned"
+      "revision": "Current routed documentation; implementation not pinned",
+      "pinned": false
     }
   ],
   "evidence": {
@@ -56,7 +58,7 @@ Consider Spectrum when a professional or creative tool needs a shared product la
 
 ## What to inspect
 
-The inspected landing page distinguishes React and Web Components areas and their beta status, while native routes were marked coming soon. Follow the exact current route and check readiness before implementation. The inspected accordion wrapper exposes several guidance sections, but its embedded usage material was only partially readable through this research tool.
+The inspected landing page distinguishes React and Web Components areas and their beta status, while native routes were marked coming soon. Follow the exact current route and check readiness before implementation. The inspected accordion wrapper exposes several guidance sections, but its embedded usage material was only partially readable at inspection.
 
 ## What to borrow and adapt
 

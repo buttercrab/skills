@@ -26,7 +26,8 @@
       "url": "https://www.radix-ui.com/primitives/docs/components/dialog",
       "title": "Dialog",
       "locator": "Demo; anatomy; features; API; keyboard interactions; controlled async example",
-      "revision": "Component version 1.2.0 displayed at inspection"
+      "revision": "Component version 1.2.0 displayed at inspection",
+      "pinned": true
     }
   ],
   "evidence": {
@@ -38,7 +39,7 @@
     ],
     "inspected_at": "2026-11-07",
     "freshness": "live-at-inspection",
-    "scope": "API documentation read; public demo opened, initial field focus observed, Escape dismissal and trigger-focus return observed in native Chrome. No edit, Save or persistence test."
+    "scope": "API documentation read; public demo opened, initial field focus observed, Escape dismissal and trigger-focus return observed in a desktop browser. No edit, Save or persistence test."
   },
   "reuse": "Original annotation and source links only. No third-party code, fonts, brand assets or screenshots redistributed. License and asset-specific reuse terms were not verified; inspect the applicable upstream terms before copying.",
   "related": [
@@ -51,7 +52,7 @@
       "url": "https://www.radix-ui.com/primitives/docs/components/dialog",
       "locator": "Public Edit profile demo in open state",
       "observed": "Centered title/description panel, labeled Name and Username fields, close control and Save button over a darkened background.",
-      "method": "Native Chrome screenshot viewed through CUA after opening public demo."
+      "method": "Desktop browser screenshot viewed after opening the public demo."
     }
   ],
   "flow_evidence": [
@@ -64,7 +65,7 @@
         "Press Escape",
         "Dialog closes and Edit profile trigger regains focus"
       ],
-      "method": "Actual public demo interaction through native Chrome CUA; accessibility tree and screenshot inspected."
+      "method": "Actual public demo interaction in a desktop browser; accessibility tree and screenshot inspected."
     }
   ],
   "interaction_evidence": [
@@ -75,7 +76,7 @@
         "Pressed Escape while Name field was focused"
       ],
       "observed": "Dialog opened, Name was focused; after Escape dialog disappeared and Edit profile trigger was focused. No fields edited or Save action invoked.",
-      "method": "Native Chrome public HTTPS tab controlled using CUA, with state snapshots after actions."
+      "method": "Public HTTPS demo operated in a desktop browser, with state snapshots after actions."
     }
   ]
 }

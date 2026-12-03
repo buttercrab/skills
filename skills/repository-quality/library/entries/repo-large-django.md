@@ -30,25 +30,29 @@
       "url": "https://github.com/django/django/blob/a1f2b45ce5a327f42437bdb620a817839d0bd067/CONTRIBUTING.rst",
       "title": "django/django: CONTRIBUTING.rst",
       "locator": "Contribution entry and Trac routing",
-      "revision": "a1f2b45ce5a327f42437bdb620a817839d0bd067"
+      "revision": "a1f2b45ce5a327f42437bdb620a817839d0bd067",
+      "pinned": true
     },
     {
       "url": "https://github.com/django/django/blob/a1f2b45ce5a327f42437bdb620a817839d0bd067/tests/forms_tests/widget_tests/base.py",
       "title": "django/django: tests/forms_tests/widget_tests/base.py",
       "locator": "WidgetTest.setUpClass and check_html",
-      "revision": "a1f2b45ce5a327f42437bdb620a817839d0bd067"
+      "revision": "a1f2b45ce5a327f42437bdb620a817839d0bd067",
+      "pinned": true
     },
     {
       "url": "https://github.com/django/django/blob/a1f2b45ce5a327f42437bdb620a817839d0bd067/tests/runtests.py",
       "title": "django/django: tests/runtests.py",
       "locator": "Imports, warnings and test-module discovery",
-      "revision": "a1f2b45ce5a327f42437bdb620a817839d0bd067"
+      "revision": "a1f2b45ce5a327f42437bdb620a817839d0bd067",
+      "pinned": true
     },
     {
       "url": "https://github.com/django/django/commit/a1f2b45ce5a327f42437bdb620a817839d0bd067",
       "title": "django/django: pinned change",
       "locator": "Textarea input_type addition across implementation, Django/Jinja templates, regression, reference and 6.2 notes",
-      "revision": "a1f2b45ce5a327f42437bdb620a817839d0bd067"
+      "revision": "a1f2b45ce5a327f42437bdb620a817839d0bd067",
+      "pinned": true
     }
   ],
   "evidence": {

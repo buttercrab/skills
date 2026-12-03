@@ -27,13 +27,15 @@
       "url": "https://github.com/ossf/scorecard/blob/b753b11c3523c5db8b4880c138858e7e7b8c614a/README.md",
       "title": "OpenSSF Scorecard README",
       "locator": "Scorecard checks; structured results/probes; false positives/negatives and aggregate-score limits",
-      "revision": "b753b11c3523c5db8b4880c138858e7e7b8c614a"
+      "revision": "b753b11c3523c5db8b4880c138858e7e7b8c614a",
+      "pinned": true
     },
     {
       "url": "https://github.com/ossf/scorecard/blob/b753b11c3523c5db8b4880c138858e7e7b8c614a/docs/checks.md",
       "title": "Scorecard check documentation",
       "locator": "Branch-Protection permission notes; CI-Tests; Token-Permissions; Signed-Releases",
-      "revision": "b753b11c3523c5db8b4880c138858e7e7b8c614a"
+      "revision": "b753b11c3523c5db8b4880c138858e7e7b8c614a",
+      "pinned": true
     }
   ],
   "evidence": {

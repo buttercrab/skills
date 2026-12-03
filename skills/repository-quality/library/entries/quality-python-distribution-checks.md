@@ -29,19 +29,22 @@
       "url": "https://peps.python.org/pep-0660/",
       "title": "PEP 660: editable installs",
       "locator": "Terminology/goals; build_editable metadata; changes requiring reinstallation",
-      "revision": "Final PEP 660; sections read 2026-11-07"
+      "revision": "Final PEP 660; sections read 2026-11-07",
+      "pinned": true
     },
     {
       "url": "https://packaging.python.org/en/latest/flow/",
       "title": "PyPA: The Packaging Flow",
       "locator": "Source tree/configuration → sdist/wheel → distribution service → installation",
-      "revision": "Live documentation read 2026-11-07; not a pinned implementation revision"
+      "revision": "Live documentation read 2026-11-07; not a pinned implementation revision",
+      "pinned": false
     },
     {
       "url": "https://docs.pytest.org/en/stable/explanation/goodpractices.html",
       "title": "pytest: Good Integration Practices",
       "locator": "External tests against installed or editable packages; in-package tests with --pyargs",
-      "revision": "Live documentation read 2026-11-07; not a pinned implementation revision"
+      "revision": "Live documentation read 2026-11-07; not a pinned implementation revision",
+      "pinned": false
     }
   ],
   "evidence": {

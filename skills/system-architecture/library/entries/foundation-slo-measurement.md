@@ -29,7 +29,8 @@
       "url": "https://sre.google/workbook/implementing-slos/",
       "title": "Google SRE Workbook: Implementing SLOs",
       "locator": "Getting Started; Reliability Targets and Error Budgets; What to Measure; SLI specification versus implementation",
-      "revision": "SRE Workbook chapter2, online text inspected 2026-11-07"
+      "revision": "SRE Workbook chapter2, online text inspected 2026-11-07",
+      "pinned": true
     }
   ],
   "evidence": {
@@ -39,7 +40,7 @@
     ],
     "inspected_at": "2026-11-07",
     "freshness": "live-at-inspection",
-    "scope": "Fresh first-party stakeholder, ratio, measurement-implementation and coverage/cost sections read. No SLO adopted, telemetry inspected or reliability outcome measured."
+    "scope": "First-party stakeholder, ratio, measurement-implementation and coverage/cost sections read. No SLO adopted, telemetry inspected or reliability outcome measured."
   },
   "reuse": "Original annotation and links only. No papers, figures, source packages or upstream assets redistributed; copying terms not adjudicated.",
   "related": [

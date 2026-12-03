@@ -28,13 +28,15 @@
       "url": "https://help.penpot.app/user-guide/prototyping-testing/prototyping/",
       "title": "Penpot prototyping",
       "locator": "Connect boards; interaction triggers/actions; flow starting points",
-      "revision": "live documentation inspected 2026-11-07"
+      "revision": "live documentation inspected 2026-11-07",
+      "pinned": false
     },
     {
       "url": "https://penpot.app/features",
       "title": "Penpot features",
       "locator": "Design/prototyping; flex/grid layout; collaboration",
-      "revision": "live documentation inspected 2026-11-07"
+      "revision": "live documentation inspected 2026-11-07",
+      "pinned": false
     }
   ],
   "evidence": {

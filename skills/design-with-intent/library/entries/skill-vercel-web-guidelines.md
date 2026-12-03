@@ -27,13 +27,15 @@
       "url": "https://github.com/vercel-labs/agent-skills/blob/1a2c79d4e6c4a2283dc2c614b6538cbe1ed5ca62/skills/web-design-guidelines/SKILL.md",
       "title": "skills/web-design-guidelines/SKILL.md",
       "locator": "How It Works; Guidelines Source; Usage",
-      "revision": "1a2c79d4e6c4a2283dc2c614b6538cbe1ed5ca62"
+      "revision": "1a2c79d4e6c4a2283dc2c614b6538cbe1ed5ca62",
+      "pinned": true
     },
     {
       "url": "https://raw.githubusercontent.com/vercel-labs/web-interface-guidelines/main/command.md",
       "title": "Web Interface Guidelines",
       "locator": "Accessibility; Typography; Content; Motion; anti-patterns",
-      "revision": "mutable main; inspected in prior evidence pass 2026-11-07"
+      "revision": "mutable main; not re-read on 2026-11-07",
+      "pinned": false
     }
   ],
   "evidence": {
@@ -41,8 +43,8 @@
       "source-inspected"
     ],
     "inspected_at": "2026-11-07",
-    "freshness": "versioned",
-    "scope": "Pinned entrypoint inspected; prior same-day rubric evidence retained. No review execution or rendered output inspected."
+    "freshness": "live-at-inspection",
+    "scope": "Pinned entrypoint inspected; the live guidelines rubric not re-read on 2026-11-07. No review execution or rendered output inspected."
   },
   "reuse": "Link and original annotation only. License declaration for Vercel React is inspected separately; do not infer identical terms for every remote rubric.",
   "related": [

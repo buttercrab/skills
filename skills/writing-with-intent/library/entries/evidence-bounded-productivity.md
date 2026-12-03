@@ -30,7 +30,8 @@
       "url": "https://shakkednoy.com/Noy%20Zhang%20NBER%20SI.pdf",
       "title": "Experimental Evidence on the Productivity Effects of Generative Artificial Intelligence — Noy and Zhang",
       "locator": "Method, Results, Fig. 1 and Limitations (section names; author-hosted 453-participant manuscript)",
-      "revision": "Author-hosted NBER SI manuscript inspected 2026-11-08; 453-participant version, GPT-3.5, data collected January–February 2023"
+      "revision": "Author-hosted NBER SI manuscript inspected 2026-11-08; 453-participant version, GPT-3.5, data collected January–February 2023",
+      "pinned": true
     }
   ],
   "evidence": {
@@ -40,7 +41,7 @@
     ],
     "inspected_at": "2026-11-08",
     "freshness": "versioned",
-    "scope": "Fresh reading of 453-participant method, grader design, task results, attrition discussion and limitations; other manuscript versions were not merged into this evidence. The author-hosted URL is mutable; manuscript identity is bounded by its sample/model/content, not an archived byte hash."
+    "scope": "453-participant method, grader design, task results, attrition discussion and limitations read; other manuscript versions were not merged into this evidence. The author-hosted URL is mutable; manuscript identity is bounded by its sample/model/content, not an archived byte hash."
   },
   "reuse": "Original annotations and links only; no upstream prose, poems, datasets or study materials redistributed.",
   "related": [

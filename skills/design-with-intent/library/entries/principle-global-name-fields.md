@@ -28,7 +28,8 @@
       "url": "https://www.w3.org/International/questions/qa-personal-names",
       "title": "Personal names around the world",
       "locator": "Scenarios; examples of differences; implications for field design",
-      "revision": "Live W3C internationalization guidance accessed 2026-11-07"
+      "revision": "Live W3C internationalization guidance accessed 2026-11-07",
+      "pinned": false
     }
   ],
   "evidence": {

@@ -32,37 +32,43 @@
       "url": "https://github.com/rust-lang/rust/blob/e30d778f3029b78bb9c2e0dbe11a3b7389b652c4/CONTRIBUTING.md",
       "title": "rust-lang/rust: CONTRIBUTING.md",
       "locator": "Compiler/std guides and submodule/subtree routing",
-      "revision": "e30d778f3029b78bb9c2e0dbe11a3b7389b652c4"
+      "revision": "e30d778f3029b78bb9c2e0dbe11a3b7389b652c4",
+      "pinned": true
     },
     {
       "url": "https://github.com/rust-lang/rust/blob/e30d778f3029b78bb9c2e0dbe11a3b7389b652c4/src/bootstrap/README.md",
       "title": "rust-lang/rust: src/bootstrap/README.md",
       "locator": "Introduction, build phases and directory layout",
-      "revision": "e30d778f3029b78bb9c2e0dbe11a3b7389b652c4"
+      "revision": "e30d778f3029b78bb9c2e0dbe11a3b7389b652c4",
+      "pinned": true
     },
     {
       "url": "https://github.com/rust-lang/rust/blob/e30d778f3029b78bb9c2e0dbe11a3b7389b652c4/bootstrap.example.toml",
       "title": "rust-lang/rust: bootstrap.example.toml",
       "locator": "Profiles, config change tracking and LLVM options, first 140 lines",
-      "revision": "e30d778f3029b78bb9c2e0dbe11a3b7389b652c4"
+      "revision": "e30d778f3029b78bb9c2e0dbe11a3b7389b652c4",
+      "pinned": true
     },
     {
       "url": "https://github.com/rust-lang/rust/blob/e30d778f3029b78bb9c2e0dbe11a3b7389b652c4/tests/ui/codegen/virtual-function-elimination/invalid-lto.rs",
       "title": "rust-lang/rust: tests/ui/codegen/virtual-function-elimination/invalid-lto.rs",
       "locator": "Three LTO revisions and backend exclusion",
-      "revision": "e30d778f3029b78bb9c2e0dbe11a3b7389b652c4"
+      "revision": "e30d778f3029b78bb9c2e0dbe11a3b7389b652c4",
+      "pinned": true
     },
     {
       "url": "https://github.com/rust-lang/rust/blob/e30d778f3029b78bb9c2e0dbe11a3b7389b652c4/tests/ui/codegen/virtual-function-elimination/invalid-lto.lto_thin.stderr",
       "title": "rust-lang/rust: tests/ui/codegen/virtual-function-elimination/invalid-lto.lto_thin.stderr",
       "locator": "Expected diagnostic",
-      "revision": "e30d778f3029b78bb9c2e0dbe11a3b7389b652c4"
+      "revision": "e30d778f3029b78bb9c2e0dbe11a3b7389b652c4",
+      "pinned": true
     },
     {
       "url": "https://github.com/rust-lang/rust/commit/e30d778f3029b78bb9c2e0dbe11a3b7389b652c4",
       "title": "rust-lang/rust: pinned change",
       "locator": "UnstableVirtualFunctionElimination diagnostic wording and three revision-specific stderr files",
-      "revision": "e30d778f3029b78bb9c2e0dbe11a3b7389b652c4"
+      "revision": "e30d778f3029b78bb9c2e0dbe11a3b7389b652c4",
+      "pinned": true
     }
   ],
   "evidence": {
@@ -104,5 +110,5 @@ Route edits to the owner of a component even when a larger checkout makes that c
 
 ## Mismatches and limits
 
-No Rust bootstrap, UI harness, download, submodule update or test blessing was executed. The bootstrap README is internal documentation and explicitly points elsewhere for tool usage; this card does not invent a complete command recipe. The guessed compiletest README was unavailable, so no claim depends on it. Costs, current CI health and release compatibility remain unmeasured.
+No Rust bootstrap, UI harness, download, submodule update or test blessing was executed. The bootstrap README is internal documentation and explicitly points elsewhere for tool usage; this card does not invent a complete command recipe. Costs, current CI health and release compatibility remain unmeasured.
 

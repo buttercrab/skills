@@ -14,8 +14,8 @@ Cards begin with `---`, a JSON object, and `---` on separate lines. JSON is a YA
 | `status` | `curated`, `candidate`, `needs-review`, or `retired`; editorial readiness. |
 | `availability` | `public`, `partial`, `local-only`, or `unavailable`; access, distinct from quality. |
 | `facets` | Object with lists `tasks`, `contexts`, `platforms`, `character`. Labels come from each facet's closed set; [VOCABULARY.md](VOCABULARY.md) states the label rules. Empty character is appropriate when appearance was not inspected or irrelevant. |
-| `sources` | Nonempty list of objects with `url`, `title`, `locator`, `revision`; use `not-versioned`/`not-pinned` honestly rather than inventing a revision. Prefer identifiable primary HTTPS URLs. |
-| `evidence` | Object with `mode` (nonempty list), `inspected_at` (ISO date or null), `freshness`, and `scope`. |
+| `sources` | Nonempty list of objects with `url`, `title`, `locator`, `revision`, `pinned`; use `not-versioned`/`not-pinned` honestly rather than inventing a revision. Prefer identifiable primary HTTPS URLs. |
+| `evidence` | Object with `mode` (nonempty list), `inspected_at` (ISO date or null), `freshness`, and `scope`. A source's `pinned` is `true` when its revision fixes the content the card relies on (a commit, release, version or dated publication) and `false` when the source can change after inspection (a live page, default branch or unversioned documentation); a card with any unpinned source has freshness `live-at-inspection`, and validation enforces this. An earlier evidence pass the card does not cite is not an inspection: write `not re-read on <date>` for what it covered, never `inspected`. |
 | `reuse` | Nonempty original-note on linking, observed license scope and any unknown copying rights. This catalog does not redistribute third-party packages/assets by default. |
 | `related` | List of existing resource IDs. Each relation is stored once, on the card whose ID sorts first in code-point order (`-` before digits before letters), so it lists only IDs that sort after its own; the generated views and `show` list each relation on both cards. A relation is undirected. |
 

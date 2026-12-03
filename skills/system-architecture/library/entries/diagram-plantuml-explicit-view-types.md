@@ -29,19 +29,22 @@
       "url": "https://plantuml.com/component-diagram",
       "title": "PlantUML Component diagrams",
       "locator": "Components, aliases, interfaces and basic relationships",
-      "revision": "Mutable official documentation inspected 2026-11-07"
+      "revision": "Mutable official documentation inspected 2026-11-07",
+      "pinned": false
     },
     {
       "url": "https://plantuml.com/deployment-diagram",
       "title": "PlantUML Deployment diagrams",
       "locator": "Element kinds, nesting and aliases",
-      "revision": "Mutable official documentation inspected 2026-11-07"
+      "revision": "Mutable official documentation inspected 2026-11-07",
+      "pinned": false
     },
     {
       "url": "https://plantuml.com/sequence-diagram",
       "title": "PlantUML Sequence diagrams",
       "locator": "Participants/messages, grouping and sequence-specific arrow behavior",
-      "revision": "Mutable official documentation inspected 2026-11-07"
+      "revision": "Mutable official documentation inspected 2026-11-07",
+      "pinned": false
     }
   ],
   "evidence": {
@@ -50,7 +53,7 @@
     ],
     "inspected_at": "2026-11-07",
     "freshness": "live-at-inspection",
-    "scope": "Fresh official documentation text and selected source examples inspected. No source diagram image was visually viewed, and no parser, renderer, installed tool, generated output or system interaction was executed in this curation."
+    "scope": "Official documentation text and selected source examples inspected. No source diagram image was visually viewed, and no parser, renderer, installed tool, generated output or system interaction was executed in this curation."
   },
   "reuse": "Original annotations and source links only. No upstream images, manuals, implementations or packages redistributed; source-specific asset reuse rights must be checked before copying.",
   "related": [

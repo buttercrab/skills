@@ -27,7 +27,8 @@
       "url": "https://github.com/android/skills/blob/bf68e2d66a992a1e6aeb7e9263293cc23fcbf475/jetpack-compose/adaptive/SKILL.md",
       "title": "jetpack-compose/adaptive/SKILL.md",
       "locator": "Prerequisites; eight-step workflow; experimental API warnings; screenshot baseline instructions; foldable-tabletop.md",
-      "revision": "bf68e2d66a992a1e6aeb7e9263293cc23fcbf475"
+      "revision": "bf68e2d66a992a1e6aeb7e9263293cc23fcbf475",
+      "pinned": true
     }
   ],
   "evidence": {

@@ -28,13 +28,15 @@
       "url": "https://github.com/VoltAgent/awesome-design-md/blob/fcc70284932276d085f01ef9f83edde90b1258cb/README.md",
       "title": "Awesome DESIGN.md collection",
       "locator": "Collection categories; design-document explanation",
-      "revision": "fcc70284932276d085f01ef9f83edde90b1258cb"
+      "revision": "fcc70284932276d085f01ef9f83edde90b1258cb",
+      "pinned": true
     },
     {
       "url": "https://github.com/VoltAgent/awesome-design-md/blob/fcc70284932276d085f01ef9f83edde90b1258cb/design-md/voltagent/DESIGN.md",
       "title": "Voltagent-inspired analysis",
       "locator": "Description; color/type/component fields",
-      "revision": "fcc70284932276d085f01ef9f83edde90b1258cb"
+      "revision": "fcc70284932276d085f01ef9f83edde90b1258cb",
+      "pinned": true
     }
   ],
   "evidence": {

@@ -32,31 +32,36 @@
       "url": "https://github.com/psf/requests/blob/3c7baaa05ab4aa49cc819ce3a819d260de19c157/README.md",
       "title": "psf/requests: README.md",
       "locator": "usage and supported-version statement",
-      "revision": "3c7baaa05ab4aa49cc819ce3a819d260de19c157"
+      "revision": "3c7baaa05ab4aa49cc819ce3a819d260de19c157",
+      "pinned": true
     },
     {
       "url": "https://github.com/psf/requests/blob/3c7baaa05ab4aa49cc819ce3a819d260de19c157/pyproject.toml",
       "title": "psf/requests: pyproject.toml",
       "locator": "project metadata, src package discovery and test dependencies",
-      "revision": "3c7baaa05ab4aa49cc819ce3a819d260de19c157"
+      "revision": "3c7baaa05ab4aa49cc819ce3a819d260de19c157",
+      "pinned": true
     },
     {
       "url": "https://github.com/psf/requests/blob/3c7baaa05ab4aa49cc819ce3a819d260de19c157/tox.ini",
       "title": "psf/requests: tox.ini",
       "locator": "interpreter/extras environments and pytest target",
-      "revision": "3c7baaa05ab4aa49cc819ce3a819d260de19c157"
+      "revision": "3c7baaa05ab4aa49cc819ce3a819d260de19c157",
+      "pinned": true
     },
     {
       "url": "https://github.com/psf/requests/blob/3c7baaa05ab4aa49cc819ce3a819d260de19c157/src/requests/sessions.py",
       "title": "psf/requests: src/requests/sessions.py",
       "locator": "rebuild_auth and merge_setting",
-      "revision": "3c7baaa05ab4aa49cc819ce3a819d260de19c157"
+      "revision": "3c7baaa05ab4aa49cc819ce3a819d260de19c157",
+      "pinned": true
     },
     {
       "url": "https://github.com/psf/requests/blob/3c7baaa05ab4aa49cc819ce3a819d260de19c157/tests/test_requests.py",
       "title": "psf/requests: tests/test_requests.py",
       "locator": "redirect authentication and should_strip_auth cases",
-      "revision": "3c7baaa05ab4aa49cc819ce3a819d260de19c157"
+      "revision": "3c7baaa05ab4aa49cc819ce3a819d260de19c157",
+      "pinned": true
     }
   ],
   "evidence": {
@@ -65,7 +70,7 @@
     ],
     "inspected_at": "2026-11-07",
     "freshness": "versioned",
-    "scope": "Fresh primary repository metadata and selected substantive source/configuration/test/documentation sections inspected at the pinned commit. No upstream code, command, CI, build or release was executed."
+    "scope": "Primary repository metadata and selected substantive source/configuration/test/documentation sections inspected at the pinned commit. No upstream code, command, CI, build or release was executed."
   },
   "reuse": "Original annotations and primary-source links only; no upstream implementation, images or packages redistributed. License declarations are source facts, not legal advice.",
   "related": []

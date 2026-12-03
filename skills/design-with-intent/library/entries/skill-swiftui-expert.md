@@ -28,7 +28,8 @@
       "url": "https://github.com/AvdLee/SwiftUI-Agent-Skill/blob/62bd760f005093d1e2e4de5db156e456a5f96400/skills/swiftui-expert-skill/SKILL.md",
       "title": "skills/swiftui-expert-skill/SKILL.md",
       "locator": "Workflow; reference router; layout-best-practices.md relative layout, context-agnostic views and safe areas",
-      "revision": "62bd760f005093d1e2e4de5db156e456a5f96400"
+      "revision": "62bd760f005093d1e2e4de5db156e456a5f96400",
+      "pinned": true
     }
   ],
   "evidence": {

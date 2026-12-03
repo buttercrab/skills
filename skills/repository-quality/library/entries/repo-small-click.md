@@ -32,31 +32,36 @@
       "url": "https://github.com/pallets/click/blob/8abb77a8432e03ed14a95f972b44f905279415a7/README.md",
       "title": "pallets/click: README.md",
       "locator": "usage and contributing route",
-      "revision": "8abb77a8432e03ed14a95f972b44f905279415a7"
+      "revision": "8abb77a8432e03ed14a95f972b44f905279415a7",
+      "pinned": true
     },
     {
       "url": "https://github.com/pallets/click/blob/8abb77a8432e03ed14a95f972b44f905279415a7/pyproject.toml",
       "title": "pallets/click: pyproject.toml",
       "locator": "Flit sdist, tox environments, pytest stress selection and typing",
-      "revision": "8abb77a8432e03ed14a95f972b44f905279415a7"
+      "revision": "8abb77a8432e03ed14a95f972b44f905279415a7",
+      "pinned": true
     },
     {
       "url": "https://github.com/pallets/click/blob/8abb77a8432e03ed14a95f972b44f905279415a7/src/click/testing.py",
       "title": "pallets/click: src/click/testing.py",
       "locator": "CliRunner.invoke and isolated_filesystem deprecation/warning",
-      "revision": "8abb77a8432e03ed14a95f972b44f905279415a7"
+      "revision": "8abb77a8432e03ed14a95f972b44f905279415a7",
+      "pinned": true
     },
     {
       "url": "https://github.com/pallets/click/blob/8abb77a8432e03ed14a95f972b44f905279415a7/tests/test_testing.py",
       "title": "pallets/click: tests/test_testing.py",
       "locator": "test_isolated_runner, replacement pattern and thread-safety explanation",
-      "revision": "8abb77a8432e03ed14a95f972b44f905279415a7"
+      "revision": "8abb77a8432e03ed14a95f972b44f905279415a7",
+      "pinned": true
     },
     {
       "url": "https://github.com/pallets/click/blob/8abb77a8432e03ed14a95f972b44f905279415a7/.github/workflows/tests.yaml",
       "title": "pallets/click: .github/workflows/tests.yaml",
       "locator": "platform/interpreter matrix and typing job",
-      "revision": "8abb77a8432e03ed14a95f972b44f905279415a7"
+      "revision": "8abb77a8432e03ed14a95f972b44f905279415a7",
+      "pinned": true
     }
   ],
   "evidence": {
@@ -65,7 +70,7 @@
     ],
     "inspected_at": "2026-11-07",
     "freshness": "versioned",
-    "scope": "Fresh primary repository metadata and selected substantive source/configuration/test/documentation sections inspected at the pinned commit. No upstream code, command, CI, build or release was executed."
+    "scope": "Primary repository metadata and selected substantive source/configuration/test/documentation sections inspected at the pinned commit. No upstream code, command, CI, build or release was executed."
   },
   "reuse": "Original annotations and primary-source links only; no upstream implementation, images or packages redistributed. License declarations are source facts, not legal advice.",
   "related": [

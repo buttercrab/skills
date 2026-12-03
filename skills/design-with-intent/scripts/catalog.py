@@ -217,6 +217,8 @@ def parse_card(path, root):
             for field in ('title', 'locator', 'revision'):
                 if not nonempty(source.get(field)):
                     errors.append(f'sources[{n}].{field} must be nonempty')
+            if not isinstance(source.get('pinned'), bool):
+                errors.append(f'sources[{n}].pinned must be true or false')
     evidence = meta.get('evidence')
     if not isinstance(evidence, dict):
         errors.append('evidence must be an object')
@@ -236,6 +238,9 @@ def parse_card(path, root):
                 errors.append('evidence.inspected_at must be an ISO YYYY-MM-DD date or null')
         if not isinstance(evidence.get('freshness'), str) or evidence['freshness'] not in FRESHNESS:
             errors.append('evidence.freshness is invalid')
+        elif evidence['freshness'] != 'live-at-inspection' and isinstance(sources, list) and any(
+                isinstance(s, dict) and s.get('pinned') is False for s in sources):
+            errors.append('evidence.freshness must be live-at-inspection when a source is not pinned')
         if not nonempty(evidence.get('scope')):
             errors.append('evidence.scope must describe actual inspection scope')
         if meta.get('status') == 'curated':
@@ -358,7 +363,7 @@ def compact(card):
         'related': list(card.related),
         'path': card.path,
         'card_sha256': card.sha256,
-        'sources': [{k: s[k] for k in ('url', 'title', 'locator', 'revision')} for s in m['sources']],
+        'sources': [{k: s[k] for k in ('url', 'title', 'locator', 'revision', 'pinned')} for s in m['sources']],
     }
 
 

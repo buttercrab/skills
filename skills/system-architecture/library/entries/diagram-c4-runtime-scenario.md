@@ -28,13 +28,15 @@
       "url": "https://c4model.com/diagrams/dynamic",
       "title": "C4 Dynamic diagram",
       "locator": "Scope, numbered ordering, recommendations and collaboration/sequence styles",
-      "revision": "Mutable official documentation inspected 2026-11-07"
+      "revision": "Mutable official documentation inspected 2026-11-07",
+      "pinned": false
     },
     {
       "url": "https://docs.arc42.org/section-6/",
       "title": "arc42 Runtime view",
       "locator": "Representative use, external-interface, operations and error scenarios",
-      "revision": "Mutable official documentation inspected 2026-11-07"
+      "revision": "Mutable official documentation inspected 2026-11-07",
+      "pinned": false
     }
   ],
   "evidence": {
@@ -43,7 +45,7 @@
     ],
     "inspected_at": "2026-11-07",
     "freshness": "live-at-inspection",
-    "scope": "Fresh official documentation text and selected source examples inspected. No source diagram image was visually viewed, and no parser, renderer, installed tool, generated output or system interaction was executed in this curation."
+    "scope": "Official documentation text and selected source examples inspected. No source diagram image was visually viewed, and no parser, renderer, installed tool, generated output or system interaction was executed in this curation."
   },
   "reuse": "Original annotations and source links only. No upstream images, manuals, implementations or packages redistributed; source-specific asset reuse rights must be checked before copying.",
   "related": [

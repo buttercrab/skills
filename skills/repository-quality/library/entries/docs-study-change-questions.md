@@ -28,7 +28,8 @@
       "url": "https://www.cs.ubc.ca/~murphy/papers/other/asking-answering-fse06.pdf",
       "title": "Questions Programmers Ask During Software Evolution Tasks",
       "locator": "Sections 3.1–3.2 methods; 4–5 question/answer categories; 7.1–7.2 limitations",
-      "revision": "FSE 2006 primary author PDF"
+      "revision": "FSE 2006 primary author PDF",
+      "pinned": true
     }
   ],
   "evidence": {
@@ -38,7 +39,7 @@
     ],
     "inspected_at": "2026-11-07",
     "freshness": "historical",
-    "scope": "Primary PDF methods, results categories and limitations freshly read. Historical qualitative evidence; no participant data reanalysis or repository experiment."
+    "scope": "Primary PDF methods, results categories and limitations read. Historical qualitative evidence; no participant data reanalysis or repository experiment."
   },
   "reuse": "Original annotation and source links only; no upstream files, screenshots, paper figures or tooling redistributed. Source-specific reuse terms must be checked before copying.",
   "related": [
@@ -63,4 +64,4 @@ Trace one realistic change from a domain term or error message through callers, 
 
 ## Mismatches and limits
 
-The paper does not establish a preferred tree, universal question checklist or causal benefit from a new tool. Pairing, think-aloud observation, complex tasks and historical tool environments limit transfer. The authors did not rank questions by importance. This card freshly inspected methods and limitations; no task study was reproduced.
+The paper does not establish a preferred tree, universal question checklist or causal benefit from a new tool. Pairing, think-aloud observation, complex tasks and historical tool environments limit transfer. The authors did not rank questions by importance. The methods and limitations were read; no task study was reproduced.

@@ -26,7 +26,8 @@
       "url": "https://www.carbondesignsystem.com/building-blocks/core/patterns/empty-states",
       "title": "Empty states",
       "locator": "Types; content; illustration and call-to-action guidance",
-      "revision": "Page updated 2026-08-11; not pinned"
+      "revision": "Page updated 2026-08-11; not pinned",
+      "pinned": false
     }
   ],
   "evidence": {

@@ -29,7 +29,8 @@
       "url": "https://cs.brown.edu/~mph/HerlihyW90/p463-herlihy.pdf",
       "title": "Herlihy and Wing: Linearizability: A Correctness Condition for Concurrent Objects",
       "locator": "§1.2 FIFO histories; §2.1–2.3 histories, pending operations and definition; §3.1 locality",
-      "revision": "TOPLAS 12(3), 1990; coauthor-hosted original PDF"
+      "revision": "TOPLAS 12(3), 1990; coauthor-hosted original PDF",
+      "pinned": true
     }
   ],
   "evidence": {
@@ -39,7 +40,7 @@
     ],
     "inspected_at": "2026-11-07",
     "freshness": "historical",
-    "scope": "Fresh coauthor-hosted original histories, definition and locality statement read. CMU follow-up failed; Brown copy supplied substantive sections. No proof mechanization or runtime test."
+    "scope": "Coauthor-hosted original histories, definition and locality statement read. No proof mechanization or runtime test."
   },
   "reuse": "Original annotation and links only. No papers, figures, source packages or upstream assets redistributed; copying terms not adjudicated.",
   "related": [

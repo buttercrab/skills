@@ -3,7 +3,7 @@
   "id": "system-gestalt",
   "kind": "system",
   "title": "Pinterest Gestalt: investigation candidate",
-  "summary": "Public Pinterest system landing discovered; deeper guidance remains unverified in this research pass.",
+  "summary": "Public Pinterest system landing discovered; deeper guidance is unverified.",
   "status": "candidate",
   "availability": "partial",
   "facets": {
@@ -25,19 +25,22 @@
       "url": "https://gestalt.pinterest.systems/",
       "title": "Gestalt",
       "locator": "Landing description; foundations/components/get-started routes",
-      "revision": "live documentation; not pinned to a source commit"
+      "revision": "live documentation; not pinned to a source commit",
+      "pinned": false
     },
     {
       "url": "https://gestalt.pinterest.systems/v1/web/overview",
       "title": "Web overview",
       "locator": "Route opened, substantive component guidance not exposed",
-      "revision": "Access-limited snapshot; no version inferred from v1 path"
+      "revision": "Access-limited snapshot; no version inferred from v1 path",
+      "pinned": true
     },
     {
       "url": "https://gestalt.pinterest.systems/v1/foundations/overview",
       "title": "Foundations overview",
       "locator": "Route opened, substantive guidance not exposed",
-      "revision": "Access-limited snapshot"
+      "revision": "Access-limited snapshot",
+      "pinned": true
     }
   ],
   "evidence": {
@@ -64,7 +67,7 @@ Keep this as a candidate when broadening a shortlist beyond enterprise and gover
 
 ## What to inspect
 
-The public landing describes a shared Pinterest design language and links to foundations, components and getting started. The deeper overview routes did not expose enough substantive guidance in this research pass. Before promotion, inspect actual decision guidance, supported implementations, component states and a representative screen through an approved public surface.
+The public landing describes a shared Pinterest design language and links to foundations, components and getting started. The deeper overview routes did not expose enough substantive guidance at inspection. Before promotion, inspect actual decision guidance, supported implementations, component states and a representative screen through an approved public surface.
 
 ## What to borrow and adapt
 

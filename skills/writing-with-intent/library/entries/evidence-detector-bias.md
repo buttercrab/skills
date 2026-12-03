@@ -29,7 +29,8 @@
       "url": "https://arxiv.org/html/2304.02819v3",
       "title": "GPT detectors are biased against non-native English writers — Liang and colleagues",
       "locator": "Results: TOEFL versus US essays and rewriting sensitivity; Discussion: limitations; Materials and Methods (historical access/model/corpus limits)",
-      "revision": "arXiv:2304.02819v3, July 2023"
+      "revision": "arXiv:2304.02819v3, July 2023",
+      "pinned": true
     }
   ],
   "evidence": {
@@ -39,7 +40,7 @@
     ],
     "inspected_at": "2026-11-08",
     "freshness": "versioned",
-    "scope": "Fresh reading of sample provenance, seven-detector comparisons, rewriting sensitivity and stated limitations; no current detector evaluation or evasion experiment."
+    "scope": "Sample provenance, seven-detector comparisons, rewriting sensitivity and stated limitations read; no current detector evaluation or evasion experiment."
   },
   "reuse": "Original annotations and links only; no upstream prose, poems, datasets or study materials redistributed.",
   "related": [

@@ -4,7 +4,7 @@
   "kind": "foundation",
   "title": "Separate visual appeal from the task being measured",
   "summary": "Use screenshot-preference and target-search research to avoid treating first impressions, cultural group averages, density and interactive usability as the same outcome.",
-  "status": "curated",
+  "status": "needs-review",
   "availability": "public",
   "facets": {
     "tasks": [
@@ -28,13 +28,15 @@
       "url": "https://www.eecs.harvard.edu/~kgajos/papers/2014/reinecke14visual.pdf",
       "title": "Quantifying Visual Preferences Around the World",
       "locator": "Methods pp.3–4; model; limitations p.9",
-      "revision": "Reinecke and Gajos, CHI 2014"
+      "revision": "Reinecke and Gajos, CHI 2014",
+      "pinned": true
     },
     {
       "url": "https://talaugust.github.io/assets/pdf/Baughan2020KeepIS.pdf",
       "title": "Keep it Simple: How Visual Complexity and Preferences Impact Search Efficiency",
       "locator": "Methods pp.2–4; statistical analysis; limitations p.8",
-      "revision": "Baughan et al., CHI 2020"
+      "revision": "Baughan et al., CHI 2020",
+      "pinned": true
     }
   ],
   "evidence": {
@@ -44,7 +46,7 @@
     ],
     "inspected_at": "2026-11-07",
     "freshness": "historical",
-    "scope": "Original PDF bodies refreshed; prior same-day method review preserved. These measure brief screenshot ratings or constrained search, not this catalog's interface quality."
+    "scope": "Original PDF bodies inspected; their methods not re-read on 2026-11-07. These measure brief screenshot ratings or constrained search, not this catalog's interface quality."
   },
   "reuse": "Original decision annotation and source links only; no original paper, figures, data or third-party assets redistributed. Consult the source's terms for substantial reuse.",
   "related": [

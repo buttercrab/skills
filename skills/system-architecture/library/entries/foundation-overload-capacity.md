@@ -32,13 +32,15 @@
       "url": "https://sre.google/sre-book/handling-overload/",
       "title": "Google SRE: Handling Overload",
       "locator": "The Pitfalls of Queries per Second; resource-cost model and per-customer limits",
-      "revision": "SRE book chapter21, online text inspected 2026-11-07"
+      "revision": "SRE book chapter21, online text inspected 2026-11-07",
+      "pinned": true
     },
     {
       "url": "https://sre.google/sre-book/addressing-cascading-failures/",
       "title": "Google SRE: Addressing Cascading Failures",
       "locator": "Resource Exhaustion; Queue Management; Load Shedding and Graceful Degradation",
-      "revision": "SRE book chapter22, online text inspected 2026-11-07"
+      "revision": "SRE book chapter22, online text inspected 2026-11-07",
+      "pinned": true
     }
   ],
   "evidence": {
@@ -48,7 +50,7 @@
     ],
     "inspected_at": "2026-11-07",
     "freshness": "live-at-inspection",
-    "scope": "Fresh first-party capacity, resource-exhaustion, queue-management and degradation sections read. No load tests, simulations or current Google topology verified."
+    "scope": "First-party capacity, resource-exhaustion, queue-management and degradation sections read. No load tests, simulations or current Google topology verified."
   },
   "reuse": "Original annotation and links only. No papers, figures, source packages or upstream assets redistributed; copying terms not adjudicated.",
   "related": [

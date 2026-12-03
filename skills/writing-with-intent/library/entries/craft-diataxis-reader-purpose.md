@@ -29,7 +29,8 @@
       "url": "https://diataxis.fr/compass/",
       "title": "Diataxis: The compass",
       "locator": "Action/cognition and acquisition/application dimensions; compass questions; naming and using the compass",
-      "revision": "Undated living framework page; inspected 2026-11-08"
+      "revision": "Undated living framework page; inspected 2026-11-08",
+      "pinned": false
     }
   ],
   "evidence": {

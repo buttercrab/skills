@@ -32,13 +32,15 @@
       "url": "https://martinfowler.com/bliki/BoundedContext.html",
       "title": "Fowler: Bounded Context",
       "locator": "polysemes, context relationships and context maps",
-      "revision": "2014-01-15 interpretation; inspected 2026-11-07"
+      "revision": "2014-01-15 interpretation; inspected 2026-11-07",
+      "pinned": true
     },
     {
       "url": "https://microservices.io/patterns/data/database-per-service.html",
       "title": "Richardson: Database per service",
       "locator": "private tables/schema/server variants; cross-service transactions and queries",
-      "revision": "mutable original-author catalog; inspected 2026-11-07"
+      "revision": "mutable original-author catalog; inspected 2026-11-07",
+      "pinned": false
     }
   ],
   "evidence": {
@@ -48,7 +50,7 @@
     ],
     "inspected_at": "2026-11-07",
     "freshness": "live-at-inspection",
-    "scope": "Fresh primary sections read as architectural guidance. No upstream implementation, diagram rendering/viewing, test, benchmark, failure injection or deployed service was exercised."
+    "scope": "Primary sections read as architectural guidance. No upstream implementation, diagram rendering/viewing, test, benchmark, failure injection or deployed service was exercised."
   },
   "reuse": "Original contextual annotations and primary links only. No upstream text, code, diagrams or assets redistributed; reuse rights for those artifacts are not inferred.",
   "related": [

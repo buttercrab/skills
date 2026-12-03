@@ -29,7 +29,8 @@
       "url": "https://www.postgresql.org/docs/18/transaction-iso.html",
       "title": "PostgreSQL 18: Transaction Isolation",
       "locator": "Table13.1; §§13.2.1–13.2.3; complete-transaction retry and concurrent sum/insertion example",
-      "revision": "PostgreSQL 18 documentation; inspected 2026-11-07"
+      "revision": "PostgreSQL 18 documentation; inspected 2026-11-07",
+      "pinned": true
     }
   ],
   "evidence": {
@@ -39,7 +40,7 @@
     ],
     "inspected_at": "2026-11-07",
     "freshness": "versioned",
-    "scope": "Fresh version18 official isolation table, level definitions, anomaly example and retry sections read. No server, transaction or external effect tested."
+    "scope": "Version18 official isolation table, level definitions, anomaly example and retry sections read. No server, transaction or external effect tested."
   },
   "reuse": "Original annotation and links only. No papers, figures, source packages or upstream assets redistributed; copying terms not adjudicated.",
   "related": [

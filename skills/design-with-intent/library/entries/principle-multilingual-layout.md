@@ -26,13 +26,15 @@
       "url": "https://www.w3.org/International/questions/qa-html-dir",
       "title": "Structural markup and right-to-left text in HTML",
       "locator": "Quick answer; base direction; forms; tables",
-      "revision": "Live W3C guidance accessed 2026-11-07"
+      "revision": "Live W3C guidance accessed 2026-11-07",
+      "pinned": false
     },
     {
       "url": "https://www.w3.org/TR/2026/DNOTE-klreq-20260321/",
       "title": "Requirements for Hangul Text Layout and Typography",
       "locator": "Status; section 4.1 fonts; section 7.1 line breaking and restrictions",
-      "revision": "W3C Group Note Draft, 21 March 2026"
+      "revision": "W3C Group Note Draft, 21 March 2026",
+      "pinned": true
     }
   ],
   "evidence": {
@@ -40,7 +42,7 @@
       "source-inspected"
     ],
     "inspected_at": "2026-11-07",
-    "freshness": "versioned",
+    "freshness": "live-at-inspection",
     "scope": "Official explanatory RTL guidance and versioned Hangul draft inspected. Draft status and unfinished sections preserved; no native-reader or browser conformance test."
   },
   "reuse": "Original annotation and primary-source links only; no standard text, paper, figures or third-party assets redistributed. Preserve W3C/author source-specific terms for substantial reproduction.",

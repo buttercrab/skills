@@ -27,7 +27,8 @@
       "url": "https://www.zotero.org/support/pdf_reader",
       "title": "Zotero Documentation: PDF Reader and Note Editor",
       "locator": "Creating annotations; Adding annotations to notes; Viewing an Annotation in Context",
-      "revision": "not-versioned; documentation inspected 2026-11-07"
+      "revision": "not-versioned; documentation inspected 2026-11-07",
+      "pinned": false
     }
   ],
   "evidence": {

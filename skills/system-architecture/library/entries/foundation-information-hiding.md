@@ -27,7 +27,8 @@
       "url": "https://john.cs.olemiss.edu/~hcc/csci555/notes/localcopy/Parnas_Criteria_Decomposing.pdf",
       "title": "Parnas: On the Criteria To Be Used in Decomposing Systems into Modules",
       "locator": "pp.1054–1057: responsibility assignment, KWIC alternatives, The Criteria, Efficiency and Implementation",
-      "revision": "CACM 15(12), 1972"
+      "revision": "CACM 15(12), 1972",
+      "pinned": true
     }
   ],
   "evidence": {
@@ -37,7 +38,7 @@
     ],
     "inspected_at": "2026-11-07",
     "freshness": "historical",
-    "scope": "Fresh selected original-paper model, alternatives and overhead sections read as text. No implementation, experiment or visual figure inspection."
+    "scope": "Selected original-paper model, alternatives and overhead sections read as text. No implementation, experiment or visual figure inspection."
   },
   "reuse": "Original annotation and links only. No papers, figures, source packages or upstream assets redistributed; copying terms not adjudicated.",
   "related": [

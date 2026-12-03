@@ -32,19 +32,22 @@
       "url": "https://bazel.build/reference/skyframe",
       "title": "Bazel Skyframe documentation",
       "locator": "Data model, evaluation, requested dependencies, invalidation/hermeticity",
-      "revision": "Live documentation read 2026-11-07; not a frozen release"
+      "revision": "Live documentation read 2026-11-07; not a frozen release",
+      "pinned": false
     },
     {
       "url": "https://github.com/bazelbuild/bazel/blob/a765dc177f48efb4c9e1b980609b838c9ba27f42/src/main/java/com/google/devtools/build/skyframe/SkyFunction.java",
       "title": "bazelbuild/bazel: src/main/java/com/google/devtools/build/skyframe/SkyFunction.java",
       "locator": "Interface contract: direct dependency access, missing values/restarts, exception enrichment and compute",
-      "revision": "a765dc177f48efb4c9e1b980609b838c9ba27f42"
+      "revision": "a765dc177f48efb4c9e1b980609b838c9ba27f42",
+      "pinned": true
     },
     {
       "url": "https://github.com/bazelbuild/bazel/blob/a765dc177f48efb4c9e1b980609b838c9ba27f42/src/main/java/com/google/devtools/build/skyframe/SkyValue.java",
       "title": "bazelbuild/bazel: src/main/java/com/google/devtools/build/skyframe/SkyValue.java",
       "locator": "Return-value interface and debug/lifecycle methods",
-      "revision": "a765dc177f48efb4c9e1b980609b838c9ba27f42"
+      "revision": "a765dc177f48efb4c9e1b980609b838c9ba27f42",
+      "pinned": true
     }
   ],
   "evidence": {
@@ -52,8 +55,8 @@
       "source-inspected"
     ],
     "inspected_at": "2026-11-07",
-    "freshness": "versioned",
-    "scope": "Fresh pinned core interfaces and live first-party evaluation/model documentation inspected. No build or cache/invalidation experiment, generated graph or visual rendering."
+    "freshness": "live-at-inspection",
+    "scope": "Pinned core interfaces and live first-party evaluation/model documentation inspected. No build or cache/invalidation experiment, generated graph or visual rendering."
   },
   "reuse": "Original contextual annotations and exact source links only. No upstream code, diagrams, assets or packages redistributed; no license or operational assurance inferred.",
   "related": [
@@ -86,4 +89,4 @@ Draw a dependency DAG with edge meaning stated—“requires value of,” not �
 
 ## Mismatches and limits
 
-An initial guessed source package omitted lib and returned 404; the corrected executor file was discovery only, and its import list is not cited as architecture proof. This card relies on the two actual core interfaces and live model documentation. No build, invalidation test, hermeticity check, remote execution or performance experiment was run. Small one-shot computations may not justify this machinery.
+The executor file was discovery only, and its import list is not cited as architecture proof. This card relies on the two actual core interfaces and live model documentation. No build, invalidation test, hermeticity check, remote execution or performance experiment was run. Small one-shot computations may not justify this machinery.

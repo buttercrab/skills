@@ -27,7 +27,8 @@
       "url": "local:ui-sh/design/SKILL.md",
       "title": "User-supplied ui.sh design skill",
       "locator": "Activation; Load First; Workflow; typography companion rules",
-      "revision": "installed/user-supplied snapshot inspected 2026-11-07; upstream version unknown"
+      "revision": "installed/user-supplied snapshot inspected 2026-11-07; upstream version unknown",
+      "pinned": true
     }
   ],
   "evidence": {

@@ -27,7 +27,8 @@
       "url": "https://github.com/leonxlnx/taste-skill/blob/9b4bf937a1f69348126959c15d2f99a73e65699b/skills/taste-skill/SKILL.md",
       "title": "skills/taste-skill/SKILL.md",
       "locator": "House rules; business type; page plan; run; checklist; Never",
-      "revision": "9b4bf937a1f69348126959c15d2f99a73e65699b"
+      "revision": "9b4bf937a1f69348126959c15d2f99a73e65699b",
+      "pinned": true
     }
   ],
   "evidence": {

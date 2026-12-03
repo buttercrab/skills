@@ -24,7 +24,8 @@
       "url": "https://www.microsoft.com/en-us/research/wp-content/uploads/2019/01/Guidelines-for-Human-AI-Interaction-camera-ready.pdf",
       "title": "Guidelines for Human-AI Interaction",
       "locator": "Table 1; development/validation sections; Discussion and Future Work",
-      "revision": "Amershi et al., CHI 2019; DOI 10.1145/3290605.3300233"
+      "revision": "Amershi et al., CHI 2019; DOI 10.1145/3290605.3300233",
+      "pinned": true
     }
   ],
   "evidence": {
@@ -34,7 +35,7 @@
     ],
     "inspected_at": "2026-11-07",
     "freshness": "historical",
-    "scope": "Original guideline synthesis and practitioner-evaluation paper refreshed. Relevance/clarity evaluation is not causal proof of end-user improvement or generative-agent coverage."
+    "scope": "Original guideline synthesis and practitioner-evaluation paper inspected. Relevance/clarity evaluation is not causal proof of end-user improvement or generative-agent coverage."
   },
   "reuse": "Original annotation and links to original material; no paper, illustrations or third-party software redistributed. Check source-specific terms before substantial reproduction.",
   "related": [

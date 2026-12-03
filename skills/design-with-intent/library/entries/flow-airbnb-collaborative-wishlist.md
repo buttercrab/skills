@@ -29,7 +29,8 @@
       "url": "https://www.airbnb.com/help/article/1236",
       "title": "Airbnb Help: Use wishlists to save listings",
       "locator": "Save to a wishlist; Collaborate; collaborative/view-only sharing; unavailable listings",
-      "revision": "not-versioned; documentation inspected 2026-11-07"
+      "revision": "not-versioned; documentation inspected 2026-11-07",
+      "pinned": false
     }
   ],
   "evidence": {

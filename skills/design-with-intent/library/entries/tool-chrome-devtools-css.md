@@ -27,7 +27,8 @@
       "url": "https://developer.chrome.com/docs/devtools/css",
       "title": "View and change CSS",
       "locator": "Applied styles; class/pseudostate toggles; box model",
-      "revision": "live documentation inspected 2026-11-07"
+      "revision": "live documentation inspected 2026-11-07",
+      "pinned": false
     }
   ],
   "evidence": {

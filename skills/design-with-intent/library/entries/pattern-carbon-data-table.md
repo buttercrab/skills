@@ -28,7 +28,8 @@
       "url": "https://www.carbondesignsystem.com/building-blocks/core/components/data-table/guidelines",
       "title": "Data table guidelines",
       "locator": "Sizing; selection and batch actions; expandable rows; toolbar; loading",
-      "revision": "Stable; page updated 2026-09-30; React context inspected"
+      "revision": "Stable; page updated 2026-09-30; React context inspected",
+      "pinned": true
     }
   ],
   "evidence": {
@@ -39,7 +40,7 @@
     ],
     "inspected_at": "2026-11-07",
     "freshness": "live-at-inspection",
-    "scope": "Guidelines text and native Chrome sizing section inspected. Static density comparisons viewed; no live table actions executed."
+    "scope": "Guidelines text and sizing section inspected in a desktop browser. Static density comparisons viewed; no live table actions executed."
   },
   "reuse": "Original annotation and source links only. No third-party code, fonts, brand assets or screenshots redistributed. License and asset-specific reuse terms were not verified; inspect the applicable upstream terms before copying.",
   "related": [
@@ -52,7 +53,7 @@
       "url": "https://www.carbondesignsystem.com/building-blocks/core/components/data-table/guidelines#sizing",
       "locator": "Sizing table and five row-height comparison diagrams",
       "observed": "Examples distinguish several header/cell heights and associate row sizes with different use conditions.",
-      "method": "Public HTTPS page viewed in native Chrome using CUA screenshot and accessibility tree."
+      "method": "Public HTTPS page viewed in a desktop browser through a screenshot and the accessibility tree."
     }
   ],
   "flow_evidence": [
@@ -87,4 +88,4 @@ Borrow a deliberate relationship between density and work. In a moderation queue
 
 ## Mismatches and limits
 
-Carbon-specific sizing and action placement belong to its system; they are not universal pixel requirements. The documented pattern is not a full spreadsheet. Native Chrome inspection viewed the sizing guidance and comparison diagrams, but did not execute sorting, expansion or batch actions. The batch sequence below is documentation evidence. Large-data performance, responsive behavior and keyboard handling remain application verification tasks.
+Carbon-specific sizing and action placement belong to its system; they are not universal pixel requirements. The documented pattern is not a full spreadsheet. The inspection viewed the sizing guidance and comparison diagrams, but did not execute sorting, expansion or batch actions. The batch sequence below is documentation evidence. Large-data performance, responsive behavior and keyboard handling remain application verification tasks.

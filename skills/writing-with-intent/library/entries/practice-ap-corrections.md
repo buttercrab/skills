@@ -30,7 +30,8 @@
       "url": "https://www.ap.org/about/news-values-and-principles/telling-the-story/",
       "title": "AP: Telling the Story",
       "locator": "Integrity → Corrections/Correctives and Fabrications (lines 261–295); Visuals opening (108–114)",
-      "revision": "Live page inspected 2026-11-08; no edition date displayed"
+      "revision": "Live page inspected 2026-11-08; no edition date displayed",
+      "pinned": false
     }
   ],
   "evidence": {

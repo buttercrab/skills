@@ -29,13 +29,15 @@
       "url": "https://pkg.go.dev/cmd/go#hdr-Generate_Go_files_by_processing_source",
       "title": "Go command: Generate Go files by processing source",
       "locator": "Generate directive semantics; explicit execution; generated-code marker; ordering",
-      "revision": "Page identifies go1.27.3; read 2026-11-07, not claimed latest toolchain"
+      "revision": "Page identifies go1.27.3; read 2026-11-07, not claimed latest toolchain",
+      "pinned": false
     },
     {
       "url": "https://go.dev/blog/generate",
       "title": "Go Blog: Generating code",
       "locator": "2014 motivation and explicit author-versus-consumer generation workflow",
-      "revision": "Rob Pike, 2014-12-22; historical account read 2026-11-07"
+      "revision": "Rob Pike, 2014-12-22; historical account read 2026-11-07",
+      "pinned": true
     }
   ],
   "evidence": {

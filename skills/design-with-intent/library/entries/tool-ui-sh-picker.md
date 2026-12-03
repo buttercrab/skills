@@ -27,7 +27,8 @@
       "url": "local:ui-sh/ideas/SKILL.md",
       "title": "User-supplied ui.sh ideas skill",
       "locator": "Activation; picker attributes; framework injection; selection; cleanup",
-      "revision": "installed/user-supplied snapshot 2026-11-07; upstream version unknown"
+      "revision": "installed/user-supplied snapshot 2026-11-07; upstream version unknown",
+      "pinned": true
     }
   ],
   "evidence": {

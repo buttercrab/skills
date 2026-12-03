@@ -29,7 +29,8 @@
       "url": "https://web.mit.edu/saltzer/www/publications/endtoend/endtoend.pdf",
       "title": "Saltzer, Reed and Clark: End-to-End Arguments in System Design",
       "locator": "PDF pp.2–7: careful file transfer, performance tradeoffs, duplicate suppression and sequencing",
-      "revision": "TOCS 2(4), 1984 revised paper"
+      "revision": "TOCS 2(4), 1984 revised paper",
+      "pinned": true
     }
   ],
   "evidence": {
@@ -39,7 +40,7 @@
     ],
     "inspected_at": "2026-11-07",
     "freshness": "historical",
-    "scope": "Fresh original-paper argument, duplicate suppression and sequencing sections read. No current infrastructure, code path or runtime experiment inspected."
+    "scope": "Original-paper argument, duplicate suppression and sequencing sections read. No current infrastructure, code path or runtime experiment inspected."
   },
   "reuse": "Original annotation and links only. No papers, figures, source packages or upstream assets redistributed; copying terms not adjudicated.",
   "related": [

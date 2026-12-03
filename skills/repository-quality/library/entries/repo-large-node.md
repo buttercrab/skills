@@ -32,31 +32,36 @@
       "url": "https://github.com/nodejs/node/blob/d1a16216fda39bf65931e65d0a04cf9f3bb23e7d/CONTRIBUTING.md",
       "title": "nodejs/node: CONTRIBUTING.md",
       "locator": "Contribution routing and responsibility guidance",
-      "revision": "d1a16216fda39bf65931e65d0a04cf9f3bb23e7d"
+      "revision": "d1a16216fda39bf65931e65d0a04cf9f3bb23e7d",
+      "pinned": true
     },
     {
       "url": "https://github.com/nodejs/node/blob/d1a16216fda39bf65931e65d0a04cf9f3bb23e7d/doc/contributing/writing-tests.md",
       "title": "nodejs/node: doc/contributing/writing-tests.md",
       "locator": "Minimal isolated tests, shared helpers and async cleanup",
-      "revision": "d1a16216fda39bf65931e65d0a04cf9f3bb23e7d"
+      "revision": "d1a16216fda39bf65931e65d0a04cf9f3bb23e7d",
+      "pinned": true
     },
     {
       "url": "https://github.com/nodejs/node/blob/d1a16216fda39bf65931e65d0a04cf9f3bb23e7d/lib/fs.js",
       "title": "nodejs/node: lib/fs.js",
       "locator": "readFile/checkAborted/context setup, lines 350–480",
-      "revision": "d1a16216fda39bf65931e65d0a04cf9f3bb23e7d"
+      "revision": "d1a16216fda39bf65931e65d0a04cf9f3bb23e7d",
+      "pinned": true
     },
     {
       "url": "https://github.com/nodejs/node/blob/d1a16216fda39bf65931e65d0a04cf9f3bb23e7d/test/parallel/test-fs-readfile.js",
       "title": "nodejs/node: test/parallel/test-fs-readfile.js",
       "locator": "Size boundaries, data validation and cancellation, first 100 lines",
-      "revision": "d1a16216fda39bf65931e65d0a04cf9f3bb23e7d"
+      "revision": "d1a16216fda39bf65931e65d0a04cf9f3bb23e7d",
+      "pinned": true
     },
     {
       "url": "https://github.com/nodejs/node/blob/d1a16216fda39bf65931e65d0a04cf9f3bb23e7d/Makefile",
       "title": "nodejs/node: Makefile",
       "locator": "Build/test tool variables and documented target discovery, first 130 lines",
-      "revision": "d1a16216fda39bf65931e65d0a04cf9f3bb23e7d"
+      "revision": "d1a16216fda39bf65931e65d0a04cf9f3bb23e7d",
+      "pinned": true
     }
   ],
   "evidence": {

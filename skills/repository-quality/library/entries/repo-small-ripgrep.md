@@ -32,31 +32,36 @@
       "url": "https://github.com/BurntSushi/ripgrep/blob/91f5d22ef48bde459d90a8c7dbeab416e97d0f2b/Cargo.toml",
       "title": "BurntSushi/ripgrep: Cargo.toml",
       "locator": "binary target, autotests=false, explicit integration target and workspace members",
-      "revision": "91f5d22ef48bde459d90a8c7dbeab416e97d0f2b"
+      "revision": "91f5d22ef48bde459d90a8c7dbeab416e97d0f2b",
+      "pinned": true
     },
     {
       "url": "https://github.com/BurntSushi/ripgrep/blob/91f5d22ef48bde459d90a8c7dbeab416e97d0f2b/CONTRIBUTING.md",
       "title": "BurntSushi/ripgrep: CONTRIBUTING.md",
       "locator": "route to project contribution policy",
-      "revision": "91f5d22ef48bde459d90a8c7dbeab416e97d0f2b"
+      "revision": "91f5d22ef48bde459d90a8c7dbeab416e97d0f2b",
+      "pinned": true
     },
     {
       "url": "https://github.com/BurntSushi/ripgrep/blob/91f5d22ef48bde459d90a8c7dbeab416e97d0f2b/crates/core/flags/defs.rs",
       "title": "BurntSushi/ripgrep: crates/core/flags/defs.rs",
       "locator": "Follow/Hidden definitions, negated names, docs and parser tests",
-      "revision": "91f5d22ef48bde459d90a8c7dbeab416e97d0f2b"
+      "revision": "91f5d22ef48bde459d90a8c7dbeab416e97d0f2b",
+      "pinned": true
     },
     {
       "url": "https://github.com/BurntSushi/ripgrep/blob/91f5d22ef48bde459d90a8c7dbeab416e97d0f2b/tests/tests.rs",
       "title": "BurntSushi/ripgrep: tests/tests.rs",
       "locator": "integration modules and feature/regression routing",
-      "revision": "91f5d22ef48bde459d90a8c7dbeab416e97d0f2b"
+      "revision": "91f5d22ef48bde459d90a8c7dbeab416e97d0f2b",
+      "pinned": true
     },
     {
       "url": "https://github.com/BurntSushi/ripgrep/blob/91f5d22ef48bde459d90a8c7dbeab416e97d0f2b/tests/feature.rs",
       "title": "BurntSushi/ripgrep: tests/feature.rs",
       "locator": "encoding scenarios using Dir/TestCommand",
-      "revision": "91f5d22ef48bde459d90a8c7dbeab416e97d0f2b"
+      "revision": "91f5d22ef48bde459d90a8c7dbeab416e97d0f2b",
+      "pinned": true
     }
   ],
   "evidence": {
@@ -65,7 +70,7 @@
     ],
     "inspected_at": "2026-11-07",
     "freshness": "versioned",
-    "scope": "Fresh primary repository metadata and selected substantive source/configuration/test/documentation sections inspected at the pinned commit. No upstream code, command, CI, build or release was executed."
+    "scope": "Primary repository metadata and selected substantive source/configuration/test/documentation sections inspected at the pinned commit. No upstream code, command, CI, build or release was executed."
   },
   "reuse": "Original annotations and primary-source links only; no upstream implementation, images or packages redistributed. License declarations are source facts, not legal advice.",
   "related": []

@@ -29,7 +29,8 @@
       "url": "https://docs.github.com/en/communities/using-templates-to-encourage-useful-issues-and-pull-requests/configuring-issue-templates-for-your-repository",
       "title": "GitHub Docs: Configuring issue templates",
       "locator": "Creating templates; Creating issue forms; Configuring template chooser",
-      "revision": "not-versioned; documentation inspected 2026-11-07"
+      "revision": "not-versioned; documentation inspected 2026-11-07",
+      "pinned": false
     }
   ],
   "evidence": {

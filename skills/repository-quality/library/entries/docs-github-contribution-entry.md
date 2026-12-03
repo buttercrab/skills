@@ -28,13 +28,15 @@
       "url": "https://docs.github.com/en/communities/setting-up-your-project-for-healthy-contributions/setting-guidelines-for-repository-contributors",
       "title": "GitHub Docs: contributor guidelines",
       "locator": "surfaced links, file locations and precedence; suggested contents",
-      "revision": "Live official documentation inspected 2026-11-07"
+      "revision": "Live official documentation inspected 2026-11-07",
+      "pinned": false
     },
     {
       "url": "https://docs.github.com/en/communities/setting-up-your-project-for-healthy-contributions/creating-a-default-community-health-file",
       "title": "GitHub Docs: default community health files",
       "locator": "default .github repository; supported files and precedence",
-      "revision": "Live official documentation inspected 2026-11-07"
+      "revision": "Live official documentation inspected 2026-11-07",
+      "pinned": false
     }
   ],
   "evidence": {
@@ -43,7 +45,7 @@
     ],
     "inspected_at": "2026-11-07",
     "freshness": "live-at-inspection",
-    "scope": "Official contributor and inherited-community-file guidance freshly read. No organization defaults or live contributor path tested."
+    "scope": "Official contributor and inherited-community-file guidance read. No organization defaults or live contributor path tested."
   },
   "reuse": "Original annotation and source links only; no upstream files, screenshots, paper figures or tooling redistributed. Source-specific reuse terms must be checked before copying.",
   "related": [

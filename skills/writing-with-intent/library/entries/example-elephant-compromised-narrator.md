@@ -29,7 +29,8 @@
       "url": "https://www.orwellfoundation.com/the-orwell-foundation/orwell/essays-and-other-works/shooting-an-elephant/",
       "title": "George Orwell — Shooting an Elephant",
       "locator": "Whole essay; opening role conflict, crowd-pressure turn, extended consequence and final admission",
-      "revision": "New Writing 2, Autumn 1936; Foundation reproduction inspected 2026-11-08"
+      "revision": "New Writing 2, Autumn 1936; Foundation reproduction inspected 2026-11-08",
+      "pinned": true
     }
   ],
   "evidence": {

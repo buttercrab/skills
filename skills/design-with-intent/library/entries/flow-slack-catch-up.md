@@ -30,7 +30,8 @@
       "url": "https://slack.com/help/articles/226410907-View-all-your-unread-messages",
       "title": "Slack Help: View all your unread messages",
       "locator": "View/Navigate unread messages; Mark as read; Refresh; Reply",
-      "revision": "not-versioned; documentation inspected 2026-11-07"
+      "revision": "not-versioned; documentation inspected 2026-11-07",
+      "pinned": false
     }
   ],
   "evidence": {

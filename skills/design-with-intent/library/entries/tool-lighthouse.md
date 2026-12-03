@@ -27,7 +27,8 @@
       "url": "https://developer.chrome.com/docs/lighthouse/overview",
       "title": "Introduction to Lighthouse",
       "locator": "Workflow options; audit interpretation; local/authenticated DevTools; report sharing",
-      "revision": "live documentation inspected 2026-11-07"
+      "revision": "live documentation inspected 2026-11-07",
+      "pinned": false
     }
   ],
   "evidence": {

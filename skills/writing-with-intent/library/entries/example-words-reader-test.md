@@ -29,7 +29,8 @@
       "url": "https://www.paulgraham.com/words.html",
       "title": "Paul Graham — Putting Ideas into Words",
       "locator": "Complete essay, especially unfamiliar-reader passage and final qualifications",
-      "revision": "February 2022; inspected 2026-11-08"
+      "revision": "February 2022; inspected 2026-11-08",
+      "pinned": true
     }
   ],
   "evidence": {

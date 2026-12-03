@@ -24,19 +24,22 @@
       "url": "https://shopify.dev/docs/api/polaris",
       "title": "Polaris",
       "locator": "Overview; app surfaces; App Home/Admin/Checkout/Customer/POS routes",
-      "revision": "polaris.shopify.com redirected here at inspection"
+      "revision": "polaris.shopify.com redirected here at inspection",
+      "pinned": true
     },
     {
       "url": "https://shopify.dev/docs/api/app-home/latest/web-components",
       "title": "App Home web components",
       "locator": "Component categories; current version selector",
-      "revision": "v2.0 latest shown at inspection; latest URL is mutable"
+      "revision": "v2.0 latest shown at inspection; latest URL is mutable",
+      "pinned": false
     },
     {
       "url": "https://shopify.dev/docs/api/app-home/latest",
       "title": "App Home",
       "locator": "App Bridge; web components; page-pattern routes; release channels",
-      "revision": "v2.0 latest at inspection"
+      "revision": "v2.0 latest at inspection",
+      "pinned": false
     }
   ],
   "evidence": {

@@ -29,7 +29,8 @@
       "url": "https://jvns.ca/blog/2024/01/26/inside-git/",
       "title": "Julia Evans — Inside .git",
       "locator": "Body, introductory reader request; HEAD/refs/objects sections; final scope caveat",
-      "revision": "2024-01-26; inspected 2026-11-08"
+      "revision": "2024-01-26; inspected 2026-11-08",
+      "pinned": true
     }
   ],
   "evidence": {

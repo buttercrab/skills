@@ -29,7 +29,8 @@
       "url": "https://www.newyorker.com/magazine/2013/07/29/slow-ideas",
       "title": "Atul Gawande — Slow Ideas",
       "locator": "Opening only: initial anesthesia/antisepsis comparison through visible-problem/operator-burden distinction",
-      "revision": "Online 2013-07-22; print issue 2013-07-29; inspected 2026-11-08"
+      "revision": "Online 2013-07-22; print issue 2013-07-29; inspected 2026-11-08",
+      "pinned": true
     }
   ],
   "evidence": {

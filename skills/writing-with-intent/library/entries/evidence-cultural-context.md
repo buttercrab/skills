@@ -30,7 +30,8 @@
       "url": "https://arxiv.org/html/2409.11360v3",
       "title": "AI Suggestions Homogenize Writing Toward Western Styles and Diminish Cultural Nuances — Agarwal, Naaman and Vashistha",
       "locator": "§§3–3.5 design and measures; §§4.2–4.4 findings; §5.4 limitations",
-      "revision": "arXiv:2409.11360v3, 12 March 2025; CHI 2025"
+      "revision": "arXiv:2409.11360v3, 12 March 2025; CHI 2025",
+      "pinned": true
     }
   ],
   "evidence": {
@@ -40,7 +41,7 @@
     ],
     "inspected_at": "2026-11-08",
     "freshness": "versioned",
-    "scope": "Fresh reading of assignment, nationality-based cohorts, embedding/classifier analyses, cultural examples, authors' suggested mitigation and limitations; no rerun."
+    "scope": "Assignment, nationality-based cohorts, embedding/classifier analyses, cultural examples, authors' suggested mitigation and limitations read; no rerun."
   },
   "reuse": "Original annotations and links only; no upstream prose, poems, datasets or study materials redistributed.",
   "related": [

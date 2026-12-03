@@ -28,13 +28,15 @@
       "url": "https://semver.org/spec/v2.0.0.html",
       "title": "Semantic Versioning 2.0.0",
       "locator": "Specification items 1–10: public API, immutability, pre-1.0, deprecation and compatibility increments",
-      "revision": "SemVer 2.0.0 specification"
+      "revision": "SemVer 2.0.0 specification",
+      "pinned": true
     },
     {
       "url": "https://keepachangelog.com/en/1.1.0/",
       "title": "Keep a Changelog 1.1.0",
       "locator": "Guiding principles; types of changes; Unreleased; commit-log and deprecation discussion",
-      "revision": "Guide version 1.1.0; inspected 2026-11-07"
+      "revision": "Guide version 1.1.0; inspected 2026-11-07",
+      "pinned": true
     }
   ],
   "evidence": {

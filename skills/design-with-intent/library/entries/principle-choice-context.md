@@ -4,7 +4,7 @@
   "kind": "foundation",
   "title": "Evaluate choice burden in context",
   "summary": "Use competing choice-overload evidence to investigate task difficulty, preference uncertainty and comparison structure instead of prescribing a universal option limit.",
-  "status": "curated",
+  "status": "needs-review",
   "availability": "public",
   "facets": {
     "tasks": [
@@ -28,19 +28,22 @@
       "url": "https://scheibehenne.de/ScheibehenneGreifenederTodd2010.pdf",
       "title": "Can There Ever Be Too Many Options?",
       "locator": "Methods pp.412–414; moderator analysis and discussion pp.417–419",
-      "revision": "2010; DOI 10.1086/651235"
+      "revision": "2010; DOI 10.1086/651235",
+      "pinned": true
     },
     {
       "url": "https://myscp.onlinelibrary.wiley.com/doi/abs/10.1016/j.jcps.2014.08.002",
       "title": "Choice overload: A conceptual review and meta-analysis",
       "locator": "Methods; results; comparison with prior meta-analysis",
-      "revision": "2015; DOI 10.1016/j.jcps.2014.08.002"
+      "revision": "2015; DOI 10.1016/j.jcps.2014.08.002",
+      "pinned": true
     },
     {
       "url": "https://myscp.onlinelibrary.wiley.com/doi/10.1016/j.jcps.2015.07.001",
       "title": "Corrigendum to Choice overload",
       "locator": "Corrections to page 348",
-      "revision": "Published online 2015; issue 2016"
+      "revision": "Published online 2015; issue 2016",
+      "pinned": true
     }
   ],
   "evidence": {
@@ -50,7 +53,7 @@
     ],
     "inspected_at": "2026-11-07",
     "freshness": "historical",
-    "scope": "2010 original PDF retrieved again; the 2015 full-method/correction assessment is retained from earlier same-day source inspection. Its publisher abstract link is a reading locator, not a new full-paper inspection. Different inclusion/model choices do not establish one option count."
+    "scope": "2010 original PDF inspected; the 2015 full methods and correction not re-read on 2026-11-07. The 2015 publisher abstract link is a reading locator, not the full text. Different inclusion/model choices do not establish one option count."
   },
   "reuse": "Original annotation and source links only; no papers, figures or third-party assets redistributed. Check source-specific terms before substantial reproduction.",
   "related": [

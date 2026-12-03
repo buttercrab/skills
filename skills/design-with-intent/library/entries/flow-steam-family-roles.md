@@ -29,7 +29,8 @@
       "url": "https://help.steampowered.com/en/faqs/view/054C-3167-DD7F-49D4?l=english",
       "title": "Steam Support: Steam Families User Guide and FAQ",
       "locator": "Feature overview; setup; adult/child roles; purchase requests; sharing limitations",
-      "revision": "not-versioned; documentation inspected 2026-11-07"
+      "revision": "not-versioned; documentation inspected 2026-11-07",
+      "pinned": false
     }
   ],
   "evidence": {
@@ -63,7 +64,7 @@
       "url": "https://help.steampowered.com/en/faqs/view/054C-3167-DD7F-49D4?l=english",
       "locator": "Setting up a Steam Family embedded account-menu screenshot",
       "observed": "Help image highlights Account details and then Family Management, followed by textual create/invite/role steps.",
-      "method": "Own approved public HTTPS Chrome tab; CUA screenshot visually inspected 2026-11-07. No account interaction."
+      "method": "Public HTTPS page screenshot visually inspected in a desktop browser on 2026-11-07. No account interaction."
     }
   ]
 }

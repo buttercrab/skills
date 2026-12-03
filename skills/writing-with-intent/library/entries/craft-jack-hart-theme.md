@@ -29,7 +29,8 @@
       "url": "https://niemanstoryboard.org/2021/10/19/nut-grafs-getting-to-the-heart-of-the-story/",
       "title": "Jack Hart: Nut grafs: Getting to the heart of the story",
       "locator": "The central story question: What does it mean?; Story theme in three words; Putting the theme statement to work",
-      "revision": "Signed craft essay published 2021-10-19; inspected 2026-11-08"
+      "revision": "Signed craft essay published 2021-10-19; inspected 2026-11-08",
+      "pinned": true
     }
   ],
   "evidence": {

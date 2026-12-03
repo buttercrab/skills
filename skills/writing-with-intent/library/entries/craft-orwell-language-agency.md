@@ -29,7 +29,8 @@
       "url": "https://www.orwellfoundation.com/the-orwell-foundation/orwell/essays-and-other-works/politics-and-the-english-language/",
       "title": "George Orwell: Politics and the English Language",
       "locator": "Catalogue following the five specimens; political euphemism discussion; closing meaning-and-rules discussion; explicit literary-use qualification",
-      "revision": "Horizon, April 1946; authorized Orwell Foundation reproduction inspected 2026-11-08"
+      "revision": "Horizon, April 1946; authorized Orwell Foundation reproduction inspected 2026-11-08",
+      "pinned": true
     }
   ],
   "evidence": {

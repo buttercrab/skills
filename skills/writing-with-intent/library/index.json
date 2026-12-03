@@ -45,13 +45,14 @@
         "example-word-frequencies-revision-consistency"
       ],
       "path": "library/entries/craft-diataxis-reader-purpose.md",
-      "card_sha256": "3b5a57888014e4f449c8a7c029ec81210c56e04f5a8037832380a7eb5445a3f6",
+      "card_sha256": "c62c7204fb24a721426b4a0059399c3465f52180b94e46d47f7ad3afb95c1625",
       "sources": [
         {
           "url": "https://diataxis.fr/compass/",
           "title": "Diataxis: The compass",
           "locator": "Action/cognition and acquisition/application dimensions; compass questions; naming and using the compass",
-          "revision": "Undated living framework page; inspected 2026-11-08"
+          "revision": "Undated living framework page; inspected 2026-11-08",
+          "pinned": false
         }
       ]
     },
@@ -98,19 +99,21 @@
         "example-words-reader-test"
       ],
       "path": "library/entries/craft-google-audience.md",
-      "card_sha256": "674f2db11e28cbd40a63a0b16566bd86b0b1cb459b8658d2d26ce1d06b9f023b",
+      "card_sha256": "35073d56bdf7a6a2ff8d9209681485789a86a38523de8c00cac6a6d7747b0c14",
       "sources": [
         {
           "url": "https://developers.google.com/tech-writing/one/audience",
           "title": "Google Technical Writing One: Audience",
           "locator": "Define your audience; Determine what your audience needs to learn; Match your vocabulary to your audience",
-          "revision": "Living course; inspected 2026-11-08"
+          "revision": "Living course; inspected 2026-11-08",
+          "pinned": false
         },
         {
           "url": "https://developers.google.com/tech-writing/one/documents",
           "title": "Google Technical Writing One: Documents",
           "locator": "State your document's scope; State your audience; Summarize key points at the start; Compare and contrast; Write for your audience",
-          "revision": "Page last updated 2025-07-07; inspected 2026-11-08"
+          "revision": "Page last updated 2025-07-07; inspected 2026-11-08",
+          "pinned": true
         }
       ]
     },
@@ -156,13 +159,14 @@
         "practice-write-good"
       ],
       "path": "library/entries/craft-google-passive-exceptions.md",
-      "card_sha256": "44d1615c1371b7e57c3a3804346cfc03f1f219cd79963faab6ce6fe846475111",
+      "card_sha256": "9a53fb8c227cb9a240901892778141d5ed1633ce4148a6b6e769caaa20902fc7",
       "sources": [
         {
           "url": "https://developers.google.com/style/voice",
           "title": "Google developer documentation style guide: Active voice",
           "locator": "Main guidance and Exceptions",
-          "revision": "Page last updated 2024-10-15; inspected 2026-11-08"
+          "revision": "Page last updated 2024-10-15; inspected 2026-11-08",
+          "pinned": true
         }
       ]
     },
@@ -208,13 +212,14 @@
         "practice-ori-technical-paraphrase"
       ],
       "path": "library/entries/craft-gopen-swan-information-order.md",
-      "card_sha256": "c041c3ff76ec5521387f6ca04f2362db7ee12ded4cd06cd39e9ee02d98a79fe2",
+      "card_sha256": "e14e7e3048b59fd6e074b0d4548018b0f99c659665e54305c77d3ca2e8d1ff24",
       "sources": [
         {
           "url": "https://www.cs.tufts.edu/comp/105-2015s/readings/sci.html",
           "title": "George D. Gopen and Judith A. Swan: The Science of Scientific Writing",
           "locator": "The Topic Position; Perceiving Logical Gaps; Locating the Action; Writing and the Scientific Process; length discussion preceding The Topic Position",
-          "revision": "1990 American Scientist article, university-hosted text copy; inspected 2026-11-08"
+          "revision": "1990 American Scientist article, university-hosted text copy; inspected 2026-11-08",
+          "pinned": true
         }
       ]
     },
@@ -259,13 +264,14 @@
         "example-slow-ideas-opening-comparison"
       ],
       "path": "library/entries/craft-jack-hart-theme.md",
-      "card_sha256": "aa75d9613d7037d1afc2a01f9b34f16c256c9ef4df19993e6c99fc7cfc5c7b6b",
+      "card_sha256": "369e8992c2d4484f9460e204f150a8468488a7bcb0cdc78f7b78e8d04f5b83dc",
       "sources": [
         {
           "url": "https://niemanstoryboard.org/2021/10/19/nut-grafs-getting-to-the-heart-of-the-story/",
           "title": "Jack Hart: Nut grafs: Getting to the heart of the story",
           "locator": "The central story question: What does it mean?; Story theme in three words; Putting the theme statement to work",
-          "revision": "Signed craft essay published 2021-10-19; inspected 2026-11-08"
+          "revision": "Signed craft essay published 2021-10-19; inspected 2026-11-08",
+          "pinned": true
         }
       ]
     },
@@ -309,13 +315,14 @@
         "example-inside-git-inspectable-objects"
       ],
       "path": "library/entries/craft-julia-evans-explanation-gaps.md",
-      "card_sha256": "b341e961196616102180eda7c208479bcd121fdf3b9acf5f8f0d86beaaa5b31d",
+      "card_sha256": "9f830c7fe7c4ab09710905220a9e821939d5b1bab55cb7224591e740dcf26b99",
       "sources": [
         {
           "url": "https://jvns.ca/blog/confusing-explanations/",
           "title": "Julia Evans: Patterns in confusing explanations",
           "locator": "All 13 patterns, especially audience assumptions, strained analogies, realistic examples, missing information, unsupported statements and what without why",
-          "revision": "Author post dated 2021-08-19; inspected 2026-11-08"
+          "revision": "Author post dated 2021-08-19; inspected 2026-11-08",
+          "pinned": true
         }
       ]
     },
@@ -360,13 +367,14 @@
         "practice-toss-bilingual-technical-story"
       ],
       "path": "library/entries/craft-mailchimp-voice-tone.md",
-      "card_sha256": "c2b6738ffe2a6cc6c65eddd7187c4199b3514c9bff3cb0d981652d75fff8ffb2",
+      "card_sha256": "fe29d16e008c38d85b5c48197ee210e144c1af362af03cc00d51452914464f97",
       "sources": [
         {
           "url": "https://styleguide.mailchimp.com/voice-and-tone/",
           "title": "Mailchimp Content Style Guide: Voice and Tone",
           "locator": "What's the difference between voice and tone?; Voice; Tone; Style tips",
-          "revision": "Undated living brand style guide; inspected 2026-11-08"
+          "revision": "Undated living brand style guide; inspected 2026-11-08",
+          "pinned": false
         }
       ]
     },
@@ -409,13 +417,14 @@
         "example-elephant-compromised-narrator"
       ],
       "path": "library/entries/craft-orwell-language-agency.md",
-      "card_sha256": "d3005ed826e1657c4fc26a07b1966e12dc69c4b5b269ae304181dadf67fb018e",
+      "card_sha256": "67e1cf1a721cd53632ac8a2323888cabb529b01423f06bbf5785c9847dea04ac",
       "sources": [
         {
           "url": "https://www.orwellfoundation.com/the-orwell-foundation/orwell/essays-and-other-works/politics-and-the-english-language/",
           "title": "George Orwell: Politics and the English Language",
           "locator": "Catalogue following the five specimens; political euphemism discussion; closing meaning-and-rules discussion; explicit literary-use qualification",
-          "revision": "Horizon, April 1946; authorized Orwell Foundation reproduction inspected 2026-11-08"
+          "revision": "Horizon, April 1946; authorized Orwell Foundation reproduction inspected 2026-11-08",
+          "pinned": true
         }
       ]
     },
@@ -460,13 +469,14 @@
         "example-serviceberry-situated-concept"
       ],
       "path": "library/entries/craft-unc-argument.md",
-      "card_sha256": "d2add8bc5f97a92b39a8513bf3a77c7bf8e62a75453c7464bf47530811c5ca0c",
+      "card_sha256": "85b7566cdc67d84004266e8ab0b76e5bd7cbed259a0bb7b4d4122f3d2a1f51c6",
       "sources": [
         {
           "url": "https://writingcenter.unc.edu/tips-and-tools/argument/",
           "title": "UNC Writing Center: Argument",
           "locator": "Making a claim; Evidence; Counterargument; Audience",
-          "revision": "Undated living institutional handout; inspected 2026-11-08"
+          "revision": "Undated living institutional handout; inspected 2026-11-08",
+          "pinned": false
         }
       ]
     },
@@ -512,13 +522,14 @@
         "evidence-entity-coherence"
       ],
       "path": "library/entries/craft-unc-paragraph-development.md",
-      "card_sha256": "68911d7847d38160900e60aec7fe54a1256a7bd1671f5b2eab0dcd5128f9f457",
+      "card_sha256": "526092a7df714b99ede2aee42faeb8a4b650574e26bc7194230c0bfc3d91ad6f",
       "sources": [
         {
           "url": "https://writingcenter.unc.edu/tips-and-tools/paragraphs/",
           "title": "UNC Writing Center: Paragraphs",
           "locator": "What is a paragraph?; How do I decide what to put in a paragraph?; How do I organize a paragraph?; A paragraph development example; Troubleshooting paragraphs",
-          "revision": "Undated living institutional handout; inspected 2026-11-08"
+          "revision": "Undated living institutional handout; inspected 2026-11-08",
+          "pinned": false
         }
       ]
     },
@@ -564,13 +575,14 @@
         "example-words-reader-test"
       ],
       "path": "library/entries/craft-wisconsin-reverse-outline.md",
-      "card_sha256": "e042389903d5ee26058f81afd6cb331f2adbbc298294ca68ee90e9e539a477d1",
+      "card_sha256": "9735683aef4d0f42b9ad77b93cd2d2999e4dc92070e4ac96c46e8f7809912cff",
       "sources": [
         {
           "url": "https://writing.wisc.edu/handbook/processandstructure/reverseoutlines/",
           "title": "UW–Madison Writing Center: Creating a Reverse Outline",
           "locator": "How to Create a Reverse Outline; Use Your Reverse Outline to Answer Questions; An Example of a Reverse Outline",
-          "revision": "Undated living institutional handout; inspected 2026-11-08"
+          "revision": "Undated living institutional handout; inspected 2026-11-08",
+          "pinned": false
         }
       ]
     },
@@ -607,20 +619,21 @@
         ],
         "inspected_at": "2026-11-08",
         "freshness": "versioned",
-        "scope": "Fresh reading of 453-participant method, grader design, task results, attrition discussion and limitations; other manuscript versions were not merged into this evidence. The author-hosted URL is mutable; manuscript identity is bounded by its sample/model/content, not an archived byte hash."
+        "scope": "453-participant method, grader design, task results, attrition discussion and limitations read; other manuscript versions were not merged into this evidence. The author-hosted URL is mutable; manuscript identity is bounded by its sample/model/content, not an archived byte hash."
       },
       "related": [
         "evidence-capability-boundary",
         "evidence-critical-thinking-self-report"
       ],
       "path": "library/entries/evidence-bounded-productivity.md",
-      "card_sha256": "9969c92c74f6e06374d941566ff51d91da0ced1bca3e327950e4ad66a15112a2",
+      "card_sha256": "204997e390be8d75c00b929feede15ac3b56af3c653a28b51f3dd6db8f41d30d",
       "sources": [
         {
           "url": "https://shakkednoy.com/Noy%20Zhang%20NBER%20SI.pdf",
           "title": "Experimental Evidence on the Productivity Effects of Generative Artificial Intelligence — Noy and Zhang",
           "locator": "Method, Results, Fig. 1 and Limitations (section names; author-hosted 453-participant manuscript)",
-          "revision": "Author-hosted NBER SI manuscript inspected 2026-11-08; 453-participant version, GPT-3.5, data collected January–February 2023"
+          "revision": "Author-hosted NBER SI manuscript inspected 2026-11-08; 453-participant version, GPT-3.5, data collected January–February 2023",
+          "pinned": true
         }
       ]
     },
@@ -657,7 +670,7 @@
         ],
         "inspected_at": "2026-11-08",
         "freshness": "versioned",
-        "scope": "Fresh reading of overall experimental assignment, task-specific outcomes, outside-frontier correctness and recommendation-rating definitions; no independent scoring."
+        "scope": "Overall experimental assignment, task-specific outcomes, outside-frontier correctness and recommendation-rating definitions read; no independent scoring."
       },
       "related": [
         "craft-unc-argument",
@@ -666,13 +679,14 @@
         "practice-reuters-sourcing"
       ],
       "path": "library/entries/evidence-capability-boundary.md",
-      "card_sha256": "6859eb95382b9388dd487ae92b958da308b9ac9d5ee10ba49a65df2a7630ba89",
+      "card_sha256": "0c65dd730e877418a7a79053b1ec0307b82ff256e221defcca4a825dc42ff5b1",
       "sources": [
         {
           "url": "https://mitsloan.mit.edu/sites/default/files/2023-10/SSRN-id4573321.pdf",
           "title": "Navigating the Jagged Technological Frontier — Dell’Acqua and colleagues",
           "locator": "§3.1 inside-frontier experiment; §3.2 outside-frontier correctness and Recommendation Quality; Tables 4 and 6; discussion",
-          "revision": "Harvard Business School Working Paper 24-013, 22 September 2023, MIT-hosted PDF"
+          "revision": "Harvard Business School Working Paper 24-013, 22 September 2023, MIT-hosted PDF",
+          "pinned": true
         }
       ]
     },
@@ -708,7 +722,7 @@
         ],
         "inspected_at": "2026-11-08",
         "freshness": "versioned",
-        "scope": "Fresh reading of FActScore definition, biography/Wikipedia scope and result/limit sections; VeriScore extraction comparison, human-verification setup and limitations. No metric was executed."
+        "scope": "FActScore definition, biography/Wikipedia scope and result/limit sections and VeriScore extraction comparison, human-verification setup and limitations read. No metric was executed."
       },
       "related": [
         "evidence-capability-boundary",
@@ -718,19 +732,21 @@
         "practice-reuters-sourcing"
       ],
       "path": "library/entries/evidence-claim-verification.md",
-      "card_sha256": "4b9a389c83cfa53c76cf5ff3e38213f180692645d91e5370837f7c1e46810c65",
+      "card_sha256": "61c01fadcfa0affe049aedd3a0374c5e591a75295c238790f5930b57ac36f2b1",
       "sources": [
         {
           "url": "https://aclanthology.org/2023.emnlp-main.741.pdf",
           "title": "FActScore: Fine-grained Atomic Evaluation of Factual Precision in Long Form Text Generation — Min and colleagues",
           "locator": "§§3.1–3.4; §4.3.2; Limitations",
-          "revision": "EMNLP 2023 proceedings, pp. 12076–12100"
+          "revision": "EMNLP 2023 proceedings, pp. 12076–12100",
+          "pinned": true
         },
         {
           "url": "https://arxiv.org/html/2406.19276v1",
           "title": "VeriScore: Evaluating the factuality of verifiable claims in long-form text generation — Song and colleagues",
           "locator": "§§2.1–2.4, 3.1–3.3; Limitations",
-          "revision": "arXiv:2406.19276v1, 2024; claim-extraction evaluation April 2024"
+          "revision": "arXiv:2406.19276v1, 2024; claim-extraction evaluation April 2024",
+          "pinned": true
         }
       ]
     },
@@ -767,7 +783,7 @@
         ],
         "inspected_at": "2026-11-08",
         "freshness": "versioned",
-        "scope": "Fresh reading of task/interface design, curation, collaboration measures, ownership correlations and authors' causal limits; no dataset download or replay claim."
+        "scope": "Task/interface design, curation, collaboration measures, ownership correlations and authors' causal limits read; no dataset download or replay claim."
       },
       "related": [
         "evidence-creativity-and-diversity",
@@ -775,13 +791,14 @@
         "evidence-cultural-context"
       ],
       "path": "library/entries/evidence-collaboration-and-agency.md",
-      "card_sha256": "40eadf4e4e0b9e701c7fb3f385c64e0e3900af56e5faf4af5f7b1e4071f0edaf",
+      "card_sha256": "0d01334f6231e1636881213ccd86d5df5996105e6f7dcf63befdc448542d29ab",
       "sources": [
         {
           "url": "https://cs.stanford.edu/~minalee/pdf/chi2022-coauthor.pdf",
           "title": "CoAuthor: Designing a Human-AI Collaborative Writing Dataset for Exploring Language Model Capabilities — Lee, Liang and Yang",
           "locator": "§§4.2–4.3; §§5.1.3–5.2; §§6.1–6.2",
-          "revision": "CHI 2022 author-hosted paper, doi:10.1145/3491102.3502030"
+          "revision": "CHI 2022 author-hosted paper, doi:10.1145/3491102.3502030",
+          "pinned": true
         }
       ]
     },
@@ -817,20 +834,21 @@
         ],
         "inspected_at": "2026-11-08",
         "freshness": "versioned",
-        "scope": "Fresh reading of experiment design, participant exclusions, creativity results, embedding similarity definitions and discussion; no replication or professional-writer evaluation."
+        "scope": "Experiment design, participant exclusions, creativity results, embedding similarity definitions and discussion read; no replication or professional-writer evaluation."
       },
       "related": [
         "evidence-collaboration-and-agency",
         "evidence-cultural-context"
       ],
       "path": "library/entries/evidence-creativity-and-diversity.md",
-      "card_sha256": "10763804b8d1a2dcd91267b01d2bf8d6e80b963ca106956bb1face3d108e3977",
+      "card_sha256": "df2e3cee6ef502248c272557467c106496ccad93ac21931f1d294a21f6cea076",
       "sources": [
         {
           "url": "https://arxiv.org/pdf/2312.00506v3",
           "title": "Generative AI enhances individual creativity but reduces the collective diversity of novel content — Doshi and Hauser",
           "locator": "Results pp. 4–10; Discussion p. 11; Methods pp. 11–15 (PDF physical pages, one-based)",
-          "revision": "arXiv:2312.00506v3, 14 March 2024"
+          "revision": "arXiv:2312.00506v3, 14 March 2024",
+          "pinned": true
         }
       ]
     },
@@ -868,20 +886,21 @@
         ],
         "inspected_at": "2026-11-08",
         "freshness": "versioned",
-        "scope": "Fresh reading of survey measures, retained-example counts, regression table, interpretation and limitations; no observed writing experiment or longitudinal assessment."
+        "scope": "Survey measures, retained-example counts, regression table, interpretation and limitations inspected; no observed writing experiment or longitudinal assessment."
       },
       "related": [
         "evidence-bounded-productivity",
         "evidence-collaboration-and-agency"
       ],
       "path": "library/entries/evidence-critical-thinking-self-report.md",
-      "card_sha256": "f6955c875b0e31b57b8d9981005c5c57e72dfcc3144624ec644e690bec24a62f",
+      "card_sha256": "22206e041aadff3ce4a324441bc0927852f97627e681788b7e25b3df04d2695e",
       "sources": [
         {
           "url": "https://advait.org/files/lee_2025_ai_critical_thinking_survey.pdf",
           "title": "The Impact of Generative AI on Critical Thinking: Self-Reported Reductions in Cognitive Effort and Confidence Effects From a Survey of Knowledge Workers — Lee and colleagues",
           "locator": "§§3.1–3.3 survey and cleaning; Table 4; §§6.2–6.3 and conclusion",
-          "revision": "CHI 2025 author-hosted paper, doi:10.1145/3706598.3713778"
+          "revision": "CHI 2025 author-hosted paper, doi:10.1145/3706598.3713778",
+          "pinned": true
         }
       ]
     },
@@ -918,7 +937,7 @@
         ],
         "inspected_at": "2026-11-08",
         "freshness": "versioned",
-        "scope": "Fresh reading of assignment, nationality-based cohorts, embedding/classifier analyses, cultural examples, authors' suggested mitigation and limitations; no rerun."
+        "scope": "Assignment, nationality-based cohorts, embedding/classifier analyses, cultural examples, authors' suggested mitigation and limitations read; no rerun."
       },
       "related": [
         "evidence-collaboration-and-agency",
@@ -928,13 +947,14 @@
         "practice-korean-public-language"
       ],
       "path": "library/entries/evidence-cultural-context.md",
-      "card_sha256": "b2d0ab3076166546f4b0559e487d948ba74ac2952a206d9111b0ac23a66651da",
+      "card_sha256": "d22fe32ac2f0f53c485d5b95347b8913f4870a7b1faf1a6c0700a6c0b2554d5c",
       "sources": [
         {
           "url": "https://arxiv.org/html/2409.11360v3",
           "title": "AI Suggestions Homogenize Writing Toward Western Styles and Diminish Cultural Nuances — Agarwal, Naaman and Vashistha",
           "locator": "§§3–3.5 design and measures; §§4.2–4.4 findings; §5.4 limitations",
-          "revision": "arXiv:2409.11360v3, 12 March 2025; CHI 2025"
+          "revision": "arXiv:2409.11360v3, 12 March 2025; CHI 2025",
+          "pinned": true
         }
       ]
     },
@@ -970,20 +990,21 @@
         ],
         "inspected_at": "2026-11-08",
         "freshness": "versioned",
-        "scope": "Fresh reading of sample provenance, seven-detector comparisons, rewriting sensitivity and stated limitations; no current detector evaluation or evasion experiment."
+        "scope": "Sample provenance, seven-detector comparisons, rewriting sensitivity and stated limitations read; no current detector evaluation or evasion experiment."
       },
       "related": [
         "evidence-poetry-readers-and-labels",
         "practice-ap-ai-source-accountability"
       ],
       "path": "library/entries/evidence-detector-bias.md",
-      "card_sha256": "6222ac1d673b98fcf232d9a1af24259822e6b99bcd57e32d3ee1029d39feb0c5",
+      "card_sha256": "69b544ec74f1fa9eed89b0a505e4da9fd464a674e9d1fa47317cfb887fb0994f",
       "sources": [
         {
           "url": "https://arxiv.org/html/2304.02819v3",
           "title": "GPT detectors are biased against non-native English writers — Liang and colleagues",
           "locator": "Results: TOEFL versus US essays and rewriting sensitivity; Discussion: limitations; Materials and Methods (historical access/model/corpus limits)",
-          "revision": "arXiv:2304.02819v3, July 2023"
+          "revision": "arXiv:2304.02819v3, July 2023",
+          "pinned": true
         }
       ]
     },
@@ -1020,20 +1041,21 @@
         ],
         "inspected_at": "2026-11-08",
         "freshness": "versioned",
-        "scope": "Fresh reading of entity ambiguity examples, grouping definition, human annotation procedure, 300-paragraph results and scope limitations; no model rerun."
+        "scope": "Entity ambiguity examples, grouping definition, human annotation procedure, 300-paragraph results and scope limitations read; no model rerun."
       },
       "related": [
         "craft-unc-paragraph-development",
         "evidence-claim-verification"
       ],
       "path": "library/entries/evidence-entity-coherence.md",
-      "card_sha256": "baa892b9cfae53fe052a3e3b652e5aa58a1b6c1f80d04a35a84ef0cef6099bbc",
+      "card_sha256": "307454ebf9f02ff99d6130f0b6c0172b977697e912952406ba65af82ba3c7c7a",
       "sources": [
         {
           "url": "https://aclanthology.org/2024.findings-acl.160.pdf",
           "title": "Merging Facts, Crafting Fallacies: Evaluating the Contradictory Nature of Aggregated Factual Claims in Long-Form Generations — Chiang and Lee",
           "locator": "§§3–4.3, Table 3; Limitations",
-          "revision": "Findings of ACL 2024, pp. 2734–2751"
+          "revision": "Findings of ACL 2024, pp. 2734–2751",
+          "pinned": true
         }
       ]
     },
@@ -1068,20 +1090,21 @@
         ],
         "inspected_at": "2026-11-08",
         "freshness": "versioned",
-        "scope": "Fresh accessible passages cover poem selection, both study designs, Study 1 discrimination results and reader experience. Later PMC requests hit recaptcha and Nature redirected to inaccessible identity service; detailed Study 2 estimates were not re-read."
+        "scope": "Accessible passages cover poem selection, both study designs, Study 1 discrimination results and reader experience. The PMC and Nature full texts were not accessible, so the detailed Study 2 estimates were not re-read on 2026-11-08."
       },
       "related": [
         "evidence-cultural-context",
         "evidence-detector-bias"
       ],
       "path": "library/entries/evidence-poetry-readers-and-labels.md",
-      "card_sha256": "4c50e7b083e978fbf46bc3499a20c1ec55509ba46ff72c2c44920cb5ecc1aa06",
+      "card_sha256": "7e4808a2def2a027c857f804171239c7680d56fa1d78a9297ad10503f83dd316",
       "sources": [
         {
           "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11564748/",
           "title": "AI-generated poetry is indistinguishable from human-written poetry and is rated more favorably — Porter and Machery",
           "locator": "Study design before Results; Study 1 Results and reader-experience section; Study 2 framing design",
-          "revision": "Scientific Reports, 14 November 2024, doi:10.1038/s41598-024-76900-1"
+          "revision": "Scientific Reports, 14 November 2024, doi:10.1038/s41598-024-76900-1",
+          "pinned": true
         }
       ]
     },
@@ -1124,13 +1147,14 @@
         "example-self-respect-definition-by-contrast"
       ],
       "path": "library/entries/example-crane-wife-braided-inquiry.md",
-      "card_sha256": "7f574bd200f26a1fb0b934de07836fe9a4763bff802bb84ac3fc891a894b8887",
+      "card_sha256": "45b419c0d629cf30e6f0c8728fc6d727a5e2dafe6dffd6f51bf9b25fab35977a",
       "sources": [
         {
           "url": "https://www.theparisreview.org/blog/2019/07/16/the-crane-wife/",
           "title": "CJ Hauser — The Crane Wife",
           "locator": "Whole essay; opening trip/engagement contrast, resource-counting hinge, final boat scene",
-          "revision": "2019-07-16; inspected 2026-11-08"
+          "revision": "2019-07-16; inspected 2026-11-08",
+          "pinned": true
         }
       ]
     },
@@ -1172,13 +1196,14 @@
         "practice-reuters-sourcing"
       ],
       "path": "library/entries/example-elephant-compromised-narrator.md",
-      "card_sha256": "c12f778dc909df924366ba8629715909cc80d4148093a6ba814ba96a929a45ad",
+      "card_sha256": "8891622379d36ff0850d9c51d73851aaef10323c89153e77c9fb01150a886d7c",
       "sources": [
         {
           "url": "https://www.orwellfoundation.com/the-orwell-foundation/orwell/essays-and-other-works/shooting-an-elephant/",
           "title": "George Orwell — Shooting an Elephant",
           "locator": "Whole essay; opening role conflict, crowd-pressure turn, extended consequence and final admission",
-          "revision": "New Writing 2, Autumn 1936; Foundation reproduction inspected 2026-11-08"
+          "revision": "New Writing 2, Autumn 1936; Foundation reproduction inspected 2026-11-08",
+          "pinned": true
         }
       ]
     },
@@ -1222,13 +1247,14 @@
         "practice-reuters-sourcing"
       ],
       "path": "library/entries/example-hyperbolic-surfaces-reported-explanation.md",
-      "card_sha256": "5698c2221c573a3ca699bf2b7f24f0d7d269fa11a8a453a034b00f828ee284df",
+      "card_sha256": "904d651000a8bcfb3ca308c2336bba489b475f52899f012ca8df7d7e9804945d",
       "sources": [
         {
           "url": "https://www.quantamagazine.org/years-after-the-early-death-of-a-math-genius-her-ideas-gain-new-life-20250303/",
           "title": "Joseph Howlett — Years After the Early Death of a Math Genius, Her Ideas Gain New Life",
           "locator": "Whole story and correction notes; A Packed Thesis, Picking Up the Thread, Writing the Sequel, Revisiting the Tome, A Growing Legacy",
-          "revision": "2025-03-03; same-day clarification/correction notes present; inspected 2026-11-08"
+          "revision": "2025-03-03; same-day clarification/correction notes present; inspected 2026-11-08",
+          "pinned": true
         }
       ]
     },
@@ -1271,13 +1297,14 @@
         "example-word-frequencies-revision-consistency"
       ],
       "path": "library/entries/example-inside-git-inspectable-objects.md",
-      "card_sha256": "d03b2a3d5b3d94fbc74f3f3c018efe3adb696abcfe4f5b9fd4507bc10fe0ee1e",
+      "card_sha256": "673ef90d1efd6cd41241409bb121614215f7822aa40028940b499960b76079b5",
       "sources": [
         {
           "url": "https://jvns.ca/blog/2024/01/26/inside-git/",
           "title": "Julia Evans — Inside .git",
           "locator": "Body, introductory reader request; HEAD/refs/objects sections; final scope caveat",
-          "revision": "2024-01-26; inspected 2026-11-08"
+          "revision": "2024-01-26; inspected 2026-11-08",
+          "pinned": true
         }
       ]
     },
@@ -1320,13 +1347,14 @@
         "evidence-claim-verification"
       ],
       "path": "library/entries/example-life-expectancy-definition-before-causes.md",
-      "card_sha256": "524c8e31a3f47bcb29f410fa3acfafe306de078baca6d1e6c559ccf6064e1e07",
+      "card_sha256": "ef9f6863a8cb24b0196c285fd1e54fd2bd57946666a465511c0d41d2bb0508ba",
       "sources": [
         {
           "url": "https://ourworldindata.org/why-do-women-live-longer-than-men",
           "title": "Saloni Dattani and Lucas Rodés-Guirao — Why do women live longer than men?",
           "locator": "Body through conclusion; period-life-expectancy definition and age-group decomposition",
-          "revision": "2023-11-27; inspected 2026-11-08"
+          "revision": "2023-11-27; inspected 2026-11-08",
+          "pinned": true
         }
       ]
     },
@@ -1368,19 +1396,21 @@
         "craft-wisconsin-reverse-outline"
       ],
       "path": "library/entries/example-momentum-revision-reader-questions.md",
-      "card_sha256": "802cb38c913f6f92eedfd08007c847e3cba77a0879cf4f02544d59467383ed70",
+      "card_sha256": "141b1538b0bf3a37b817f8ae5604bbaef13aed17b107d2ebde44fe4d7611bd11",
       "sources": [
         {
           "url": "https://github.com/distillpub/post--momentum/commit/c4077ce909583530b9066cd136ba70bad17592cf",
           "title": "Distill — Why Momentum Really Works source revision",
           "locator": "public/index.html hunks around 183–205 and 1692–1725; active prose distinguished from HTML comments",
-          "revision": "c4077ce909583530b9066cd136ba70bad17592cf versus parent 21f9e0b9d95ecdef2422003f1e5297af9f2fd2af; 2017-04-02"
+          "revision": "c4077ce909583530b9066cd136ba70bad17592cf versus parent 21f9e0b9d95ecdef2422003f1e5297af9f2fd2af; 2017-04-02",
+          "pinned": true
         },
         {
           "url": "https://distill.pub/2017/momentum/",
           "title": "Gabriel Goh — Why Momentum Really Works",
           "locator": "Published opening, through first model introduction",
-          "revision": "Published 2017-04-04; inspected 2026-11-08"
+          "revision": "Published 2017-04-04; inspected 2026-11-08",
+          "pinned": true
         }
       ]
     },
@@ -1422,13 +1452,14 @@
         "example-crane-wife-braided-inquiry"
       ],
       "path": "library/entries/example-self-respect-definition-by-contrast.md",
-      "card_sha256": "216bae6d4ed1280e544d75b65db093b6a8cb139b6a4cd6a7d0b85181e808c22d",
+      "card_sha256": "9c0d790b5c52427dd1eb4bb31b5bf6b72e7a69d1db6d8c9985aba25ee8be93fd",
       "sources": [
         {
           "url": "https://www.vogue.com/article/joan-didion-self-respect-essay-1961",
           "title": "Joan Didion — On Self-Respect",
           "locator": "Whole essay body; academic disappointment opening, approval/reputation distinction and ending",
-          "revision": "1961 essay; Vogue republication 2021-12-23; inspected 2026-11-08"
+          "revision": "1961 essay; Vogue republication 2021-12-23; inspected 2026-11-08",
+          "pinned": true
         }
       ]
     },
@@ -1469,13 +1500,14 @@
         "evidence-cultural-context"
       ],
       "path": "library/entries/example-serviceberry-situated-concept.md",
-      "card_sha256": "258fb662716164c90626d36bd7078c6a3e9bce658820a720a882f2254a09cfcc",
+      "card_sha256": "48ecc12c6575faed0da7d81bf575a673700169d52172e7e34ef1daceb587a682",
       "sources": [
         {
           "url": "https://emergencemagazine.org/essay/the-serviceberry/",
           "title": "Robin Wall Kimmerer — The Serviceberry",
           "locator": "Whole essay; harvest opening, economic-definition inquiry, farmer conversation and market-coexistence qualification",
-          "revision": "Site date 2022-10-26; inspected 2026-11-08"
+          "revision": "Site date 2022-10-26; inspected 2026-11-08",
+          "pinned": true
         }
       ]
     },
@@ -1517,13 +1549,14 @@
         "practice-reuters-sourcing"
       ],
       "path": "library/entries/example-slow-ideas-opening-comparison.md",
-      "card_sha256": "982e9441f88a47de72ffb5a5770b6d1ffe1626742e623f21331daff937ef5e25",
+      "card_sha256": "21d0ee166161f2f7f08dcae9636dc94cad7dc75631efe407243f6ff546eba29a",
       "sources": [
         {
           "url": "https://www.newyorker.com/magazine/2013/07/29/slow-ideas",
           "title": "Atul Gawande — Slow Ideas",
           "locator": "Opening only: initial anesthesia/antisepsis comparison through visible-problem/operator-burden distinction",
-          "revision": "Online 2013-07-22; print issue 2013-07-29; inspected 2026-11-08"
+          "revision": "Online 2013-07-22; print issue 2013-07-29; inspected 2026-11-08",
+          "pinned": true
         }
       ]
     },
@@ -1565,13 +1598,14 @@
         "example-words-reader-test"
       ],
       "path": "library/entries/example-ten-years-reframe-promise.md",
-      "card_sha256": "4e147277acda9f83175101a112db8bdd785778a51805269ae161cc5ac6c08307",
+      "card_sha256": "1e1fc44e9602bc0f945e374401e33b727e864c2d0b185cdaa72aab270d9738d1",
       "sources": [
         {
           "url": "https://www.norvig.com/21-days.html",
           "title": "Peter Norvig — Teach Yourself Programming in Ten Years",
           "locator": "Whole main argument, references and appendices; title decomposition, timescale qualification, practical recipe",
-          "revision": "Mutable author page, copyright 2001–2014; inspected 2026-11-08"
+          "revision": "Mutable author page, copyright 2001–2014; inspected 2026-11-08",
+          "pinned": false
         }
       ]
     },
@@ -1614,19 +1648,21 @@
         "practice-ori-technical-paraphrase"
       ],
       "path": "library/entries/example-word-frequencies-revision-consistency.md",
-      "card_sha256": "d242f7148214c859398f9e2fdc7c5f55981714f9b5b28c41c715b0701650ba0b",
+      "card_sha256": "910bf77baee9011bb99f6ce775f94623c62045d60e510865282f3c7e28dee7f7",
       "sources": [
         {
           "url": "https://github.com/programminghistorian/jekyll/commit/3aef10a619b0a20f4b9ee5ab8110c371c710b8f2",
           "title": "Programming Historian — Counting Word Frequencies with Python revision",
           "locator": "en/lessons/counting-frequencies.md two diff hunks at old lines 254 and 376; surrounding integration instructions",
-          "revision": "3aef10a619b0a20f4b9ee5ab8110c371c710b8f2 versus parent 30ee8a59e8a66eca851ae5402d1b80e5f192058c; 2021-11-17"
+          "revision": "3aef10a619b0a20f4b9ee5ab8110c371c710b8f2 versus parent 30ee8a59e8a66eca851ae5402d1b80e5f192058c; 2021-11-17",
+          "pinned": true
         },
         {
           "url": "https://github.com/programminghistorian/jekyll/blob/3aef10a619b0a20f4b9ee5ab8110c371c710b8f2/en/lessons/counting-frequencies.md",
           "title": "Pinned revised lesson source",
           "locator": "Lesson Goals; source lines 226–275 and 346–397 around the two integrated examples",
-          "revision": "3aef10a619b0a20f4b9ee5ab8110c371c710b8f2"
+          "revision": "3aef10a619b0a20f4b9ee5ab8110c371c710b8f2",
+          "pinned": true
         }
       ]
     },
@@ -1669,13 +1705,14 @@
         "example-ten-years-reframe-promise"
       ],
       "path": "library/entries/example-words-reader-test.md",
-      "card_sha256": "8ac475bd56d0266525afa6979cd1e6649d9428ad516142ac72d388e3e849b787",
+      "card_sha256": "97473044da6c8f6def0d8f931da8a6ade92e6f19382da00875d1018bb0656b52",
       "sources": [
         {
           "url": "https://www.paulgraham.com/words.html",
           "title": "Paul Graham — Putting Ideas into Words",
           "locator": "Complete essay, especially unfamiliar-reader passage and final qualifications",
-          "revision": "February 2022; inspected 2026-11-08"
+          "revision": "February 2022; inspected 2026-11-08",
+          "pinned": true
         }
       ]
     },
@@ -1719,13 +1756,14 @@
         "practice-reuters-sourcing"
       ],
       "path": "library/entries/practice-ap-ai-source-accountability.md",
-      "card_sha256": "6e32c1e0d564f1741bc2e515db11f200a06f8a00c9fb5907f1bb880cffdd27d6",
+      "card_sha256": "6cdb687511b82825bb39e78907a6f7d31d82aa933277a4d536d577af3dcfd22b",
       "sources": [
         {
           "url": "https://www.ap.org/the-definitive-source/behind-the-news/standards-around-generative-ai/",
           "title": "Standards around generative AI — Nicole Meir, AP",
           "locator": "Main guidance and byline/date, lines 77–112",
-          "revision": "Published 2023-08-15; inspected 2026-11-08"
+          "revision": "Published 2023-08-15; inspected 2026-11-08",
+          "pinned": true
         }
       ]
     },
@@ -1768,13 +1806,14 @@
         "practice-reuters-sourcing"
       ],
       "path": "library/entries/practice-ap-corrections.md",
-      "card_sha256": "5bfb31ba1f5c71d6dfbbce503b6405d8179eae551132616a70338f922168dca2",
+      "card_sha256": "dee986812d57b982eb0cba378a4b74cb68f8d95620c00a1175744cc96f051f9a",
       "sources": [
         {
           "url": "https://www.ap.org/about/news-values-and-principles/telling-the-story/",
           "title": "AP: Telling the Story",
           "locator": "Integrity → Corrections/Correctives and Fabrications (lines 261–295); Visuals opening (108–114)",
-          "revision": "Live page inspected 2026-11-08; no edition date displayed"
+          "revision": "Live page inspected 2026-11-08; no edition date displayed",
+          "pinned": false
         }
       ]
     },
@@ -1817,19 +1856,21 @@
         "practice-toss-bilingual-technical-story"
       ],
       "path": "library/entries/practice-korean-public-language.md",
-      "card_sha256": "a9d311111bc1cc4d11e12f20c98b02191e25a0dd95569b6192d3307d5801dff3",
+      "card_sha256": "57a7c7ad26a7eeef32338c143aac4d6c08f959d5ad19cff162a9e25db5c60999",
       "sources": [
         {
           "url": "https://korean.go.kr/common/download.do%3Bfront%3D4DC3D24A016834DD1A7392F51B61BC16?c_file_name=901b4032-ae19-4457-87b7-e0f61c04378e.pdf&file_path=etcData&o_file_name=%E2%98%85%EC%89%AC%EC%9A%B4_%EA%B3%B5%EA%B3%B5%EC%96%B8%EC%96%B4_%EC%93%B0%EA%B8%B0_%EA%B8%B0%EB%B3%B8_%EA%B8%B8%EC%9E%A1%EC%9D%B4%28%EC%B5%9C%EC%A2%85_%EB%B0%B0%ED%8F%AC%29%EB%8B%A8%EB%A9%B4.pdf",
           "title": "쉬운 공공언어 쓰기 길잡이 — 문화체육관광부·국립국어원",
           "locator": "Publication page; printed pp. 9, 12–18, 20–22",
-          "revision": "Published 2014-05; inspected 2026-11-08"
+          "revision": "Published 2014-05; inspected 2026-11-08",
+          "pinned": true
         },
         {
           "url": "https://www.mcst.go.kr/site/s_policy/dept/deptView.jsp?pDataCD=0417000000&pSeq=717",
           "title": "문화체육관광부: 쉬운 공공언어 쓰기 길잡이",
           "locator": "Publication listing, scope, attachment and reuse notice",
-          "revision": "Posted 2014-06-17; inspected 2026-11-08"
+          "revision": "Posted 2014-06-17; inspected 2026-11-08",
+          "pinned": true
         }
       ]
     },
@@ -1872,13 +1913,14 @@
         "practice-ori-technical-paraphrase"
       ],
       "path": "library/entries/practice-ori-attribution.md",
-      "card_sha256": "8a634d3a9b828c51e756fa5e3dd709e209cda527dff0ee4c80fbb6ef721464d4",
+      "card_sha256": "b204dba93a26bf63861f6264f6c56aaad4dfcb17b640858f7aa3e4fc0320590c",
       "sources": [
         {
           "url": "https://ori.hhs.gov/28-guidelines-glance-avoiding-plagiarism",
           "title": "28 Guidelines at a Glance on Avoiding Plagiarism — Miguel Roig, hosted by ORI",
           "locator": "Guidelines 1–8, 15–22; read full numbered list",
-          "revision": "Live page inspected 2026-11-08; no edition date displayed"
+          "revision": "Live page inspected 2026-11-08; no edition date displayed",
+          "pinned": false
         }
       ]
     },
@@ -1923,13 +1965,14 @@
         "practice-ori-attribution"
       ],
       "path": "library/entries/practice-ori-technical-paraphrase.md",
-      "card_sha256": "f4f4a5844d429a0fcd16a5699d82514a4d3501b3e5537b495b0c38758c6af0d8",
+      "card_sha256": "f362c220e8c8f582e8e4fbde9a11859f04380710e35a574cb5d7d4e379f870c2",
       "sources": [
         {
           "url": "https://ori.hhs.gov/paraphrasing-highly-technical-language",
           "title": "Paraphrasing Highly-Technical Language — ORI educational guide",
           "locator": "Discussion, source paragraph, attempted paraphrase, and explicitly identified earlier faulty version, lines 7–36",
-          "revision": "Live page inspected 2026-11-08; no edition date displayed"
+          "revision": "Live page inspected 2026-11-08; no edition date displayed",
+          "pinned": false
         }
       ]
     },
@@ -1972,25 +2015,28 @@
         "practice-write-good"
       ],
       "path": "library/entries/practice-proselint.md",
-      "card_sha256": "a24b236387cf566b6e44460ba1ae1a660a7a8566a81d08e3e74d1d14ac5dc170",
+      "card_sha256": "6d18ebb665cc2d101bb02cd4cdf3b398f17fe3ac618f6491d4793256128993b0",
       "sources": [
         {
           "url": "https://github.com/amperser/proselint/blob/dbed789caae662d06c7c8a5a13dd31f1acd36f5c/README.md",
           "title": "proselint README",
           "locator": "Installation, Usage, Configuring, Check selection, Per-file checks and beginning of Checks table (lines 1–340)",
-          "revision": "dbed789caae662d06c7c8a5a13dd31f1acd36f5c"
+          "revision": "dbed789caae662d06c7c8a5a13dd31f1acd36f5c",
+          "pinned": true
         },
         {
           "url": "https://github.com/amperser/proselint/blob/dbed789caae662d06c7c8a5a13dd31f1acd36f5c/pyproject.toml",
           "title": "proselint project metadata",
           "locator": "Python requirement, dependencies, entry point, build backend and development tasks",
-          "revision": "dbed789caae662d06c7c8a5a13dd31f1acd36f5c"
+          "revision": "dbed789caae662d06c7c8a5a13dd31f1acd36f5c",
+          "pinned": true
         },
         {
           "url": "https://github.com/amperser/proselint/blob/dbed789caae662d06c7c8a5a13dd31f1acd36f5c/.pre-commit-hooks.yaml",
           "title": "proselint pre-commit declaration",
           "locator": "Python hook, file types and check argument",
-          "revision": "dbed789caae662d06c7c8a5a13dd31f1acd36f5c"
+          "revision": "dbed789caae662d06c7c8a5a13dd31f1acd36f5c",
+          "pinned": true
         }
       ]
     },
@@ -2039,13 +2085,14 @@
         "practice-ap-corrections"
       ],
       "path": "library/entries/practice-reuters-sourcing.md",
-      "card_sha256": "5000e19659be8405e5a520037586ec4f969d6469c4a3b4cf7985b35428b6eb80",
+      "card_sha256": "e53df389cecae623b970da98854daed728543c6b97727abf83b6071e4a25658e",
       "sources": [
         {
           "url": "https://reutersagency.com/about/standards-values/",
           "title": "Reuters Journalistic Standards",
           "locator": "Accuracy; Corrections; Sourcing; Quotes; Attribution (page lines 259–297)",
-          "revision": "Live page inspected 2026-11-08; no edition date displayed"
+          "revision": "Live page inspected 2026-11-08; no edition date displayed",
+          "pinned": false
         }
       ]
     },
@@ -2091,19 +2138,21 @@
         "practice-korean-public-language"
       ],
       "path": "library/entries/practice-toss-bilingual-technical-story.md",
-      "card_sha256": "e6253f88d78f3459519c957fbd9b6936c8534bdfd76cee69e16458e98a89a055",
+      "card_sha256": "4104cc129677672eb6283fe013df6827fbe81d19123414ac4d5ad59cf52ae1cb",
       "sources": [
         {
           "url": "https://toss.tech/article/50761",
           "title": "es-toolkit, 사내 작은 라이브러리가 전세계적인 라이브러리가 되기까지 — 박서진/이다용",
           "locator": "Opening and beginning; contributor and compatibility passages; start of future section, lines 11–108",
-          "revision": "Published 2026-06-22; inspected 2026-11-08"
+          "revision": "Published 2026-06-22; inspected 2026-11-08",
+          "pinned": true
         },
         {
           "url": "https://toss.tech/article/50693",
           "title": "es-toolkit: How a Small Internal Library Became a Global Project — Sojin Park/Dayong Lee",
           "locator": "Translation notice; corresponding opening and compatibility passages, lines 11–97",
-          "revision": "Published 2026-06-24; inspected 2026-11-08"
+          "revision": "Published 2026-06-24; inspected 2026-11-08",
+          "pinned": true
         }
       ]
     },
@@ -2140,7 +2189,7 @@
           "source-inspected"
         ],
         "inspected_at": "2026-11-08",
-        "freshness": "versioned",
+        "freshness": "live-at-inspection",
         "scope": "Read README and documented config/install/script effects only. No binary, package, sync, script or lint command installed/executed; no complete upstream security audit."
       },
       "related": [
@@ -2149,31 +2198,35 @@
         "practice-write-good"
       ],
       "path": "library/entries/practice-vale.md",
-      "card_sha256": "5801a32231597cf9a60576753fa488e9cb14c77076c2a1a76019a8839fa5c3d3",
+      "card_sha256": "e909ed3a2ed808c5d5274a267409105b132eadc987b9321f20a0c90fc1941fc3",
       "sources": [
         {
           "url": "https://github.com/vale-cli/vale/blob/66bbb85a1a78a5b5497331e04d4033357caced4d/README.md",
           "title": "Vale README",
           "locator": "Install; Quickstart; Styles; Why Vale",
-          "revision": "66bbb85a1a78a5b5497331e04d4033357caced4d"
+          "revision": "66bbb85a1a78a5b5497331e04d4033357caced4d",
+          "pinned": true
         },
         {
           "url": "https://docs.vale.sh/topics/.vale.ini",
           "title": "Vale configuration reference",
           "locator": "Core settings; sections/rules; search and layering",
-          "revision": "Live docs inspected 2026-11-08; may differ from pinned binary"
+          "revision": "Live docs inspected 2026-11-08; may differ from pinned binary",
+          "pinned": false
         },
         {
           "url": "https://docs.vale.sh/keys/packages",
           "title": "Vale Packages",
           "locator": "Naming a package and sync install destination",
-          "revision": "Live docs inspected 2026-11-08"
+          "revision": "Live docs inspected 2026-11-08",
+          "pinned": false
         },
         {
           "url": "https://docs.vale.sh/checks/script",
           "title": "Vale script extension",
           "locator": "Tengo script example and scope execution",
-          "revision": "Live docs inspected 2026-11-08"
+          "revision": "Live docs inspected 2026-11-08",
+          "pinned": false
         }
       ]
     },
@@ -2218,25 +2271,28 @@
         "practice-vale"
       ],
       "path": "library/entries/practice-write-good.md",
-      "card_sha256": "3ed2fa7c2eb470b17da48009e89062578835f8cc31c1261227845e3828b7e493",
+      "card_sha256": "ef7d401f8f08ab5b539cdbe183002d94cb773a4c4da571bead5cc5cb35823a01",
       "sources": [
         {
           "url": "https://github.com/btford/write-good/blob/6940b034c6f5a7e101c01a24d651a778fc3fe435/README.md",
           "title": "write-good README",
           "locator": "API, CLI, Checks, Extensions and installation examples",
-          "revision": "6940b034c6f5a7e101c01a24d651a778fc3fe435"
+          "revision": "6940b034c6f5a7e101c01a24d651a778fc3fe435",
+          "pinned": true
         },
         {
           "url": "https://github.com/btford/write-good/blob/6940b034c6f5a7e101c01a24d651a778fc3fe435/package.json",
           "title": "write-good package manifest",
           "locator": "Scripts, dependencies and CLI bin declarations",
-          "revision": "6940b034c6f5a7e101c01a24d651a778fc3fe435"
+          "revision": "6940b034c6f5a7e101c01a24d651a778fc3fe435",
+          "pinned": true
         },
         {
           "url": "https://github.com/btford/write-good/blob/6940b034c6f5a7e101c01a24d651a778fc3fe435/bin/write-good.js",
           "title": "write-good CLI source",
           "locator": "Default checks, E-Prime opt-in and custom module loading, lines 1–160",
-          "revision": "6940b034c6f5a7e101c01a24d651a778fc3fe435"
+          "revision": "6940b034c6f5a7e101c01a24d651a778fc3fe435",
+          "pinned": true
         }
       ]
     }

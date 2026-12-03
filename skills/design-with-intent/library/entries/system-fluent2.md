@@ -31,7 +31,8 @@
       "url": "https://fluent2.microsoft.design/",
       "title": "Fluent 2",
       "locator": "Overview; platform routes; design and development tools",
-      "revision": "live documentation; not pinned to a source commit"
+      "revision": "live documentation; not pinned to a source commit",
+      "pinned": false
     }
   ],
   "evidence": {

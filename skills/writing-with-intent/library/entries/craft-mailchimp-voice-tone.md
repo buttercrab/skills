@@ -29,7 +29,8 @@
       "url": "https://styleguide.mailchimp.com/voice-and-tone/",
       "title": "Mailchimp Content Style Guide: Voice and Tone",
       "locator": "What's the difference between voice and tone?; Voice; Tone; Style tips",
-      "revision": "Undated living brand style guide; inspected 2026-11-08"
+      "revision": "Undated living brand style guide; inspected 2026-11-08",
+      "pinned": false
     }
   ],
   "evidence": {

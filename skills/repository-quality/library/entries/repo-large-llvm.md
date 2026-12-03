@@ -33,25 +33,29 @@
       "url": "https://github.com/llvm/llvm-project/blob/42c167cdcb873f16783bd8a2c68c527e1f82e2e9/llvm/docs/GettingStarted.md",
       "title": "llvm/llvm-project: llvm/docs/GettingStarted.md",
       "locator": "Build project selection and check targets, first 120 lines",
-      "revision": "42c167cdcb873f16783bd8a2c68c527e1f82e2e9"
+      "revision": "42c167cdcb873f16783bd8a2c68c527e1f82e2e9",
+      "pinned": true
     },
     {
       "url": "https://github.com/llvm/llvm-project/blob/42c167cdcb873f16783bd8a2c68c527e1f82e2e9/llvm/docs/TestingGuide.md",
       "title": "llvm/llvm-project: llvm/docs/TestingGuide.md",
       "locator": "Unit/regression/test-suite organization and subset execution, first 160 lines",
-      "revision": "42c167cdcb873f16783bd8a2c68c527e1f82e2e9"
+      "revision": "42c167cdcb873f16783bd8a2c68c527e1f82e2e9",
+      "pinned": true
     },
     {
       "url": "https://github.com/llvm/llvm-project/blob/42c167cdcb873f16783bd8a2c68c527e1f82e2e9/llvm/test/Transforms/SLPVectorizer/X86/reassociate-ops.ll",
       "title": "llvm/llvm-project: llvm/test/Transforms/SLPVectorizer/X86/reassociate-ops.ll",
       "locator": "RUN line, generated-check annotation and semantic comments, first 65 lines",
-      "revision": "42c167cdcb873f16783bd8a2c68c527e1f82e2e9"
+      "revision": "42c167cdcb873f16783bd8a2c68c527e1f82e2e9",
+      "pinned": true
     },
     {
       "url": "https://github.com/llvm/llvm-project/blob/42c167cdcb873f16783bd8a2c68c527e1f82e2e9/llvm/utils/update_test_checks.py",
       "title": "llvm/llvm-project: llvm/utils/update_test_checks.py",
       "locator": "Expected-check regeneration workflow and tool selection, first 95 lines",
-      "revision": "42c167cdcb873f16783bd8a2c68c527e1f82e2e9"
+      "revision": "42c167cdcb873f16783bd8a2c68c527e1f82e2e9",
+      "pinned": true
     }
   ],
   "evidence": {

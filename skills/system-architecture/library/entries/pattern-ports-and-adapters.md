@@ -30,7 +30,8 @@
       "url": "https://alistair.cockburn.us/hexagonal-architecture",
       "title": "Cockburn: original Hexagonal Architecture article",
       "locator": "Intent; Nature of the Solution; Structure; application notes",
-      "revision": "HaT Technical Report 2005.02, v0.9; inspected 2026-11-07"
+      "revision": "HaT Technical Report 2005.02, v0.9; inspected 2026-11-07",
+      "pinned": true
     }
   ],
   "evidence": {
@@ -40,7 +41,7 @@
     ],
     "inspected_at": "2026-11-07",
     "freshness": "historical",
-    "scope": "Fresh primary sections read as architectural guidance. No upstream implementation, diagram rendering/viewing, test, benchmark, failure injection or deployed service was exercised."
+    "scope": "Primary sections read as architectural guidance. No upstream implementation, diagram rendering/viewing, test, benchmark, failure injection or deployed service was exercised."
   },
   "reuse": "Original contextual annotations and primary links only. No upstream text, code, diagrams or assets redistributed; reuse rights for those artifacts are not inferred.",
   "related": [

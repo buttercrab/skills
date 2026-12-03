@@ -26,13 +26,15 @@
       "url": "https://link.springer.com/content/pdf/10.3758/BF03200760.pdf",
       "title": "Rethinking perceptual organization: The role of uniform connectedness",
       "locator": "pp.29–42, grouping demonstrations and proposed framework",
-      "revision": "Palmer and Rock, 1994; DOI 10.3758/BF03200760"
+      "revision": "Palmer and Rock, 1994; DOI 10.3758/BF03200760",
+      "pinned": true
     },
     {
       "url": "https://link.springer.com/content/pdf/10.3758/BF03210956.pdf",
       "title": "The proper placement of uniform connectedness",
       "locator": "pp.509–514, serial-order critique and counterexamples",
-      "revision": "Peterson, 1994; DOI 10.3758/BF03210956"
+      "revision": "Peterson, 1994; DOI 10.3758/BF03210956",
+      "pinned": true
     }
   ],
   "evidence": {
@@ -42,7 +44,7 @@
     ],
     "inspected_at": "2026-11-07",
     "freshness": "historical",
-    "scope": "Original theory/discussion texts refreshed and prior research review retained. No new perception experiment or inspected product-screen comparison; no visual-match claim."
+    "scope": "Original theory/discussion texts inspected; the earlier research review not re-read on 2026-11-07. No new perception experiment or inspected product-screen comparison; no visual-match claim."
   },
   "reuse": "Original decision annotation and source links only; no original paper, figures, data or third-party assets redistributed. Consult the source's terms for substantial reuse.",
   "related": [

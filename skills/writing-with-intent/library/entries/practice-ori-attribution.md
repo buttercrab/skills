@@ -30,7 +30,8 @@
       "url": "https://ori.hhs.gov/28-guidelines-glance-avoiding-plagiarism",
       "title": "28 Guidelines at a Glance on Avoiding Plagiarism — Miguel Roig, hosted by ORI",
       "locator": "Guidelines 1–8, 15–22; read full numbered list",
-      "revision": "Live page inspected 2026-11-08; no edition date displayed"
+      "revision": "Live page inspected 2026-11-08; no edition date displayed",
+      "pinned": false
     }
   ],
   "evidence": {

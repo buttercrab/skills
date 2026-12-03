@@ -29,7 +29,8 @@
       "url": "https://support.google.com/maps/answer/6291838?hl=en",
       "title": "Google Maps Help: Download areas and navigate offline",
       "locator": "Select your own map; Use offline maps; Manage/update offline maps",
-      "revision": "not-versioned; documentation inspected 2026-11-07"
+      "revision": "not-versioned; documentation inspected 2026-11-07",
+      "pinned": false
     }
   ],
   "evidence": {

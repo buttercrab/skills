@@ -28,7 +28,8 @@
       "url": "https://sites.cs.ucsb.edu/~rich/class/cs293b-cloud/papers/cap-proof.pdf",
       "title": "Gilbert and Lynch: Brewer’s Conjecture and the Feasibility of Consistent, Available, Partition-Tolerant Web Services",
       "locator": "§2 formal model; §3.1 theorem and partitioned read/write construction; §4.2–4.3",
-      "revision": "SIGACT News 33(2), 2002; original paper in university copy"
+      "revision": "SIGACT News 33(2), 2002; original paper in university copy",
+      "pinned": true
     }
   ],
   "evidence": {
@@ -38,7 +39,7 @@
     ],
     "inspected_at": "2026-11-07",
     "freshness": "historical",
-    "scope": "Fresh original model, theorem construction and partial-synchrony sections read. Formal result retained under stated assumptions; no implementation or failure injection."
+    "scope": "Original model, theorem construction and partial-synchrony sections read. Formal result retained under stated assumptions; no implementation or failure injection."
   },
   "reuse": "Original annotation and links only. No papers, figures, source packages or upstream assets redistributed; copying terms not adjudicated.",
   "related": [

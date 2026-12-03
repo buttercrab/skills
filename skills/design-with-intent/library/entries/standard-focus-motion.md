@@ -26,25 +26,29 @@
       "url": "https://www.w3.org/TR/2024/REC-WCAG22-20241212/",
       "title": "WCAG 2.2",
       "locator": "SC 2.4.7, 2.4.13, 2.2.2 and 2.3.3",
-      "revision": "Recommendation 12 December 2024"
+      "revision": "Recommendation 12 December 2024",
+      "pinned": true
     },
     {
       "url": "https://www.w3.org/WAI/WCAG22/Understanding/focus-visible.html",
       "title": "Understanding Focus Visible",
       "locator": "SC and mode-of-operation explanation",
-      "revision": "Level AA; accessed 2026-11-07"
+      "revision": "Level AA; accessed 2026-11-07",
+      "pinned": false
     },
     {
       "url": "https://www.w3.org/WAI/WCAG22/Understanding/focus-appearance.html",
       "title": "Understanding Focus Appearance",
       "locator": "SC; minimum area; contrast; exceptions",
-      "revision": "Level AAA; accessed 2026-11-07"
+      "revision": "Level AAA; accessed 2026-11-07",
+      "pinned": false
     },
     {
       "url": "https://www.w3.org/WAI/WCAG22/Understanding/animation-from-interactions.html",
       "title": "Understanding Animation from Interactions",
       "locator": "SC; essential exception; relation to automatic movement",
-      "revision": "Level AAA; accessed 2026-11-07"
+      "revision": "Level AAA; accessed 2026-11-07",
+      "pinned": false
     }
   ],
   "evidence": {
@@ -52,7 +56,7 @@
       "source-inspected"
     ],
     "inspected_at": "2026-11-07",
-    "freshness": "versioned",
+    "freshness": "live-at-inspection",
     "scope": "Normative and informative clauses inspected. No keyboard, vestibular-accessibility or browser compatibility test performed."
   },
   "reuse": "Original annotation and primary-source links only; no standard text, paper, figures or third-party assets redistributed. Preserve W3C/author source-specific terms for substantial reproduction.",

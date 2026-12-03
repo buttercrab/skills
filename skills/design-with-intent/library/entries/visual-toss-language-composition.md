@@ -31,13 +31,15 @@
       "url": "https://toss.im/",
       "title": "Toss primary public page",
       "locator": "Public desktop hero in English and Korean; visible ENG/KOR language navigation",
-      "revision": "not-versioned; live page inspected 2026-11-07"
+      "revision": "not-versioned; live page inspected 2026-11-07",
+      "pinned": false
     },
     {
       "url": "https://toss.im/en-us",
       "title": "Toss English public website",
       "locator": "English hero and ENG language menu",
-      "revision": "not-versioned; live page inspected 2026-11-07"
+      "revision": "not-versioned; live page inspected 2026-11-07",
+      "pinned": false
     }
   ],
   "evidence": {
@@ -55,7 +57,7 @@
       "url": "https://toss.im/",
       "locator": "Public desktop hero in English and Korean; visible ENG/KOR language navigation",
       "observed": "A rounded photographic hero and restrained top navigation support large bottom-aligned text; English forms a sentence while Korean distributes a short Hangul statement across the width.",
-      "method": "CUA Chrome screenshot viewed directly on 2026-11-07; approximately 1552px-wide desktop viewport."
+      "method": "Desktop browser screenshot viewed directly on 2026-11-07; approximately 1552px-wide viewport."
     }
   ],
   "reuse": "Source links and original annotations only. No third-party images, fonts, logos, source packages or media redistributed; asset reuse rights not established.",
@@ -70,7 +72,7 @@
         "Choose KOR",
         "Korean title and URL"
       ],
-      "method": "Actual native Chrome public navigation; no form submission/account change."
+      "method": "Actual public navigation in a desktop browser; no form submission/account change."
     }
   ],
   "interaction_evidence": [
@@ -81,7 +83,7 @@
         "Choose KOR"
       ],
       "observed": "Page title changed from Toss to 토스; URL changed from /en-us to /; Korean navigation and headline displayed.",
-      "method": "CUA documented click and fresh AX state followed by screenshot, 2026-11-07."
+      "method": "Click, then accessibility-tree state and screenshot recorded, 2026-11-07."
     }
   ]
 }

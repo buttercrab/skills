@@ -30,7 +30,8 @@
       "url": "https://www.cs.tufts.edu/comp/105-2015s/readings/sci.html",
       "title": "George D. Gopen and Judith A. Swan: The Science of Scientific Writing",
       "locator": "The Topic Position; Perceiving Logical Gaps; Locating the Action; Writing and the Scientific Process; length discussion preceding The Topic Position",
-      "revision": "1990 American Scientist article, university-hosted text copy; inspected 2026-11-08"
+      "revision": "1990 American Scientist article, university-hosted text copy; inspected 2026-11-08",
+      "pinned": true
     }
   ],
   "evidence": {

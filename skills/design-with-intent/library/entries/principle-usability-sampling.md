@@ -25,13 +25,15 @@
       "url": "https://link.springer.com/content/pdf/10.3758/BF03195514.pdf",
       "title": "Beyond the five-user assumption",
       "locator": "Method, Results and Analyses, Tables 1–2, Discussion, pp.379–382",
-      "revision": "Faulkner, 2003; DOI 10.3758/BF03195514"
+      "revision": "Faulkner, 2003; DOI 10.3758/BF03195514",
+      "pinned": true
     },
     {
       "url": "https://www.nngroup.com/articles/why-you-only-need-to-test-with-5-users/",
       "title": "Why You Only Need to Test with 5 Users",
       "locator": "Iterative Design; When To Test More Users",
-      "revision": "Jakob Nielsen, 18 March 2000"
+      "revision": "Jakob Nielsen, 18 March 2000",
+      "pinned": true
     }
   ],
   "evidence": {
@@ -41,7 +43,7 @@
     ],
     "inspected_at": "2026-11-07",
     "freshness": "historical",
-    "scope": "Original single-product/resampling study and original iterative-testing guidance refreshed. No new participant study or sample-size calculation."
+    "scope": "Original single-product/resampling study and original iterative-testing guidance inspected. No new participant study or sample-size calculation."
   },
   "reuse": "Original annotation and links to original material; no paper, illustrations or third-party software redistributed. Check source-specific terms before substantial reproduction.",
   "related": []

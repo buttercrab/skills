@@ -30,7 +30,8 @@
       "url": "https://www.headspace.com/",
       "title": "Headspace primary public page",
       "locator": "Desktop hero with app/tools and online-therapy offer panels",
-      "revision": "not-versioned; live page inspected 2026-11-07"
+      "revision": "not-versioned; live page inspected 2026-11-07",
+      "pinned": false
     }
   ],
   "evidence": {
@@ -40,14 +41,14 @@
     ],
     "inspected_at": "2026-11-07",
     "freshness": "live-at-inspection",
-    "scope": "Own native Chrome public HTTPS tab; desktop screenshot viewed directly. Public composition only; no account/product workflow or efficacy tested."
+    "scope": "Public HTTPS page viewed directly as a desktop browser screenshot. Public composition only; no account/product workflow or efficacy tested."
   },
   "visual_evidence": [
     {
       "url": "https://www.headspace.com/",
       "locator": "Desktop hero with app/tools and online-therapy offer panels",
       "observed": "A centered rounded heading and two pale panels pair an illustrated yellow phone/content collage with a photographic video-call phone; dark actions distinguish the two offers.",
-      "method": "CUA Chrome screenshot viewed directly on 2026-11-07; approximately 1552px-wide desktop viewport."
+      "method": "Desktop browser screenshot viewed directly on 2026-11-07; approximately 1552px-wide viewport."
     }
   ],
   "reuse": "Source links and original annotations only. No third-party images, fonts, logos, source packages or media redistributed; asset reuse rights not established.",

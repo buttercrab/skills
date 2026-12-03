@@ -26,7 +26,8 @@
       "url": "https://github.com/ibelick/ui-skills/blob/00db7d656719c399c091f3ea138c6f42a7fa4d98/skills/baseline-ui/SKILL.md",
       "title": "skills/baseline-ui/SKILL.md",
       "locator": "Stack; Components; Interaction; Animation; Typography; Design",
-      "revision": "00db7d656719c399c091f3ea138c6f42a7fa4d98"
+      "revision": "00db7d656719c399c091f3ea138c6f42a7fa4d98",
+      "pinned": true
     }
   ],
   "evidence": {

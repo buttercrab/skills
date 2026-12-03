@@ -27,13 +27,15 @@
       "url": "https://diataxis.fr/how-to-use-diataxis/",
       "title": "Diataxis as a guide to work",
       "locator": "Use as a guide, not a plan; Don’t worry about structure; Work one step at a time",
-      "revision": "Live primary framework guidance inspected 2026-11-07"
+      "revision": "Live primary framework guidance inspected 2026-11-07",
+      "pinned": false
     },
     {
       "url": "https://diataxis.fr/compass/",
       "title": "Diataxis compass",
       "locator": "action/cognition and acquisition/application decision table; Using the compass",
-      "revision": "Live primary framework guidance inspected 2026-11-07"
+      "revision": "Live primary framework guidance inspected 2026-11-07",
+      "pinned": false
     }
   ],
   "evidence": {
@@ -43,7 +45,7 @@
     ],
     "inspected_at": "2026-11-07",
     "freshness": "live-at-inspection",
-    "scope": "Both primary framework pages freshly read; conceptual guidance, not a measured outcome or applied site migration."
+    "scope": "Both primary framework pages read; conceptual guidance, not a measured outcome or applied site migration."
   },
   "reuse": "Original annotation and source links only; no upstream files, screenshots, paper figures or tooling redistributed. Source-specific reuse terms must be checked before copying.",
   "related": [

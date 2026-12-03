@@ -30,25 +30,29 @@
       "url": "https://github.com/godotengine/godot/blob/c51ff06e8836a70ea905701c081bf94124dcd6ce/CONTRIBUTING.md",
       "title": "godotengine/godot: CONTRIBUTING.md",
       "locator": "Bug reproduction, feature routing and focused contributions, first 120 lines",
-      "revision": "c51ff06e8836a70ea905701c081bf94124dcd6ce"
+      "revision": "c51ff06e8836a70ea905701c081bf94124dcd6ce",
+      "pinned": true
     },
     {
       "url": "https://github.com/godotengine/godot/blob/c51ff06e8836a70ea905701c081bf94124dcd6ce/tests/SCsub",
       "title": "godotengine/godot: tests/SCsub",
       "locator": "Recursive sources, force_link.gen.h generation and tests library",
-      "revision": "c51ff06e8836a70ea905701c081bf94124dcd6ce"
+      "revision": "c51ff06e8836a70ea905701c081bf94124dcd6ce",
+      "pinned": true
     },
     {
       "url": "https://github.com/godotengine/godot/blob/c51ff06e8836a70ea905701c081bf94124dcd6ce/tests/test_builders.py",
       "title": "godotengine/godot: tests/test_builders.py",
       "locator": "force_link_builder generated declarations and calls",
-      "revision": "c51ff06e8836a70ea905701c081bf94124dcd6ce"
+      "revision": "c51ff06e8836a70ea905701c081bf94124dcd6ce",
+      "pinned": true
     },
     {
       "url": "https://github.com/godotengine/godot/blob/c51ff06e8836a70ea905701c081bf94124dcd6ce/tests/test_main.cpp",
       "title": "godotengine/godot: tests/test_main.cpp",
       "locator": "test_main invokes ForceLink::force_link_tests, around line 81",
-      "revision": "c51ff06e8836a70ea905701c081bf94124dcd6ce"
+      "revision": "c51ff06e8836a70ea905701c081bf94124dcd6ce",
+      "pinned": true
     }
   ],
   "evidence": {
@@ -90,5 +94,5 @@ A small command-line utility without linker-based registration may need none of 
 
 ## Mismatches and limits
 
-No Godot build, generated header, native test executable, editor or game interaction was exercised. The guessed `tests/README.md` path returned 404 and supports no claim. Separate third-party provenance documentation was sampled during discovery, but this card does not claim that renderer/vendor updates are covered by the inspected unit-test registration path.
+No Godot build, generated header, native test executable, editor or game interaction was exercised. Separate third-party provenance documentation was sampled during discovery, but this card does not claim that renderer/vendor updates are covered by the inspected unit-test registration path.
 

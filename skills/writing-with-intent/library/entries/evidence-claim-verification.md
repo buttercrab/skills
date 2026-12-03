@@ -29,13 +29,15 @@
       "url": "https://aclanthology.org/2023.emnlp-main.741.pdf",
       "title": "FActScore: Fine-grained Atomic Evaluation of Factual Precision in Long Form Text Generation — Min and colleagues",
       "locator": "§§3.1–3.4; §4.3.2; Limitations",
-      "revision": "EMNLP 2023 proceedings, pp. 12076–12100"
+      "revision": "EMNLP 2023 proceedings, pp. 12076–12100",
+      "pinned": true
     },
     {
       "url": "https://arxiv.org/html/2406.19276v1",
       "title": "VeriScore: Evaluating the factuality of verifiable claims in long-form text generation — Song and colleagues",
       "locator": "§§2.1–2.4, 3.1–3.3; Limitations",
-      "revision": "arXiv:2406.19276v1, 2024; claim-extraction evaluation April 2024"
+      "revision": "arXiv:2406.19276v1, 2024; claim-extraction evaluation April 2024",
+      "pinned": true
     }
   ],
   "evidence": {
@@ -45,7 +47,7 @@
     ],
     "inspected_at": "2026-11-08",
     "freshness": "versioned",
-    "scope": "Fresh reading of FActScore definition, biography/Wikipedia scope and result/limit sections; VeriScore extraction comparison, human-verification setup and limitations. No metric was executed."
+    "scope": "FActScore definition, biography/Wikipedia scope and result/limit sections and VeriScore extraction comparison, human-verification setup and limitations read. No metric was executed."
   },
   "reuse": "Original annotations and links only; no upstream prose, poems, datasets or study materials redistributed.",
   "related": [

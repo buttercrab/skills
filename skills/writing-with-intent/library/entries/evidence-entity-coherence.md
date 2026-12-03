@@ -30,7 +30,8 @@
       "url": "https://aclanthology.org/2024.findings-acl.160.pdf",
       "title": "Merging Facts, Crafting Fallacies: Evaluating the Contradictory Nature of Aggregated Factual Claims in Long-Form Generations — Chiang and Lee",
       "locator": "§§3–4.3, Table 3; Limitations",
-      "revision": "Findings of ACL 2024, pp. 2734–2751"
+      "revision": "Findings of ACL 2024, pp. 2734–2751",
+      "pinned": true
     }
   ],
   "evidence": {
@@ -40,7 +41,7 @@
     ],
     "inspected_at": "2026-11-08",
     "freshness": "versioned",
-    "scope": "Fresh reading of entity ambiguity examples, grouping definition, human annotation procedure, 300-paragraph results and scope limitations; no model rerun."
+    "scope": "Entity ambiguity examples, grouping definition, human annotation procedure, 300-paragraph results and scope limitations read; no model rerun."
   },
   "reuse": "Original annotations and links only; no upstream prose, poems, datasets or study materials redistributed.",
   "related": []

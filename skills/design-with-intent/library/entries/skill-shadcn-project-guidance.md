@@ -28,7 +28,8 @@
       "url": "https://github.com/shadcn-ui/ui/blob/42f3bb63b46a69e52a24bd005cdc9ec15ba7a7b9/skills/shadcn/SKILL.md",
       "title": "skills/shadcn/SKILL.md",
       "locator": "Project context; principles; rules; CLI; references",
-      "revision": "42f3bb63b46a69e52a24bd005cdc9ec15ba7a7b9"
+      "revision": "42f3bb63b46a69e52a24bd005cdc9ec15ba7a7b9",
+      "pinned": true
     }
   ],
   "evidence": {

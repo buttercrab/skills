@@ -81,7 +81,7 @@ class CatalogContract:
             'status': 'curated', 'availability': 'public',
             'facets': copy.deepcopy(self.LIBRARY.facets),
             'sources': [{'url': 'https://example.org/source', 'title': 'Test source',
-                         'locator': 'Correction section', 'revision': 'fixture-v1'}],
+                         'locator': 'Correction section', 'revision': 'fixture-v1', 'pinned': True}],
             'evidence': {'mode': ['source-inspected'], 'inspected_at': '2026-11-07',
                          'freshness': 'historical', 'scope': 'Synthetic integrity-test source, not a real recommendation.'},
             'reuse': 'Original synthetic test annotation.', 'related': [],
@@ -677,6 +677,33 @@ class CatalogContract:
         records = json.loads(result.stdout)
         self.assertEqual([self.LIBRARY.first], [r['id'] for r in records])
         self.assertIn('annotation', records[0]['matches']['핵심'])
+
+    def test_an_unpinned_source_requires_live_at_inspection(self):
+        catalog = self.catalog
+        for freshness in catalog.FRESHNESS:
+            with self.subTest(freshness=freshness):
+                m = self.metadata()
+                m['sources'].append({**m['sources'][0], 'url': 'https://example.org/live', 'pinned': False})
+                m['evidence']['freshness'] = freshness
+                self.card(m)
+                if freshness == 'live-at-inspection':
+                    self.assertEqual(1, len(catalog.load_cards(self.root).checked()))
+                else:
+                    with self.assertRaisesRegex(catalog.CatalogError, 'freshness must be live-at-inspection'):
+                        catalog.load_cards(self.root).checked()
+
+    def test_every_source_states_whether_it_is_pinned(self):
+        catalog = self.catalog
+        for pinned in (None, 'false', 0):
+            with self.subTest(pinned=pinned):
+                m = self.metadata()
+                if pinned is None:
+                    del m['sources'][0]['pinned']
+                else:
+                    m['sources'][0]['pinned'] = pinned
+                self.card(m)
+                with self.assertRaisesRegex(catalog.CatalogError, r'sources\[1\]\.pinned must be true or false'):
+                    catalog.load_cards(self.root).checked()
 
     def test_malformed_metadata_reports_error_instead_of_type_traceback(self):
         m = self.metadata()

@@ -28,13 +28,15 @@
       "url": "https://playwright.dev/docs/accessibility-testing",
       "title": "Accessibility testing",
       "locator": "Introduction limitations; state activation before scan",
-      "revision": "live documentation inspected 2026-11-07"
+      "revision": "live documentation inspected 2026-11-07",
+      "pinned": false
     },
     {
       "url": "https://playwright.dev/docs/test-snapshots",
       "title": "Visual comparisons",
       "locator": "Introduction; environment warning; generating/updating screenshots",
-      "revision": "live documentation inspected 2026-11-07"
+      "revision": "live documentation inspected 2026-11-07",
+      "pinned": false
     }
   ],
   "evidence": {

@@ -29,7 +29,8 @@
       "url": "https://www.melconway.com/Home/pdf/committees.pdf",
       "title": "Conway: How Do Committees Invent?",
       "locator": "pp.28–31: delegation, system/design graphs, systems image their design groups, conclusion",
-      "revision": "Datamation, April1968; original author-hosted PDF"
+      "revision": "Datamation, April1968; original author-hosted PDF",
+      "pinned": true
     }
   ],
   "evidence": {
@@ -39,7 +40,7 @@
     ],
     "inspected_at": "2026-11-07",
     "freshness": "historical",
-    "scope": "Fresh original author-hosted PDF argument/examples/conclusion read. Initial HTML depth requests timed out; no empirical organizational intervention or source figure viewing."
+    "scope": "Original author-hosted PDF argument/examples/conclusion read; no empirical organizational intervention or source figure viewing."
   },
   "reuse": "Original annotation and links only. No papers, figures, source packages or upstream assets redistributed; copying terms not adjudicated.",
   "related": [

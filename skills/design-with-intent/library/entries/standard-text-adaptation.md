@@ -27,25 +27,29 @@
       "url": "https://www.w3.org/TR/2024/REC-WCAG22-20241212/",
       "title": "WCAG 2.2",
       "locator": "SC 1.4.3, 1.4.10, 1.4.11 and 1.4.12",
-      "revision": "Recommendation 12 December 2024"
+      "revision": "Recommendation 12 December 2024",
+      "pinned": true
     },
     {
       "url": "https://www.w3.org/WAI/WCAG22/Understanding/text-spacing.html",
       "title": "Understanding Text Spacing",
       "locator": "SC; notes; Author Responsibility",
-      "revision": "Informative explanation accessed 2026-11-07"
+      "revision": "Informative explanation accessed 2026-11-07",
+      "pinned": false
     },
     {
       "url": "https://www.w3.org/WAI/WCAG22/Understanding/reflow.html",
       "title": "Understanding Reflow",
       "locator": "SC; two-dimensional exceptions; reflowing applications",
-      "revision": "Informative explanation accessed 2026-11-07"
+      "revision": "Informative explanation accessed 2026-11-07",
+      "pinned": false
     },
     {
       "url": "https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html",
       "title": "Understanding Contrast Minimum",
       "locator": "Thresholds; large text; incidental and logo exceptions; rendering notes",
-      "revision": "Informative explanation accessed 2026-11-07"
+      "revision": "Informative explanation accessed 2026-11-07",
+      "pinned": false
     }
   ],
   "evidence": {
@@ -53,7 +57,7 @@
       "source-inspected"
     ],
     "inspected_at": "2026-11-07",
-    "freshness": "versioned",
+    "freshness": "live-at-inspection",
     "scope": "Versioned normative criteria and live explanatory text inspected. No contrast measurements or rendered adaptation tests of a product."
   },
   "reuse": "Original annotation and primary-source links only; no standard text, paper, figures or third-party assets redistributed. Preserve W3C/author source-specific terms for substantial reproduction.",

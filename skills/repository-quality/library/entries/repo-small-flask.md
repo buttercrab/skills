@@ -30,25 +30,29 @@
       "url": "https://github.com/pallets/flask/blob/49943b5a94413a530761350f04e896f76e8d620e/README.md",
       "title": "pallets/flask: README.md",
       "locator": "project-layout stance and simple application example",
-      "revision": "49943b5a94413a530761350f04e896f76e8d620e"
+      "revision": "49943b5a94413a530761350f04e896f76e8d620e",
+      "pinned": true
     },
     {
       "url": "https://github.com/pallets/flask/blob/49943b5a94413a530761350f04e896f76e8d620e/pyproject.toml",
       "title": "pallets/flask: pyproject.toml",
       "locator": "dependencies, Flit packaging, tests-min/tests-dev and docs/typing",
-      "revision": "49943b5a94413a530761350f04e896f76e8d620e"
+      "revision": "49943b5a94413a530761350f04e896f76e8d620e",
+      "pinned": true
     },
     {
       "url": "https://github.com/pallets/flask/blob/49943b5a94413a530761350f04e896f76e8d620e/src/flask/testing.py",
       "title": "pallets/flask: src/flask/testing.py",
       "locator": "session_transaction and open",
-      "revision": "49943b5a94413a530761350f04e896f76e8d620e"
+      "revision": "49943b5a94413a530761350f04e896f76e8d620e",
+      "pinned": true
     },
     {
       "url": "https://github.com/pallets/flask/blob/49943b5a94413a530761350f04e896f76e8d620e/tests/test_testing.py",
       "title": "pallets/flask: tests/test_testing.py",
       "locator": "session transaction, IPv6 and context cases",
-      "revision": "49943b5a94413a530761350f04e896f76e8d620e"
+      "revision": "49943b5a94413a530761350f04e896f76e8d620e",
+      "pinned": true
     }
   ],
   "evidence": {
@@ -57,7 +61,7 @@
     ],
     "inspected_at": "2026-11-07",
     "freshness": "versioned",
-    "scope": "Fresh primary repository metadata and selected substantive source/configuration/test/documentation sections inspected at the pinned commit. No upstream code, command, CI, build or release was executed."
+    "scope": "Primary repository metadata and selected substantive source/configuration/test/documentation sections inspected at the pinned commit. No upstream code, command, CI, build or release was executed."
   },
   "reuse": "Original annotations and primary-source links only; no upstream implementation, images or packages redistributed. License declarations are source facts, not legal advice.",
   "related": []

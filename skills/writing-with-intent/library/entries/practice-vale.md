@@ -32,25 +32,29 @@
       "url": "https://github.com/vale-cli/vale/blob/66bbb85a1a78a5b5497331e04d4033357caced4d/README.md",
       "title": "Vale README",
       "locator": "Install; Quickstart; Styles; Why Vale",
-      "revision": "66bbb85a1a78a5b5497331e04d4033357caced4d"
+      "revision": "66bbb85a1a78a5b5497331e04d4033357caced4d",
+      "pinned": true
     },
     {
       "url": "https://docs.vale.sh/topics/.vale.ini",
       "title": "Vale configuration reference",
       "locator": "Core settings; sections/rules; search and layering",
-      "revision": "Live docs inspected 2026-11-08; may differ from pinned binary"
+      "revision": "Live docs inspected 2026-11-08; may differ from pinned binary",
+      "pinned": false
     },
     {
       "url": "https://docs.vale.sh/keys/packages",
       "title": "Vale Packages",
       "locator": "Naming a package and sync install destination",
-      "revision": "Live docs inspected 2026-11-08"
+      "revision": "Live docs inspected 2026-11-08",
+      "pinned": false
     },
     {
       "url": "https://docs.vale.sh/checks/script",
       "title": "Vale script extension",
       "locator": "Tengo script example and scope execution",
-      "revision": "Live docs inspected 2026-11-08"
+      "revision": "Live docs inspected 2026-11-08",
+      "pinned": false
     }
   ],
   "evidence": {
@@ -58,7 +62,7 @@
       "source-inspected"
     ],
     "inspected_at": "2026-11-08",
-    "freshness": "versioned",
+    "freshness": "live-at-inspection",
     "scope": "Read README and documented config/install/script effects only. No binary, package, sync, script or lint command installed/executed; no complete upstream security audit."
   },
   "reuse": "Original annotations and links only; no copied passages, full-article paraphrase, or style-cloning instructions.",

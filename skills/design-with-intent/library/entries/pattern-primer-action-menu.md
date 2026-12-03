@@ -26,13 +26,15 @@
       "url": "https://primer.style/product/components/action-menu/guidelines/",
       "title": "Action menu guidelines",
       "locator": "Usage; content; hierarchy; disabled items; trailing visuals",
-      "revision": "live documentation; not pinned to a source commit"
+      "revision": "live documentation; not pinned to a source commit",
+      "pinned": false
     },
     {
       "url": "https://primer.style/product/components/action-menu/",
       "title": "Action menu",
       "locator": "Composition and use cases",
-      "revision": "live documentation; not pinned to a source commit"
+      "revision": "live documentation; not pinned to a source commit",
+      "pinned": false
     }
   ],
   "evidence": {

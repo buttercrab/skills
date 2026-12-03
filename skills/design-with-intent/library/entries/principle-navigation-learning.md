@@ -4,7 +4,7 @@
   "kind": "foundation",
   "title": "Navigation: scent, depth and learned location",
   "summary": "Compare navigation structures using realistic retrieval and repeated-use tasks rather than a fixed item-count rule.",
-  "status": "curated",
+  "status": "needs-review",
   "availability": "partial",
   "facets": {
     "tasks": [
@@ -28,13 +28,15 @@
       "url": "https://www.microsoft.com/en-us/research/wp-content/uploads/2016/12/chi98_webdesign.pdf",
       "title": "Web Page Design: Implications of Memory, Structure and Scent for Information Retrieval",
       "locator": "Methods, results and discussion, pp.27–30",
-      "revision": "Larson and Czerwinski, CHI 1998"
+      "revision": "Larson and Czerwinski, CHI 1998",
+      "pinned": true
     },
     {
       "url": "https://www.csse.canterbury.ac.nz/andrew.cockburn/papers/paper191-cockburn.pdf",
       "title": "A Predictive Model of Menu Performance",
       "locator": "Model; calibration pp.630–632; real-design evaluation",
-      "revision": "Cockburn, Gutwin and Greenberg, CHI 2007"
+      "revision": "Cockburn, Gutwin and Greenberg, CHI 2007",
+      "pinned": true
     }
   ],
   "evidence": {
@@ -44,7 +46,7 @@
     ],
     "inspected_at": "2026-11-07",
     "freshness": "historical",
-    "scope": "Original hierarchy paper refreshed; menu-model methods preserved from same-day inspected research. Current Canterbury endpoint timed out. No modern navigation experiment performed."
+    "scope": "Original hierarchy paper inspected; the menu-model methods not re-read on 2026-11-07 because the Canterbury copy was not accessible. No modern navigation experiment performed."
   },
   "reuse": "Original annotation and links to original material; no paper, illustrations or third-party software redistributed. Check source-specific terms before substantial reproduction.",
   "related": [

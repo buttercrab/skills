@@ -28,7 +28,8 @@
       "url": "https://emergencemagazine.org/essay/the-serviceberry/",
       "title": "Robin Wall Kimmerer — The Serviceberry",
       "locator": "Whole essay; harvest opening, economic-definition inquiry, farmer conversation and market-coexistence qualification",
-      "revision": "Site date 2022-10-26; inspected 2026-11-08"
+      "revision": "Site date 2022-10-26; inspected 2026-11-08",
+      "pinned": true
     }
   ],
   "evidence": {

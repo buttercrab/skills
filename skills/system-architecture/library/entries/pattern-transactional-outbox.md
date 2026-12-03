@@ -32,13 +32,15 @@
       "url": "https://microservices.io/patterns/data/transactional-outbox.html",
       "title": "Richardson: Transactional outbox",
       "locator": "forces; sender/database/outbox/relay; duplicate relay publication",
-      "revision": "mutable original-author catalog; inspected 2026-11-07"
+      "revision": "mutable original-author catalog; inspected 2026-11-07",
+      "pinned": false
     },
     {
       "url": "https://microservices.io/patterns/communication-style/idempotent-consumer.html",
       "title": "Richardson: Idempotent Consumer",
       "locator": "processed-message identity and transactional duplicate detection",
-      "revision": "mutable original-author catalog; inspected 2026-11-07"
+      "revision": "mutable original-author catalog; inspected 2026-11-07",
+      "pinned": false
     }
   ],
   "evidence": {
@@ -48,7 +50,7 @@
     ],
     "inspected_at": "2026-11-07",
     "freshness": "live-at-inspection",
-    "scope": "Fresh primary sections read as architectural guidance. No upstream implementation, diagram rendering/viewing, test, benchmark, failure injection or deployed service was exercised."
+    "scope": "Primary sections read as architectural guidance. No upstream implementation, diagram rendering/viewing, test, benchmark, failure injection or deployed service was exercised."
   },
   "reuse": "Original contextual annotations and primary links only. No upstream text, code, diagrams or assets redistributed; reuse rights for those artifacts are not inferred.",
   "related": [

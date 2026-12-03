@@ -30,7 +30,8 @@
       "url": "https://www.mediawiki.org/wiki/Help:VisualEditor/User_guide/en",
       "title": "MediaWiki Help: VisualEditor User guide",
       "locator": "Publishing changes; Resume editing; switching editor; local-wiki differences",
-      "revision": "not-versioned; documentation inspected 2026-11-07"
+      "revision": "not-versioned; documentation inspected 2026-11-07",
+      "pinned": false
     }
   ],
   "evidence": {

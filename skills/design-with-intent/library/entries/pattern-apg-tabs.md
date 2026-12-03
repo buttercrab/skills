@@ -25,7 +25,8 @@
       "url": "https://www.w3.org/WAI/ARIA/apg/patterns/tabs/",
       "title": "Tabs pattern",
       "locator": "About; keyboard interaction; automatic activation note; roles/states/properties",
-      "revision": "live documentation; not pinned to a source commit"
+      "revision": "live documentation; not pinned to a source commit",
+      "pinned": false
     }
   ],
   "evidence": {

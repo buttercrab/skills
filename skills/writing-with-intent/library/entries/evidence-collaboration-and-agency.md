@@ -30,7 +30,8 @@
       "url": "https://cs.stanford.edu/~minalee/pdf/chi2022-coauthor.pdf",
       "title": "CoAuthor: Designing a Human-AI Collaborative Writing Dataset for Exploring Language Model Capabilities — Lee, Liang and Yang",
       "locator": "§§4.2–4.3; §§5.1.3–5.2; §§6.1–6.2",
-      "revision": "CHI 2022 author-hosted paper, doi:10.1145/3491102.3502030"
+      "revision": "CHI 2022 author-hosted paper, doi:10.1145/3491102.3502030",
+      "pinned": true
     }
   ],
   "evidence": {
@@ -40,7 +41,7 @@
     ],
     "inspected_at": "2026-11-08",
     "freshness": "versioned",
-    "scope": "Fresh reading of task/interface design, curation, collaboration measures, ownership correlations and authors' causal limits; no dataset download or replay claim."
+    "scope": "Task/interface design, curation, collaboration measures, ownership correlations and authors' causal limits read; no dataset download or replay claim."
   },
   "reuse": "Original annotations and links only; no upstream prose, poems, datasets or study materials redistributed.",
   "related": [

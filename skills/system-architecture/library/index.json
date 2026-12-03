@@ -39,7 +39,7 @@
         ],
         "inspected_at": "2026-11-07",
         "freshness": "live-at-inspection",
-        "scope": "Fresh official documentation text and selected source examples inspected. No source diagram image was visually viewed, and no parser, renderer, installed tool, generated output or system interaction was executed in this curation."
+        "scope": "Official documentation text and selected source examples inspected. No source diagram image was visually viewed, and no parser, renderer, installed tool, generated output or system interaction was executed in this curation."
       },
       "related": [
         "diagram-c4-runtime-scenario",
@@ -47,37 +47,42 @@
         "foundation-quality-scenarios"
       ],
       "path": "library/entries/diagram-arc42-consistent-views.md",
-      "card_sha256": "fc0bd49d856ef1f205056daa9647b0816ba8857ca02cd718727c896a288e7c69",
+      "card_sha256": "95ceefcaf1485d22a941acc3c5b7e4d731720171c4c2ad40f6c488cab321aebf",
       "sources": [
         {
           "url": "https://docs.arc42.org/section-3/",
           "title": "arc42 Context and scope",
           "locator": "Business versus technical context, interfaces and tabular alternatives",
-          "revision": "Mutable official documentation inspected 2026-11-07"
+          "revision": "Mutable official documentation inspected 2026-11-07",
+          "pinned": false
         },
         {
           "url": "https://docs.arc42.org/section-5/",
           "title": "arc42 Building block view",
           "locator": "Whitebox/blackbox responsibility, interfaces and code columns",
-          "revision": "Mutable official documentation inspected 2026-11-07"
+          "revision": "Mutable official documentation inspected 2026-11-07",
+          "pinned": false
         },
         {
           "url": "https://docs.arc42.org/section-6/",
           "title": "arc42 Runtime view",
           "locator": "Representative behavior and exception scenarios",
-          "revision": "Mutable official documentation inspected 2026-11-07"
+          "revision": "Mutable official documentation inspected 2026-11-07",
+          "pinned": false
         },
         {
           "url": "https://docs.arc42.org/section-7/",
           "title": "arc42 Deployment view",
           "locator": "Infrastructure and software mapping",
-          "revision": "Mutable official documentation inspected 2026-11-07"
+          "revision": "Mutable official documentation inspected 2026-11-07",
+          "pinned": false
         },
         {
           "url": "https://docs.arc42.org/section-10/",
           "title": "arc42 Quality requirements",
           "locator": "Specific usage/change scenarios and response measures",
-          "revision": "Mutable official documentation inspected 2026-11-07"
+          "revision": "Mutable official documentation inspected 2026-11-07",
+          "pinned": false
         }
       ]
     },
@@ -111,7 +116,7 @@
         ],
         "inspected_at": "2026-11-07",
         "freshness": "live-at-inspection",
-        "scope": "Fresh official documentation text and selected source examples inspected. No source diagram image was visually viewed, and no parser, renderer, installed tool, generated output or system interaction was executed in this curation."
+        "scope": "Official documentation text and selected source examples inspected. No source diagram image was visually viewed, and no parser, renderer, installed tool, generated output or system interaction was executed in this curation."
       },
       "related": [
         "diagram-c4-deployment-mapping",
@@ -120,31 +125,35 @@
         "system-postgresql-process-isolation"
       ],
       "path": "library/entries/diagram-c4-context-container.md",
-      "card_sha256": "2897bf3cf1b1f311554567ac4383c70c7ad66babef99179253963594b01e0698",
+      "card_sha256": "2535a21849784cfadcd19168d4a7aa5e9a3e373d59c63564ac8c44cf34617edd",
       "sources": [
         {
           "url": "https://c4model.com/diagrams/system-context",
           "title": "C4 System context diagram",
           "locator": "Scope, primary/supporting elements and intended audience",
-          "revision": "Mutable official documentation inspected 2026-11-07"
+          "revision": "Mutable official documentation inspected 2026-11-07",
+          "pinned": false
         },
         {
           "url": "https://c4model.com/diagrams/container",
           "title": "C4 Container diagram",
           "locator": "Container definition, scope and deployment limitation",
-          "revision": "Mutable official documentation inspected 2026-11-07"
+          "revision": "Mutable official documentation inspected 2026-11-07",
+          "pinned": false
         },
         {
           "url": "https://c4model.com/diagrams/notation",
           "title": "C4 Notation",
           "locator": "Diagrams, elements and relationships",
-          "revision": "Mutable official documentation inspected 2026-11-07"
+          "revision": "Mutable official documentation inspected 2026-11-07",
+          "pinned": false
         },
         {
           "url": "https://c4model.com/diagrams/checklist",
           "title": "C4 Review checklist",
           "locator": "Scope/type and relationship meaning",
-          "revision": "Mutable official documentation inspected 2026-11-07"
+          "revision": "Mutable official documentation inspected 2026-11-07",
+          "pinned": false
         }
       ]
     },
@@ -178,7 +187,7 @@
         ],
         "inspected_at": "2026-11-07",
         "freshness": "live-at-inspection",
-        "scope": "Fresh official documentation text and selected source examples inspected. No source diagram image was visually viewed, and no parser, renderer, installed tool, generated output or system interaction was executed in this curation."
+        "scope": "Official documentation text and selected source examples inspected. No source diagram image was visually viewed, and no parser, renderer, installed tool, generated output or system interaction was executed in this curation."
       },
       "related": [
         "diagram-c4-context-container",
@@ -187,19 +196,21 @@
         "system-raft-host-integration"
       ],
       "path": "library/entries/diagram-c4-deployment-mapping.md",
-      "card_sha256": "f31bcb37ef163365c531d28dba664fe57655e5bff9c9b3d65597afe39d8a9a23",
+      "card_sha256": "291d3d832ff2ec0939256bd1373290a9990e657535044dd767d409f6453d8857",
       "sources": [
         {
           "url": "https://c4model.com/diagrams/deployment",
           "title": "C4 Deployment diagram",
           "locator": "Environment scope, deployment nodes, instances and infrastructure",
-          "revision": "Mutable official documentation inspected 2026-11-07"
+          "revision": "Mutable official documentation inspected 2026-11-07",
+          "pinned": false
         },
         {
           "url": "https://docs.arc42.org/section-7/",
           "title": "arc42 Deployment view",
           "locator": "Infrastructure mapping, relevant environments, motivation and mapping table",
-          "revision": "Mutable official documentation inspected 2026-11-07"
+          "revision": "Mutable official documentation inspected 2026-11-07",
+          "pinned": false
         }
       ]
     },
@@ -233,7 +244,7 @@
         ],
         "inspected_at": "2026-11-07",
         "freshness": "live-at-inspection",
-        "scope": "Fresh official documentation text and selected source examples inspected. No source diagram image was visually viewed, and no parser, renderer, installed tool, generated output or system interaction was executed in this curation."
+        "scope": "Official documentation text and selected source examples inspected. No source diagram image was visually viewed, and no parser, renderer, installed tool, generated output or system interaction was executed in this curation."
       },
       "related": [
         "diagram-arc42-consistent-views",
@@ -243,19 +254,21 @@
         "system-duckdb-pipeline-dependencies"
       ],
       "path": "library/entries/diagram-c4-runtime-scenario.md",
-      "card_sha256": "20307471a4ca4518e907bde665380d8cb233323ff0e3b701dbd380d0bff2e2b9",
+      "card_sha256": "a5b4d279c49add4d83374dd7fcf1fd5c4f9dff136cf5c21ae198e1948042d46c",
       "sources": [
         {
           "url": "https://c4model.com/diagrams/dynamic",
           "title": "C4 Dynamic diagram",
           "locator": "Scope, numbered ordering, recommendations and collaboration/sequence styles",
-          "revision": "Mutable official documentation inspected 2026-11-07"
+          "revision": "Mutable official documentation inspected 2026-11-07",
+          "pinned": false
         },
         {
           "url": "https://docs.arc42.org/section-6/",
           "title": "arc42 Runtime view",
           "locator": "Representative use, external-interface, operations and error scenarios",
-          "revision": "Mutable official documentation inspected 2026-11-07"
+          "revision": "Mutable official documentation inspected 2026-11-07",
+          "pinned": false
         }
       ]
     },
@@ -290,26 +303,28 @@
         ],
         "inspected_at": "2026-11-07",
         "freshness": "live-at-inspection",
-        "scope": "Fresh official documentation text and selected source examples inspected. No source diagram image was visually viewed, and no parser, renderer, installed tool, generated output or system interaction was executed in this curation. The coordinator later syntax-checked this card’s original sketch with Mermaid 12.3.0 and DOM support; no rendering, source-image viewing or system validation was performed."
+        "scope": "Official documentation text and selected source examples inspected. No source diagram image was visually viewed. This card’s original sketch was syntax-checked with Mermaid 12.3.0 and DOM support; no renderer, generated output, system interaction or system validation was used."
       },
       "related": [
         "diagram-c4-context-container",
         "diagram-mermaid-parse-boundary"
       ],
       "path": "library/entries/diagram-mermaid-flow-boundaries.md",
-      "card_sha256": "7671faad9cba041cbb81773190e5958914662e5d5e42b7caca04152fd8133628",
+      "card_sha256": "6b4860caefbd44138a475a24d069cb678cb6d9a34bdad9c2606cc736be80bd57",
       "sources": [
         {
           "url": "https://mermaid.js.org/syntax/flowchart.html",
           "title": "Mermaid Flowchart syntax",
           "locator": "Nodes/edge labels; subgraphs; direction limitation; escaping warnings",
-          "revision": "Official docs display Mermaid 12.3.0; mutable page inspected 2026-11-07, not an installed-version observation"
+          "revision": "Official docs display Mermaid 12.3.0; mutable page inspected 2026-11-07, not an installed-version observation",
+          "pinned": false
         },
         {
           "url": "https://c4model.com/diagrams/notation",
           "title": "C4 Notation",
           "locator": "Relationship labels, element type and diagram key",
-          "revision": "Mutable official documentation inspected 2026-11-07"
+          "revision": "Mutable official documentation inspected 2026-11-07",
+          "pinned": false
         }
       ]
     },
@@ -342,7 +357,7 @@
         ],
         "inspected_at": "2026-11-07",
         "freshness": "live-at-inspection",
-        "scope": "Fresh official documentation text and selected source examples inspected. No source diagram image was visually viewed, and no parser, renderer, installed tool, generated output or system interaction was executed in this curation."
+        "scope": "Official documentation text and selected source examples inspected. No source diagram image was visually viewed, and no parser, renderer, installed tool, generated output or system interaction was executed in this curation."
       },
       "related": [
         "diagram-mermaid-flow-boundaries",
@@ -350,19 +365,21 @@
         "diagram-mermaid-state-ownership"
       ],
       "path": "library/entries/diagram-mermaid-parse-boundary.md",
-      "card_sha256": "12f1b0d2c313e2be76f6a337e6618bf373ea0b7d0dced6b1a5243129039bd05e",
+      "card_sha256": "d072a6119c1fb86ef9aa9139abd01bdf28544c4a59c9a1d8785c3a7563b37a00",
       "sources": [
         {
           "url": "https://mermaid.js.org/config/usage.html",
           "title": "Mermaid Usage",
           "locator": "Advanced usage: Syntax validation without rendering; initialize configuration",
-          "revision": "Official docs display Mermaid 12.3.0; mutable page inspected 2026-11-07, not an installed-version observation"
+          "revision": "Official docs display Mermaid 12.3.0; mutable page inspected 2026-11-07, not an installed-version observation",
+          "pinned": false
         },
         {
           "url": "https://mermaid.js.org/syntax/flowchart.html",
           "title": "Mermaid Flowchart syntax",
           "locator": "Escaping warnings and subgraph-direction limitation",
-          "revision": "Official docs display Mermaid 12.3.0; mutable page inspected 2026-11-07, not an installed-version observation"
+          "revision": "Official docs display Mermaid 12.3.0; mutable page inspected 2026-11-07, not an installed-version observation",
+          "pinned": false
         }
       ]
     },
@@ -397,7 +414,7 @@
         ],
         "inspected_at": "2026-11-07",
         "freshness": "live-at-inspection",
-        "scope": "Fresh official documentation text and selected source examples inspected. No source diagram image was visually viewed, and no parser, renderer, installed tool, generated output or system interaction was executed in this curation. The coordinator later syntax-checked this card’s original sketch with Mermaid 12.3.0 and DOM support; no rendering, source-image viewing or system validation was performed. The coordinator also read the official entity-code rule after development outputs exposed unescaped message semicolons."
+        "scope": "Official documentation text and selected source examples inspected. No source diagram image was visually viewed. This card’s original sketch was syntax-checked with Mermaid 12.3.0 and DOM support; no renderer, generated output, system interaction or system validation was used. The official entity-code rule was also read after that check exposed unescaped message semicolons."
       },
       "related": [
         "diagram-c4-runtime-scenario",
@@ -407,19 +424,21 @@
         "system-nats-delivery-effects"
       ],
       "path": "library/entries/diagram-mermaid-sequence-outcomes.md",
-      "card_sha256": "e146d39107e6e632676f65623f4cd215247fc4a677d148539a67827ddd4170e5",
+      "card_sha256": "bf611d47a591a94cfd655e1ec3d1df1f11a4bc7820e562a3c4bac14831731af8",
       "sources": [
         {
           "url": "https://mermaid.js.org/syntax/sequenceDiagram.html",
           "title": "Mermaid Sequence diagrams",
           "locator": "Participants, supported message arrows, alt/opt/loop/par sections; Entity codes to escape characters (semicolon message text)",
-          "revision": "Official docs display Mermaid 12.3.0; mutable page inspected 2026-11-07, not an installed-version observation"
+          "revision": "Official docs display Mermaid 12.3.0; mutable page inspected 2026-11-07, not an installed-version observation",
+          "pinned": false
         },
         {
           "url": "https://c4model.com/diagrams/dynamic",
           "title": "C4 Dynamic diagram",
           "locator": "Feature-scoped ordered interactions, selective use",
-          "revision": "Mutable official documentation inspected 2026-11-07"
+          "revision": "Mutable official documentation inspected 2026-11-07",
+          "pinned": false
         }
       ]
     },
@@ -454,7 +473,7 @@
         ],
         "inspected_at": "2026-11-07",
         "freshness": "live-at-inspection",
-        "scope": "Fresh official documentation text and selected source examples inspected. No source diagram image was visually viewed, and no parser, renderer, installed tool, generated output or system interaction was executed in this curation. The coordinator later syntax-checked this card’s original sketch with Mermaid 12.3.0 and DOM support; no rendering, source-image viewing or system validation was performed."
+        "scope": "Official documentation text and selected source examples inspected. No source diagram image was visually viewed. This card’s original sketch was syntax-checked with Mermaid 12.3.0 and DOM support; no renderer, generated output, system interaction or system validation was used."
       },
       "related": [
         "diagram-mermaid-parse-boundary",
@@ -463,19 +482,21 @@
         "system-sqlite-commit-boundaries"
       ],
       "path": "library/entries/diagram-mermaid-state-ownership.md",
-      "card_sha256": "b697be5734bda150b859667c46fe926c6e51562daa28ae0d28fdba6e0ad69a9f",
+      "card_sha256": "bb52f2bf9c5987a7ba6c3daca430a1f6f6d5a848845706b22359b83cfddac0fb",
       "sources": [
         {
           "url": "https://mermaid.js.org/syntax/stateDiagram.html",
           "title": "Mermaid State diagrams",
           "locator": "States/transitions, start/end, composite states, choice, fork/join and concurrency",
-          "revision": "Official docs display Mermaid 12.3.0; mutable page inspected 2026-11-07, not an installed-version observation"
+          "revision": "Official docs display Mermaid 12.3.0; mutable page inspected 2026-11-07, not an installed-version observation",
+          "pinned": false
         },
         {
           "url": "https://docs.arc42.org/section-6/",
           "title": "arc42 Runtime view",
           "locator": "Runtime scenario purpose and state-machine option",
-          "revision": "Mutable official documentation inspected 2026-11-07"
+          "revision": "Mutable official documentation inspected 2026-11-07",
+          "pinned": false
         }
       ]
     },
@@ -510,32 +531,35 @@
         ],
         "inspected_at": "2026-11-07",
         "freshness": "live-at-inspection",
-        "scope": "Fresh official documentation text and selected source examples inspected. No source diagram image was visually viewed, and no parser, renderer, installed tool, generated output or system interaction was executed in this curation."
+        "scope": "Official documentation text and selected source examples inspected. No source diagram image was visually viewed, and no parser, renderer, installed tool, generated output or system interaction was executed in this curation."
       },
       "related": [
         "diagram-c4-deployment-mapping",
         "diagram-structurizr-model-views"
       ],
       "path": "library/entries/diagram-plantuml-explicit-view-types.md",
-      "card_sha256": "7980e4e632c50227bab5f567b811e4144d401698c519ef4f6d2c1dbd6542b2e3",
+      "card_sha256": "a9025f6f5e86fbf4e08b5794908966882c26efe20a5fd9aa00ee1a885fdb64a1",
       "sources": [
         {
           "url": "https://plantuml.com/component-diagram",
           "title": "PlantUML Component diagrams",
           "locator": "Components, aliases, interfaces and basic relationships",
-          "revision": "Mutable official documentation inspected 2026-11-07"
+          "revision": "Mutable official documentation inspected 2026-11-07",
+          "pinned": false
         },
         {
           "url": "https://plantuml.com/deployment-diagram",
           "title": "PlantUML Deployment diagrams",
           "locator": "Element kinds, nesting and aliases",
-          "revision": "Mutable official documentation inspected 2026-11-07"
+          "revision": "Mutable official documentation inspected 2026-11-07",
+          "pinned": false
         },
         {
           "url": "https://plantuml.com/sequence-diagram",
           "title": "PlantUML Sequence diagrams",
           "locator": "Participants/messages, grouping and sequence-specific arrow behavior",
-          "revision": "Mutable official documentation inspected 2026-11-07"
+          "revision": "Mutable official documentation inspected 2026-11-07",
+          "pinned": false
         }
       ]
     },
@@ -569,7 +593,7 @@
         ],
         "inspected_at": "2026-11-07",
         "freshness": "live-at-inspection",
-        "scope": "Fresh official documentation text and selected source examples inspected. No source diagram image was visually viewed, and no parser, renderer, installed tool, generated output or system interaction was executed in this curation."
+        "scope": "Official documentation text and selected source examples inspected. No source diagram image was visually viewed, and no parser, renderer, installed tool, generated output or system interaction was executed in this curation."
       },
       "related": [
         "diagram-arc42-consistent-views",
@@ -577,43 +601,49 @@
         "diagram-plantuml-explicit-view-types"
       ],
       "path": "library/entries/diagram-structurizr-model-views.md",
-      "card_sha256": "b742ba11ed0950b5dfcae40c8fbe4365a20480a003678a2b16da5fcc0a277f29",
+      "card_sha256": "de7e84aee87b750d5f11514a799ee3bf9302c954a2919cd48a1e11275f2bb7a7",
       "sources": [
         {
           "url": "https://docs.structurizr.com/dsl/language",
           "title": "Structurizr DSL language reference",
           "locator": "model/views; dynamic/deployment scope; stable view keys; export style notes",
-          "revision": "Mutable official documentation inspected 2026-11-07"
+          "revision": "Mutable official documentation inspected 2026-11-07",
+          "pinned": false
         },
         {
           "url": "https://docs.structurizr.com/dsl/identifiers",
           "title": "Structurizr Identifiers",
           "locator": "Element/relationship references and flat versus hierarchical scope",
-          "revision": "Mutable official documentation inspected 2026-11-07"
+          "revision": "Mutable official documentation inspected 2026-11-07",
+          "pinned": false
         },
         {
           "url": "https://docs.structurizr.com/dsl/implied-relationships",
           "title": "Structurizr Implied relationships",
           "locator": "Default creation and configurable strategies",
-          "revision": "Mutable official documentation inspected 2026-11-07"
+          "revision": "Mutable official documentation inspected 2026-11-07",
+          "pinned": false
         },
         {
           "url": "https://docs.structurizr.com/dsl/cookbook/dynamic-view/",
           "title": "Structurizr Dynamic view cookbook",
           "locator": "Two feature views over one static relationship",
-          "revision": "Mutable official documentation inspected 2026-11-07"
+          "revision": "Mutable official documentation inspected 2026-11-07",
+          "pinned": false
         },
         {
           "url": "https://docs.structurizr.com/dsl/cookbook/deployment-view/",
           "title": "Structurizr Deployment view cookbook",
           "locator": "Environment and instance mapping",
-          "revision": "Mutable official documentation inspected 2026-11-07"
+          "revision": "Mutable official documentation inspected 2026-11-07",
+          "pinned": false
         },
         {
           "url": "https://docs.structurizr.com/dsl/parser",
           "title": "Structurizr DSL parser",
           "locator": "Local/export versus browser feature support",
-          "revision": "Mutable official documentation inspected 2026-11-07"
+          "revision": "Mutable official documentation inspected 2026-11-07",
+          "pinned": false
         }
       ]
     },
@@ -648,20 +678,21 @@
         ],
         "inspected_at": "2026-11-07",
         "freshness": "historical",
-        "scope": "Fresh original model, theorem construction and partial-synchrony sections read. Formal result retained under stated assumptions; no implementation or failure injection."
+        "scope": "Original model, theorem construction and partial-synchrony sections read. Formal result retained under stated assumptions; no implementation or failure injection."
       },
       "related": [
         "foundation-flp-model-lead",
         "foundation-linearizability-histories"
       ],
       "path": "library/entries/foundation-cap-model.md",
-      "card_sha256": "0beb544c711d62360eb6242f1987e3453423044b306a6b2e3f0e6a8ca9665c0d",
+      "card_sha256": "d178863a67d684fb8d1a866e0ea5cafbeb440611e2f6dbb1cb697b6df1140e85",
       "sources": [
         {
           "url": "https://sites.cs.ucsb.edu/~rich/class/cs293b-cloud/papers/cap-proof.pdf",
           "title": "Gilbert and Lynch: Brewer’s Conjecture and the Feasibility of Consistent, Available, Partition-Tolerant Web Services",
           "locator": "§2 formal model; §3.1 theorem and partitioned read/write construction; §4.2–4.3",
-          "revision": "SIGACT News 33(2), 2002; original paper in university copy"
+          "revision": "SIGACT News 33(2), 2002; original paper in university copy",
+          "pinned": true
         }
       ]
     },
@@ -696,20 +727,21 @@
         ],
         "inspected_at": "2026-11-07",
         "freshness": "historical",
-        "scope": "Fresh original partial-order, event-granularity and Clock Condition sections read as text. Figures not viewed; no tracing/clock implementation or measurements verified."
+        "scope": "Original partial-order, event-granularity and Clock Condition sections read as text. Figures not viewed; no tracing/clock implementation or measurements verified."
       },
       "related": [
         "foundation-linearizability-histories",
         "pattern-request-reply-versus-messaging"
       ],
       "path": "library/entries/foundation-causal-order.md",
-      "card_sha256": "98699b43f15c2dc332aa11b80412cce5a53020b9da008e32fea0107913893b5c",
+      "card_sha256": "a314872571479a09e2c573d4f448f9ffec95c597865e33893e7de7af809a5a59",
       "sources": [
         {
           "url": "https://www.microsoft.com/en-us/research/wp-content/uploads/2016/12/Time-Clocks-and-the-Ordering-of-Events-in-a-Distributed-System.pdf",
           "title": "Lamport: Time, Clocks, and the Ordering of Events in a Distributed System",
           "locator": "pp.558–560: partial ordering, event granularity, Clock Condition and its non-converse",
-          "revision": "CACM 21(7), 1978; original author-publication PDF"
+          "revision": "CACM 21(7), 1978; original author-publication PDF",
+          "pinned": true
         }
       ]
     },
@@ -745,20 +777,21 @@
         ],
         "inspected_at": "2026-11-07",
         "freshness": "historical",
-        "scope": "Fresh original author-hosted PDF argument/examples/conclusion read. Initial HTML depth requests timed out; no empirical organizational intervention or source figure viewing."
+        "scope": "Original author-hosted PDF argument/examples/conclusion read; no empirical organizational intervention or source figure viewing."
       },
       "related": [
         "pattern-bounded-context-and-state-ownership",
         "pattern-coarse-boundaries-before-distribution"
       ],
       "path": "library/entries/foundation-conway-coordination.md",
-      "card_sha256": "ca88855f27d3061537e96f17aa8d5cb612a296109eb8897bfb7b009899314b83",
+      "card_sha256": "248c3cb22ff72320c5462e3654cb36f9b36313f4b602eee95fdf3b57eb02c82d",
       "sources": [
         {
           "url": "https://www.melconway.com/Home/pdf/committees.pdf",
           "title": "Conway: How Do Committees Invent?",
           "locator": "pp.28–31: delegation, system/design graphs, systems image their design groups, conclusion",
-          "revision": "Datamation, April1968; original author-hosted PDF"
+          "revision": "Datamation, April1968; original author-hosted PDF",
+          "pinned": true
         }
       ]
     },
@@ -793,20 +826,21 @@
         ],
         "inspected_at": "2026-11-07",
         "freshness": "historical",
-        "scope": "Fresh original practice proposal, record fields and short experience report read. No adoption intervention, project history or outcome study verified."
+        "scope": "Original practice proposal, record fields and short experience report read. No adoption intervention, project history or outcome study verified."
       },
       "related": [
         "foundation-quality-scenarios",
         "pattern-strangler-transitional-architecture"
       ],
       "path": "library/entries/foundation-decision-records.md",
-      "card_sha256": "4e4e5e8354c0fabc4dcbaa0ed34890390857a12fdc05d98a166531f3e768f0fa",
+      "card_sha256": "30d3e58609cca57774a8ffd4f7b0769442c0e3a07cb9501b71d052a663f2e12a",
       "sources": [
         {
           "url": "https://cognitect.com/blog/2011/11/15/documenting-architecture-decisions",
           "title": "Michael Nygard: Documenting Architecture Decisions",
           "locator": "Context; Decision; Status; Consequences; Experience Report",
-          "revision": "Original practice proposal, 2011-11-15"
+          "revision": "Original practice proposal, 2011-11-15",
+          "pinned": true
         }
       ]
     },
@@ -842,7 +876,7 @@
         ],
         "inspected_at": "2026-11-07",
         "freshness": "historical",
-        "scope": "Fresh original-paper argument, duplicate suppression and sequencing sections read. No current infrastructure, code path or runtime experiment inspected."
+        "scope": "Original-paper argument, duplicate suppression and sequencing sections read. No current infrastructure, code path or runtime experiment inspected."
       },
       "related": [
         "diagram-mermaid-sequence-outcomes",
@@ -852,13 +886,14 @@
         "system-nats-delivery-effects"
       ],
       "path": "library/entries/foundation-end-to-end-guarantees.md",
-      "card_sha256": "8dd473135fe1670d3db39efbf9545f577d620e3bca94b7f164fec14129843c12",
+      "card_sha256": "37490b3ad40c4f034ecb65c8ad6fb7822a95e6289677138c92f29a5eb0566a77",
       "sources": [
         {
           "url": "https://web.mit.edu/saltzer/www/publications/endtoend/endtoend.pdf",
           "title": "Saltzer, Reed and Clark: End-to-End Arguments in System Design",
           "locator": "PDF pp.2–7: careful file transfer, performance tradeoffs, duplicate suppression and sequencing",
-          "revision": "TOCS 2(4), 1984 revised paper"
+          "revision": "TOCS 2(4), 1984 revised paper",
+          "pinned": true
         }
       ]
     },
@@ -866,7 +901,7 @@
       "id": "foundation-flp-model-lead",
       "kind": "foundation",
       "title": "FLP original proof: model inspection remains a prerequisite",
-      "summary": "An original consensus impossibility lead whose deeper model/proof could not be freshly inspected.",
+      "summary": "An original consensus impossibility lead whose deeper model/proof could not be inspected.",
       "status": "candidate",
       "availability": "partial",
       "facets": {
@@ -892,20 +927,21 @@
         ],
         "inspected_at": "2026-11-07",
         "freshness": "historical",
-        "scope": "Fresh opening/abstract only; original model/proof requests and technical-report follow-up repeatedly timed out. Candidate lead, not full-paper inspection."
+        "scope": "Opening and abstract only; the original model, proof and technical report were not accessible. Candidate lead, not full-paper inspection."
       },
       "related": [
         "foundation-cap-model",
         "system-raft-host-integration"
       ],
       "path": "library/entries/foundation-flp-model-lead.md",
-      "card_sha256": "eab0cc6c207c8401d43bf191d792e8811a406fd8795af05023dcaeacfceccd40",
+      "card_sha256": "0a958c04cb3e3a8c61b7c35f92b8dd26188fc124e578fad1016e00ccead883ee",
       "sources": [
         {
           "url": "https://groups.csail.mit.edu/tds/papers/Lynch/jacm85.pdf",
           "title": "Fischer, Lynch and Paterson: Impossibility of Distributed Consensus with One Faulty Process",
-          "locator": "First page/abstract freshly retrieved; detailed model/proof follow-ups unavailable",
-          "revision": "JACM32(2), 1985; original author/institution PDF"
+          "locator": "First page and abstract; detailed model and proof not read",
+          "revision": "JACM32(2), 1985; original author/institution PDF",
+          "pinned": true
         }
       ]
     },
@@ -939,7 +975,7 @@
         ],
         "inspected_at": "2026-11-07",
         "freshness": "historical",
-        "scope": "Fresh selected original-paper model, alternatives and overhead sections read as text. No implementation, experiment or visual figure inspection."
+        "scope": "Selected original-paper model, alternatives and overhead sections read as text. No implementation, experiment or visual figure inspection."
       },
       "related": [
         "diagram-c4-context-container",
@@ -949,13 +985,14 @@
         "system-rust-analyzer-derived-state"
       ],
       "path": "library/entries/foundation-information-hiding.md",
-      "card_sha256": "6fbbf8fc3ba512377cb529f0d021adea9458a14cdb5c2effe661ec99a73317af",
+      "card_sha256": "83fb2e987c91774362796740310a8fbe33bd240323bfe889680e8d4816fb617c",
       "sources": [
         {
           "url": "https://john.cs.olemiss.edu/~hcc/csci555/notes/localcopy/Parnas_Criteria_Decomposing.pdf",
           "title": "Parnas: On the Criteria To Be Used in Decomposing Systems into Modules",
           "locator": "pp.1054–1057: responsibility assignment, KWIC alternatives, The Criteria, Efficiency and Implementation",
-          "revision": "CACM 15(12), 1972"
+          "revision": "CACM 15(12), 1972",
+          "pinned": true
         }
       ]
     },
@@ -991,7 +1028,7 @@
         ],
         "inspected_at": "2026-11-07",
         "freshness": "historical",
-        "scope": "Fresh coauthor-hosted original histories, definition and locality statement read. CMU follow-up failed; Brown copy supplied substantive sections. No proof mechanization or runtime test."
+        "scope": "Coauthor-hosted original histories, definition and locality statement read. No proof mechanization or runtime test."
       },
       "related": [
         "foundation-cap-model",
@@ -1000,13 +1037,14 @@
         "system-raft-host-integration"
       ],
       "path": "library/entries/foundation-linearizability-histories.md",
-      "card_sha256": "7d9fdc44150626bf61a15e9783801271be8ab2a950d1417c54c050b16f2ca6c5",
+      "card_sha256": "837c2f55b4c28f1c714e5f6298b86c62cbd542545c5084e385ebdcf35b4ecc3a",
       "sources": [
         {
           "url": "https://cs.brown.edu/~mph/HerlihyW90/p463-herlihy.pdf",
           "title": "Herlihy and Wing: Linearizability: A Correctness Condition for Concurrent Objects",
           "locator": "§1.2 FIFO histories; §2.1–2.3 histories, pending operations and definition; §3.1 locality",
-          "revision": "TOPLAS 12(3), 1990; coauthor-hosted original PDF"
+          "revision": "TOPLAS 12(3), 1990; coauthor-hosted original PDF",
+          "pinned": true
         }
       ]
     },
@@ -1045,7 +1083,7 @@
         ],
         "inspected_at": "2026-11-07",
         "freshness": "live-at-inspection",
-        "scope": "Fresh first-party capacity, resource-exhaustion, queue-management and degradation sections read. No load tests, simulations or current Google topology verified."
+        "scope": "First-party capacity, resource-exhaustion, queue-management and degradation sections read. No load tests, simulations or current Google topology verified."
       },
       "related": [
         "foundation-slo-measurement",
@@ -1053,19 +1091,21 @@
         "pattern-retry-budget-and-breaker"
       ],
       "path": "library/entries/foundation-overload-capacity.md",
-      "card_sha256": "52aa61924ed617daa6a2f9881b1d4b4e69640b6a8524512438d76a5228d693b4",
+      "card_sha256": "b0f283f19ea81fb4b5a8b90d12fa9e0fb08fe625c58f334c4d1fbae32ca8d7e0",
       "sources": [
         {
           "url": "https://sre.google/sre-book/handling-overload/",
           "title": "Google SRE: Handling Overload",
           "locator": "The Pitfalls of Queries per Second; resource-cost model and per-customer limits",
-          "revision": "SRE book chapter21, online text inspected 2026-11-07"
+          "revision": "SRE book chapter21, online text inspected 2026-11-07",
+          "pinned": true
         },
         {
           "url": "https://sre.google/sre-book/addressing-cascading-failures/",
           "title": "Google SRE: Addressing Cascading Failures",
           "locator": "Resource Exhaustion; Queue Management; Load Shedding and Graceful Degradation",
-          "revision": "SRE book chapter22, online text inspected 2026-11-07"
+          "revision": "SRE book chapter22, online text inspected 2026-11-07",
+          "pinned": true
         }
       ]
     },
@@ -1101,7 +1141,7 @@
         ],
         "inspected_at": "2026-11-07",
         "freshness": "live-at-inspection",
-        "scope": "Fresh method-author overview and scenario forms read. No project scenario validation, empirical comparison or ISO standard text inspected."
+        "scope": "Method-author overview and scenario forms read. No project scenario validation, empirical comparison or ISO standard text inspected."
       },
       "related": [
         "diagram-arc42-consistent-views",
@@ -1109,13 +1149,14 @@
         "foundation-slo-measurement"
       ],
       "path": "library/entries/foundation-quality-scenarios.md",
-      "card_sha256": "9bc8438459026509060b98e9902c967d525bbdc263be6c6c9106e3666c91341f",
+      "card_sha256": "222dd6a596c5a33126f813fd0fe5c0e37dddf5acd530ead3877b9a9463594558",
       "sources": [
         {
           "url": "https://docs.arc42.org/section-10/",
           "title": "arc42: Quality Requirements",
           "locator": "§10.1 overview; §10.2 usage/change scenarios and short/long forms",
-          "revision": "Unversioned method documentation inspected 2026-11-07"
+          "revision": "Unversioned method documentation inspected 2026-11-07",
+          "pinned": false
         }
       ]
     },
@@ -1151,7 +1192,7 @@
         ],
         "inspected_at": "2026-11-07",
         "freshness": "live-at-inspection",
-        "scope": "Fresh first-party stakeholder, ratio, measurement-implementation and coverage/cost sections read. No SLO adopted, telemetry inspected or reliability outcome measured."
+        "scope": "First-party stakeholder, ratio, measurement-implementation and coverage/cost sections read. No SLO adopted, telemetry inspected or reliability outcome measured."
       },
       "related": [
         "foundation-overload-capacity",
@@ -1159,13 +1200,14 @@
         "system-valkey-persistence-policy"
       ],
       "path": "library/entries/foundation-slo-measurement.md",
-      "card_sha256": "5b497e9fe4e3a1f045ecdfdc8a9278370957c15e9c92f72fa989d9d9c61b915e",
+      "card_sha256": "12a78ea5122a25b5b7b52e3a515e9cd190da11d3df41afd23ad048acc86380a2",
       "sources": [
         {
           "url": "https://sre.google/workbook/implementing-slos/",
           "title": "Google SRE Workbook: Implementing SLOs",
           "locator": "Getting Started; Reliability Targets and Error Budgets; What to Measure; SLI specification versus implementation",
-          "revision": "SRE Workbook chapter2, online text inspected 2026-11-07"
+          "revision": "SRE Workbook chapter2, online text inspected 2026-11-07",
+          "pinned": true
         }
       ]
     },
@@ -1201,7 +1243,7 @@
         ],
         "inspected_at": "2026-11-07",
         "freshness": "versioned",
-        "scope": "Fresh version18 official isolation table, level definitions, anomaly example and retry sections read. No server, transaction or external effect tested."
+        "scope": "Version18 official isolation table, level definitions, anomaly example and retry sections read. No server, transaction or external effect tested."
       },
       "related": [
         "diagram-mermaid-state-ownership",
@@ -1212,13 +1254,14 @@
         "system-valkey-persistence-policy"
       ],
       "path": "library/entries/foundation-transaction-isolation.md",
-      "card_sha256": "be8753a14b4cc954b5d9536c6c9f8e35f5b5d59d42417e1a663518d909037d6c",
+      "card_sha256": "b7a50189c46e357787c7b1972e0fb9d512ac92e0f7410397c04cd31878d3122b",
       "sources": [
         {
           "url": "https://www.postgresql.org/docs/18/transaction-iso.html",
           "title": "PostgreSQL 18: Transaction Isolation",
           "locator": "Table13.1; §§13.2.1–13.2.3; complete-transaction retry and concurrent sum/insertion example",
-          "revision": "PostgreSQL 18 documentation; inspected 2026-11-07"
+          "revision": "PostgreSQL 18 documentation; inspected 2026-11-07",
+          "pinned": true
         }
       ]
     },
@@ -1257,32 +1300,35 @@
         ],
         "inspected_at": "2026-11-07",
         "freshness": "live-at-inspection",
-        "scope": "Fresh primary sections read as architectural guidance. No upstream implementation, diagram rendering/viewing, test, benchmark, failure injection or deployed service was exercised."
+        "scope": "Primary sections read as architectural guidance. No upstream implementation, diagram rendering/viewing, test, benchmark, failure injection or deployed service was exercised."
       },
       "related": [
         "foundation-overload-capacity",
         "system-duckdb-pipeline-dependencies"
       ],
       "path": "library/entries/pattern-backpressure-and-bounded-work.md",
-      "card_sha256": "b3b6d4eccea5ebd0de7c40ddc53df189c79b208993c266e4d9fe939b49f57ccc",
+      "card_sha256": "ffb958358de0a84c45c2d944cac155e92b25efca4d85c37f4d467aeb36abab91",
       "sources": [
         {
           "url": "https://github.com/reactive-streams/reactive-streams-jvm/blob/a625d3aba756e9842ad1291a5b73f5db280b6168/README.md",
           "title": "Reactive Streams JVM specification",
           "locator": "Goals/Scope; API protocol; Publisher 1.1 and Subscriber 2.8",
-          "revision": "a625d3aba756e9842ad1291a5b73f5db280b6168; inspected 2026-11-07"
+          "revision": "a625d3aba756e9842ad1291a5b73f5db280b6168; inspected 2026-11-07",
+          "pinned": true
         },
         {
           "url": "https://doc.akka.io/libraries/akka-core/current/stream/stream-flows-and-basics.html",
           "title": "Akka Streams: basics",
           "locator": "Core concepts; Back-pressure explained; materialization",
-          "revision": "page labels 2.10.24; current URL inspected 2026-11-07"
+          "revision": "page labels 2.10.24; current URL inspected 2026-11-07",
+          "pinned": false
         },
         {
           "url": "https://doc.akka.io/libraries/akka-core/current/stream/stream-rate.html",
           "title": "Akka Streams: buffers and rate",
           "locator": "internal buffers; explicit overflow strategies; uncontrollable producers",
-          "revision": "page labels 2.10.24; current URL inspected 2026-11-07"
+          "revision": "page labels 2.10.24; current URL inspected 2026-11-07",
+          "pinned": false
         }
       ]
     },
@@ -1321,26 +1367,28 @@
         ],
         "inspected_at": "2026-11-07",
         "freshness": "live-at-inspection",
-        "scope": "Fresh primary sections read as architectural guidance. No upstream implementation, diagram rendering/viewing, test, benchmark, failure injection or deployed service was exercised."
+        "scope": "Primary sections read as architectural guidance. No upstream implementation, diagram rendering/viewing, test, benchmark, failure injection or deployed service was exercised."
       },
       "related": [
         "foundation-conway-coordination",
         "pattern-coarse-boundaries-before-distribution"
       ],
       "path": "library/entries/pattern-bounded-context-and-state-ownership.md",
-      "card_sha256": "b0495ae94e7111b273972d2edf64ed9e39e529e70dcca4cda05c623389b508a1",
+      "card_sha256": "238512627e303eb718f99732d85e9a068069c83b2a3abaf0015e8fb79664522b",
       "sources": [
         {
           "url": "https://martinfowler.com/bliki/BoundedContext.html",
           "title": "Fowler: Bounded Context",
           "locator": "polysemes, context relationships and context maps",
-          "revision": "2014-01-15 interpretation; inspected 2026-11-07"
+          "revision": "2014-01-15 interpretation; inspected 2026-11-07",
+          "pinned": true
         },
         {
           "url": "https://microservices.io/patterns/data/database-per-service.html",
           "title": "Richardson: Database per service",
           "locator": "private tables/schema/server variants; cross-service transactions and queries",
-          "revision": "mutable original-author catalog; inspected 2026-11-07"
+          "revision": "mutable original-author catalog; inspected 2026-11-07",
+          "pinned": false
         }
       ]
     },
@@ -1380,26 +1428,28 @@
         ],
         "inspected_at": "2026-11-07",
         "freshness": "live-at-inspection",
-        "scope": "Fresh primary sections read as architectural guidance. No upstream implementation, diagram rendering/viewing, test, benchmark, failure injection or deployed service was exercised."
+        "scope": "Primary sections read as architectural guidance. No upstream implementation, diagram rendering/viewing, test, benchmark, failure injection or deployed service was exercised."
       },
       "related": [
         "pattern-cqrs-model-separation",
         "system-rust-analyzer-derived-state"
       ],
       "path": "library/entries/pattern-cache-aside-authority.md",
-      "card_sha256": "0e881af5b1dfc33c0a03b8999962b9de0a4ff32c525c9582b6284feebf3e6e79",
+      "card_sha256": "e5fea59fc42f97c86a5493374f4117eeb1fd089f8d37ff7da7d01b3b05bcc2c2",
       "sources": [
         {
           "url": "https://learn.microsoft.com/en-us/azure/architecture/patterns/cache-aside",
           "title": "Microsoft: Cache-Aside pattern",
           "locator": "read miss and update/invalidate sequence; consistency and applicability",
-          "revision": "mutable first-party guidance; inspected 2026-11-07"
+          "revision": "mutable first-party guidance; inspected 2026-11-07",
+          "pinned": false
         },
         {
           "url": "https://learn.microsoft.com/en-us/azure/architecture/best-practices/caching",
           "title": "Microsoft: Caching guidance",
           "locator": "private/shared cache; source authority; fallback load; eventual-consistency population",
-          "revision": "mutable first-party guidance; inspected 2026-11-07"
+          "revision": "mutable first-party guidance; inspected 2026-11-07",
+          "pinned": false
         }
       ]
     },
@@ -1436,7 +1486,7 @@
         ],
         "inspected_at": "2026-11-07",
         "freshness": "historical",
-        "scope": "Fresh primary sections read as architectural guidance. No upstream implementation, diagram rendering/viewing, test, benchmark, failure injection or deployed service was exercised."
+        "scope": "Primary sections read as architectural guidance. No upstream implementation, diagram rendering/viewing, test, benchmark, failure injection or deployed service was exercised."
       },
       "related": [
         "foundation-conway-coordination",
@@ -1444,19 +1494,21 @@
         "pattern-bounded-context-and-state-ownership"
       ],
       "path": "library/entries/pattern-coarse-boundaries-before-distribution.md",
-      "card_sha256": "b61d7d7989d37c08d1ec9e74fbcfe898d38bfc6cad34dde39f142350426b58e7",
+      "card_sha256": "157bf8ed67735f0eaaad1608f9f9e40e2727d21ce578012907f7cafc2534a6b3",
       "sources": [
         {
           "url": "https://martinfowler.com/bliki/MonolithFirst.html",
           "title": "Fowler: Monolith First",
           "locator": "boundary uncertainty, alternatives and tentative-evidence caveat",
-          "revision": "2015-06-03 article; inspected 2026-11-07"
+          "revision": "2015-06-03 article; inspected 2026-11-07",
+          "pinned": true
         },
         {
           "url": "https://martinfowler.com/articles/dont-start-monolith.html",
           "title": "Tilkov: Don’t start with a monolith",
           "locator": "independent delivery, known domains, small-team exception and boundary-refactoring cost",
-          "revision": "2015-06-09 article; inspected 2026-11-07"
+          "revision": "2015-06-09 article; inspected 2026-11-07",
+          "pinned": true
         }
       ]
     },
@@ -1496,7 +1548,7 @@
         ],
         "inspected_at": "2026-11-07",
         "freshness": "live-at-inspection",
-        "scope": "Fresh primary sections read as architectural guidance. No upstream implementation, diagram rendering/viewing, test, benchmark, failure injection or deployed service was exercised."
+        "scope": "Primary sections read as architectural guidance. No upstream implementation, diagram rendering/viewing, test, benchmark, failure injection or deployed service was exercised."
       },
       "related": [
         "foundation-transaction-isolation",
@@ -1504,19 +1556,21 @@
         "pattern-event-sourcing-replay"
       ],
       "path": "library/entries/pattern-cqrs-model-separation.md",
-      "card_sha256": "47b09587770cd664efc0292413e27d72bf2becefa9f76d311c62d2d92907c2aa",
+      "card_sha256": "dd1dbdc8fa472f5ced2a02981eace7c366aa5dd46e57c2a188f6d7e68fcce64f",
       "sources": [
         {
           "url": "https://martinfowler.com/bliki/CQRS.html",
           "title": "Fowler: CQRS",
           "locator": "model separation; variations; When to use it",
-          "revision": "2011-07-14 practitioner account; inspected 2026-11-07"
+          "revision": "2011-07-14 practitioner account; inspected 2026-11-07",
+          "pinned": true
         },
         {
           "url": "https://learn.microsoft.com/en-us/azure/architecture/patterns/cqrs",
           "title": "Microsoft: CQRS pattern",
           "locator": "single versus separate data stores; problems; applicability",
-          "revision": "mutable first-party guidance; inspected 2026-11-07"
+          "revision": "mutable first-party guidance; inspected 2026-11-07",
+          "pinned": false
         }
       ]
     },
@@ -1557,26 +1611,28 @@
         ],
         "inspected_at": "2026-11-07",
         "freshness": "live-at-inspection",
-        "scope": "Fresh primary sections read as architectural guidance. No upstream implementation, diagram rendering/viewing, test, benchmark, failure injection or deployed service was exercised."
+        "scope": "Primary sections read as architectural guidance. No upstream implementation, diagram rendering/viewing, test, benchmark, failure injection or deployed service was exercised."
       },
       "related": [
         "pattern-cqrs-model-separation",
         "system-temporal-replay-activities"
       ],
       "path": "library/entries/pattern-event-sourcing-replay.md",
-      "card_sha256": "b890e98376710429c527ff7c40badc2c3de248f591d64c5567eee0780a5a6931",
+      "card_sha256": "2cbb5efb59c53e9aa10c41a839446d2eba0cf366040f74c047d76c2f8aa9a1dd",
       "sources": [
         {
           "url": "https://martinfowler.com/eaaDev/EventSourcing.html",
           "title": "Fowler: Event Sourcing",
           "locator": "How it Works; External Updates/Queries; Code Changes; applicability",
-          "revision": "2005-12-12 draft explicitly not actively maintained; inspected 2026-11-07"
+          "revision": "2005-12-12 draft explicitly not actively maintained; inspected 2026-11-07",
+          "pinned": true
         },
         {
           "url": "https://learn.microsoft.com/en-us/azure/architecture/patterns/event-sourcing",
           "title": "Microsoft: Event Sourcing pattern",
           "locator": "system of record; concurrency; versioning; complex-pattern warning",
-          "revision": "mutable first-party guidance; inspected 2026-11-07"
+          "revision": "mutable first-party guidance; inspected 2026-11-07",
+          "pinned": false
         }
       ]
     },
@@ -1613,20 +1669,21 @@
         ],
         "inspected_at": "2026-11-07",
         "freshness": "historical",
-        "scope": "Fresh primary sections read as architectural guidance. No upstream implementation, diagram rendering/viewing, test, benchmark, failure injection or deployed service was exercised."
+        "scope": "Primary sections read as architectural guidance. No upstream implementation, diagram rendering/viewing, test, benchmark, failure injection or deployed service was exercised."
       },
       "related": [
         "foundation-information-hiding",
         "pattern-strangler-transitional-architecture"
       ],
       "path": "library/entries/pattern-ports-and-adapters.md",
-      "card_sha256": "dd5907bf4c274a3bd2451ddcb217ea6930b2b767f4d7a37a91b6c8c942bc8e85",
+      "card_sha256": "767fc3034d0fdc532239ab7573bc4a4265ed7a4ce1b15cb83aef228a92ba8ed0",
       "sources": [
         {
           "url": "https://alistair.cockburn.us/hexagonal-architecture",
           "title": "Cockburn: original Hexagonal Architecture article",
           "locator": "Intent; Nature of the Solution; Structure; application notes",
-          "revision": "HaT Technical Report 2005.02, v0.9; inspected 2026-11-07"
+          "revision": "HaT Technical Report 2005.02, v0.9; inspected 2026-11-07",
+          "pinned": true
         }
       ]
     },
@@ -1664,7 +1721,7 @@
         ],
         "inspected_at": "2026-11-07",
         "freshness": "live-at-inspection",
-        "scope": "Fresh primary sections read as architectural guidance. No upstream implementation, diagram rendering/viewing, test, benchmark, failure injection or deployed service was exercised."
+        "scope": "Primary sections read as architectural guidance. No upstream implementation, diagram rendering/viewing, test, benchmark, failure injection or deployed service was exercised."
       },
       "related": [
         "diagram-mermaid-sequence-outcomes",
@@ -1672,25 +1729,28 @@
         "pattern-transactional-outbox"
       ],
       "path": "library/entries/pattern-request-reply-versus-messaging.md",
-      "card_sha256": "2e88d9d9fa46edc2ecb1d49c0e7d1324e2c884411cb065f2874ea32f555a770e",
+      "card_sha256": "19eaa1756dd1a977686bc609eabf6047fb703b7c5143b35c74d4c24451c3aeb8",
       "sources": [
         {
           "url": "https://microservices.io/patterns/communication-style/rpi.html",
           "title": "Richardson: Remote Procedure Invocation",
           "locator": "Solution; resulting-context benefits/drawbacks; discovery",
-          "revision": "mutable original-author catalog; inspected 2026-11-07"
+          "revision": "mutable original-author catalog; inspected 2026-11-07",
+          "pinned": false
         },
         {
           "url": "https://microservices.io/patterns/communication-style/messaging.html",
           "title": "Richardson: Messaging",
           "locator": "interaction styles; runtime decoupling; broker/request-reply costs",
-          "revision": "mutable original-author catalog; inspected 2026-11-07"
+          "revision": "mutable original-author catalog; inspected 2026-11-07",
+          "pinned": false
         },
         {
           "url": "https://www.enterpriseintegrationpatterns.com/patterns/messaging/Messaging.html",
           "title": "Enterprise Integration Patterns: Messaging",
           "locator": "public pattern excerpt on asynchronous integration",
-          "revision": "public excerpt, not full book chapter; inspected 2026-11-07"
+          "revision": "public excerpt, not full book chapter; inspected 2026-11-07",
+          "pinned": true
         }
       ]
     },
@@ -1731,7 +1791,7 @@
         ],
         "inspected_at": "2026-11-07",
         "freshness": "historical",
-        "scope": "Fresh primary sections read as architectural guidance. No upstream implementation, diagram rendering/viewing, test, benchmark, failure injection or deployed service was exercised."
+        "scope": "Primary sections read as architectural guidance. No upstream implementation, diagram rendering/viewing, test, benchmark, failure injection or deployed service was exercised."
       },
       "related": [
         "foundation-end-to-end-guarantees",
@@ -1739,25 +1799,28 @@
         "system-temporal-replay-activities"
       ],
       "path": "library/entries/pattern-retry-budget-and-breaker.md",
-      "card_sha256": "c398251d167df1d33ee3a9eee66dc29bfcd999064bbc9bc24cc12ab7d0452ee9",
+      "card_sha256": "f1b8802ec0f83fc5027b425e777a515c0859c13d092b6d00b848462183c7631c",
       "sources": [
         {
           "url": "https://d1.awsstatic.com/builderslibrary/pdfs/timeouts-retries-and-backoff-with-jitter.pdf",
           "title": "Brooker: Timeouts, retries, and backoff with jitter",
           "locator": "PDF pp.2–5: timeout scope, layered retries, token buckets, jitter",
-          "revision": "2019 original PDF; inspected 2026-11-07"
+          "revision": "2019 original PDF; inspected 2026-11-07",
+          "pinned": true
         },
         {
           "url": "https://d1.awsstatic.com/builderslibrary/pdfs/making-retries-safe-with-idempotent-apis-malcolm-featonby.pdf",
           "title": "Featonby: Making retries safe with idempotent APIs",
           "locator": "PDF pp.2–4, 6–8: caller intent, atomic token/effect, late arrivals and mismatches",
-          "revision": "2020 original PDF; inspected 2026-11-07"
+          "revision": "2020 original PDF; inspected 2026-11-07",
+          "pinned": true
         },
         {
           "url": "https://martinfowler.com/bliki/CircuitBreaker.html",
           "title": "Fowler: Circuit Breaker",
           "locator": "closed/open/half-open example; error scope and client fallback",
-          "revision": "2014-03-06 practitioner article; inspected 2026-11-07"
+          "revision": "2014-03-06 practitioner article; inspected 2026-11-07",
+          "pinned": true
         }
       ]
     },
@@ -1796,26 +1859,28 @@
         ],
         "inspected_at": "2026-11-07",
         "freshness": "live-at-inspection",
-        "scope": "Fresh primary sections read as architectural guidance. No upstream implementation, diagram rendering/viewing, test, benchmark, failure injection or deployed service was exercised."
+        "scope": "Primary sections read as architectural guidance. No upstream implementation, diagram rendering/viewing, test, benchmark, failure injection or deployed service was exercised."
       },
       "related": [
         "foundation-transaction-isolation",
         "pattern-transactional-outbox"
       ],
       "path": "library/entries/pattern-saga-compensation.md",
-      "card_sha256": "036d9d02a2bfb92f19ed3dc177de57993cd30e6f5da4a07d46d06c85248edc44",
+      "card_sha256": "1de159dcb8fff6472b4563134ed7bbd74c5336efa9a84130851135ee5f9276f5",
       "sources": [
         {
           "url": "https://microservices.io/patterns/data/saga.html",
           "title": "Richardson: Saga",
           "locator": "choreography/orchestration; explicit compensation; lack of isolation; client outcome",
-          "revision": "mutable original-author catalog; inspected 2026-11-07"
+          "revision": "mutable original-author catalog; inspected 2026-11-07",
+          "pinned": false
         },
         {
           "url": "https://learn.microsoft.com/en-us/azure/architecture/patterns/saga",
           "title": "Microsoft: Saga distributed transactions",
           "locator": "local commits, pivot concepts, compensation failures and data anomalies",
-          "revision": "mutable first-party guidance; inspected 2026-11-07"
+          "revision": "mutable first-party guidance; inspected 2026-11-07",
+          "pinned": false
         }
       ]
     },
@@ -1854,32 +1919,35 @@
         ],
         "inspected_at": "2026-11-07",
         "freshness": "live-at-inspection",
-        "scope": "Fresh primary sections read as architectural guidance. No upstream implementation, diagram rendering/viewing, test, benchmark, failure injection or deployed service was exercised."
+        "scope": "Primary sections read as architectural guidance. No upstream implementation, diagram rendering/viewing, test, benchmark, failure injection or deployed service was exercised."
       },
       "related": [
         "foundation-decision-records",
         "pattern-ports-and-adapters"
       ],
       "path": "library/entries/pattern-strangler-transitional-architecture.md",
-      "card_sha256": "d9910f0790430cb5f585536caa64eedf75c5f68636cb0c7168f6864f4d99222c",
+      "card_sha256": "da25dbeed29c39a3cd8d6f0577373e224730e51cc89001af1999e1680c04ac8f",
       "sources": [
         {
           "url": "https://martinfowler.com/bliki/StranglerFigApplication.html",
           "title": "Fowler: Strangler Fig",
           "locator": "outcomes, seams, transitional architecture and incremental learning",
-          "revision": "revised 2024-08-22 article; inspected 2026-11-07"
+          "revision": "revised 2024-08-22 article; inspected 2026-11-07",
+          "pinned": true
         },
         {
           "url": "https://martinfowler.com/articles/patterns-legacy-displacement/",
           "title": "Cartwright, Horn and Lewis: Patterns of Legacy Displacement",
           "locator": "four activities; middleware-removal seam, routing and contract account",
-          "revision": "2024-03-05 practitioner account; inspected 2026-11-07"
+          "revision": "2024-03-05 practitioner account; inspected 2026-11-07",
+          "pinned": true
         },
         {
           "url": "https://learn.microsoft.com/en-us/azure/architecture/patterns/strangler-fig",
           "title": "Microsoft: Strangler Fig pattern",
           "locator": "façade routing; coexistence dependencies; decommissioning and suitability",
-          "revision": "mutable first-party guidance; inspected 2026-11-07"
+          "revision": "mutable first-party guidance; inspected 2026-11-07",
+          "pinned": false
         }
       ]
     },
@@ -1918,7 +1986,7 @@
         ],
         "inspected_at": "2026-11-07",
         "freshness": "live-at-inspection",
-        "scope": "Fresh primary sections read as architectural guidance. No upstream implementation, diagram rendering/viewing, test, benchmark, failure injection or deployed service was exercised."
+        "scope": "Primary sections read as architectural guidance. No upstream implementation, diagram rendering/viewing, test, benchmark, failure injection or deployed service was exercised."
       },
       "related": [
         "diagram-c4-runtime-scenario",
@@ -1928,19 +1996,21 @@
         "system-nats-delivery-effects"
       ],
       "path": "library/entries/pattern-transactional-outbox.md",
-      "card_sha256": "2b8211f0606874143b0e2a522b0300955071bd09a6a7aeb96a11c0fad4ba7768",
+      "card_sha256": "d414641c5585079a2aa5c60288560783c770bed2a26ed2a54cf4085b1d6e16bd",
       "sources": [
         {
           "url": "https://microservices.io/patterns/data/transactional-outbox.html",
           "title": "Richardson: Transactional outbox",
           "locator": "forces; sender/database/outbox/relay; duplicate relay publication",
-          "revision": "mutable original-author catalog; inspected 2026-11-07"
+          "revision": "mutable original-author catalog; inspected 2026-11-07",
+          "pinned": false
         },
         {
           "url": "https://microservices.io/patterns/communication-style/idempotent-consumer.html",
           "title": "Richardson: Idempotent Consumer",
           "locator": "processed-message identity and transactional duplicate detection",
-          "revision": "mutable original-author catalog; inspected 2026-11-07"
+          "revision": "mutable original-author catalog; inspected 2026-11-07",
+          "pinned": false
         }
       ]
     },
@@ -1977,33 +2047,36 @@
           "source-inspected"
         ],
         "inspected_at": "2026-11-07",
-        "freshness": "versioned",
-        "scope": "Fresh pinned core interfaces and live first-party evaluation/model documentation inspected. No build or cache/invalidation experiment, generated graph or visual rendering."
+        "freshness": "live-at-inspection",
+        "scope": "Pinned core interfaces and live first-party evaluation/model documentation inspected. No build or cache/invalidation experiment, generated graph or visual rendering."
       },
       "related": [
         "foundation-information-hiding",
         "system-rust-analyzer-derived-state"
       ],
       "path": "library/entries/system-bazel-dependency-evaluation.md",
-      "card_sha256": "35dbff5b77924070b46d4326425e979cb4668c6f9e61e39c317053671699b770",
+      "card_sha256": "afcf17cc0660c36c22e16b639a83741408dc43512b459d088c95ed54db248743",
       "sources": [
         {
           "url": "https://bazel.build/reference/skyframe",
           "title": "Bazel Skyframe documentation",
           "locator": "Data model, evaluation, requested dependencies, invalidation/hermeticity",
-          "revision": "Live documentation read 2026-11-07; not a frozen release"
+          "revision": "Live documentation read 2026-11-07; not a frozen release",
+          "pinned": false
         },
         {
           "url": "https://github.com/bazelbuild/bazel/blob/a765dc177f48efb4c9e1b980609b838c9ba27f42/src/main/java/com/google/devtools/build/skyframe/SkyFunction.java",
           "title": "bazelbuild/bazel: src/main/java/com/google/devtools/build/skyframe/SkyFunction.java",
           "locator": "Interface contract: direct dependency access, missing values/restarts, exception enrichment and compute",
-          "revision": "a765dc177f48efb4c9e1b980609b838c9ba27f42"
+          "revision": "a765dc177f48efb4c9e1b980609b838c9ba27f42",
+          "pinned": true
         },
         {
           "url": "https://github.com/bazelbuild/bazel/blob/a765dc177f48efb4c9e1b980609b838c9ba27f42/src/main/java/com/google/devtools/build/skyframe/SkyValue.java",
           "title": "bazelbuild/bazel: src/main/java/com/google/devtools/build/skyframe/SkyValue.java",
           "locator": "Return-value interface and debug/lifecycle methods",
-          "revision": "a765dc177f48efb4c9e1b980609b838c9ba27f42"
+          "revision": "a765dc177f48efb4c9e1b980609b838c9ba27f42",
+          "pinned": true
         }
       ]
     },
@@ -2038,32 +2111,35 @@
         ],
         "inspected_at": "2026-11-07",
         "freshness": "versioned",
-        "scope": "Fresh version-2.0 primary overview and selected pinned executor/pipeline implementation inspected. No query execution, benchmark, pipeline graph capture or rendered diagram."
+        "scope": "Version-2.0 primary overview and selected pinned executor/pipeline implementation inspected. No query execution, benchmark, pipeline graph capture or rendered diagram."
       },
       "related": [
         "diagram-c4-runtime-scenario",
         "pattern-backpressure-and-bounded-work"
       ],
       "path": "library/entries/system-duckdb-pipeline-dependencies.md",
-      "card_sha256": "979a55720fd98339c0496e94cce00797a5b896fda1c8379bcc2f91fe371bf959",
+      "card_sha256": "44acfc2269dded0efa533dfa4c055a2e9df8a0bdc58d454c7a634384a6bf971b",
       "sources": [
         {
           "url": "https://duckdb.org/docs/2.0/internals/overview",
           "title": "DuckDB internals overview",
           "locator": "Parser/binder/logical optimizer/physical-plan stages",
-          "revision": "Stable URL redirected to documentation 2.0 on 2026-11-07; distinct from pinned source HEAD"
+          "revision": "Stable URL redirected to documentation 2.0 on 2026-11-07; distinct from pinned source HEAD",
+          "pinned": true
         },
         {
           "url": "https://github.com/duckdb/duckdb/blob/d4eea3f208d42ca4ee522aca23f5ea76f902b0ca/src/parallel/executor.cpp",
           "title": "duckdb/duckdb: src/parallel/executor.cpp",
           "locator": "ScheduleEventsInternal event construction, dependencies, cycle checks and initial scheduling, lines 52–155",
-          "revision": "d4eea3f208d42ca4ee522aca23f5ea76f902b0ca"
+          "revision": "d4eea3f208d42ca4ee522aca23f5ea76f902b0ca",
+          "pinned": true
         },
         {
           "url": "https://github.com/duckdb/duckdb/blob/d4eea3f208d42ca4ee522aca23f5ea76f902b0ca/src/parallel/pipeline_executor.cpp",
           "title": "duckdb/duckdb: src/parallel/pipeline_executor.cpp",
           "locator": "PipelineExecutor construction: local/global source/sink state, operators and DataChunk setup, lines 32–115",
-          "revision": "d4eea3f208d42ca4ee522aca23f5ea76f902b0ca"
+          "revision": "d4eea3f208d42ca4ee522aca23f5ea76f902b0ca",
+          "pinned": true
         }
       ]
     },
@@ -2098,33 +2174,36 @@
           "source-inspected"
         ],
         "inspected_at": "2026-11-07",
-        "freshness": "versioned",
-        "scope": "Fresh selected pinned ReplicaSet/expectation implementation and live controller documentation inspected. No controller/test execution, convergence proof or deployed cluster observation."
+        "freshness": "live-at-inspection",
+        "scope": "Selected pinned ReplicaSet/expectation implementation and live controller documentation inspected. No controller/test execution, convergence proof or deployed cluster observation."
       },
       "related": [
         "diagram-mermaid-state-ownership",
         "foundation-end-to-end-guarantees"
       ],
       "path": "library/entries/system-kubernetes-reconciliation.md",
-      "card_sha256": "0db174db89a596ad28b105959d549726e30683a419a887ba126f919b5c93da0e",
+      "card_sha256": "171c573cef162e34c3bb887f0aa1f58017e860260f45234fde976055c70cddb1",
       "sources": [
         {
           "url": "https://kubernetes.io/docs/concepts/architecture/controller/",
           "title": "Kubernetes controllers",
           "locator": "Controller pattern; API-server and direct-control paths; desired/current state; ownership",
-          "revision": "Live documentation read 2026-11-07; not a frozen release"
+          "revision": "Live documentation read 2026-11-07; not a frozen release",
+          "pinned": false
         },
         {
           "url": "https://github.com/kubernetes/kubernetes/blob/ac8d3ed1cdf6c8bb11e9d3eda8acf2a9f03915b8/pkg/controller/replicaset/replica_set.go",
           "title": "kubernetes/kubernetes: pkg/controller/replicaset/replica_set.go",
           "locator": "manageReplicas creation/deletion, expectations and skipped-operation accounting; selected lines 650–770",
-          "revision": "ac8d3ed1cdf6c8bb11e9d3eda8acf2a9f03915b8"
+          "revision": "ac8d3ed1cdf6c8bb11e9d3eda8acf2a9f03915b8",
+          "pinned": true
         },
         {
           "url": "https://github.com/kubernetes/kubernetes/blob/ac8d3ed1cdf6c8bb11e9d3eda8acf2a9f03915b8/pkg/controller/controller_utils.go",
           "title": "kubernetes/kubernetes: pkg/controller/controller_utils.go",
           "locator": "ControllerExpectations interface; SatisfiedExpectations expiration/error behavior and SetExpectations",
-          "revision": "ac8d3ed1cdf6c8bb11e9d3eda8acf2a9f03915b8"
+          "revision": "ac8d3ed1cdf6c8bb11e9d3eda8acf2a9f03915b8",
+          "pinned": true
         }
       ]
     },
@@ -2161,8 +2240,8 @@
           "source-inspected"
         ],
         "inspected_at": "2026-11-07",
-        "freshness": "versioned",
-        "scope": "Fresh first-party delivery/ack text and selected pinned consumer source inspected. Old route redirect recorded. No broker, external side effect, upstream program or rendered diagram executed."
+        "freshness": "live-at-inspection",
+        "scope": "First-party delivery/ack text and selected pinned consumer source inspected. Old route redirect recorded. No broker, external side effect, upstream program or rendered diagram executed."
       },
       "related": [
         "diagram-mermaid-sequence-outcomes",
@@ -2170,25 +2249,28 @@
         "pattern-transactional-outbox"
       ],
       "path": "library/entries/system-nats-delivery-effects.md",
-      "card_sha256": "1ee3ccee6bfa2019d2df343864bbdc583fd79e2ea2bb7a88053e37c1f638b3ad",
+      "card_sha256": "792f76ee42d587186673113986e65256cb73416392d422503cbf7c5dce96146a",
       "sources": [
         {
           "url": "https://docs.nats.io/learn/jetstream/delivery-and-acknowledgment",
           "title": "NATS delivery and acknowledgment",
           "locator": "Consumer ack/redelivery loop and source of at-least-once delivery",
-          "revision": "Live documentation read 2026-11-07; not a frozen release"
+          "revision": "Live documentation read 2026-11-07; not a frozen release",
+          "pinned": false
         },
         {
           "url": "https://docs.nats.io/learn/jetstream/acknowledgment",
           "title": "NATS ack responses and redelivery",
           "locator": "AckWait, ack/nak/term/in-progress, consumer policy, MaxDeliver and advisory limits",
-          "revision": "Live documentation read 2026-11-07; not a frozen release"
+          "revision": "Live documentation read 2026-11-07; not a frozen release",
+          "pinned": false
         },
         {
           "url": "https://github.com/nats-io/nats-server/blob/59bf235aea63881477dd485af3579be2ffc32b0c/server/consumer.go",
           "title": "nats-io/nats-server: server/consumer.go",
           "locator": "ConsumerConfig fields; AckPolicy constants around 353; processNak; checkPending around 6268",
-          "revision": "59bf235aea63881477dd485af3579be2ffc32b0c"
+          "revision": "59bf235aea63881477dd485af3579be2ffc32b0c",
+          "pinned": true
         }
       ]
     },
@@ -2224,32 +2306,35 @@
         ],
         "inspected_at": "2026-11-07",
         "freshness": "versioned",
-        "scope": "Fresh pinned supervisor/startup source and first-party version-18 tutorial text inspected. No operating-system process or deployed server observed; no rendered upstream diagram."
+        "scope": "Pinned supervisor/startup source and first-party version-18 tutorial text inspected. No operating-system process or deployed server observed; no rendered upstream diagram."
       },
       "related": [
         "diagram-c4-context-container",
         "diagram-c4-deployment-mapping"
       ],
       "path": "library/entries/system-postgresql-process-isolation.md",
-      "card_sha256": "858b8ad391fe5756950d63a6b33a24d4823da72fa93a11582499967bc2c63d11",
+      "card_sha256": "d024a66a7217c46a2eaa0b0c4520c6ef95be735460df92a07d6397139ff41a07",
       "sources": [
         {
           "url": "https://www.postgresql.org/docs/current/tutorial-arch.html",
           "title": "PostgreSQL Architectural Fundamentals",
           "locator": "Client/server placement and per-connection process explanation",
-          "revision": "Page resolved to PostgreSQL 18 documentation on 2026-11-07; distinct from source HEAD"
+          "revision": "Page resolved to PostgreSQL 18 documentation on 2026-11-07; distinct from source HEAD",
+          "pinned": true
         },
         {
           "url": "https://github.com/postgres/postgres/blob/0607aa61090ac1b574f8bafe854c684195b31e16/src/backend/postmaster/postmaster.c",
           "title": "postgres/postgres: src/backend/postmaster/postmaster.c",
           "locator": "Opening architectural rationale, initialization/synchronization/recovery notes, lines 1–65",
-          "revision": "0607aa61090ac1b574f8bafe854c684195b31e16"
+          "revision": "0607aa61090ac1b574f8bafe854c684195b31e16",
+          "pinned": true
         },
         {
           "url": "https://github.com/postgres/postgres/blob/0607aa61090ac1b574f8bafe854c684195b31e16/src/backend/tcop/backend_startup.c",
           "title": "postgres/postgres: src/backend/tcop/backend_startup.c",
           "locator": "BackendMain/BackendInitialize; startup packet, shared-memory process registration and PostgresMain handoff",
-          "revision": "0607aa61090ac1b574f8bafe854c684195b31e16"
+          "revision": "0607aa61090ac1b574f8bafe854c684195b31e16",
+          "pinned": true
         }
       ]
     },
@@ -2286,7 +2371,7 @@
         ],
         "inspected_at": "2026-11-07",
         "freshness": "versioned",
-        "scope": "Fresh pinned README, Ready and Storage contracts inspected. No algorithm execution, formal proof reproduction, transport/storage integration or runtime fault testing."
+        "scope": "Pinned README, Ready and Storage contracts inspected. No algorithm execution, formal proof reproduction, transport/storage integration or runtime fault testing."
       },
       "related": [
         "diagram-c4-deployment-mapping",
@@ -2294,25 +2379,28 @@
         "foundation-linearizability-histories"
       ],
       "path": "library/entries/system-raft-host-integration.md",
-      "card_sha256": "3fceaf1f8bb3b897f6cb8445adc942ce2776c0cef4cbfded3e0607f1c18b7c7d",
+      "card_sha256": "1bd269b351e08f62b6b733fbeff335d2cc58e48d8a9bd54d10dc8b8517f40dd1",
       "sources": [
         {
           "url": "https://github.com/etcd-io/raft/blob/c51f010c851edd0dada5af41bafbf68e54617767/README.md",
           "title": "etcd-io/raft: README.md",
           "locator": "Minimal core philosophy; Node.Ready host responsibilities, persistence/message/apply/Advance ordering; clock-dependent lease-read caveat",
-          "revision": "c51f010c851edd0dada5af41bafbf68e54617767"
+          "revision": "c51f010c851edd0dada5af41bafbf68e54617767",
+          "pinned": true
         },
         {
           "url": "https://github.com/etcd-io/raft/blob/c51f010c851edd0dada5af41bafbf68e54617767/node.go",
           "title": "etcd-io/raft: node.go",
           "locator": "Ready fields, Messages/CommittedEntries/MustSync and AsyncStorageWrites exceptions, around lines 52–122",
-          "revision": "c51f010c851edd0dada5af41bafbf68e54617767"
+          "revision": "c51f010c851edd0dada5af41bafbf68e54617767",
+          "pinned": true
         },
         {
           "url": "https://github.com/etcd-io/raft/blob/c51f010c851edd0dada5af41bafbf68e54617767/storage.go",
           "title": "etcd-io/raft: storage.go",
           "locator": "Storage interface error/recovery and ownership contracts, selected lines 38–100",
-          "revision": "c51f010c851edd0dada5af41bafbf68e54617767"
+          "revision": "c51f010c851edd0dada5af41bafbf68e54617767",
+          "pinned": true
         }
       ]
     },
@@ -2350,7 +2438,7 @@
         ],
         "inspected_at": "2026-11-07",
         "freshness": "versioned",
-        "scope": "Fresh pinned architecture prose and selected syntax/IDE implementation contracts inspected. Referenced image not viewed; no runtime, query-performance or diagram-rendering observation."
+        "scope": "Pinned architecture prose and selected syntax/IDE implementation contracts inspected. Referenced image not viewed; no runtime, query-performance or diagram-rendering observation."
       },
       "related": [
         "foundation-information-hiding",
@@ -2358,25 +2446,28 @@
         "system-bazel-dependency-evaluation"
       ],
       "path": "library/entries/system-rust-analyzer-derived-state.md",
-      "card_sha256": "6668e0c1b144535781421f721f7e9158840f30e074a1b54ed07a3dffab9f6e9e",
+      "card_sha256": "e45d91426b20ef8edc02917e99ce705e9f4e1654545bd431c494eda1c4777291",
       "sources": [
         {
           "url": "https://github.com/rust-lang/rust-analyzer/blob/55effabb762bbd0a21c5af530ea447bd6772881d/docs/book/src/contributing/architecture.md",
           "title": "rust-lang/rust-analyzer: docs/book/src/contributing/architecture.md",
           "locator": "Bird’s Eye View; parser/syntax/base-db/hir/ide invariants and API boundaries, selected first 220 lines",
-          "revision": "55effabb762bbd0a21c5af530ea447bd6772881d"
+          "revision": "55effabb762bbd0a21c5af530ea447bd6772881d",
+          "pinned": true
         },
         {
           "url": "https://github.com/rust-lang/rust-analyzer/blob/55effabb762bbd0a21c5af530ea447bd6772881d/crates/syntax/src/lib.rs",
           "title": "rust-lang/rust-analyzer: crates/syntax/src/lib.rs",
           "locator": "Module contract and Parse tree-plus-errors representation, lines 1–140",
-          "revision": "55effabb762bbd0a21c5af530ea447bd6772881d"
+          "revision": "55effabb762bbd0a21c5af530ea447bd6772881d",
+          "pinned": true
         },
         {
           "url": "https://github.com/rust-lang/rust-analyzer/blob/55effabb762bbd0a21c5af530ea447bd6772881d/crates/ide/src/lib.rs",
           "title": "rust-lang/rust-analyzer: crates/ide/src/lib.rs",
           "locator": "IDE-centric API contract; AnalysisHost::analysis/apply_change and snapshot cancellation",
-          "revision": "55effabb762bbd0a21c5af530ea447bd6772881d"
+          "revision": "55effabb762bbd0a21c5af530ea447bd6772881d",
+          "pinned": true
         }
       ]
     },
@@ -2413,33 +2504,36 @@
           "source-inspected"
         ],
         "inspected_at": "2026-11-07",
-        "freshness": "versioned",
-        "scope": "Fresh selected pinned pager/WAL comments and live first-party rollback documentation inspected. Source-contract interpretation only; no code, crash test, storage experiment or diagram rendering."
+        "freshness": "live-at-inspection",
+        "scope": "Selected pinned pager/WAL comments and live first-party rollback documentation inspected. Source-contract interpretation only; no code, crash test, storage experiment or diagram rendering."
       },
       "related": [
         "diagram-mermaid-state-ownership",
         "foundation-transaction-isolation"
       ],
       "path": "library/entries/system-sqlite-commit-boundaries.md",
-      "card_sha256": "506fca345ab5016d0c3777dca3df6919ec5b37fb95a8fe30c09676897a1dfb12",
+      "card_sha256": "c14f443b48abfaf190dfad72b484783fde3f4997acb690e31444b43773852e9c",
       "sources": [
         {
           "url": "https://sqlite.org/atomiccommit.html",
           "title": "Atomic Commit in SQLite",
           "locator": "Introduction and hardware assumptions; single-file commit 3.7–3.11; rollback; persistent journals",
-          "revision": "Live documentation read 2026-11-07; not a frozen release"
+          "revision": "Live documentation read 2026-11-07; not a frozen release",
+          "pinned": false
         },
         {
           "url": "https://github.com/sqlite/sqlite/blob/425bfb8aa82e2fd7829d055335f164eaf617eae0/src/pager.c",
           "title": "sqlite/sqlite: src/pager.c",
           "locator": "Pager state comments around WRITER_FINISHED/ERROR and UNKNOWN_LOCK, selected lines 260–410",
-          "revision": "425bfb8aa82e2fd7829d055335f164eaf617eae0"
+          "revision": "425bfb8aa82e2fd7829d055335f164eaf617eae0",
+          "pinned": true
         },
         {
           "url": "https://github.com/sqlite/sqlite/blob/425bfb8aa82e2fd7829d055335f164eaf617eae0/src/wal.c",
           "title": "sqlite/sqlite: src/wal.c",
           "locator": "File-format/commit-marker, checkpoint barrier and reader algorithm comments, lines 13–150",
-          "revision": "425bfb8aa82e2fd7829d055335f164eaf617eae0"
+          "revision": "425bfb8aa82e2fd7829d055335f164eaf617eae0",
+          "pinned": true
         }
       ]
     },
@@ -2477,32 +2571,35 @@
         ],
         "inspected_at": "2026-11-07",
         "freshness": "versioned",
-        "scope": "Fresh selected pinned workflow/activity documentation and ExecuteActivity wrapper contracts inspected. No SDK execution, replay, server, workflow history or external-effect testing."
+        "scope": "Selected pinned workflow/activity documentation and ExecuteActivity wrapper contracts inspected. No SDK execution, replay, server, workflow history or external-effect testing."
       },
       "related": [
         "pattern-event-sourcing-replay",
         "pattern-retry-budget-and-breaker"
       ],
       "path": "library/entries/system-temporal-replay-activities.md",
-      "card_sha256": "d867fb2159b4c078918c1627ead726fb9e54cdd5d3b8bd2c2687fee126a4bb35",
+      "card_sha256": "bf6f908b84f22d2f90adcac53b8238d97f6b6534663e84a2f656558522400d90",
       "sources": [
         {
           "url": "https://github.com/temporalio/sdk-go/blob/72dabe87bba70ab346a4688c13b974dc181aa892/workflow/doc.go",
           "title": "temporalio/sdk-go: workflow/doc.go",
           "locator": "Overview, deterministic implementation restrictions and SDK time/concurrency alternatives, selected lines 1–210",
-          "revision": "72dabe87bba70ab346a4688c13b974dc181aa892"
+          "revision": "72dabe87bba70ab346a4688c13b974dc181aa892",
+          "pinned": true
         },
         {
           "url": "https://github.com/temporalio/sdk-go/blob/72dabe87bba70ab346a4688c13b974dc181aa892/activity/doc.go",
           "title": "temporalio/sdk-go: activity/doc.go",
           "locator": "Activity implementation, cancellation/heartbeat, errors and timeout contracts, selected lines 1–150",
-          "revision": "72dabe87bba70ab346a4688c13b974dc181aa892"
+          "revision": "72dabe87bba70ab346a4688c13b974dc181aa892",
+          "pinned": true
         },
         {
           "url": "https://github.com/temporalio/sdk-go/blob/72dabe87bba70ab346a4688c13b974dc181aa892/workflow/workflow.go",
           "title": "temporalio/sdk-go: workflow/workflow.go",
           "locator": "ExecuteActivity Future/error/cancellation contract and local-activity differences around lines 289 onward",
-          "revision": "72dabe87bba70ab346a4688c13b974dc181aa892"
+          "revision": "72dabe87bba70ab346a4688c13b974dc181aa892",
+          "pinned": true
         }
       ]
     },
@@ -2538,33 +2635,36 @@
           "source-inspected"
         ],
         "inspected_at": "2026-11-07",
-        "freshness": "versioned",
-        "scope": "Fresh selected pinned AOF/configuration sections and live first-party persistence text inspected. Intended mechanisms only; no deployment, disk experiment or upstream execution."
+        "freshness": "live-at-inspection",
+        "scope": "Selected pinned AOF/configuration sections and live first-party persistence text inspected. Intended mechanisms only; no deployment, disk experiment or upstream execution."
       },
       "related": [
         "foundation-slo-measurement",
         "foundation-transaction-isolation"
       ],
       "path": "library/entries/system-valkey-persistence-policy.md",
-      "card_sha256": "5fd5f12657dc2952fe58c6859710255e5906d6779def290d0c21da03a596a791",
+      "card_sha256": "5a557c6a6299193c80b3f632b1136d1a5bf7093014896c7b545256554b8d6555",
       "sources": [
         {
           "url": "https://valkey.io/topics/persistence/",
           "title": "Valkey persistence documentation",
           "locator": "RDB/AOF/no-persistence choices; multi-part AOF rewrite; fsync policy and truncation behavior",
-          "revision": "Live documentation read 2026-11-07; not a frozen release"
+          "revision": "Live documentation read 2026-11-07; not a frozen release",
+          "pinned": false
         },
         {
           "url": "https://github.com/valkey-io/valkey/blob/aa7545348b688b469d073a01ce4836ed637577f9/src/aof.c",
           "title": "valkey-io/valkey: src/aof.c",
           "locator": "Opening AOF manifest implementation: BASE/INCR/HISTORY ownership and rewrite lifecycle, lines 65–170",
-          "revision": "aa7545348b688b469d073a01ce4836ed637577f9"
+          "revision": "aa7545348b688b469d073a01ce4836ed637577f9",
+          "pinned": true
         },
         {
           "url": "https://github.com/valkey-io/valkey/blob/aa7545348b688b469d073a01ce4836ed637577f9/valkey.conf",
           "title": "valkey-io/valkey: valkey.conf",
           "locator": "appendfsync everysec and no-appendfsync-on-rewrite policy commentary/settings, around lines 1723–1790",
-          "revision": "aa7545348b688b469d073a01ce4836ed637577f9"
+          "revision": "aa7545348b688b469d073a01ce4836ed637577f9",
+          "pinned": true
         }
       ]
     }

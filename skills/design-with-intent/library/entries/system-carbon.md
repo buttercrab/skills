@@ -27,7 +27,8 @@
       "url": "https://www.carbondesignsystem.com/",
       "title": "Carbon Design System",
       "locator": "System overview; foundations/components/patterns/data visualization; future v12 notice",
-      "revision": "live documentation; not pinned to a source commit"
+      "revision": "live documentation; not pinned to a source commit",
+      "pinned": false
     }
   ],
   "evidence": {

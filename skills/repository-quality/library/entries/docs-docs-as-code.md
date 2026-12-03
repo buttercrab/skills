@@ -27,13 +27,15 @@
       "url": "https://www.writethedocs.org/guide/docs-as-code/",
       "title": "Write the Docs: Docs as code",
       "locator": "definition, workflow tools, claimed benefits and further resources",
-      "revision": "Live primary community guide inspected 2026-11-07"
+      "revision": "Live primary community guide inspected 2026-11-07",
+      "pinned": false
     },
     {
       "url": "https://www.writethedocs.org/guide/writing/beginners-guide-to-docs/",
       "title": "Write the Docs: How to write software documentation",
       "locator": "audiences; problem/example/support/contribution/install; start simple",
-      "revision": "Live primary community guide inspected 2026-11-07"
+      "revision": "Live primary community guide inspected 2026-11-07",
+      "pinned": false
     }
   ],
   "evidence": {
@@ -42,7 +44,7 @@
     ],
     "inspected_at": "2026-11-07",
     "freshness": "live-at-inspection",
-    "scope": "Two primary community guides freshly read; linked talks, books and toolchain not followed or treated as inspected evidence."
+    "scope": "Two primary community guides read; linked talks, books and toolchain not followed or treated as inspected evidence."
   },
   "reuse": "Original annotation and source links only; no upstream files, screenshots, paper figures or tooling redistributed. Source-specific reuse terms must be checked before copying.",
   "related": [

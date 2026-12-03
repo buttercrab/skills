@@ -28,13 +28,15 @@
       "url": "https://doc.rust-lang.org/cargo/reference/workspaces.html",
       "title": "Cargo Book: Workspaces",
       "locator": "Root/virtual workspaces; members/exclude/default-members; package selection and inheritance",
-      "revision": "Live documentation read 2026-11-07; not a pinned implementation revision"
+      "revision": "Live documentation read 2026-11-07; not a pinned implementation revision",
+      "pinned": false
     },
     {
       "url": "https://doc.rust-lang.org/cargo/commands/cargo-publish.html",
       "title": "Cargo Book: cargo publish",
       "locator": "Package selection; default-members; workspace selection; dry-run versus upload",
-      "revision": "Live documentation read 2026-11-07; not a pinned implementation revision"
+      "revision": "Live documentation read 2026-11-07; not a pinned implementation revision",
+      "pinned": false
     }
   ],
   "evidence": {

@@ -29,7 +29,8 @@
       "url": "https://www.notion.com/help/views-filters-and-sorts",
       "title": "Notion Help: Views, filters, sorts and groups",
       "locator": "View settings; Open pages in; Filters; Sorts",
-      "revision": "not-versioned; documentation inspected 2026-11-07"
+      "revision": "not-versioned; documentation inspected 2026-11-07",
+      "pinned": false
     }
   ],
   "evidence": {

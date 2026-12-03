@@ -30,7 +30,8 @@
       "url": "https://www.monumentvalleygame.com/?lang=en",
       "title": "Monument Valley III primary public page",
       "locator": "Root series entry opened the client-rendered /mv3 hero; direct /mv3 reload failed in independent cross-check.",
-      "revision": "not-versioned; live page inspected 2026-11-07"
+      "revision": "not-versioned; live page inspected 2026-11-07",
+      "pinned": false
     }
   ],
   "evidence": {
@@ -40,14 +41,14 @@
     ],
     "inspected_at": "2026-11-07",
     "freshness": "live-at-inspection",
-    "scope": "Own native Chrome navigation from public HTTPS root entry produced a viewed /mv3 game hero. Independent direct /mv3 navigation returned Page not found, so access is partial; no gameplay or installation tested."
+    "scope": "The /mv3 game hero was viewed in a desktop browser after navigating from the public HTTPS root; a direct /mv3 request returned Page not found, so access is partial; no gameplay or installation tested."
   },
   "visual_evidence": [
     {
       "url": "https://www.monumentvalleygame.com/?lang=en",
       "locator": "Root entry redirected/rendered Monument Valley III hero at /mv3; direct deep-link reload not reliable.",
       "observed": "Pastel geometric architecture and small characters fill the hero behind a large stylized white title; a compact series navigation and downward cue frame the scene.",
-      "method": "CUA Chrome screenshot viewed directly on 2026-11-07; approximately 1552px-wide desktop viewport."
+      "method": "Desktop browser screenshot viewed directly on 2026-11-07; approximately 1552px-wide viewport."
     }
   ],
   "reuse": "Source links and original annotations only. No third-party images, fonts, logos, source packages or media redistributed; asset reuse rights not established.",

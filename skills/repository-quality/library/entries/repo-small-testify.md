@@ -32,61 +32,71 @@
       "url": "https://github.com/stretchr/testify/blob/87a7b9d57689f6579db2da795ab8deeab29cb724/CONTRIBUTING.md",
       "title": "stretchr/testify: CONTRIBUTING.md",
       "locator": "API usefulness, maintenance expectations and review context",
-      "revision": "87a7b9d57689f6579db2da795ab8deeab29cb724"
+      "revision": "87a7b9d57689f6579db2da795ab8deeab29cb724",
+      "pinned": true
     },
     {
       "url": "https://github.com/stretchr/testify/blob/87a7b9d57689f6579db2da795ab8deeab29cb724/go.mod",
       "title": "stretchr/testify: go.mod",
       "locator": "module identity and supported-version comment",
-      "revision": "87a7b9d57689f6579db2da795ab8deeab29cb724"
+      "revision": "87a7b9d57689f6579db2da795ab8deeab29cb724",
+      "pinned": true
     },
     {
       "url": "https://github.com/stretchr/testify/blob/87a7b9d57689f6579db2da795ab8deeab29cb724/assert/assertions.go",
       "title": "stretchr/testify: assert/assertions.go",
       "locator": "Equal behavior and argument validation",
-      "revision": "87a7b9d57689f6579db2da795ab8deeab29cb724"
+      "revision": "87a7b9d57689f6579db2da795ab8deeab29cb724",
+      "pinned": true
     },
     {
       "url": "https://github.com/stretchr/testify/blob/87a7b9d57689f6579db2da795ab8deeab29cb724/assert/assertions_test.go",
       "title": "stretchr/testify: assert/assertions_test.go",
       "locator": "TestEqual table of semantic cases",
-      "revision": "87a7b9d57689f6579db2da795ab8deeab29cb724"
+      "revision": "87a7b9d57689f6579db2da795ab8deeab29cb724",
+      "pinned": true
     },
     {
       "url": "https://github.com/stretchr/testify/blob/87a7b9d57689f6579db2da795ab8deeab29cb724/require/requirements.go",
       "title": "stretchr/testify: require/requirements.go",
       "locator": "go:generate directive",
-      "revision": "87a7b9d57689f6579db2da795ab8deeab29cb724"
+      "revision": "87a7b9d57689f6579db2da795ab8deeab29cb724",
+      "pinned": true
     },
     {
       "url": "https://github.com/stretchr/testify/blob/87a7b9d57689f6579db2da795ab8deeab29cb724/require/require.go.tmpl",
       "title": "stretchr/testify: require/require.go.tmpl",
       "locator": "fatal wrapper template",
-      "revision": "87a7b9d57689f6579db2da795ab8deeab29cb724"
+      "revision": "87a7b9d57689f6579db2da795ab8deeab29cb724",
+      "pinned": true
     },
     {
       "url": "https://github.com/stretchr/testify/blob/87a7b9d57689f6579db2da795ab8deeab29cb724/require/require.go",
       "title": "stretchr/testify: require/require.go",
       "locator": "generated header and Equal forwarding",
-      "revision": "87a7b9d57689f6579db2da795ab8deeab29cb724"
+      "revision": "87a7b9d57689f6579db2da795ab8deeab29cb724",
+      "pinned": true
     },
     {
       "url": "https://github.com/stretchr/testify/blob/87a7b9d57689f6579db2da795ab8deeab29cb724/_codegen/main.go",
       "title": "stretchr/testify: _codegen/main.go",
       "locator": "source parsing and generation entrypoint",
-      "revision": "87a7b9d57689f6579db2da795ab8deeab29cb724"
+      "revision": "87a7b9d57689f6579db2da795ab8deeab29cb724",
+      "pinned": true
     },
     {
       "url": "https://github.com/stretchr/testify/blob/87a7b9d57689f6579db2da795ab8deeab29cb724/.ci.gogenerate.sh",
       "title": "stretchr/testify: .ci.gogenerate.sh",
       "locator": "generation and git-diff failure condition",
-      "revision": "87a7b9d57689f6579db2da795ab8deeab29cb724"
+      "revision": "87a7b9d57689f6579db2da795ab8deeab29cb724",
+      "pinned": true
     },
     {
       "url": "https://github.com/stretchr/testify/blob/87a7b9d57689f6579db2da795ab8deeab29cb724/.github/workflows/main.yml",
       "title": "stretchr/testify: .github/workflows/main.yml",
       "locator": "generation, format, vet and race-test routes",
-      "revision": "87a7b9d57689f6579db2da795ab8deeab29cb724"
+      "revision": "87a7b9d57689f6579db2da795ab8deeab29cb724",
+      "pinned": true
     }
   ],
   "evidence": {
@@ -95,7 +105,7 @@
     ],
     "inspected_at": "2026-11-07",
     "freshness": "versioned",
-    "scope": "Fresh primary repository metadata and selected substantive source/configuration/test/documentation sections inspected at the pinned commit. No upstream code, command, CI, build or release was executed."
+    "scope": "Primary repository metadata and selected substantive source/configuration/test/documentation sections inspected at the pinned commit. No upstream code, command, CI, build or release was executed."
   },
   "reuse": "Original annotations and primary-source links only; no upstream implementation, images or packages redistributed. License declarations are source facts, not legal advice.",
   "related": []

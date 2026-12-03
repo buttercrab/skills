@@ -27,7 +27,8 @@
       "url": "https://github.com/anthropics/skills/blob/2c5958ecac7cee2b583967a2c4981d0f4a75c579/skills/frontend-design/SKILL.md",
       "title": "frontend-design SKILL.md",
       "locator": "Ground your designs; Process; Restraint; More on writing",
-      "revision": "2c5958ecac7cee2b583967a2c4981d0f4a75c579"
+      "revision": "2c5958ecac7cee2b583967a2c4981d0f4a75c579",
+      "pinned": true
     }
   ],
   "evidence": {

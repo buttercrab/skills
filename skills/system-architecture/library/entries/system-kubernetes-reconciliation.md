@@ -30,19 +30,22 @@
       "url": "https://kubernetes.io/docs/concepts/architecture/controller/",
       "title": "Kubernetes controllers",
       "locator": "Controller pattern; API-server and direct-control paths; desired/current state; ownership",
-      "revision": "Live documentation read 2026-11-07; not a frozen release"
+      "revision": "Live documentation read 2026-11-07; not a frozen release",
+      "pinned": false
     },
     {
       "url": "https://github.com/kubernetes/kubernetes/blob/ac8d3ed1cdf6c8bb11e9d3eda8acf2a9f03915b8/pkg/controller/replicaset/replica_set.go",
       "title": "kubernetes/kubernetes: pkg/controller/replicaset/replica_set.go",
       "locator": "manageReplicas creation/deletion, expectations and skipped-operation accounting; selected lines 650–770",
-      "revision": "ac8d3ed1cdf6c8bb11e9d3eda8acf2a9f03915b8"
+      "revision": "ac8d3ed1cdf6c8bb11e9d3eda8acf2a9f03915b8",
+      "pinned": true
     },
     {
       "url": "https://github.com/kubernetes/kubernetes/blob/ac8d3ed1cdf6c8bb11e9d3eda8acf2a9f03915b8/pkg/controller/controller_utils.go",
       "title": "kubernetes/kubernetes: pkg/controller/controller_utils.go",
       "locator": "ControllerExpectations interface; SatisfiedExpectations expiration/error behavior and SetExpectations",
-      "revision": "ac8d3ed1cdf6c8bb11e9d3eda8acf2a9f03915b8"
+      "revision": "ac8d3ed1cdf6c8bb11e9d3eda8acf2a9f03915b8",
+      "pinned": true
     }
   ],
   "evidence": {
@@ -50,8 +53,8 @@
       "source-inspected"
     ],
     "inspected_at": "2026-11-07",
-    "freshness": "versioned",
-    "scope": "Fresh selected pinned ReplicaSet/expectation implementation and live controller documentation inspected. No controller/test execution, convergence proof or deployed cluster observation."
+    "freshness": "live-at-inspection",
+    "scope": "Selected pinned ReplicaSet/expectation implementation and live controller documentation inspected. No controller/test execution, convergence proof or deployed cluster observation."
   },
   "reuse": "Original contextual annotations and exact source links only. No upstream code, diagrams, assets or packages redistributed; no license or operational assurance inferred.",
   "related": []

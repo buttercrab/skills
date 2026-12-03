@@ -28,13 +28,15 @@
       "url": "https://designsystem.digital.gov/",
       "title": "U.S. Web Design System",
       "locator": "Components; patterns; tokens; utilities; templates; maturity model routes",
-      "revision": "Homepage download v3.14.0 at inspection"
+      "revision": "Homepage download v3.14.0 at inspection",
+      "pinned": true
     },
     {
       "url": "https://designsystem.digital.gov/patterns/create-a-user-profile/",
       "title": "Create a user profile",
       "locator": "Profile pattern structure and latest updates",
-      "revision": "Live page includes policy-dependent February 2025 changes"
+      "revision": "Live page includes policy-dependent February 2025 changes",
+      "pinned": false
     }
   ],
   "evidence": {

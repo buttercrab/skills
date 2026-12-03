@@ -29,7 +29,8 @@
       "url": "https://docs.arc42.org/section-10/",
       "title": "arc42: Quality Requirements",
       "locator": "§10.1 overview; §10.2 usage/change scenarios and short/long forms",
-      "revision": "Unversioned method documentation inspected 2026-11-07"
+      "revision": "Unversioned method documentation inspected 2026-11-07",
+      "pinned": false
     }
   ],
   "evidence": {
@@ -39,7 +40,7 @@
     ],
     "inspected_at": "2026-11-07",
     "freshness": "live-at-inspection",
-    "scope": "Fresh method-author overview and scenario forms read. No project scenario validation, empirical comparison or ISO standard text inspected."
+    "scope": "Method-author overview and scenario forms read. No project scenario validation, empirical comparison or ISO standard text inspected."
   },
   "reuse": "Original annotation and links only. No papers, figures, source packages or upstream assets redistributed; copying terms not adjudicated.",
   "related": [

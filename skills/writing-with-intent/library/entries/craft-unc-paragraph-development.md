@@ -31,7 +31,8 @@
       "url": "https://writingcenter.unc.edu/tips-and-tools/paragraphs/",
       "title": "UNC Writing Center: Paragraphs",
       "locator": "What is a paragraph?; How do I decide what to put in a paragraph?; How do I organize a paragraph?; A paragraph development example; Troubleshooting paragraphs",
-      "revision": "Undated living institutional handout; inspected 2026-11-08"
+      "revision": "Undated living institutional handout; inspected 2026-11-08",
+      "pinned": false
     }
   ],
   "evidence": {

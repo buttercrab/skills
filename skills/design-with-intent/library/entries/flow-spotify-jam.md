@@ -31,7 +31,8 @@
       "url": "https://support.spotify.com/na-en/article/jam/",
       "title": "Spotify Support: Start or join a Jam",
       "locator": "Start/share; Join/add tracks; participant controls; host settings",
-      "revision": "not-versioned; documentation inspected 2026-11-07"
+      "revision": "not-versioned; documentation inspected 2026-11-07",
+      "pinned": false
     }
   ],
   "evidence": {

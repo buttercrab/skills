@@ -30,7 +30,8 @@
       "url": "https://mitsloan.mit.edu/sites/default/files/2023-10/SSRN-id4573321.pdf",
       "title": "Navigating the Jagged Technological Frontier — Dell’Acqua and colleagues",
       "locator": "§3.1 inside-frontier experiment; §3.2 outside-frontier correctness and Recommendation Quality; Tables 4 and 6; discussion",
-      "revision": "Harvard Business School Working Paper 24-013, 22 September 2023, MIT-hosted PDF"
+      "revision": "Harvard Business School Working Paper 24-013, 22 September 2023, MIT-hosted PDF",
+      "pinned": true
     }
   ],
   "evidence": {
@@ -40,7 +41,7 @@
     ],
     "inspected_at": "2026-11-08",
     "freshness": "versioned",
-    "scope": "Fresh reading of overall experimental assignment, task-specific outcomes, outside-frontier correctness and recommendation-rating definitions; no independent scoring."
+    "scope": "Overall experimental assignment, task-specific outcomes, outside-frontier correctness and recommendation-rating definitions read; no independent scoring."
   },
   "reuse": "Original annotations and links only; no upstream prose, poems, datasets or study materials redistributed.",
   "related": [

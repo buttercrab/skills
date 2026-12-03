@@ -32,19 +32,22 @@
       "url": "https://github.com/pbakaus/impeccable/blob/687bc381bc9091bf252c0a05303640561014a425/skill/SKILL.src.md",
       "title": "skill/SKILL.src.md",
       "locator": "Setup; Modes; Commands; Routing; brief/refinement semantics",
-      "revision": "687bc381bc9091bf252c0a05303640561014a425"
+      "revision": "687bc381bc9091bf252c0a05303640561014a425",
+      "pinned": true
     },
     {
       "url": "https://github.com/pbakaus/impeccable/blob/687bc381bc9091bf252c0a05303640561014a425/skill/reference/shape.md",
       "title": "skill/reference/shape.md",
       "locator": "Discovery interview; brief; Confirm and stop",
-      "revision": "687bc381bc9091bf252c0a05303640561014a425"
+      "revision": "687bc381bc9091bf252c0a05303640561014a425",
+      "pinned": true
     },
     {
       "url": "https://github.com/pbakaus/impeccable/blob/687bc381bc9091bf252c0a05303640561014a425/README.md",
       "title": "README.md",
       "locator": "Good to know: hooks and telemetry; deprecated craft alias",
-      "revision": "687bc381bc9091bf252c0a05303640561014a425"
+      "revision": "687bc381bc9091bf252c0a05303640561014a425",
+      "pinned": true
     }
   ],
   "evidence": {

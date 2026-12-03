@@ -28,13 +28,15 @@
       "url": "https://developers.figma.com/docs/figma-mcp-server/tools-and-prompts/",
       "title": "Figma MCP tools and prompts",
       "locator": "Read/write indexes; get_design_context; screenshot; metadata; Code Connect; remote-only distinctions",
-      "revision": "live documentation inspected 2026-11-07"
+      "revision": "live documentation inspected 2026-11-07",
+      "pinned": false
     },
     {
       "url": "https://www.figma.com/dev-mode/",
       "title": "Figma Dev Mode",
       "locator": "Design-to-development context and component connection",
-      "revision": "live documentation inspected 2026-11-07"
+      "revision": "live documentation inspected 2026-11-07",
+      "pinned": false
     }
   ],
   "evidence": {

@@ -34,13 +34,15 @@
       "url": "https://martinfowler.com/eaaDev/EventSourcing.html",
       "title": "Fowler: Event Sourcing",
       "locator": "How it Works; External Updates/Queries; Code Changes; applicability",
-      "revision": "2005-12-12 draft explicitly not actively maintained; inspected 2026-11-07"
+      "revision": "2005-12-12 draft explicitly not actively maintained; inspected 2026-11-07",
+      "pinned": true
     },
     {
       "url": "https://learn.microsoft.com/en-us/azure/architecture/patterns/event-sourcing",
       "title": "Microsoft: Event Sourcing pattern",
       "locator": "system of record; concurrency; versioning; complex-pattern warning",
-      "revision": "mutable first-party guidance; inspected 2026-11-07"
+      "revision": "mutable first-party guidance; inspected 2026-11-07",
+      "pinned": false
     }
   ],
   "evidence": {
@@ -50,7 +52,7 @@
     ],
     "inspected_at": "2026-11-07",
     "freshness": "live-at-inspection",
-    "scope": "Fresh primary sections read as architectural guidance. No upstream implementation, diagram rendering/viewing, test, benchmark, failure injection or deployed service was exercised."
+    "scope": "Primary sections read as architectural guidance. No upstream implementation, diagram rendering/viewing, test, benchmark, failure injection or deployed service was exercised."
   },
   "reuse": "Original contextual annotations and primary links only. No upstream text, code, diagrams or assets redistributed; reuse rights for those artifacts are not inferred.",
   "related": [

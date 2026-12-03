@@ -29,7 +29,8 @@
       "url": "https://support.discord.com/hc/en-us/articles/11074987197975-Community-Onboarding-FAQ",
       "title": "Discord Support: Community Onboarding FAQ",
       "locator": "Here is how it works; Default Channels; Customization Questions; post-join changes",
-      "revision": "2023-03-31 support account; live body inspected 2026-11-07"
+      "revision": "2023-03-31 support account; live body inspected 2026-11-07",
+      "pinned": false
     }
   ],
   "evidence": {
@@ -38,7 +39,7 @@
       "documented-flow"
     ],
     "inspected_at": "2026-11-07",
-    "freshness": "historical",
+    "freshness": "live-at-inspection",
     "scope": "Relevant first-party documented sequence/state account inspected; no authenticated live product workflow exercised."
   },
   "flow_evidence": [

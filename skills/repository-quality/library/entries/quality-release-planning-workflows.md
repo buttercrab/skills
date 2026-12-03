@@ -30,43 +30,50 @@
       "url": "https://github.com/googleapis/release-please/blob/ea20bc261acd75149f0be90890bb9c90e681eea7/README.md",
       "title": "Release Please README",
       "locator": "Release pull requests; Conventional Commits; scope excludes package-manager publication",
-      "revision": "ea20bc261acd75149f0be90890bb9c90e681eea7"
+      "revision": "ea20bc261acd75149f0be90890bb9c90e681eea7",
+      "pinned": true
     },
     {
       "url": "https://github.com/googleapis/release-please/blob/ea20bc261acd75149f0be90890bb9c90e681eea7/docs/manifest-releaser.md",
       "title": "Release Please manifest releaser",
       "locator": "Per-package configuration; released-version manifest; bootstrap/version behavior",
-      "revision": "ea20bc261acd75149f0be90890bb9c90e681eea7"
+      "revision": "ea20bc261acd75149f0be90890bb9c90e681eea7",
+      "pinned": true
     },
     {
       "url": "https://github.com/googleapis/release-please/blob/ea20bc261acd75149f0be90890bb9c90e681eea7/src/manifest.ts",
       "title": "Release Please manifest implementation",
       "locator": "buildPullRequests/createPullRequests; buildReleases/createReleases",
-      "revision": "ea20bc261acd75149f0be90890bb9c90e681eea7"
+      "revision": "ea20bc261acd75149f0be90890bb9c90e681eea7",
+      "pinned": true
     },
     {
       "url": "https://changesets.dev/guide/getting-started",
       "title": "Changesets: Getting Started",
       "locator": "Changeset files; contributor release intent; not every change needs a changeset",
-      "revision": "Site identifies v3.0.3; footer links 2f6995d; read 2026-11-07"
+      "revision": "Site identifies v3.0.3; footer links 2f6995d; read 2026-11-07",
+      "pinned": true
     },
     {
       "url": "https://changesets.dev/guide/versioning-and-publishing",
       "title": "Changesets: Versioning and Publishing",
       "locator": "Reviewable versioning step separated from publication; tags",
-      "revision": "Site identifies v3.0.3; read 2026-11-07"
+      "revision": "Site identifies v3.0.3; read 2026-11-07",
+      "pinned": true
     },
     {
       "url": "https://changesets.dev/guide/cli",
       "title": "Changesets: CLI",
       "locator": "version/publish/pack/publish-plan; private-package warning",
-      "revision": "Site identifies v3.0.3; read 2026-11-07"
+      "revision": "Site identifies v3.0.3; read 2026-11-07",
+      "pinned": true
     },
     {
       "url": "https://github.com/changesets/changesets/blob/2f6995d5bbd3b1572d7a6cd897d2229bfc1ce8c1/README.md",
       "title": "Changesets README",
       "locator": "Development-branch notice and purpose",
-      "revision": "2f6995d5bbd3b1572d7a6cd897d2229bfc1ce8c1"
+      "revision": "2f6995d5bbd3b1572d7a6cd897d2229bfc1ce8c1",
+      "pinned": true
     }
   ],
   "evidence": {

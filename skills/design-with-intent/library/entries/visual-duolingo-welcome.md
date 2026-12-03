@@ -31,7 +31,8 @@
       "url": "https://www.duolingo.com/",
       "title": "Duolingo public website",
       "locator": "Desktop public landing-page first viewport",
-      "revision": "not-versioned; live page inspected 2026-11-07"
+      "revision": "not-versioned; live page inspected 2026-11-07",
+      "pinned": false
     }
   ],
   "evidence": {
@@ -41,14 +42,14 @@
     ],
     "inspected_at": "2026-11-07",
     "freshness": "live-at-inspection",
-    "scope": "Own native Chrome public HTTPS tab; actual desktop screenshot inspected. Marketing composition only; no product interaction or efficacy tested."
+    "scope": "Public HTTPS page inspected as an actual desktop browser screenshot. Marketing composition only; no product interaction or efficacy tested."
   },
   "visual_evidence": [
     {
       "url": "https://www.duolingo.com/",
       "locator": "Desktop public landing-page first viewport",
       "observed": "Green owl and a colorful supporting cast sit beside a rounded two-line heading, one green start action and an outlined existing-account action on white.",
-      "method": "CUA Chrome screenshot viewed directly, 2026-11-07; approximately 1552px-wide desktop viewport."
+      "method": "Desktop browser screenshot viewed directly on 2026-11-07; approximately 1552px-wide viewport."
     }
   ],
   "reuse": "Link and original annotation only. No images, fonts, logos or upstream asset files redistributed; artwork reuse rights not established.",

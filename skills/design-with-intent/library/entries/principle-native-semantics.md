@@ -27,19 +27,22 @@
       "url": "https://www.w3.org/WAI/ARIA/apg/about/introduction/",
       "title": "APG Introduction",
       "locator": "APG is Not a Normative Standard; Exercise Caution If Deviating; APG is not a UI Design System",
-      "revision": "Live APG introduction inspected 2026-11-07"
+      "revision": "Live APG introduction inspected 2026-11-07",
+      "pinned": false
     },
     {
       "url": "https://www.w3.org/WAI/ARIA/apg/practices/read-me-first/",
       "title": "APG Read Me First",
       "locator": "A role is a promise; browser/assistive-technology support; mobile/touch limits",
-      "revision": "Live APG guidance accessed 2026-11-07"
+      "revision": "Live APG guidance accessed 2026-11-07",
+      "pinned": false
     },
     {
       "url": "https://www.w3.org/WAI/ARIA/apg/patterns/button/",
       "title": "APG Button Pattern",
       "locator": "Keyboard interaction; roles/states/properties; toggle-label alternatives",
-      "revision": "Live pattern accessed 2026-11-07"
+      "revision": "Live pattern accessed 2026-11-07",
+      "pinned": false
     }
   ],
   "evidence": {

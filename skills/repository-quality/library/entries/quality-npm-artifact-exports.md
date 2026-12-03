@@ -30,19 +30,22 @@
       "url": "https://docs.npmjs.com/cli/v11/configuring-npm/package-json/",
       "title": "npm CLI 11: package.json",
       "locator": "files/.npmignore inclusion; always included/excluded files; exports/main/private",
-      "revision": "CLI 11.21.2 documentation; live read 2026-11-07"
+      "revision": "CLI 11.21.2 documentation; live read 2026-11-07",
+      "pinned": false
     },
     {
       "url": "https://docs.npmjs.com/cli/v11/commands/npm-pack/",
       "title": "npm CLI 11: npm pack",
       "locator": "dry-run/json/ignore-scripts; description and file-list behavior",
-      "revision": "CLI 11.21.2 documentation; live read 2026-11-07"
+      "revision": "CLI 11.21.2 documentation; live read 2026-11-07",
+      "pinned": false
     },
     {
       "url": "https://nodejs.org/api/packages.html#package-entry-points",
       "title": "Node.js: Packages",
       "locator": "Package entry points; introducing exports; subpath encapsulation",
-      "revision": "Node.js v26.13.0 page inspected 2026-11-07"
+      "revision": "Node.js v26.13.0 page inspected 2026-11-07",
+      "pinned": true
     }
   ],
   "evidence": {

@@ -31,19 +31,22 @@
       "url": "https://microservices.io/patterns/communication-style/rpi.html",
       "title": "Richardson: Remote Procedure Invocation",
       "locator": "Solution; resulting-context benefits/drawbacks; discovery",
-      "revision": "mutable original-author catalog; inspected 2026-11-07"
+      "revision": "mutable original-author catalog; inspected 2026-11-07",
+      "pinned": false
     },
     {
       "url": "https://microservices.io/patterns/communication-style/messaging.html",
       "title": "Richardson: Messaging",
       "locator": "interaction styles; runtime decoupling; broker/request-reply costs",
-      "revision": "mutable original-author catalog; inspected 2026-11-07"
+      "revision": "mutable original-author catalog; inspected 2026-11-07",
+      "pinned": false
     },
     {
       "url": "https://www.enterpriseintegrationpatterns.com/patterns/messaging/Messaging.html",
       "title": "Enterprise Integration Patterns: Messaging",
       "locator": "public pattern excerpt on asynchronous integration",
-      "revision": "public excerpt, not full book chapter; inspected 2026-11-07"
+      "revision": "public excerpt, not full book chapter; inspected 2026-11-07",
+      "pinned": true
     }
   ],
   "evidence": {
@@ -53,7 +56,7 @@
     ],
     "inspected_at": "2026-11-07",
     "freshness": "live-at-inspection",
-    "scope": "Fresh primary sections read as architectural guidance. No upstream implementation, diagram rendering/viewing, test, benchmark, failure injection or deployed service was exercised."
+    "scope": "Primary sections read as architectural guidance. No upstream implementation, diagram rendering/viewing, test, benchmark, failure injection or deployed service was exercised."
   },
   "reuse": "Original contextual annotations and primary links only. No upstream text, code, diagrams or assets redistributed; reuse rights for those artifacts are not inferred.",
   "related": [

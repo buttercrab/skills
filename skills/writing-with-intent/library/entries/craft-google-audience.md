@@ -30,13 +30,15 @@
       "url": "https://developers.google.com/tech-writing/one/audience",
       "title": "Google Technical Writing One: Audience",
       "locator": "Define your audience; Determine what your audience needs to learn; Match your vocabulary to your audience",
-      "revision": "Living course; inspected 2026-11-08"
+      "revision": "Living course; inspected 2026-11-08",
+      "pinned": false
     },
     {
       "url": "https://developers.google.com/tech-writing/one/documents",
       "title": "Google Technical Writing One: Documents",
       "locator": "State your document's scope; State your audience; Summarize key points at the start; Compare and contrast; Write for your audience",
-      "revision": "Page last updated 2025-07-07; inspected 2026-11-08"
+      "revision": "Page last updated 2025-07-07; inspected 2026-11-08",
+      "pinned": true
     }
   ],
   "evidence": {

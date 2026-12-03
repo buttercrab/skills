@@ -31,19 +31,22 @@
       "url": "https://github.com/btford/write-good/blob/6940b034c6f5a7e101c01a24d651a778fc3fe435/README.md",
       "title": "write-good README",
       "locator": "API, CLI, Checks, Extensions and installation examples",
-      "revision": "6940b034c6f5a7e101c01a24d651a778fc3fe435"
+      "revision": "6940b034c6f5a7e101c01a24d651a778fc3fe435",
+      "pinned": true
     },
     {
       "url": "https://github.com/btford/write-good/blob/6940b034c6f5a7e101c01a24d651a778fc3fe435/package.json",
       "title": "write-good package manifest",
       "locator": "Scripts, dependencies and CLI bin declarations",
-      "revision": "6940b034c6f5a7e101c01a24d651a778fc3fe435"
+      "revision": "6940b034c6f5a7e101c01a24d651a778fc3fe435",
+      "pinned": true
     },
     {
       "url": "https://github.com/btford/write-good/blob/6940b034c6f5a7e101c01a24d651a778fc3fe435/bin/write-good.js",
       "title": "write-good CLI source",
       "locator": "Default checks, E-Prime opt-in and custom module loading, lines 1–160",
-      "revision": "6940b034c6f5a7e101c01a24d651a778fc3fe435"
+      "revision": "6940b034c6f5a7e101c01a24d651a778fc3fe435",
+      "pinned": true
     }
   ],
   "evidence": {

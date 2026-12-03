@@ -4,7 +4,7 @@
   "kind": "foundation",
   "title": "Choose modalities with local users and task evidence",
   "summary": "Use novice/low-literacy mobile research to compare completion, errors, speed and assistance without assuming icons, voice or text-free design are universally intuitive.",
-  "status": "curated",
+  "status": "needs-review",
   "availability": "public",
   "facets": {
     "tasks": [
@@ -27,13 +27,15 @@
       "url": "https://www.microsoft.com/en-us/research/wp-content/uploads/2016/02/ToCHI2711_Medhi.pdf",
       "title": "Designing Mobile Interfaces for Novice and Low-Literacy Users",
       "locator": "Table I; banking study sections 4.2–4.5; health-entry section 5; discussion",
-      "revision": "Medhi et al., TOCHI 18(1), 2011; DOI 10.1145/1959022.1959024"
+      "revision": "Medhi et al., TOCHI 18(1), 2011; DOI 10.1145/1959022.1959024",
+      "pinned": true
     },
     {
       "url": "https://www.microsoft.com/en-us/research/wp-content/uploads/2016/02/medhi_ictd2006.pdf",
       "title": "Text-Free User Interfaces for Illiterate and Semi-Literate Users",
       "locator": "Context, iterative design and exploratory prototype evaluation",
-      "revision": "ICTD 2006 manuscript; distinct from expanded journal versions"
+      "revision": "ICTD 2006 manuscript; distinct from expanded journal versions",
+      "pinned": true
     }
   ],
   "evidence": {
@@ -43,7 +45,7 @@
     ],
     "inspected_at": "2026-11-07",
     "freshness": "historical",
-    "scope": "2011 original PDF refreshed, prior same-day detailed methods review retained; exploratory 2006 context is supplementary. No contemporary device or locale trial."
+    "scope": "2011 original PDF inspected; its detailed methods not re-read on 2026-11-07; exploratory 2006 context is supplementary. No contemporary device or locale trial."
   },
   "reuse": "Original decision annotation and source links only; no original paper, figures, data or third-party assets redistributed. Consult the source's terms for substantial reuse.",
   "related": [

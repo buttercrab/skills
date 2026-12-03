@@ -4,7 +4,7 @@
   "kind": "foundation",
   "title": "Use alternatives to make critique concrete",
   "summary": "Compare meaningful alternatives to expose preferences and weaknesses while retaining the designer's responsibility to interpret feedback and propose solutions.",
-  "status": "curated",
+  "status": "needs-review",
   "availability": "public",
   "facets": {
     "tasks": [
@@ -26,13 +26,15 @@
       "url": "https://www.billbuxton.com/rightDesign.pdf",
       "title": "Getting the Right Design and the Design Right",
       "locator": "Method; participants; H1–H3 results; discussion",
-      "revision": "Tohidi et al., CHI 2006"
+      "revision": "Tohidi et al., CHI 2006",
+      "pinned": true
     },
     {
       "url": "https://hci.stanford.edu/publications/2010/parallel-prototyping/ParallelPrototyping2010-final.pdf",
       "title": "Parallel Prototyping Leads to Better Design Results",
       "locator": "Section 3 methods; measured ad outcomes; discussion",
-      "revision": "Dow et al., TOCHI 2010"
+      "revision": "Dow et al., TOCHI 2010",
+      "pinned": true
     }
   ],
   "evidence": {
@@ -42,7 +44,7 @@
     ],
     "inspected_at": "2026-11-07",
     "freshness": "historical",
-    "scope": "Original papers and same-day method review. Bounded thermostat-feedback and web-ad tasks; no agent or current-product evaluation."
+    "scope": "Original papers inspected; their methods not re-read on 2026-11-07. Bounded thermostat-feedback and web-ad tasks; no agent or current-product evaluation."
   },
   "reuse": "Original annotation and source links only; no papers, figures or third-party assets redistributed. Check source-specific terms before substantial reproduction.",
   "related": [

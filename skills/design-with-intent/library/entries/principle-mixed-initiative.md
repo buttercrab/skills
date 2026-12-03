@@ -27,7 +27,8 @@
       "url": "https://erichorvitz.com/chi99horvitz.pdf",
       "title": "Principles of Mixed-Initiative User Interfaces",
       "locator": "pp.1–2, principles 2–11; LookOut account",
-      "revision": "CHI 1999; DOI 10.1145/302979.303030"
+      "revision": "CHI 1999; DOI 10.1145/302979.303030",
+      "pinned": true
     }
   ],
   "evidence": {
@@ -37,7 +38,7 @@
     ],
     "inspected_at": "2026-11-07",
     "freshness": "historical",
-    "scope": "Original principles/prototype paper inspected; relevant dialogue, control, refinement and memory sections refreshed. No new experiment or current agent trial."
+    "scope": "Original principles/prototype paper inspected, including the dialogue, control, refinement and memory sections. No new experiment or current agent trial."
   },
   "reuse": "Original selection annotation with a link to author-hosted paper; no paper text, diagrams or software redistributed. Recheck terms before substantial reuse.",
   "related": []

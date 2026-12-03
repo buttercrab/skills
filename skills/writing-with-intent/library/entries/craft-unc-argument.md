@@ -30,7 +30,8 @@
       "url": "https://writingcenter.unc.edu/tips-and-tools/argument/",
       "title": "UNC Writing Center: Argument",
       "locator": "Making a claim; Evidence; Counterargument; Audience",
-      "revision": "Undated living institutional handout; inspected 2026-11-08"
+      "revision": "Undated living institutional handout; inspected 2026-11-08",
+      "pinned": false
     }
   ],
   "evidence": {

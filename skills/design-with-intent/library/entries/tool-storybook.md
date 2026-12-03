@@ -28,13 +28,15 @@
       "url": "https://storybook.js.org/docs/writing-stories",
       "title": "How to write stories",
       "locator": "Story definition; args; CSF; state examples",
-      "revision": "Docs version 10.6 inspected 2026-11-07"
+      "revision": "Docs version 10.6 inspected 2026-11-07",
+      "pinned": true
     },
     {
       "url": "https://storybook.js.org/docs/writing-tests/interaction-testing",
       "title": "Interaction tests",
       "locator": "Initial state; play function; assertions",
-      "revision": "Docs version 10.6 inspected 2026-11-07"
+      "revision": "Docs version 10.6 inspected 2026-11-07",
+      "pinned": true
     }
   ],
   "evidence": {

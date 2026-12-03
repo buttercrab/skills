@@ -30,25 +30,29 @@
       "url": "https://github.com/sharkdp/fd/blob/39886c0cb34453cda21163df0c0c76fc9c011a21/CONTRIBUTING.md",
       "title": "sharkdp/fd: CONTRIBUTING.md",
       "locator": "contribution expectations and behavioral changelog boundary",
-      "revision": "39886c0cb34453cda21163df0c0c76fc9c011a21"
+      "revision": "39886c0cb34453cda21163df0c0c76fc9c011a21",
+      "pinned": true
     },
     {
       "url": "https://github.com/sharkdp/fd/blob/39886c0cb34453cda21163df0c0c76fc9c011a21/Cargo.toml",
       "title": "sharkdp/fd: Cargo.toml",
       "locator": "binary path, feature flags and test dependencies",
-      "revision": "39886c0cb34453cda21163df0c0c76fc9c011a21"
+      "revision": "39886c0cb34453cda21163df0c0c76fc9c011a21",
+      "pinned": true
     },
     {
       "url": "https://github.com/sharkdp/fd/blob/39886c0cb34453cda21163df0c0c76fc9c011a21/src/cli.rs",
       "title": "sharkdp/fd: src/cli.rs",
       "locator": "Opts hidden/follow flags, conflicts and negations",
-      "revision": "39886c0cb34453cda21163df0c0c76fc9c011a21"
+      "revision": "39886c0cb34453cda21163df0c0c76fc9c011a21",
+      "pinned": true
     },
     {
       "url": "https://github.com/sharkdp/fd/blob/39886c0cb34453cda21163df0c0c76fc9c011a21/tests/tests.rs",
       "title": "sharkdp/fd: tests/tests.rs",
       "locator": "test_hidden, Windows attribute case, test_follow and filesystem boundaries",
-      "revision": "39886c0cb34453cda21163df0c0c76fc9c011a21"
+      "revision": "39886c0cb34453cda21163df0c0c76fc9c011a21",
+      "pinned": true
     }
   ],
   "evidence": {
@@ -57,7 +61,7 @@
     ],
     "inspected_at": "2026-11-07",
     "freshness": "versioned",
-    "scope": "Fresh primary repository metadata and selected substantive source/configuration/test/documentation sections inspected at the pinned commit. No upstream code, command, CI, build or release was executed."
+    "scope": "Primary repository metadata and selected substantive source/configuration/test/documentation sections inspected at the pinned commit. No upstream code, command, CI, build or release was executed."
   },
   "reuse": "Original annotations and primary-source links only; no upstream implementation, images or packages redistributed. License declarations are source facts, not legal advice.",
   "related": [

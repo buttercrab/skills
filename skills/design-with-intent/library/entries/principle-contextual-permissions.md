@@ -27,13 +27,15 @@
       "url": "https://developer.android.com/training/permissions/requesting",
       "title": "Request runtime permissions",
       "locator": "Basic principles; workflow; handle permission denial",
-      "revision": "Live platform documentation inspected 2026-11-07"
+      "revision": "Live platform documentation inspected 2026-11-07",
+      "pinned": false
     },
     {
       "url": "https://arxiv.org/pdf/1504.03747",
       "title": "Android Permissions Remystified: A Field Study on Contextual Integrity",
       "locator": "Section 3 methodology/exit survey; sections 5.1–5.2 expectations and blocking",
-      "revision": "Wijesekera et al., arXiv 1504.03747v1, 2015"
+      "revision": "Wijesekera et al., arXiv 1504.03747v1, 2015",
+      "pinned": true
     }
   ],
   "evidence": {

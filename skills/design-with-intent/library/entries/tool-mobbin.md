@@ -30,7 +30,8 @@
       "url": "https://mobbin.com/",
       "title": "Mobbin public product page",
       "locator": "Reference library description; search examples; access links",
-      "revision": "live documentation inspected 2026-11-07"
+      "revision": "live documentation inspected 2026-11-07",
+      "pinned": false
     }
   ],
   "evidence": {

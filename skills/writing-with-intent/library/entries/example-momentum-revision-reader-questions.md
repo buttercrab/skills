@@ -29,13 +29,15 @@
       "url": "https://github.com/distillpub/post--momentum/commit/c4077ce909583530b9066cd136ba70bad17592cf",
       "title": "Distill — Why Momentum Really Works source revision",
       "locator": "public/index.html hunks around 183–205 and 1692–1725; active prose distinguished from HTML comments",
-      "revision": "c4077ce909583530b9066cd136ba70bad17592cf versus parent 21f9e0b9d95ecdef2422003f1e5297af9f2fd2af; 2017-04-02"
+      "revision": "c4077ce909583530b9066cd136ba70bad17592cf versus parent 21f9e0b9d95ecdef2422003f1e5297af9f2fd2af; 2017-04-02",
+      "pinned": true
     },
     {
       "url": "https://distill.pub/2017/momentum/",
       "title": "Gabriel Goh — Why Momentum Really Works",
       "locator": "Published opening, through first model introduction",
-      "revision": "Published 2017-04-04; inspected 2026-11-08"
+      "revision": "Published 2017-04-04; inspected 2026-11-08",
+      "pinned": true
     }
   ],
   "evidence": {

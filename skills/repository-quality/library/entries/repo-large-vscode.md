@@ -31,25 +31,29 @@
       "url": "https://github.com/microsoft/vscode/blob/f405fe233bbd3fd0647968e9356c2816362b2b3d/CONTRIBUTING.md",
       "title": "microsoft/vscode: CONTRIBUTING.md",
       "locator": "Contributing fixes and package-manager contract",
-      "revision": "f405fe233bbd3fd0647968e9356c2816362b2b3d"
+      "revision": "f405fe233bbd3fd0647968e9356c2816362b2b3d",
+      "pinned": true
     },
     {
       "url": "https://github.com/microsoft/vscode/blob/f405fe233bbd3fd0647968e9356c2816362b2b3d/package.json",
       "title": "microsoft/vscode: package.json",
       "locator": "packageManager, test/compile/check scripts, first 110 lines",
-      "revision": "f405fe233bbd3fd0647968e9356c2816362b2b3d"
+      "revision": "f405fe233bbd3fd0647968e9356c2816362b2b3d",
+      "pinned": true
     },
     {
       "url": "https://github.com/microsoft/vscode/blob/f405fe233bbd3fd0647968e9356c2816362b2b3d/test/unit/package.json",
       "title": "microsoft/vscode: test/unit/package.json",
       "locator": "Private runner dependencies",
-      "revision": "f405fe233bbd3fd0647968e9356c2816362b2b3d"
+      "revision": "f405fe233bbd3fd0647968e9356c2816362b2b3d",
+      "pinned": true
     },
     {
       "url": "https://github.com/microsoft/vscode/commit/f405fe233bbd3fd0647968e9356c2816362b2b3d",
       "title": "microsoft/vscode: pinned change",
       "locator": "test/unit workspace member, dependency moves and lockfile importer changes",
-      "revision": "f405fe233bbd3fd0647968e9356c2816362b2b3d"
+      "revision": "f405fe233bbd3fd0647968e9356c2816362b2b3d",
+      "pinned": true
     }
   ],
   "evidence": {

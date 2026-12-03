@@ -31,25 +31,29 @@
       "url": "https://github.com/sqlite/sqlite/blob/425bfb8aa82e2fd7829d055335f164eaf617eae0/README.md",
       "title": "sqlite/sqlite: README.md",
       "locator": "Version control, compilation and source tree map, first 200 lines",
-      "revision": "425bfb8aa82e2fd7829d055335f164eaf617eae0"
+      "revision": "425bfb8aa82e2fd7829d055335f164eaf617eae0",
+      "pinned": true
     },
     {
       "url": "https://github.com/sqlite/sqlite/blob/425bfb8aa82e2fd7829d055335f164eaf617eae0/manifest.uuid",
       "title": "sqlite/sqlite: manifest.uuid",
       "locator": "Canonical Fossil check-in associated with the inspected Git mirror",
-      "revision": "425bfb8aa82e2fd7829d055335f164eaf617eae0"
+      "revision": "425bfb8aa82e2fd7829d055335f164eaf617eae0",
+      "pinned": true
     },
     {
       "url": "https://github.com/sqlite/sqlite/blob/425bfb8aa82e2fd7829d055335f164eaf617eae0/tool/mksqlite3c.tcl",
       "title": "sqlite/sqlite: tool/mksqlite3c.tcl",
       "locator": "Generator prerequisites, generated parser inputs and core-only output, first 120 lines",
-      "revision": "425bfb8aa82e2fd7829d055335f164eaf617eae0"
+      "revision": "425bfb8aa82e2fd7829d055335f164eaf617eae0",
+      "pinned": true
     },
     {
       "url": "https://github.com/sqlite/sqlite/blob/425bfb8aa82e2fd7829d055335f164eaf617eae0/main.mk",
       "title": "sqlite/sqlite: main.mk",
       "locator": "sqlite3.c target around line 1146; test/releasetest targets around lines 1937–1948",
-      "revision": "425bfb8aa82e2fd7829d055335f164eaf617eae0"
+      "revision": "425bfb8aa82e2fd7829d055335f164eaf617eae0",
+      "pinned": true
     }
   ],
   "evidence": {

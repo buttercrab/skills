@@ -31,7 +31,8 @@
       "url": "https://advait.org/files/lee_2025_ai_critical_thinking_survey.pdf",
       "title": "The Impact of Generative AI on Critical Thinking: Self-Reported Reductions in Cognitive Effort and Confidence Effects From a Survey of Knowledge Workers — Lee and colleagues",
       "locator": "§§3.1–3.3 survey and cleaning; Table 4; §§6.2–6.3 and conclusion",
-      "revision": "CHI 2025 author-hosted paper, doi:10.1145/3706598.3713778"
+      "revision": "CHI 2025 author-hosted paper, doi:10.1145/3706598.3713778",
+      "pinned": true
     }
   ],
   "evidence": {
@@ -41,7 +42,7 @@
     ],
     "inspected_at": "2026-11-08",
     "freshness": "versioned",
-    "scope": "Fresh reading of survey measures, retained-example counts, regression table, interpretation and limitations; no observed writing experiment or longitudinal assessment."
+    "scope": "Survey measures, retained-example counts, regression table, interpretation and limitations inspected; no observed writing experiment or longitudinal assessment."
   },
   "reuse": "Original annotations and links only; no upstream prose, poems, datasets or study materials redistributed.",
   "related": []

@@ -27,7 +27,8 @@
       "url": "https://support.google.com/docs/answer/6033474",
       "title": "Google Docs Help: Suggest edits",
       "locator": "Suggest changes; Accept/reject one; Review suggested edits; permissions",
-      "revision": "not-versioned; documentation inspected 2026-11-07"
+      "revision": "not-versioned; documentation inspected 2026-11-07",
+      "pinned": false
     }
   ],
   "evidence": {

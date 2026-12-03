@@ -27,7 +27,8 @@
       "url": "https://storage.googleapis.com/gweb-research2023-media/pubtools/4476.pdf",
       "title": "Modern Code Review: A Case Study at Google",
       "locator": "Sections 3.2–3.4 methods/limits; 5 review mechanics; 7.1–7.3 interpretation",
-      "revision": "ICSE-SEIP 2018; DOI 10.1145/3183519.3183525"
+      "revision": "ICSE-SEIP 2018; DOI 10.1145/3183519.3183525",
+      "pinned": true
     }
   ],
   "evidence": {
@@ -37,7 +38,7 @@
     ],
     "inspected_at": "2026-11-07",
     "freshness": "historical",
-    "scope": "Primary PDF methods, review mechanics, analyzer feedback and limitations freshly read; historical observational mixed-method evidence."
+    "scope": "Primary PDF methods, review mechanics, analyzer feedback and limitations read; historical observational mixed-method evidence."
   },
   "reuse": "Original annotation and source links only; no upstream files, screenshots, paper figures or tooling redistributed. Source-specific reuse terms must be checked before copying.",
   "related": []

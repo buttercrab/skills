@@ -4,7 +4,7 @@
   "kind": "study",
   "title": "Inozemtseva and Holmes: coverage is an incomplete quality signal",
   "summary": "Keep coverage, test-suite size and fault-detection evidence separate when deciding which tests a repository needs.",
-  "status": "curated",
+  "status": "needs-review",
   "availability": "public",
   "facets": {
     "tasks": [
@@ -27,7 +27,8 @@
       "url": "https://cs.uwaterloo.ca/~rtholmes/papers/icse_2014_inozemtseva.pdf",
       "title": "Coverage Is Not Strongly Correlated with Test Suite Effectiveness",
       "locator": "Section 3 methods; results controlling suite size; section 6 threats",
-      "revision": "ICSE 2014 primary author PDF; method inspection retained from earlier 2026-11-07 REP-24 dossier"
+      "revision": "ICSE 2014 primary author PDF",
+      "pinned": true
     }
   ],
   "evidence": {
@@ -37,7 +38,7 @@
     ],
     "inspected_at": "2026-11-07",
     "freshness": "historical",
-    "scope": "Historical substantive method/result inspection attributed to earlier repositories dossier REP-24; this lane refreshed opening pages only, then method/limits reads repeatedly timed out. No fresh full-method or empirical replication claim."
+    "scope": "Opening pages inspected on 2026-11-07; methods, results and threats not re-read on 2026-11-07. No empirical replication claim."
   },
   "reuse": "Original annotation and source links only; no upstream files, screenshots, paper figures or tooling redistributed. Source-specific reuse terms must be checked before copying.",
   "related": [
@@ -58,7 +59,7 @@ Use when a percentage threshold is proposed as proof of repository quality or a 
 
 ## What to inspect
 
-The retained study record describes sampled suites across five large Java systems, with fault detection approximated using mutation and suite size controlled. Its headline association changes after controlling for size.
+The study samples suites across five large Java systems, approximates fault detection with mutation and controls suite size. Its headline association changes after controlling for size.
 
 ## What to borrow and adapt
 
@@ -66,4 +67,4 @@ Use uncovered changed behavior as an investigation lead. Ask which assertion dis
 
 ## Mismatches and limits
 
-This is not evidence that coverage is useless or that a team's existing gate should be lowered. Generated suites, mutants and sampled Java systems limit transfer. Substantive methods/results evidence is retained from the earlier same-day dossier; this lane fetched the opening but repeated method-section reads timed out. It did not independently revalidate those methods or reproduce the experiment.
+This is not evidence that coverage is useless or that a team's existing gate should be lowered. Generated suites, mutants and sampled Java systems limit transfer. The methods, results and threats were not re-read on 2026-11-07, and the experiment was not reproduced.

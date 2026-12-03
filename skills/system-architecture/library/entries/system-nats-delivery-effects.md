@@ -32,19 +32,22 @@
       "url": "https://docs.nats.io/learn/jetstream/delivery-and-acknowledgment",
       "title": "NATS delivery and acknowledgment",
       "locator": "Consumer ack/redelivery loop and source of at-least-once delivery",
-      "revision": "Live documentation read 2026-11-07; not a frozen release"
+      "revision": "Live documentation read 2026-11-07; not a frozen release",
+      "pinned": false
     },
     {
       "url": "https://docs.nats.io/learn/jetstream/acknowledgment",
       "title": "NATS ack responses and redelivery",
       "locator": "AckWait, ack/nak/term/in-progress, consumer policy, MaxDeliver and advisory limits",
-      "revision": "Live documentation read 2026-11-07; not a frozen release"
+      "revision": "Live documentation read 2026-11-07; not a frozen release",
+      "pinned": false
     },
     {
       "url": "https://github.com/nats-io/nats-server/blob/59bf235aea63881477dd485af3579be2ffc32b0c/server/consumer.go",
       "title": "nats-io/nats-server: server/consumer.go",
       "locator": "ConsumerConfig fields; AckPolicy constants around 353; processNak; checkPending around 6268",
-      "revision": "59bf235aea63881477dd485af3579be2ffc32b0c"
+      "revision": "59bf235aea63881477dd485af3579be2ffc32b0c",
+      "pinned": true
     }
   ],
   "evidence": {
@@ -52,8 +55,8 @@
       "source-inspected"
     ],
     "inspected_at": "2026-11-07",
-    "freshness": "versioned",
-    "scope": "Fresh first-party delivery/ack text and selected pinned consumer source inspected. Old route redirect recorded. No broker, external side effect, upstream program or rendered diagram executed."
+    "freshness": "live-at-inspection",
+    "scope": "First-party delivery/ack text and selected pinned consumer source inspected. Old route redirect recorded. No broker, external side effect, upstream program or rendered diagram executed."
   },
   "reuse": "Original contextual annotations and exact source links only. No upstream code, diagrams, assets or packages redistributed; no license or operational assurance inferred.",
   "related": []

@@ -26,13 +26,15 @@
       "url": "https://research.google/pubs/measuring-the-user-experience-on-a-large-scale-user-centered-metrics-for-web-applications/",
       "title": "Measuring the User Experience on a Large Scale",
       "locator": "Official publication entry and linked author-version paper",
-      "revision": "Rodden, Hutchinson and Fu, CHI 2010"
+      "revision": "Rodden, Hutchinson and Fu, CHI 2010",
+      "pinned": true
     },
     {
       "url": "https://static.googleusercontent.com/media/research.google.com/en//pubs/archive/36299.pdf",
       "title": "HEART metrics author version",
       "locator": "PULSE comparison; HEART; Goals–Signals–Metrics process and cases",
-      "revision": "Author version hosted by Google Research; 2010"
+      "revision": "Author version hosted by Google Research; 2010",
+      "pinned": true
     }
   ],
   "evidence": {

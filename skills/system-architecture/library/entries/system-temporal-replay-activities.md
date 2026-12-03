@@ -32,19 +32,22 @@
       "url": "https://github.com/temporalio/sdk-go/blob/72dabe87bba70ab346a4688c13b974dc181aa892/workflow/doc.go",
       "title": "temporalio/sdk-go: workflow/doc.go",
       "locator": "Overview, deterministic implementation restrictions and SDK time/concurrency alternatives, selected lines 1–210",
-      "revision": "72dabe87bba70ab346a4688c13b974dc181aa892"
+      "revision": "72dabe87bba70ab346a4688c13b974dc181aa892",
+      "pinned": true
     },
     {
       "url": "https://github.com/temporalio/sdk-go/blob/72dabe87bba70ab346a4688c13b974dc181aa892/activity/doc.go",
       "title": "temporalio/sdk-go: activity/doc.go",
       "locator": "Activity implementation, cancellation/heartbeat, errors and timeout contracts, selected lines 1–150",
-      "revision": "72dabe87bba70ab346a4688c13b974dc181aa892"
+      "revision": "72dabe87bba70ab346a4688c13b974dc181aa892",
+      "pinned": true
     },
     {
       "url": "https://github.com/temporalio/sdk-go/blob/72dabe87bba70ab346a4688c13b974dc181aa892/workflow/workflow.go",
       "title": "temporalio/sdk-go: workflow/workflow.go",
       "locator": "ExecuteActivity Future/error/cancellation contract and local-activity differences around lines 289 onward",
-      "revision": "72dabe87bba70ab346a4688c13b974dc181aa892"
+      "revision": "72dabe87bba70ab346a4688c13b974dc181aa892",
+      "pinned": true
     }
   ],
   "evidence": {
@@ -53,7 +56,7 @@
     ],
     "inspected_at": "2026-11-07",
     "freshness": "versioned",
-    "scope": "Fresh selected pinned workflow/activity documentation and ExecuteActivity wrapper contracts inspected. No SDK execution, replay, server, workflow history or external-effect testing."
+    "scope": "Selected pinned workflow/activity documentation and ExecuteActivity wrapper contracts inspected. No SDK execution, replay, server, workflow history or external-effect testing."
   },
   "reuse": "Original contextual annotations and exact source links only. No upstream code, diagrams, assets or packages redistributed; no license or operational assurance inferred.",
   "related": []

@@ -30,13 +30,15 @@
       "url": "https://korean.go.kr/common/download.do%3Bfront%3D4DC3D24A016834DD1A7392F51B61BC16?c_file_name=901b4032-ae19-4457-87b7-e0f61c04378e.pdf&file_path=etcData&o_file_name=%E2%98%85%EC%89%AC%EC%9A%B4_%EA%B3%B5%EA%B3%B5%EC%96%B8%EC%96%B4_%EC%93%B0%EA%B8%B0_%EA%B8%B0%EB%B3%B8_%EA%B8%B8%EC%9E%A1%EC%9D%B4%28%EC%B5%9C%EC%A2%85_%EB%B0%B0%ED%8F%AC%29%EB%8B%A8%EB%A9%B4.pdf",
       "title": "쉬운 공공언어 쓰기 길잡이 — 문화체육관광부·국립국어원",
       "locator": "Publication page; printed pp. 9, 12–18, 20–22",
-      "revision": "Published 2014-05; inspected 2026-11-08"
+      "revision": "Published 2014-05; inspected 2026-11-08",
+      "pinned": true
     },
     {
       "url": "https://www.mcst.go.kr/site/s_policy/dept/deptView.jsp?pDataCD=0417000000&pSeq=717",
       "title": "문화체육관광부: 쉬운 공공언어 쓰기 길잡이",
       "locator": "Publication listing, scope, attachment and reuse notice",
-      "revision": "Posted 2014-06-17; inspected 2026-11-08"
+      "revision": "Posted 2014-06-17; inspected 2026-11-08",
+      "pinned": true
     }
   ],
   "evidence": {

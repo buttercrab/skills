@@ -3,7 +3,8 @@
   "generated_from": "library/entries/*.md",
   "record_count": 48,
   "status_counts": {
-    "curated": 48
+    "curated": 47,
+    "needs-review": 1
   },
   "resources": [
     {
@@ -39,44 +40,49 @@
         ],
         "inspected_at": "2026-11-07",
         "freshness": "versioned",
-        "scope": "Five pinned repository artifacts freshly read. Contributor entry and maintainer sections inspected, schema and slug checker followed into configured CI; no build or translation/deployment interaction."
+        "scope": "Five pinned repository artifacts read. Contributor entry and maintainer sections inspected, schema and slug checker followed into configured CI; no build or translation/deployment interaction."
       },
       "related": [
         "docs-mdn-content-contracts",
         "quality-generated-source-authority"
       ],
       "path": "library/entries/docs-astro-localized-contracts.md",
-      "card_sha256": "39a0243f1fd4fa8860c93cc88bd92f1dfc10b144c589c48df66b8c3a2ea0c22b",
+      "card_sha256": "e0195566ed92ed92d12633632fd2d5c0598b46b9701ad33b840095b933969409",
       "sources": [
         {
           "url": "https://github.com/withastro/docs/blob/c73a3bea5a635c1afce0f0516ff22ecb34a3d7d4/CONTRIBUTING.md",
           "title": "withastro/docs: CONTRIBUTING.md",
           "locator": "Types of Contributions; i18n; Pages generated from outside sources; maintainer release process",
-          "revision": "c73a3bea5a635c1afce0f0516ff22ecb34a3d7d4"
+          "revision": "c73a3bea5a635c1afce0f0516ff22ecb34a3d7d4",
+          "pinned": true
         },
         {
           "url": "https://github.com/withastro/docs/blob/c73a3bea5a635c1afce0f0516ff22ecb34a3d7d4/package.json",
           "title": "withastro/docs: package.json",
           "locator": "check, docgen, lint:linkcheck and lint:slugcheck scripts",
-          "revision": "c73a3bea5a635c1afce0f0516ff22ecb34a3d7d4"
+          "revision": "c73a3bea5a635c1afce0f0516ff22ecb34a3d7d4",
+          "pinned": true
         },
         {
           "url": "https://github.com/withastro/docs/blob/c73a3bea5a635c1afce0f0516ff22ecb34a3d7d4/src/content.config.ts",
           "title": "withastro/docs: src/content.config.ts",
           "locator": "docsCollectionSchema, docs collection and external loaders",
-          "revision": "c73a3bea5a635c1afce0f0516ff22ecb34a3d7d4"
+          "revision": "c73a3bea5a635c1afce0f0516ff22ecb34a3d7d4",
+          "pinned": true
         },
         {
           "url": "https://github.com/withastro/docs/blob/c73a3bea5a635c1afce0f0516ff22ecb34a3d7d4/scripts/lint-slugcheck.mjs",
           "title": "withastro/docs: scripts/lint-slugcheck.mjs",
           "locator": "English counterpart discovery and failure exit",
-          "revision": "c73a3bea5a635c1afce0f0516ff22ecb34a3d7d4"
+          "revision": "c73a3bea5a635c1afce0f0516ff22ecb34a3d7d4",
+          "pinned": true
         },
         {
           "url": "https://github.com/withastro/docs/blob/c73a3bea5a635c1afce0f0516ff22ecb34a3d7d4/.github/workflows/ci.yml",
           "title": "withastro/docs: .github/workflows/ci.yml",
           "locator": "astrocheck, eslint, slugcheck and linkcheck jobs",
-          "revision": "c73a3bea5a635c1afce0f0516ff22ecb34a3d7d4"
+          "revision": "c73a3bea5a635c1afce0f0516ff22ecb34a3d7d4",
+          "pinned": true
         }
       ]
     },
@@ -110,7 +116,7 @@
         ],
         "inspected_at": "2026-11-07",
         "freshness": "live-at-inspection",
-        "scope": "Both primary framework pages freshly read; conceptual guidance, not a measured outcome or applied site migration."
+        "scope": "Both primary framework pages read; conceptual guidance, not a measured outcome or applied site migration."
       },
       "related": [
         "docs-docs-as-code",
@@ -119,19 +125,21 @@
         "docs-rust-book-source-listings"
       ],
       "path": "library/entries/docs-diataxis-reader-needs.md",
-      "card_sha256": "65e05c62324111fdef228d289bb9f3c4fc0f864eb255c3fd3eb1bab5c3724a4d",
+      "card_sha256": "1e8d5648b0ac808a2e85232e1a11d843f6ea2e09e14a875bc34b44c386a9ea03",
       "sources": [
         {
           "url": "https://diataxis.fr/how-to-use-diataxis/",
           "title": "Diataxis as a guide to work",
           "locator": "Use as a guide, not a plan; Don’t worry about structure; Work one step at a time",
-          "revision": "Live primary framework guidance inspected 2026-11-07"
+          "revision": "Live primary framework guidance inspected 2026-11-07",
+          "pinned": false
         },
         {
           "url": "https://diataxis.fr/compass/",
           "title": "Diataxis compass",
           "locator": "action/cognition and acquisition/application decision table; Using the compass",
-          "revision": "Live primary framework guidance inspected 2026-11-07"
+          "revision": "Live primary framework guidance inspected 2026-11-07",
+          "pinned": false
         }
       ]
     },
@@ -164,7 +172,7 @@
         ],
         "inspected_at": "2026-11-07",
         "freshness": "live-at-inspection",
-        "scope": "Two primary community guides freshly read; linked talks, books and toolchain not followed or treated as inspected evidence."
+        "scope": "Two primary community guides read; linked talks, books and toolchain not followed or treated as inspected evidence."
       },
       "related": [
         "docs-diataxis-reader-needs",
@@ -172,19 +180,21 @@
         "docs-study-change-questions"
       ],
       "path": "library/entries/docs-docs-as-code.md",
-      "card_sha256": "cb2d9a95820dfea161c57ff90ff2bc6dee9bb4416a99516dfebccbe833e1c7c4",
+      "card_sha256": "da732bba70a214ee0fc12ddb352d5b35155bbd8ed839eb24dbc648f910a55468",
       "sources": [
         {
           "url": "https://www.writethedocs.org/guide/docs-as-code/",
           "title": "Write the Docs: Docs as code",
           "locator": "definition, workflow tools, claimed benefits and further resources",
-          "revision": "Live primary community guide inspected 2026-11-07"
+          "revision": "Live primary community guide inspected 2026-11-07",
+          "pinned": false
         },
         {
           "url": "https://www.writethedocs.org/guide/writing/beginners-guide-to-docs/",
           "title": "Write the Docs: How to write software documentation",
           "locator": "audiences; problem/example/support/contribution/install; start simple",
-          "revision": "Live primary community guide inspected 2026-11-07"
+          "revision": "Live primary community guide inspected 2026-11-07",
+          "pinned": false
         }
       ]
     },
@@ -217,7 +227,7 @@
         ],
         "inspected_at": "2026-11-07",
         "freshness": "live-at-inspection",
-        "scope": "Official feature semantics freshly read, including syntax and enforcement sections; no repository settings, permissions or sample PR tested."
+        "scope": "Official feature semantics read, including syntax and enforcement sections; no repository settings, permissions or sample PR tested."
       },
       "related": [
         "docs-github-contribution-entry",
@@ -226,13 +236,14 @@
         "repo-large-godot"
       ],
       "path": "library/entries/docs-github-codeowners.md",
-      "card_sha256": "35fd928b719adb1ef289127ff11809c6c872104de94bf6fd61bdefc1d0c7b5d2",
+      "card_sha256": "51d757f732eee4e90773efa1bf4e73b519bb6e629872035202c1da6aa9dc6d66",
       "sources": [
         {
           "url": "https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-code-owners",
           "title": "GitHub Docs: About code owners",
           "locator": "file location/base branch; syntax/last matching pattern; branch protection and multiple owners",
-          "revision": "Live official documentation inspected 2026-11-07"
+          "revision": "Live official documentation inspected 2026-11-07",
+          "pinned": false
         }
       ]
     },
@@ -266,7 +277,7 @@
         ],
         "inspected_at": "2026-11-07",
         "freshness": "live-at-inspection",
-        "scope": "Official contributor and inherited-community-file guidance freshly read. No organization defaults or live contributor path tested."
+        "scope": "Official contributor and inherited-community-file guidance read. No organization defaults or live contributor path tested."
       },
       "related": [
         "docs-diataxis-reader-needs",
@@ -276,19 +287,21 @@
         "repo-small-click"
       ],
       "path": "library/entries/docs-github-contribution-entry.md",
-      "card_sha256": "f8c476ebf0981f243c96eefc19ff8117487dde2e3ec737d58b3868d94e6fb23f",
+      "card_sha256": "1b29145e9e05247c402d8343628008fc712a3d84dcdad8f9bc9c742c11aa35fd",
       "sources": [
         {
           "url": "https://docs.github.com/en/communities/setting-up-your-project-for-healthy-contributions/setting-guidelines-for-repository-contributors",
           "title": "GitHub Docs: contributor guidelines",
           "locator": "surfaced links, file locations and precedence; suggested contents",
-          "revision": "Live official documentation inspected 2026-11-07"
+          "revision": "Live official documentation inspected 2026-11-07",
+          "pinned": false
         },
         {
           "url": "https://docs.github.com/en/communities/setting-up-your-project-for-healthy-contributions/creating-a-default-community-health-file",
           "title": "GitHub Docs: default community health files",
           "locator": "default .github repository; supported files and precedence",
-          "revision": "Live official documentation inspected 2026-11-07"
+          "revision": "Live official documentation inspected 2026-11-07",
+          "pinned": false
         }
       ]
     },
@@ -322,7 +335,7 @@
         ],
         "inspected_at": "2026-11-07",
         "freshness": "live-at-inspection",
-        "scope": "Two official review-guidance pages freshly read; no change review or organizational rollout executed."
+        "scope": "Two official review-guidance pages read; no change review or organizational rollout executed."
       },
       "related": [
         "docs-rust-api-contracts",
@@ -331,19 +344,21 @@
         "repo-small-p-limit"
       ],
       "path": "library/entries/docs-google-change-review.md",
-      "card_sha256": "a572886c76da2cc390804d9532b8f6010724f90470c7684a83cd596f8eb7b743",
+      "card_sha256": "631fb60fa0c9fd3c16170ca8dc10982ada9d9e0aedc0d7b2031274e0b77de6da",
       "sources": [
         {
           "url": "https://google.github.io/eng-practices/review/reviewer/looking-for.html",
           "title": "What to look for in a code review",
           "locator": "Design; Complexity; Tests; Style; Documentation; Exceptions",
-          "revision": "Live primary guidance inspected 2026-11-07"
+          "revision": "Live primary guidance inspected 2026-11-07",
+          "pinned": false
         },
         {
           "url": "https://google.github.io/eng-practices/review/reviewer/standard.html",
           "title": "The standard of code review",
           "locator": "Continuous code-health improvement; Principles; Resolving Conflicts",
-          "revision": "Live primary guidance inspected 2026-11-07"
+          "revision": "Live primary guidance inspected 2026-11-07",
+          "pinned": false
         }
       ]
     },
@@ -379,7 +394,7 @@
         ],
         "inspected_at": "2026-11-07",
         "freshness": "versioned",
-        "scope": "Six pinned source artifacts freshly read; current branch SHA resolved through GitHub. No install, generator, linter, CI, preview or published redirect tested."
+        "scope": "Six pinned source artifacts read; current branch SHA resolved through GitHub. No install, generator, linter, CI, preview or published redirect tested."
       },
       "related": [
         "docs-astro-localized-contracts",
@@ -388,43 +403,49 @@
         "docs-github-contribution-entry"
       ],
       "path": "library/entries/docs-mdn-content-contracts.md",
-      "card_sha256": "993476ba477d52174d55908567d2f8f08e5e96f3c820e042a8f9902dd2a480ac",
+      "card_sha256": "fe98bf68bf5088072bb887185cab08070839c538cd300fbd571d393a3d90e8f1",
       "sources": [
         {
           "url": "https://github.com/mdn/content/blob/288e644117c29285df2acf37a2ac97f57546a146/CONTRIBUTING.md",
           "title": "mdn/content: CONTRIBUTING.md",
           "locator": "Documentation conventions; Front matter; Moving documents; Redirecting a document",
-          "revision": "288e644117c29285df2acf37a2ac97f57546a146"
+          "revision": "288e644117c29285df2acf37a2ac97f57546a146",
+          "pinned": true
         },
         {
           "url": "https://github.com/mdn/content/blob/288e644117c29285df2acf37a2ac97f57546a146/package.json",
           "title": "mdn/content: package.json",
           "locator": "scripts content, lint:fm, start, build",
-          "revision": "288e644117c29285df2acf37a2ac97f57546a146"
+          "revision": "288e644117c29285df2acf37a2ac97f57546a146",
+          "pinned": true
         },
         {
           "url": "https://github.com/mdn/content/blob/288e644117c29285df2acf37a2ac97f57546a146/front-matter-config.json",
           "title": "mdn/content: front-matter-config.json",
           "locator": "schema.required, additionalProperties and slug/page-type cases",
-          "revision": "288e644117c29285df2acf37a2ac97f57546a146"
+          "revision": "288e644117c29285df2acf37a2ac97f57546a146",
+          "pinned": true
         },
         {
           "url": "https://github.com/mdn/content/blob/288e644117c29285df2acf37a2ac97f57546a146/scripts/front-matter_utils.js",
           "title": "mdn/content: scripts/front-matter_utils.js",
           "locator": "getAjvValidator and checkFrontMatter",
-          "revision": "288e644117c29285df2acf37a2ac97f57546a146"
+          "revision": "288e644117c29285df2acf37a2ac97f57546a146",
+          "pinned": true
         },
         {
           "url": "https://github.com/mdn/content/blob/288e644117c29285df2acf37a2ac97f57546a146/scripts/update-moved-file-links.js",
           "title": "mdn/content: scripts/update-moved-file-links.js",
           "locator": "--check; Git rename detection; link replacements",
-          "revision": "288e644117c29285df2acf37a2ac97f57546a146"
+          "revision": "288e644117c29285df2acf37a2ac97f57546a146",
+          "pinned": true
         },
         {
           "url": "https://github.com/mdn/content/blob/288e644117c29285df2acf37a2ac97f57546a146/.github/workflows/pr-check_redirects.yml",
           "title": "mdn/content: .github/workflows/pr-check_redirects.yml",
           "locator": "internal path filter and validate-redirects step",
-          "revision": "288e644117c29285df2acf37a2ac97f57546a146"
+          "revision": "288e644117c29285df2acf37a2ac97f57546a146",
+          "pinned": true
         }
       ]
     },
@@ -459,7 +480,7 @@
         ],
         "inspected_at": "2026-11-07",
         "freshness": "live-at-inspection",
-        "scope": "Primary Rust API documentation guidance freshly read; no compilation, current Cargo-metadata audit or API completeness measurement."
+        "scope": "Primary Rust API documentation guidance read; no compilation, current Cargo-metadata audit or API completeness measurement."
       },
       "related": [
         "docs-google-change-review",
@@ -467,13 +488,14 @@
         "repo-small-go-cmp"
       ],
       "path": "library/entries/docs-rust-api-contracts.md",
-      "card_sha256": "6daeb27d608502f70f95293ff106e2c7f1388ffbb9cb89bc0271e5c907bc0313",
+      "card_sha256": "22aa0bc0f52a4fc8cf955d4201200b44be22f5cadadeadfa00c501e6f77dc7c0",
       "sources": [
         {
           "url": "https://rust-lang.github.io/api-guidelines/documentation.html",
           "title": "Rust API Guidelines: Documentation",
           "locator": "C-CRATE-DOC, C-EXAMPLE, C-QUESTION-MARK, C-FAILURE and C-RELNOTES",
-          "revision": "Live primary guidelines inspected 2026-11-07"
+          "revision": "Live primary guidelines inspected 2026-11-07",
+          "pinned": false
         }
       ]
     },
@@ -510,62 +532,70 @@
         ],
         "inspected_at": "2026-11-07",
         "freshness": "versioned",
-        "scope": "Eight pinned repository artifacts freshly read; source includes and CI path followed. No Rust/mdBook/tool download, executable example, package test or release run."
+        "scope": "Eight pinned repository artifacts read; source includes and CI path followed. No Rust/mdBook/tool download, executable example, package test or release run."
       },
       "related": [
         "docs-diataxis-reader-needs",
         "quality-generated-source-authority"
       ],
       "path": "library/entries/docs-rust-book-source-listings.md",
-      "card_sha256": "0864a9809a0c5b4a8beef5a9a670404b76ec23cc2c945b9580c0ddfe6b2962bd",
+      "card_sha256": "c19f25941ade32a572b8df3efb5ae95d6d0dfbb23bc69da23b0b48e6204c4a8b",
       "sources": [
         {
           "url": "https://github.com/rust-lang/book/blob/2771df165f092a4fbb9f46b5b2e7450f19010adb/README.md",
           "title": "rust-lang/book: README.md",
           "locator": "Building; tests; contribution/release-train expectations",
-          "revision": "2771df165f092a4fbb9f46b5b2e7450f19010adb"
+          "revision": "2771df165f092a4fbb9f46b5b2e7450f19010adb",
+          "pinned": true
         },
         {
           "url": "https://github.com/rust-lang/book/blob/2771df165f092a4fbb9f46b5b2e7450f19010adb/CONTRIBUTING.md",
           "title": "rust-lang/book: CONTRIBUTING.md",
           "locator": "Where to Edit; Checking for Fixes; Expectations",
-          "revision": "2771df165f092a4fbb9f46b5b2e7450f19010adb"
+          "revision": "2771df165f092a4fbb9f46b5b2e7450f19010adb",
+          "pinned": true
         },
         {
           "url": "https://github.com/rust-lang/book/blob/2771df165f092a4fbb9f46b5b2e7450f19010adb/src/ch12-01-accepting-command-line-arguments.md",
           "title": "rust-lang/book: src/ch12-01-accepting-command-line-arguments.md",
           "locator": "Listings 12-1/12-2 rustdoc_include and included output",
-          "revision": "2771df165f092a4fbb9f46b5b2e7450f19010adb"
+          "revision": "2771df165f092a4fbb9f46b5b2e7450f19010adb",
+          "pinned": true
         },
         {
           "url": "https://github.com/rust-lang/book/blob/2771df165f092a4fbb9f46b5b2e7450f19010adb/listings/ch12-an-io-project/listing-12-01/src/main.rs",
           "title": "rust-lang/book: listings/ch12-an-io-project/listing-12-01/src/main.rs",
           "locator": "executable listing source",
-          "revision": "2771df165f092a4fbb9f46b5b2e7450f19010adb"
+          "revision": "2771df165f092a4fbb9f46b5b2e7450f19010adb",
+          "pinned": true
         },
         {
           "url": "https://github.com/rust-lang/book/blob/2771df165f092a4fbb9f46b5b2e7450f19010adb/book.toml",
           "title": "rust-lang/book: book.toml",
           "locator": "preprocessors, HTML redirects and nostarch sync comment",
-          "revision": "2771df165f092a4fbb9f46b5b2e7450f19010adb"
+          "revision": "2771df165f092a4fbb9f46b5b2e7450f19010adb",
+          "pinned": true
         },
         {
           "url": "https://github.com/rust-lang/book/blob/2771df165f092a4fbb9f46b5b2e7450f19010adb/.github/workflows/main.yml",
           "title": "rust-lang/book: .github/workflows/main.yml",
           "locator": "trpl build before mdbook test; package_tests; lint",
-          "revision": "2771df165f092a4fbb9f46b5b2e7450f19010adb"
+          "revision": "2771df165f092a4fbb9f46b5b2e7450f19010adb",
+          "pinned": true
         },
         {
           "url": "https://github.com/rust-lang/book/blob/2771df165f092a4fbb9f46b5b2e7450f19010adb/packages/trpl/Cargo.toml",
           "title": "rust-lang/book: packages/trpl/Cargo.toml",
           "locator": "standalone support crate workspace boundary",
-          "revision": "2771df165f092a4fbb9f46b5b2e7450f19010adb"
+          "revision": "2771df165f092a4fbb9f46b5b2e7450f19010adb",
+          "pinned": true
         },
         {
           "url": "https://github.com/rust-lang/book/blob/2771df165f092a4fbb9f46b5b2e7450f19010adb/ci/validate.sh",
           "title": "rust-lang/book: ci/validate.sh",
           "locator": "link2print references loop",
-          "revision": "2771df165f092a4fbb9f46b5b2e7450f19010adb"
+          "revision": "2771df165f092a4fbb9f46b5b2e7450f19010adb",
+          "pinned": true
         }
       ]
     },
@@ -600,7 +630,7 @@
         ],
         "inspected_at": "2026-11-07",
         "freshness": "historical",
-        "scope": "Primary PDF methods, results categories and limitations freshly read. Historical qualitative evidence; no participant data reanalysis or repository experiment."
+        "scope": "Primary PDF methods, results categories and limitations read. Historical qualitative evidence; no participant data reanalysis or repository experiment."
       },
       "related": [
         "docs-docs-as-code",
@@ -608,13 +638,14 @@
         "repo-small-p-limit"
       ],
       "path": "library/entries/docs-study-change-questions.md",
-      "card_sha256": "5e8ef173d84c23cde907f1f2de0ed7fb26c4d05768b01da4cf1020f3eaa3fccd",
+      "card_sha256": "2054b65e3bddd129f4d2deeacfbb4bccc2d1600a6cb0d1faf773d7ff740a17c7",
       "sources": [
         {
           "url": "https://www.cs.ubc.ca/~murphy/papers/other/asking-answering-fse06.pdf",
           "title": "Questions Programmers Ask During Software Evolution Tasks",
           "locator": "Sections 3.1–3.2 methods; 4–5 question/answer categories; 7.1–7.2 limitations",
-          "revision": "FSE 2006 primary author PDF"
+          "revision": "FSE 2006 primary author PDF",
+          "pinned": true
         }
       ]
     },
@@ -623,7 +654,7 @@
       "kind": "study",
       "title": "Inozemtseva and Holmes: coverage is an incomplete quality signal",
       "summary": "Keep coverage, test-suite size and fault-detection evidence separate when deciding which tests a repository needs.",
-      "status": "curated",
+      "status": "needs-review",
       "availability": "public",
       "facets": {
         "tasks": [
@@ -648,7 +679,7 @@
         ],
         "inspected_at": "2026-11-07",
         "freshness": "historical",
-        "scope": "Historical substantive method/result inspection attributed to earlier repositories dossier REP-24; this lane refreshed opening pages only, then method/limits reads repeatedly timed out. No fresh full-method or empirical replication claim."
+        "scope": "Opening pages inspected on 2026-11-07; methods, results and threats not re-read on 2026-11-07. No empirical replication claim."
       },
       "related": [
         "quality-python-distribution-checks",
@@ -658,13 +689,14 @@
         "repo-small-pytest"
       ],
       "path": "library/entries/docs-study-coverage-limits.md",
-      "card_sha256": "db52e91e7a6a5549dbdd063d41f78d49dee2e96befa0aea557df67f76935f1da",
+      "card_sha256": "7e07c6ca6e37ee3a6aac172c1f2375c351a9035544f027182ecf27b868552882",
       "sources": [
         {
           "url": "https://cs.uwaterloo.ca/~rtholmes/papers/icse_2014_inozemtseva.pdf",
           "title": "Coverage Is Not Strongly Correlated with Test Suite Effectiveness",
           "locator": "Section 3 methods; results controlling suite size; section 6 threats",
-          "revision": "ICSE 2014 primary author PDF; method inspection retained from earlier 2026-11-07 REP-24 dossier"
+          "revision": "ICSE 2014 primary author PDF",
+          "pinned": true
         }
       ]
     },
@@ -698,20 +730,21 @@
         ],
         "inspected_at": "2026-11-07",
         "freshness": "historical",
-        "scope": "Primary PDF methods, review mechanics, analyzer feedback and limitations freshly read; historical observational mixed-method evidence."
+        "scope": "Primary PDF methods, review mechanics, analyzer feedback and limitations read; historical observational mixed-method evidence."
       },
       "related": [
         "docs-github-codeowners",
         "docs-google-change-review"
       ],
       "path": "library/entries/docs-study-google-review.md",
-      "card_sha256": "edf120fdb0b2eaf60489362fc6625d29247fd9fca70350ec4c14bc1c54fa97c7",
+      "card_sha256": "9e99edcdc24c89bf3c3e1f3f4116d8d8596dc8752857574f32af9a8ed373812f",
       "sources": [
         {
           "url": "https://storage.googleapis.com/gweb-research2023-media/pubtools/4476.pdf",
           "title": "Modern Code Review: A Case Study at Google",
           "locator": "Sections 3.2–3.4 methods/limits; 5 review mechanics; 7.1–7.3 interpretation",
-          "revision": "ICSE-SEIP 2018; DOI 10.1145/3183519.3183525"
+          "revision": "ICSE-SEIP 2018; DOI 10.1145/3183519.3183525",
+          "pinned": true
         }
       ]
     },
@@ -755,19 +788,21 @@
         "repo-small-ripgrep"
       ],
       "path": "library/entries/quality-cargo-package-boundary.md",
-      "card_sha256": "3103356aa8785a011c57e09f4506253fee44b384006628298ea3c60deb28cfac",
+      "card_sha256": "70a64739f6fb06d68333c1bf9fb597bff12dd8dbacbca469ab8ee103595c50d9",
       "sources": [
         {
           "url": "https://doc.rust-lang.org/cargo/commands/cargo-package.html",
           "title": "Cargo Book: cargo package",
           "locator": "Archive creation; normalized manifest; path dependencies; extracted build verification; --list; VCS information",
-          "revision": "Live documentation read 2026-11-07; not a pinned implementation revision"
+          "revision": "Live documentation read 2026-11-07; not a pinned implementation revision",
+          "pinned": false
         },
         {
           "url": "https://doc.rust-lang.org/cargo/commands/cargo-publish.html",
           "title": "Cargo Book: cargo publish",
           "locator": "Description; --dry-run; --no-verify; post-upload polling timeout",
-          "revision": "Live documentation read 2026-11-07; not a pinned implementation revision"
+          "revision": "Live documentation read 2026-11-07; not a pinned implementation revision",
+          "pinned": false
         }
       ]
     },
@@ -810,19 +845,21 @@
         "repo-small-uv"
       ],
       "path": "library/entries/quality-cargo-workspace-selection.md",
-      "card_sha256": "22dc670c946d6843c42490174f807348e24a812828188c0761bdef3845649755",
+      "card_sha256": "21743dc4d4e0e05e79fddb03c7525cbe8471672db2d687f405e2ff1b6b3d5f94",
       "sources": [
         {
           "url": "https://doc.rust-lang.org/cargo/reference/workspaces.html",
           "title": "Cargo Book: Workspaces",
           "locator": "Root/virtual workspaces; members/exclude/default-members; package selection and inheritance",
-          "revision": "Live documentation read 2026-11-07; not a pinned implementation revision"
+          "revision": "Live documentation read 2026-11-07; not a pinned implementation revision",
+          "pinned": false
         },
         {
           "url": "https://doc.rust-lang.org/cargo/commands/cargo-publish.html",
           "title": "Cargo Book: cargo publish",
           "locator": "Package selection; default-members; workspace selection; dry-run versus upload",
-          "revision": "Live documentation read 2026-11-07; not a pinned implementation revision"
+          "revision": "Live documentation read 2026-11-07; not a pinned implementation revision",
+          "pinned": false
         }
       ]
     },
@@ -870,19 +907,21 @@
         "repo-small-uv"
       ],
       "path": "library/entries/quality-generated-source-authority.md",
-      "card_sha256": "268456e29c51d258fb6a113fb508979737aef84b9bd8894e75e24d415aa50c45",
+      "card_sha256": "6be940b0ec9cd0d0a3c2880038ffef85da97d9d8246451e0f55f21c21c1adb31",
       "sources": [
         {
           "url": "https://pkg.go.dev/cmd/go#hdr-Generate_Go_files_by_processing_source",
           "title": "Go command: Generate Go files by processing source",
           "locator": "Generate directive semantics; explicit execution; generated-code marker; ordering",
-          "revision": "Page identifies go1.27.3; read 2026-11-07, not claimed latest toolchain"
+          "revision": "Page identifies go1.27.3; read 2026-11-07, not claimed latest toolchain",
+          "pinned": false
         },
         {
           "url": "https://go.dev/blog/generate",
           "title": "Go Blog: Generating code",
           "locator": "2014 motivation and explicit author-versus-consumer generation workflow",
-          "revision": "Rob Pike, 2014-12-22; historical account read 2026-11-07"
+          "revision": "Rob Pike, 2014-12-22; historical account read 2026-11-07",
+          "pinned": true
         }
       ]
     },
@@ -926,25 +965,28 @@
         "repo-small-testify"
       ],
       "path": "library/entries/quality-go-module-workspace-boundaries.md",
-      "card_sha256": "18ca44b2ba26cafe296666019a122a708df1345bda3005c965e19fd0336e4e28",
+      "card_sha256": "5468ae9e951b2d923950c6259f00404c537072e572102e7b71f05497d5826517",
       "sources": [
         {
           "url": "https://go.dev/doc/modules/managing-source",
           "title": "Go: Managing module source",
           "locator": "Choosing repository scope; independent versioning; single/multiple modules",
-          "revision": "Live documentation read 2026-11-07; not a pinned implementation revision"
+          "revision": "Live documentation read 2026-11-07; not a pinned implementation revision",
+          "pinned": false
         },
         {
           "url": "https://go.dev/ref/mod#workspaces",
           "title": "Go Modules Reference",
           "locator": "Workspaces; go.work use/replacement behavior; CI warning and committed-workspace exceptions",
-          "revision": "Live documentation read 2026-11-07; not a pinned implementation revision"
+          "revision": "Live documentation read 2026-11-07; not a pinned implementation revision",
+          "pinned": false
         },
         {
           "url": "https://go.dev/doc/modules/release-workflow",
           "title": "Go: Module release and versioning workflow",
           "locator": "Local unpublished client development; release/version progression",
-          "revision": "Live documentation read 2026-11-07; not a pinned implementation revision"
+          "revision": "Live documentation read 2026-11-07; not a pinned implementation revision",
+          "pinned": false
         }
       ]
     },
@@ -987,25 +1029,28 @@
         "repo-small-p-limit"
       ],
       "path": "library/entries/quality-npm-artifact-exports.md",
-      "card_sha256": "be4c82ee07c9452bab7d39990c3f92e0d702d5ed189f1c8a41caee87e09a1341",
+      "card_sha256": "364b90d9c3733316e594a7ace6fdc90894d8eb45010c0e9a8577f16ba68d0502",
       "sources": [
         {
           "url": "https://docs.npmjs.com/cli/v11/configuring-npm/package-json/",
           "title": "npm CLI 11: package.json",
           "locator": "files/.npmignore inclusion; always included/excluded files; exports/main/private",
-          "revision": "CLI 11.21.2 documentation; live read 2026-11-07"
+          "revision": "CLI 11.21.2 documentation; live read 2026-11-07",
+          "pinned": false
         },
         {
           "url": "https://docs.npmjs.com/cli/v11/commands/npm-pack/",
           "title": "npm CLI 11: npm pack",
           "locator": "dry-run/json/ignore-scripts; description and file-list behavior",
-          "revision": "CLI 11.21.2 documentation; live read 2026-11-07"
+          "revision": "CLI 11.21.2 documentation; live read 2026-11-07",
+          "pinned": false
         },
         {
           "url": "https://nodejs.org/api/packages.html#package-entry-points",
           "title": "Node.js: Packages",
           "locator": "Package entry points; introducing exports; subpath encapsulation",
-          "revision": "Node.js v26.13.0 page inspected 2026-11-07"
+          "revision": "Node.js v26.13.0 page inspected 2026-11-07",
+          "pinned": true
         }
       ]
     },
@@ -1048,19 +1093,21 @@
         "repo-large-vscode"
       ],
       "path": "library/entries/quality-npm-workspace-scope.md",
-      "card_sha256": "820b5658bc7f1da14fb22eb9075eb59d6b04f1c3d971dc8f5cfee66d85213b00",
+      "card_sha256": "34773b103c984be8c123fc88065f36b81bd6e594f468d293d16d28090dbeddf4",
       "sources": [
         {
           "url": "https://docs.npmjs.com/cli/v11/using-npm/workspaces/",
           "title": "npm CLI 11: Workspaces",
           "locator": "Defining/linking workspaces; commands; ordering; --if-present",
-          "revision": "CLI 11.21.2 documentation identifies itself Legacy; read 2026-11-07"
+          "revision": "CLI 11.21.2 documentation identifies itself Legacy; read 2026-11-07",
+          "pinned": true
         },
         {
           "url": "https://docs.npmjs.com/cli/v11/commands/npm-pack/",
           "title": "npm CLI 11: npm pack",
           "locator": "workspace/workspaces/include-workspace-root options",
-          "revision": "CLI 11.21.2 documentation; live read 2026-11-07"
+          "revision": "CLI 11.21.2 documentation; live read 2026-11-07",
+          "pinned": false
         }
       ]
     },
@@ -1102,19 +1149,21 @@
         "repo-small-requests"
       ],
       "path": "library/entries/quality-python-build-metadata.md",
-      "card_sha256": "ae337d2be41a2c926c17e2f749d5b064713fe0d6954474b402dccf372687cb0f",
+      "card_sha256": "d98462521d2fc953ab9d4f235368c1ea9eb4457ec6b399b372b554038a05cfc3",
       "sources": [
         {
           "url": "https://packaging.python.org/en/latest/guides/writing-pyproject-toml/",
           "title": "PyPA: Writing your pyproject.toml",
           "locator": "Build backend; project/dependency groups/tool tables; scripts; requires-python; README/license fields",
-          "revision": "Live documentation read 2026-11-07; not a pinned implementation revision"
+          "revision": "Live documentation read 2026-11-07; not a pinned implementation revision",
+          "pinned": false
         },
         {
           "url": "https://peps.python.org/pep-0517/",
           "title": "PEP 517: build-system interface",
           "locator": "build_wheel/build_sdist hooks; optional requirements hooks; build environment",
-          "revision": "Final packaging PEP; substantive hook/environment sections read 2026-11-07"
+          "revision": "Final packaging PEP; substantive hook/environment sections read 2026-11-07",
+          "pinned": true
         }
       ]
     },
@@ -1158,25 +1207,28 @@
         "repo-small-click"
       ],
       "path": "library/entries/quality-python-distribution-checks.md",
-      "card_sha256": "7190e7cdd7c00062ff39fca753a44e9dcccca3f6f4d61b6341ecdc25b9cff0c4",
+      "card_sha256": "f3f5a932301a9cd6a82e0cc2617191c0a0c7c6b183c28ab0ba42cab2714881d0",
       "sources": [
         {
           "url": "https://peps.python.org/pep-0660/",
           "title": "PEP 660: editable installs",
           "locator": "Terminology/goals; build_editable metadata; changes requiring reinstallation",
-          "revision": "Final PEP 660; sections read 2026-11-07"
+          "revision": "Final PEP 660; sections read 2026-11-07",
+          "pinned": true
         },
         {
           "url": "https://packaging.python.org/en/latest/flow/",
           "title": "PyPA: The Packaging Flow",
           "locator": "Source tree/configuration → sdist/wheel → distribution service → installation",
-          "revision": "Live documentation read 2026-11-07; not a pinned implementation revision"
+          "revision": "Live documentation read 2026-11-07; not a pinned implementation revision",
+          "pinned": false
         },
         {
           "url": "https://docs.pytest.org/en/stable/explanation/goodpractices.html",
           "title": "pytest: Good Integration Practices",
           "locator": "External tests against installed or editable packages; in-package tests with --pyargs",
-          "revision": "Live documentation read 2026-11-07; not a pinned implementation revision"
+          "revision": "Live documentation read 2026-11-07; not a pinned implementation revision",
+          "pinned": false
         }
       ]
     },
@@ -1218,19 +1270,21 @@
         "repo-small-flask"
       ],
       "path": "library/entries/quality-python-import-layout.md",
-      "card_sha256": "fcfe697fb7b828a57a930d547672d027734d22375ab60bc4945536fe2f8b4b3b",
+      "card_sha256": "af68e0c3c69ee665a261bf4526db2a99a2684bff031cbccfda83fb5771f8a182",
       "sources": [
         {
           "url": "https://packaging.python.org/en/latest/discussions/src-layout-vs-flat-layout/",
           "title": "PyPA: src layout vs flat layout",
           "locator": "Behavior differences: installation, current-directory imports and editable path exposure",
-          "revision": "Live documentation read 2026-11-07; not a pinned implementation revision"
+          "revision": "Live documentation read 2026-11-07; not a pinned implementation revision",
+          "pinned": false
         },
         {
           "url": "https://docs.pytest.org/en/stable/explanation/goodpractices.html",
           "title": "pytest: Good Integration Practices",
           "locator": "Choosing a test layout; tests outside application code; import modes",
-          "revision": "Live documentation read 2026-11-07; not a pinned implementation revision"
+          "revision": "Live documentation read 2026-11-07; not a pinned implementation revision",
+          "pinned": false
         }
       ]
     },
@@ -1273,49 +1327,56 @@
         "quality-versioning-and-human-release-notes"
       ],
       "path": "library/entries/quality-release-planning-workflows.md",
-      "card_sha256": "e80772a7f419cfc4ba2b41b0dbffc30870255736d5e90c80606225659efcfb5a",
+      "card_sha256": "518bc17da4eaf684bcf42e1abcb8ee7b33d12e9c678594856ad14c1ac300b2a4",
       "sources": [
         {
           "url": "https://github.com/googleapis/release-please/blob/ea20bc261acd75149f0be90890bb9c90e681eea7/README.md",
           "title": "Release Please README",
           "locator": "Release pull requests; Conventional Commits; scope excludes package-manager publication",
-          "revision": "ea20bc261acd75149f0be90890bb9c90e681eea7"
+          "revision": "ea20bc261acd75149f0be90890bb9c90e681eea7",
+          "pinned": true
         },
         {
           "url": "https://github.com/googleapis/release-please/blob/ea20bc261acd75149f0be90890bb9c90e681eea7/docs/manifest-releaser.md",
           "title": "Release Please manifest releaser",
           "locator": "Per-package configuration; released-version manifest; bootstrap/version behavior",
-          "revision": "ea20bc261acd75149f0be90890bb9c90e681eea7"
+          "revision": "ea20bc261acd75149f0be90890bb9c90e681eea7",
+          "pinned": true
         },
         {
           "url": "https://github.com/googleapis/release-please/blob/ea20bc261acd75149f0be90890bb9c90e681eea7/src/manifest.ts",
           "title": "Release Please manifest implementation",
           "locator": "buildPullRequests/createPullRequests; buildReleases/createReleases",
-          "revision": "ea20bc261acd75149f0be90890bb9c90e681eea7"
+          "revision": "ea20bc261acd75149f0be90890bb9c90e681eea7",
+          "pinned": true
         },
         {
           "url": "https://changesets.dev/guide/getting-started",
           "title": "Changesets: Getting Started",
           "locator": "Changeset files; contributor release intent; not every change needs a changeset",
-          "revision": "Site identifies v3.0.3; footer links 2f6995d; read 2026-11-07"
+          "revision": "Site identifies v3.0.3; footer links 2f6995d; read 2026-11-07",
+          "pinned": true
         },
         {
           "url": "https://changesets.dev/guide/versioning-and-publishing",
           "title": "Changesets: Versioning and Publishing",
           "locator": "Reviewable versioning step separated from publication; tags",
-          "revision": "Site identifies v3.0.3; read 2026-11-07"
+          "revision": "Site identifies v3.0.3; read 2026-11-07",
+          "pinned": true
         },
         {
           "url": "https://changesets.dev/guide/cli",
           "title": "Changesets: CLI",
           "locator": "version/publish/pack/publish-plan; private-package warning",
-          "revision": "Site identifies v3.0.3; read 2026-11-07"
+          "revision": "Site identifies v3.0.3; read 2026-11-07",
+          "pinned": true
         },
         {
           "url": "https://github.com/changesets/changesets/blob/2f6995d5bbd3b1572d7a6cd897d2229bfc1ce8c1/README.md",
           "title": "Changesets README",
           "locator": "Development-branch notice and purpose",
-          "revision": "2f6995d5bbd3b1572d7a6cd897d2229bfc1ce8c1"
+          "revision": "2f6995d5bbd3b1572d7a6cd897d2229bfc1ce8c1",
+          "pinned": true
         }
       ]
     },
@@ -1356,19 +1417,21 @@
         "repo-large-sqlite"
       ],
       "path": "library/entries/quality-reproducible-build-evidence.md",
-      "card_sha256": "c22ff3b46bb6c0995235eda4dc87518b4522f9b91e4c5ee6d724b23b8fdcf30d",
+      "card_sha256": "ac95e305786d612316633a53538c812de010c8b3e111efe6cc4bdfd577d90d59",
       "sources": [
         {
           "url": "https://reproducible-builds.org/docs/definition/",
           "title": "Reproducible Builds: Definitions",
           "locator": "Same source/environment/instructions; specified artifacts; bitwise comparison",
-          "revision": "Live documentation read 2026-11-07; not a pinned implementation revision"
+          "revision": "Live documentation read 2026-11-07; not a pinned implementation revision",
+          "pinned": false
         },
         {
           "url": "https://reproducible-builds.org/docs/source-date-epoch/",
           "title": "Reproducible Builds: SOURCE_DATE_EPOCH",
           "locator": "Purpose; tool support and standardized-variable guidance",
-          "revision": "Live documentation read 2026-11-07; not a pinned implementation revision"
+          "revision": "Live documentation read 2026-11-07; not a pinned implementation revision",
+          "pinned": false
         }
       ]
     },
@@ -1408,19 +1471,21 @@
         "quality-slsa-provenance-verification"
       ],
       "path": "library/entries/quality-scorecard-diagnostic-limits.md",
-      "card_sha256": "fc80821e19d1f7396c15d6fda899a4f4277b5582cda8e4ad7d2a6fd5a19405a9",
+      "card_sha256": "49eb63500a6491b3db7859bfdf68b6b64978ad061dc9dad6f7a65c99e7648d07",
       "sources": [
         {
           "url": "https://github.com/ossf/scorecard/blob/b753b11c3523c5db8b4880c138858e7e7b8c614a/README.md",
           "title": "OpenSSF Scorecard README",
           "locator": "Scorecard checks; structured results/probes; false positives/negatives and aggregate-score limits",
-          "revision": "b753b11c3523c5db8b4880c138858e7e7b8c614a"
+          "revision": "b753b11c3523c5db8b4880c138858e7e7b8c614a",
+          "pinned": true
         },
         {
           "url": "https://github.com/ossf/scorecard/blob/b753b11c3523c5db8b4880c138858e7e7b8c614a/docs/checks.md",
           "title": "Scorecard check documentation",
           "locator": "Branch-Protection permission notes; CI-Tests; Token-Permissions; Signed-Releases",
-          "revision": "b753b11c3523c5db8b4880c138858e7e7b8c614a"
+          "revision": "b753b11c3523c5db8b4880c138858e7e7b8c614a",
+          "pinned": true
         }
       ]
     },
@@ -1460,19 +1525,21 @@
         "quality-scorecard-diagnostic-limits"
       ],
       "path": "library/entries/quality-slsa-provenance-verification.md",
-      "card_sha256": "da325fbeca4d25c7e653157aaf2bcbd5c928a52bb0d54cbca69cadce6c4ecec4",
+      "card_sha256": "df870be76abb08876d401f0d5d7ea9351a85cf14823b3c7e88b0cb5af8ff919a",
       "sources": [
         {
           "url": "https://slsa.dev/spec/v1.2/build-track-basics",
           "title": "SLSA v1.2: Build Track Basics",
           "locator": "Build L0–L3; purpose and protection progression",
-          "revision": "Approved SLSA v1.2 Build track; read 2026-11-07"
+          "revision": "Approved SLSA v1.2 Build track; read 2026-11-07",
+          "pinned": true
         },
         {
           "url": "https://slsa.dev/spec/v1.2/verifying-artifacts",
           "title": "SLSA v1.2: Build Verifying artifacts",
           "locator": "How to verify; artifact digest/trust root; expected builder/source/buildType/externalParameters",
-          "revision": "Approved SLSA v1.2; read 2026-11-07"
+          "revision": "Approved SLSA v1.2; read 2026-11-07",
+          "pinned": true
         }
       ]
     },
@@ -1513,19 +1580,21 @@
         "quality-release-planning-workflows"
       ],
       "path": "library/entries/quality-versioning-and-human-release-notes.md",
-      "card_sha256": "26ff1fdfc90516984236a7692d328aacd4195c9cb7d418d46296babcfbaa4396",
+      "card_sha256": "fdf97dce5e26208669e60b9e62e724d8383f62e544b83f1fe0f5f9c95c156d50",
       "sources": [
         {
           "url": "https://semver.org/spec/v2.0.0.html",
           "title": "Semantic Versioning 2.0.0",
           "locator": "Specification items 1–10: public API, immutability, pre-1.0, deprecation and compatibility increments",
-          "revision": "SemVer 2.0.0 specification"
+          "revision": "SemVer 2.0.0 specification",
+          "pinned": true
         },
         {
           "url": "https://keepachangelog.com/en/1.1.0/",
           "title": "Keep a Changelog 1.1.0",
           "locator": "Guiding principles; types of changes; Unreleased; commit-log and deprecation discussion",
-          "revision": "Guide version 1.1.0; inspected 2026-11-07"
+          "revision": "Guide version 1.1.0; inspected 2026-11-07",
+          "pinned": true
         }
       ]
     },
@@ -1568,31 +1637,35 @@
         "repo-large-node"
       ],
       "path": "library/entries/repo-large-cpython.md",
-      "card_sha256": "872c6b0b04d2fbff006bffc8f859d6e59219a7e56ef3eadd82cb5d3e3db056b2",
+      "card_sha256": "41d9d0f9b059c62dc62f40a235ccc13e6970c3456d4372ef67a651a3f5955b7f",
       "sources": [
         {
           "url": "https://github.com/python/cpython/blob/6026791c977a1df2ff8a427aad294388992ae078/README.rst",
           "title": "python/cpython: README.rst",
           "locator": "Build instructions and contribution routing",
-          "revision": "6026791c977a1df2ff8a427aad294388992ae078"
+          "revision": "6026791c977a1df2ff8a427aad294388992ae078",
+          "pinned": true
         },
         {
           "url": "https://github.com/python/cpython/blob/6026791c977a1df2ff8a427aad294388992ae078/.github/workflows/build.yml",
           "title": "python/cpython: .github/workflows/build.yml",
           "locator": "check-generated-files, check-autoconf-regen and platform job conditions",
-          "revision": "6026791c977a1df2ff8a427aad294388992ae078"
+          "revision": "6026791c977a1df2ff8a427aad294388992ae078",
+          "pinned": true
         },
         {
           "url": "https://github.com/python/cpython/blob/6026791c977a1df2ff8a427aad294388992ae078/Lib/test/test_tcl.py",
           "title": "python/cpython: Lib/test/test_tcl.py",
           "locator": "test_setvar_evil, lines 604–627",
-          "revision": "6026791c977a1df2ff8a427aad294388992ae078"
+          "revision": "6026791c977a1df2ff8a427aad294388992ae078",
+          "pinned": true
         },
         {
           "url": "https://github.com/python/cpython/commit/6026791c977a1df2ff8a427aad294388992ae078",
           "title": "python/cpython: pinned change",
           "locator": "Modules/_tkinter.c AsObjNested/SetVar diff and paired Python regression",
-          "revision": "6026791c977a1df2ff8a427aad294388992ae078"
+          "revision": "6026791c977a1df2ff8a427aad294388992ae078",
+          "pinned": true
         }
       ]
     },
@@ -1636,31 +1709,35 @@
         "repo-small-flask"
       ],
       "path": "library/entries/repo-large-django.md",
-      "card_sha256": "22cbb69c3948f7268c1c506cff5ee8e252e5d9374d59c102e21e9bfb97a50951",
+      "card_sha256": "d62ac4965648e359486903ca0033c51a8337eaaf740d19fc892bc9cbf4ad26ff",
       "sources": [
         {
           "url": "https://github.com/django/django/blob/a1f2b45ce5a327f42437bdb620a817839d0bd067/CONTRIBUTING.rst",
           "title": "django/django: CONTRIBUTING.rst",
           "locator": "Contribution entry and Trac routing",
-          "revision": "a1f2b45ce5a327f42437bdb620a817839d0bd067"
+          "revision": "a1f2b45ce5a327f42437bdb620a817839d0bd067",
+          "pinned": true
         },
         {
           "url": "https://github.com/django/django/blob/a1f2b45ce5a327f42437bdb620a817839d0bd067/tests/forms_tests/widget_tests/base.py",
           "title": "django/django: tests/forms_tests/widget_tests/base.py",
           "locator": "WidgetTest.setUpClass and check_html",
-          "revision": "a1f2b45ce5a327f42437bdb620a817839d0bd067"
+          "revision": "a1f2b45ce5a327f42437bdb620a817839d0bd067",
+          "pinned": true
         },
         {
           "url": "https://github.com/django/django/blob/a1f2b45ce5a327f42437bdb620a817839d0bd067/tests/runtests.py",
           "title": "django/django: tests/runtests.py",
           "locator": "Imports, warnings and test-module discovery",
-          "revision": "a1f2b45ce5a327f42437bdb620a817839d0bd067"
+          "revision": "a1f2b45ce5a327f42437bdb620a817839d0bd067",
+          "pinned": true
         },
         {
           "url": "https://github.com/django/django/commit/a1f2b45ce5a327f42437bdb620a817839d0bd067",
           "title": "django/django: pinned change",
           "locator": "Textarea input_type addition across implementation, Django/Jinja templates, regression, reference and 6.2 notes",
-          "revision": "a1f2b45ce5a327f42437bdb620a817839d0bd067"
+          "revision": "a1f2b45ce5a327f42437bdb620a817839d0bd067",
+          "pinned": true
         }
       ]
     },
@@ -1705,37 +1782,42 @@
         "repo-small-cobra"
       ],
       "path": "library/entries/repo-large-go.md",
-      "card_sha256": "01b210a5c32083afea2d829d6677b01d3efb06aef5b3eda8894ac7caa69c03c5",
+      "card_sha256": "6c6a4664c0a123363a14091b24d3e722090afb6745524c018576f40a4c576e6e",
       "sources": [
         {
           "url": "https://github.com/golang/go/blob/3568f0bb1559a1d395f599af61ddb1c0e9b02201/CONTRIBUTING.md",
           "title": "golang/go: CONTRIBUTING.md",
           "locator": "Contribution and issue-context entry",
-          "revision": "3568f0bb1559a1d395f599af61ddb1c0e9b02201"
+          "revision": "3568f0bb1559a1d395f599af61ddb1c0e9b02201",
+          "pinned": true
         },
         {
           "url": "https://github.com/golang/go/blob/3568f0bb1559a1d395f599af61ddb1c0e9b02201/src/make.bash",
           "title": "golang/go: src/make.bash",
           "locator": "Bootstrap/environment contract, first 180 lines",
-          "revision": "3568f0bb1559a1d395f599af61ddb1c0e9b02201"
+          "revision": "3568f0bb1559a1d395f599af61ddb1c0e9b02201",
+          "pinned": true
         },
         {
           "url": "https://github.com/golang/go/blob/3568f0bb1559a1d395f599af61ddb1c0e9b02201/src/run.bash",
           "title": "golang/go: src/run.bash",
           "locator": "dist test invocation and test environment",
-          "revision": "3568f0bb1559a1d395f599af61ddb1c0e9b02201"
+          "revision": "3568f0bb1559a1d395f599af61ddb1c0e9b02201",
+          "pinned": true
         },
         {
           "url": "https://github.com/golang/go/blob/3568f0bb1559a1d395f599af61ddb1c0e9b02201/src/cmd/compile/internal/ssa/rewrite/riscv64latelower/rewriteRISCV64latelower.go",
           "title": "golang/go: src/cmd/compile/internal/ssa/rewrite/riscv64latelower/rewriteRISCV64latelower.go",
           "locator": "Generated-source header and dispatcher",
-          "revision": "3568f0bb1559a1d395f599af61ddb1c0e9b02201"
+          "revision": "3568f0bb1559a1d395f599af61ddb1c0e9b02201",
+          "pinned": true
         },
         {
           "url": "https://github.com/golang/go/commit/3568f0bb1559a1d395f599af61ddb1c0e9b02201",
           "title": "golang/go: pinned change",
           "locator": "BSET/BSETI rules, operation declarations, backend support, generated rewrites and target-profile codegen tests",
-          "revision": "3568f0bb1559a1d395f599af61ddb1c0e9b02201"
+          "revision": "3568f0bb1559a1d395f599af61ddb1c0e9b02201",
+          "pinned": true
         }
       ]
     },
@@ -1778,31 +1860,35 @@
         "repo-large-llvm"
       ],
       "path": "library/entries/repo-large-godot.md",
-      "card_sha256": "85cd221126612794890e0fed6ca570e53c81bddfd9b99921ec6e0c3a092939d8",
+      "card_sha256": "bda8f0681d2b1c8e8558cf310e3b2ce19bd4f65276683e9481cfecc2d3f40d86",
       "sources": [
         {
           "url": "https://github.com/godotengine/godot/blob/c51ff06e8836a70ea905701c081bf94124dcd6ce/CONTRIBUTING.md",
           "title": "godotengine/godot: CONTRIBUTING.md",
           "locator": "Bug reproduction, feature routing and focused contributions, first 120 lines",
-          "revision": "c51ff06e8836a70ea905701c081bf94124dcd6ce"
+          "revision": "c51ff06e8836a70ea905701c081bf94124dcd6ce",
+          "pinned": true
         },
         {
           "url": "https://github.com/godotengine/godot/blob/c51ff06e8836a70ea905701c081bf94124dcd6ce/tests/SCsub",
           "title": "godotengine/godot: tests/SCsub",
           "locator": "Recursive sources, force_link.gen.h generation and tests library",
-          "revision": "c51ff06e8836a70ea905701c081bf94124dcd6ce"
+          "revision": "c51ff06e8836a70ea905701c081bf94124dcd6ce",
+          "pinned": true
         },
         {
           "url": "https://github.com/godotengine/godot/blob/c51ff06e8836a70ea905701c081bf94124dcd6ce/tests/test_builders.py",
           "title": "godotengine/godot: tests/test_builders.py",
           "locator": "force_link_builder generated declarations and calls",
-          "revision": "c51ff06e8836a70ea905701c081bf94124dcd6ce"
+          "revision": "c51ff06e8836a70ea905701c081bf94124dcd6ce",
+          "pinned": true
         },
         {
           "url": "https://github.com/godotengine/godot/blob/c51ff06e8836a70ea905701c081bf94124dcd6ce/tests/test_main.cpp",
           "title": "godotengine/godot: tests/test_main.cpp",
           "locator": "test_main invokes ForceLink::force_link_tests, around line 81",
-          "revision": "c51ff06e8836a70ea905701c081bf94124dcd6ce"
+          "revision": "c51ff06e8836a70ea905701c081bf94124dcd6ce",
+          "pinned": true
         }
       ]
     },
@@ -1846,31 +1932,35 @@
         "quality-go-module-workspace-boundaries"
       ],
       "path": "library/entries/repo-large-kubernetes.md",
-      "card_sha256": "bff95721b6cc57b79dd0f7db729a10a7d889c85224692f9da901446a75132d9c",
+      "card_sha256": "a8ab97c9c136e171e41fe4f88b4e24eb93aa9926c4ebb30ec3f1ade91c40ee38",
       "sources": [
         {
           "url": "https://github.com/kubernetes/kubernetes/blob/ac8d3ed1cdf6c8bb11e9d3eda8acf2a9f03915b8/staging/README.md",
           "title": "kubernetes/kubernetes: staging/README.md",
           "locator": "Authoritative copy, workspace use and repository creation workflow",
-          "revision": "ac8d3ed1cdf6c8bb11e9d3eda8acf2a9f03915b8"
+          "revision": "ac8d3ed1cdf6c8bb11e9d3eda8acf2a9f03915b8",
+          "pinned": true
         },
         {
           "url": "https://github.com/kubernetes/kubernetes/blob/ac8d3ed1cdf6c8bb11e9d3eda8acf2a9f03915b8/go.work",
           "title": "kubernetes/kubernetes: go.work",
           "locator": "Generated workspace and staged module use entries",
-          "revision": "ac8d3ed1cdf6c8bb11e9d3eda8acf2a9f03915b8"
+          "revision": "ac8d3ed1cdf6c8bb11e9d3eda8acf2a9f03915b8",
+          "pinned": true
         },
         {
           "url": "https://github.com/kubernetes/kubernetes/blob/ac8d3ed1cdf6c8bb11e9d3eda8acf2a9f03915b8/staging/publishing/import-restrictions.yaml",
           "title": "kubernetes/kubernetes: staging/publishing/import-restrictions.yaml",
           "locator": "Allowed imports and exclusions, first 100 lines",
-          "revision": "ac8d3ed1cdf6c8bb11e9d3eda8acf2a9f03915b8"
+          "revision": "ac8d3ed1cdf6c8bb11e9d3eda8acf2a9f03915b8",
+          "pinned": true
         },
         {
           "url": "https://github.com/kubernetes/kubernetes/blob/ac8d3ed1cdf6c8bb11e9d3eda8acf2a9f03915b8/hack/verify-imports.sh",
           "title": "kubernetes/kubernetes: hack/verify-imports.sh",
           "locator": "Import-verifier invocation and policy input",
-          "revision": "ac8d3ed1cdf6c8bb11e9d3eda8acf2a9f03915b8"
+          "revision": "ac8d3ed1cdf6c8bb11e9d3eda8acf2a9f03915b8",
+          "pinned": true
         }
       ]
     },
@@ -1917,31 +2007,35 @@
         "repo-small-bat"
       ],
       "path": "library/entries/repo-large-llvm.md",
-      "card_sha256": "6c8de6c9084051aa4175deeae7353732d4926485866bcab928062ca960c3b4eb",
+      "card_sha256": "bd164152a87f004e7d5617ce6858c6729ac27b922a9dd2f35ad5066915e634b4",
       "sources": [
         {
           "url": "https://github.com/llvm/llvm-project/blob/42c167cdcb873f16783bd8a2c68c527e1f82e2e9/llvm/docs/GettingStarted.md",
           "title": "llvm/llvm-project: llvm/docs/GettingStarted.md",
           "locator": "Build project selection and check targets, first 120 lines",
-          "revision": "42c167cdcb873f16783bd8a2c68c527e1f82e2e9"
+          "revision": "42c167cdcb873f16783bd8a2c68c527e1f82e2e9",
+          "pinned": true
         },
         {
           "url": "https://github.com/llvm/llvm-project/blob/42c167cdcb873f16783bd8a2c68c527e1f82e2e9/llvm/docs/TestingGuide.md",
           "title": "llvm/llvm-project: llvm/docs/TestingGuide.md",
           "locator": "Unit/regression/test-suite organization and subset execution, first 160 lines",
-          "revision": "42c167cdcb873f16783bd8a2c68c527e1f82e2e9"
+          "revision": "42c167cdcb873f16783bd8a2c68c527e1f82e2e9",
+          "pinned": true
         },
         {
           "url": "https://github.com/llvm/llvm-project/blob/42c167cdcb873f16783bd8a2c68c527e1f82e2e9/llvm/test/Transforms/SLPVectorizer/X86/reassociate-ops.ll",
           "title": "llvm/llvm-project: llvm/test/Transforms/SLPVectorizer/X86/reassociate-ops.ll",
           "locator": "RUN line, generated-check annotation and semantic comments, first 65 lines",
-          "revision": "42c167cdcb873f16783bd8a2c68c527e1f82e2e9"
+          "revision": "42c167cdcb873f16783bd8a2c68c527e1f82e2e9",
+          "pinned": true
         },
         {
           "url": "https://github.com/llvm/llvm-project/blob/42c167cdcb873f16783bd8a2c68c527e1f82e2e9/llvm/utils/update_test_checks.py",
           "title": "llvm/llvm-project: llvm/utils/update_test_checks.py",
           "locator": "Expected-check regeneration workflow and tool selection, first 95 lines",
-          "revision": "42c167cdcb873f16783bd8a2c68c527e1f82e2e9"
+          "revision": "42c167cdcb873f16783bd8a2c68c527e1f82e2e9",
+          "pinned": true
         }
       ]
     },
@@ -1987,37 +2081,42 @@
         "repo-small-p-limit"
       ],
       "path": "library/entries/repo-large-node.md",
-      "card_sha256": "9b0fc5f908bc874f646042e61b359d74c69620d26f944fa82995f0039457174a",
+      "card_sha256": "604d6eaf394c8a66e5470fb8151621ed9c95c7c047c7c8ef175c44a2c079ebf4",
       "sources": [
         {
           "url": "https://github.com/nodejs/node/blob/d1a16216fda39bf65931e65d0a04cf9f3bb23e7d/CONTRIBUTING.md",
           "title": "nodejs/node: CONTRIBUTING.md",
           "locator": "Contribution routing and responsibility guidance",
-          "revision": "d1a16216fda39bf65931e65d0a04cf9f3bb23e7d"
+          "revision": "d1a16216fda39bf65931e65d0a04cf9f3bb23e7d",
+          "pinned": true
         },
         {
           "url": "https://github.com/nodejs/node/blob/d1a16216fda39bf65931e65d0a04cf9f3bb23e7d/doc/contributing/writing-tests.md",
           "title": "nodejs/node: doc/contributing/writing-tests.md",
           "locator": "Minimal isolated tests, shared helpers and async cleanup",
-          "revision": "d1a16216fda39bf65931e65d0a04cf9f3bb23e7d"
+          "revision": "d1a16216fda39bf65931e65d0a04cf9f3bb23e7d",
+          "pinned": true
         },
         {
           "url": "https://github.com/nodejs/node/blob/d1a16216fda39bf65931e65d0a04cf9f3bb23e7d/lib/fs.js",
           "title": "nodejs/node: lib/fs.js",
           "locator": "readFile/checkAborted/context setup, lines 350–480",
-          "revision": "d1a16216fda39bf65931e65d0a04cf9f3bb23e7d"
+          "revision": "d1a16216fda39bf65931e65d0a04cf9f3bb23e7d",
+          "pinned": true
         },
         {
           "url": "https://github.com/nodejs/node/blob/d1a16216fda39bf65931e65d0a04cf9f3bb23e7d/test/parallel/test-fs-readfile.js",
           "title": "nodejs/node: test/parallel/test-fs-readfile.js",
           "locator": "Size boundaries, data validation and cancellation, first 100 lines",
-          "revision": "d1a16216fda39bf65931e65d0a04cf9f3bb23e7d"
+          "revision": "d1a16216fda39bf65931e65d0a04cf9f3bb23e7d",
+          "pinned": true
         },
         {
           "url": "https://github.com/nodejs/node/blob/d1a16216fda39bf65931e65d0a04cf9f3bb23e7d/Makefile",
           "title": "nodejs/node: Makefile",
           "locator": "Build/test tool variables and documented target discovery, first 130 lines",
-          "revision": "d1a16216fda39bf65931e65d0a04cf9f3bb23e7d"
+          "revision": "d1a16216fda39bf65931e65d0a04cf9f3bb23e7d",
+          "pinned": true
         }
       ]
     },
@@ -2062,43 +2161,49 @@
         "repo-small-ripgrep"
       ],
       "path": "library/entries/repo-large-rust.md",
-      "card_sha256": "70143bc87e0b6d904ad62746659c4500169b9b66fc50b660583221beb4307f54",
+      "card_sha256": "5e7c7bf43f726d47b0e4cd58117fc799a2542809ad39a1e781b926080494cd57",
       "sources": [
         {
           "url": "https://github.com/rust-lang/rust/blob/e30d778f3029b78bb9c2e0dbe11a3b7389b652c4/CONTRIBUTING.md",
           "title": "rust-lang/rust: CONTRIBUTING.md",
           "locator": "Compiler/std guides and submodule/subtree routing",
-          "revision": "e30d778f3029b78bb9c2e0dbe11a3b7389b652c4"
+          "revision": "e30d778f3029b78bb9c2e0dbe11a3b7389b652c4",
+          "pinned": true
         },
         {
           "url": "https://github.com/rust-lang/rust/blob/e30d778f3029b78bb9c2e0dbe11a3b7389b652c4/src/bootstrap/README.md",
           "title": "rust-lang/rust: src/bootstrap/README.md",
           "locator": "Introduction, build phases and directory layout",
-          "revision": "e30d778f3029b78bb9c2e0dbe11a3b7389b652c4"
+          "revision": "e30d778f3029b78bb9c2e0dbe11a3b7389b652c4",
+          "pinned": true
         },
         {
           "url": "https://github.com/rust-lang/rust/blob/e30d778f3029b78bb9c2e0dbe11a3b7389b652c4/bootstrap.example.toml",
           "title": "rust-lang/rust: bootstrap.example.toml",
           "locator": "Profiles, config change tracking and LLVM options, first 140 lines",
-          "revision": "e30d778f3029b78bb9c2e0dbe11a3b7389b652c4"
+          "revision": "e30d778f3029b78bb9c2e0dbe11a3b7389b652c4",
+          "pinned": true
         },
         {
           "url": "https://github.com/rust-lang/rust/blob/e30d778f3029b78bb9c2e0dbe11a3b7389b652c4/tests/ui/codegen/virtual-function-elimination/invalid-lto.rs",
           "title": "rust-lang/rust: tests/ui/codegen/virtual-function-elimination/invalid-lto.rs",
           "locator": "Three LTO revisions and backend exclusion",
-          "revision": "e30d778f3029b78bb9c2e0dbe11a3b7389b652c4"
+          "revision": "e30d778f3029b78bb9c2e0dbe11a3b7389b652c4",
+          "pinned": true
         },
         {
           "url": "https://github.com/rust-lang/rust/blob/e30d778f3029b78bb9c2e0dbe11a3b7389b652c4/tests/ui/codegen/virtual-function-elimination/invalid-lto.lto_thin.stderr",
           "title": "rust-lang/rust: tests/ui/codegen/virtual-function-elimination/invalid-lto.lto_thin.stderr",
           "locator": "Expected diagnostic",
-          "revision": "e30d778f3029b78bb9c2e0dbe11a3b7389b652c4"
+          "revision": "e30d778f3029b78bb9c2e0dbe11a3b7389b652c4",
+          "pinned": true
         },
         {
           "url": "https://github.com/rust-lang/rust/commit/e30d778f3029b78bb9c2e0dbe11a3b7389b652c4",
           "title": "rust-lang/rust: pinned change",
           "locator": "UnstableVirtualFunctionElimination diagnostic wording and three revision-specific stderr files",
-          "revision": "e30d778f3029b78bb9c2e0dbe11a3b7389b652c4"
+          "revision": "e30d778f3029b78bb9c2e0dbe11a3b7389b652c4",
+          "pinned": true
         }
       ]
     },
@@ -2142,31 +2247,35 @@
         "quality-reproducible-build-evidence"
       ],
       "path": "library/entries/repo-large-sqlite.md",
-      "card_sha256": "7aff9693b68f30c903d92db8f08e57852e6bbe98bcbdd6b474ee7c668446f3db",
+      "card_sha256": "9451d2418dd50db2682007ea28ec55ddeb924a9d29d39fbd15b7bb2e3aaf2bea",
       "sources": [
         {
           "url": "https://github.com/sqlite/sqlite/blob/425bfb8aa82e2fd7829d055335f164eaf617eae0/README.md",
           "title": "sqlite/sqlite: README.md",
           "locator": "Version control, compilation and source tree map, first 200 lines",
-          "revision": "425bfb8aa82e2fd7829d055335f164eaf617eae0"
+          "revision": "425bfb8aa82e2fd7829d055335f164eaf617eae0",
+          "pinned": true
         },
         {
           "url": "https://github.com/sqlite/sqlite/blob/425bfb8aa82e2fd7829d055335f164eaf617eae0/manifest.uuid",
           "title": "sqlite/sqlite: manifest.uuid",
           "locator": "Canonical Fossil check-in associated with the inspected Git mirror",
-          "revision": "425bfb8aa82e2fd7829d055335f164eaf617eae0"
+          "revision": "425bfb8aa82e2fd7829d055335f164eaf617eae0",
+          "pinned": true
         },
         {
           "url": "https://github.com/sqlite/sqlite/blob/425bfb8aa82e2fd7829d055335f164eaf617eae0/tool/mksqlite3c.tcl",
           "title": "sqlite/sqlite: tool/mksqlite3c.tcl",
           "locator": "Generator prerequisites, generated parser inputs and core-only output, first 120 lines",
-          "revision": "425bfb8aa82e2fd7829d055335f164eaf617eae0"
+          "revision": "425bfb8aa82e2fd7829d055335f164eaf617eae0",
+          "pinned": true
         },
         {
           "url": "https://github.com/sqlite/sqlite/blob/425bfb8aa82e2fd7829d055335f164eaf617eae0/main.mk",
           "title": "sqlite/sqlite: main.mk",
           "locator": "sqlite3.c target around line 1146; test/releasetest targets around lines 1937–1948",
-          "revision": "425bfb8aa82e2fd7829d055335f164eaf617eae0"
+          "revision": "425bfb8aa82e2fd7829d055335f164eaf617eae0",
+          "pinned": true
         }
       ]
     },
@@ -2210,31 +2319,35 @@
         "repo-small-p-limit"
       ],
       "path": "library/entries/repo-large-vscode.md",
-      "card_sha256": "b1ca7ff41e594fa5b829552877033587b58f835e8ef325df7d38c2b1c3a952d9",
+      "card_sha256": "2a4d4c284d0c037086ea567a5f0a3b9b6e4cbb6f66640038afa377432eb3d93a",
       "sources": [
         {
           "url": "https://github.com/microsoft/vscode/blob/f405fe233bbd3fd0647968e9356c2816362b2b3d/CONTRIBUTING.md",
           "title": "microsoft/vscode: CONTRIBUTING.md",
           "locator": "Contributing fixes and package-manager contract",
-          "revision": "f405fe233bbd3fd0647968e9356c2816362b2b3d"
+          "revision": "f405fe233bbd3fd0647968e9356c2816362b2b3d",
+          "pinned": true
         },
         {
           "url": "https://github.com/microsoft/vscode/blob/f405fe233bbd3fd0647968e9356c2816362b2b3d/package.json",
           "title": "microsoft/vscode: package.json",
           "locator": "packageManager, test/compile/check scripts, first 110 lines",
-          "revision": "f405fe233bbd3fd0647968e9356c2816362b2b3d"
+          "revision": "f405fe233bbd3fd0647968e9356c2816362b2b3d",
+          "pinned": true
         },
         {
           "url": "https://github.com/microsoft/vscode/blob/f405fe233bbd3fd0647968e9356c2816362b2b3d/test/unit/package.json",
           "title": "microsoft/vscode: test/unit/package.json",
           "locator": "Private runner dependencies",
-          "revision": "f405fe233bbd3fd0647968e9356c2816362b2b3d"
+          "revision": "f405fe233bbd3fd0647968e9356c2816362b2b3d",
+          "pinned": true
         },
         {
           "url": "https://github.com/microsoft/vscode/commit/f405fe233bbd3fd0647968e9356c2816362b2b3d",
           "title": "microsoft/vscode: pinned change",
           "locator": "test/unit workspace member, dependency moves and lockfile importer changes",
-          "revision": "f405fe233bbd3fd0647968e9356c2816362b2b3d"
+          "revision": "f405fe233bbd3fd0647968e9356c2816362b2b3d",
+          "pinned": true
         }
       ]
     },
@@ -2272,7 +2385,7 @@
         ],
         "inspected_at": "2026-11-07",
         "freshness": "versioned",
-        "scope": "Fresh primary repository metadata and selected substantive source/configuration/test/documentation sections inspected at the pinned commit. No upstream code, command, CI, build or release was executed."
+        "scope": "Primary repository metadata and selected substantive source/configuration/test/documentation sections inspected at the pinned commit. No upstream code, command, CI, build or release was executed."
       },
       "related": [
         "quality-cargo-package-boundary",
@@ -2280,55 +2393,63 @@
         "repo-large-llvm"
       ],
       "path": "library/entries/repo-small-bat.md",
-      "card_sha256": "21835b4ba46ad70243805b2a11c4f537def52b0ed7a29211818b8c3f788cdab5",
+      "card_sha256": "9196bd2c1576efbe52c0529146d044aade44a8b025bfee19fd2af1f1894cec48",
       "sources": [
         {
           "url": "https://github.com/sharkdp/bat/blob/c231941daa363e67657216922135e3cc2d5a4f93/CONTRIBUTING.md",
           "title": "sharkdp/bat: CONTRIBUTING.md",
           "locator": "functional regression, syntax testing and changelog guidance",
-          "revision": "c231941daa363e67657216922135e3cc2d5a4f93"
+          "revision": "c231941daa363e67657216922135e3cc2d5a4f93",
+          "pinned": true
         },
         {
           "url": "https://github.com/sharkdp/bat/blob/c231941daa363e67657216922135e3cc2d5a4f93/Cargo.toml",
           "title": "sharkdp/bat: Cargo.toml",
           "locator": "build script, excluded asset sources and application features",
-          "revision": "c231941daa363e67657216922135e3cc2d5a4f93"
+          "revision": "c231941daa363e67657216922135e3cc2d5a4f93",
+          "pinned": true
         },
         {
           "url": "https://github.com/sharkdp/bat/blob/c231941daa363e67657216922135e3cc2d5a4f93/src/syntax_mapping/builtins/README.md",
           "title": "sharkdp/bat: src/syntax_mapping/builtins/README.md",
           "locator": "authored TOML organization and platform-specific inclusion",
-          "revision": "c231941daa363e67657216922135e3cc2d5a4f93"
+          "revision": "c231941daa363e67657216922135e3cc2d5a4f93",
+          "pinned": true
         },
         {
           "url": "https://github.com/sharkdp/bat/blob/c231941daa363e67657216922135e3cc2d5a4f93/build/main.rs",
           "title": "sharkdp/bat: build/main.rs",
           "locator": "mapping generation and application-only man/completion generation",
-          "revision": "c231941daa363e67657216922135e3cc2d5a4f93"
+          "revision": "c231941daa363e67657216922135e3cc2d5a4f93",
+          "pinned": true
         },
         {
           "url": "https://github.com/sharkdp/bat/blob/c231941daa363e67657216922135e3cc2d5a4f93/doc/assets.md",
           "title": "sharkdp/bat: doc/assets.md",
           "locator": "syntax source/highlighted regression workflow",
-          "revision": "c231941daa363e67657216922135e3cc2d5a4f93"
+          "revision": "c231941daa363e67657216922135e3cc2d5a4f93",
+          "pinned": true
         },
         {
           "url": "https://github.com/sharkdp/bat/blob/c231941daa363e67657216922135e3cc2d5a4f93/assets/create.sh",
           "title": "sharkdp/bat: assets/create.sh",
           "locator": "cache clearing, patches and asset generation",
-          "revision": "c231941daa363e67657216922135e3cc2d5a4f93"
+          "revision": "c231941daa363e67657216922135e3cc2d5a4f93",
+          "pinned": true
         },
         {
           "url": "https://github.com/sharkdp/bat/blob/c231941daa363e67657216922135e3cc2d5a4f93/tests/snapshot_tests.rs",
           "title": "sharkdp/bat: tests/snapshot_tests.rs",
           "locator": "feature-gated style snapshot scenarios",
-          "revision": "c231941daa363e67657216922135e3cc2d5a4f93"
+          "revision": "c231941daa363e67657216922135e3cc2d5a4f93",
+          "pinned": true
         },
         {
           "url": "https://github.com/sharkdp/bat/blob/c231941daa363e67657216922135e3cc2d5a4f93/.github/workflows/CICD.yml",
           "title": "sharkdp/bat: .github/workflows/CICD.yml",
           "locator": "updated syntax/theme build and ignored-by-default checks",
-          "revision": "c231941daa363e67657216922135e3cc2d5a4f93"
+          "revision": "c231941daa363e67657216922135e3cc2d5a4f93",
+          "pinned": true
         }
       ]
     },
@@ -2366,7 +2487,7 @@
         ],
         "inspected_at": "2026-11-07",
         "freshness": "versioned",
-        "scope": "Fresh primary repository metadata and selected substantive source/configuration/test/documentation sections inspected at the pinned commit. No upstream code, command, CI, build or release was executed."
+        "scope": "Primary repository metadata and selected substantive source/configuration/test/documentation sections inspected at the pinned commit. No upstream code, command, CI, build or release was executed."
       },
       "related": [
         "docs-github-contribution-entry",
@@ -2376,37 +2497,42 @@
         "repo-small-requests"
       ],
       "path": "library/entries/repo-small-click.md",
-      "card_sha256": "0257516351e45da1a2959b6a82491016f7e0298c71447072f3509dfbb361d18a",
+      "card_sha256": "7c015afa89270f5ab64975f503f3877e89b0e1a20b4d07020f9bb249339fbd91",
       "sources": [
         {
           "url": "https://github.com/pallets/click/blob/8abb77a8432e03ed14a95f972b44f905279415a7/README.md",
           "title": "pallets/click: README.md",
           "locator": "usage and contributing route",
-          "revision": "8abb77a8432e03ed14a95f972b44f905279415a7"
+          "revision": "8abb77a8432e03ed14a95f972b44f905279415a7",
+          "pinned": true
         },
         {
           "url": "https://github.com/pallets/click/blob/8abb77a8432e03ed14a95f972b44f905279415a7/pyproject.toml",
           "title": "pallets/click: pyproject.toml",
           "locator": "Flit sdist, tox environments, pytest stress selection and typing",
-          "revision": "8abb77a8432e03ed14a95f972b44f905279415a7"
+          "revision": "8abb77a8432e03ed14a95f972b44f905279415a7",
+          "pinned": true
         },
         {
           "url": "https://github.com/pallets/click/blob/8abb77a8432e03ed14a95f972b44f905279415a7/src/click/testing.py",
           "title": "pallets/click: src/click/testing.py",
           "locator": "CliRunner.invoke and isolated_filesystem deprecation/warning",
-          "revision": "8abb77a8432e03ed14a95f972b44f905279415a7"
+          "revision": "8abb77a8432e03ed14a95f972b44f905279415a7",
+          "pinned": true
         },
         {
           "url": "https://github.com/pallets/click/blob/8abb77a8432e03ed14a95f972b44f905279415a7/tests/test_testing.py",
           "title": "pallets/click: tests/test_testing.py",
           "locator": "test_isolated_runner, replacement pattern and thread-safety explanation",
-          "revision": "8abb77a8432e03ed14a95f972b44f905279415a7"
+          "revision": "8abb77a8432e03ed14a95f972b44f905279415a7",
+          "pinned": true
         },
         {
           "url": "https://github.com/pallets/click/blob/8abb77a8432e03ed14a95f972b44f905279415a7/.github/workflows/tests.yaml",
           "title": "pallets/click: .github/workflows/tests.yaml",
           "locator": "platform/interpreter matrix and typing job",
-          "revision": "8abb77a8432e03ed14a95f972b44f905279415a7"
+          "revision": "8abb77a8432e03ed14a95f972b44f905279415a7",
+          "pinned": true
         }
       ]
     },
@@ -2444,7 +2570,7 @@
         ],
         "inspected_at": "2026-11-07",
         "freshness": "versioned",
-        "scope": "Fresh primary repository metadata and selected substantive source/configuration/test/documentation sections inspected at the pinned commit. No upstream code, command, CI, build or release was executed."
+        "scope": "Primary repository metadata and selected substantive source/configuration/test/documentation sections inspected at the pinned commit. No upstream code, command, CI, build or release was executed."
       },
       "related": [
         "quality-go-module-workspace-boundaries",
@@ -2452,43 +2578,49 @@
         "repo-small-click"
       ],
       "path": "library/entries/repo-small-cobra.md",
-      "card_sha256": "eb04c4cb6a36b60ec19811968b742d3bf7b65097e0a92ec1c617234cd45fc1d6",
+      "card_sha256": "89695bf7eef07027e182ab8b8bf8ee2692822b1fe26bfd08a23b74243de05bed",
       "sources": [
         {
           "url": "https://github.com/spf13/cobra/blob/adbc8813901bba65827259daa8e22ff94ec1f30e/CONTRIBUTING.md",
           "title": "spf13/cobra: CONTRIBUTING.md",
           "locator": "reproduction context and documented test commands",
-          "revision": "adbc8813901bba65827259daa8e22ff94ec1f30e"
+          "revision": "adbc8813901bba65827259daa8e22ff94ec1f30e",
+          "pinned": true
         },
         {
           "url": "https://github.com/spf13/cobra/blob/adbc8813901bba65827259daa8e22ff94ec1f30e/go.mod",
           "title": "spf13/cobra: go.mod",
           "locator": "module/dependency and Go directive",
-          "revision": "adbc8813901bba65827259daa8e22ff94ec1f30e"
+          "revision": "adbc8813901bba65827259daa8e22ff94ec1f30e",
+          "pinned": true
         },
         {
           "url": "https://github.com/spf13/cobra/blob/adbc8813901bba65827259daa8e22ff94ec1f30e/command.go",
           "title": "spf13/cobra: command.go",
           "locator": "ExecuteC and InitDefaultHelpCmd",
-          "revision": "adbc8813901bba65827259daa8e22ff94ec1f30e"
+          "revision": "adbc8813901bba65827259daa8e22ff94ec1f30e",
+          "pinned": true
         },
         {
           "url": "https://github.com/spf13/cobra/blob/adbc8813901bba65827259daa8e22ff94ec1f30e/command_test.go",
           "title": "spf13/cobra: command_test.go",
           "locator": "help command, shadowed flags and unknown-command scenarios",
-          "revision": "adbc8813901bba65827259daa8e22ff94ec1f30e"
+          "revision": "adbc8813901bba65827259daa8e22ff94ec1f30e",
+          "pinned": true
         },
         {
           "url": "https://github.com/spf13/cobra/blob/adbc8813901bba65827259daa8e22ff94ec1f30e/Makefile",
           "title": "spf13/cobra: Makefile",
           "locator": "test/richtest and install_deps",
-          "revision": "adbc8813901bba65827259daa8e22ff94ec1f30e"
+          "revision": "adbc8813901bba65827259daa8e22ff94ec1f30e",
+          "pinned": true
         },
         {
           "url": "https://github.com/spf13/cobra/blob/adbc8813901bba65827259daa8e22ff94ec1f30e/.github/workflows/test.yml",
           "title": "spf13/cobra: .github/workflows/test.yml",
           "locator": "test platforms/toolchains and macOS linker flags",
-          "revision": "adbc8813901bba65827259daa8e22ff94ec1f30e"
+          "revision": "adbc8813901bba65827259daa8e22ff94ec1f30e",
+          "pinned": true
         }
       ]
     },
@@ -2524,38 +2656,42 @@
         ],
         "inspected_at": "2026-11-07",
         "freshness": "versioned",
-        "scope": "Fresh primary repository metadata and selected substantive source/configuration/test/documentation sections inspected at the pinned commit. No upstream code, command, CI, build or release was executed."
+        "scope": "Primary repository metadata and selected substantive source/configuration/test/documentation sections inspected at the pinned commit. No upstream code, command, CI, build or release was executed."
       },
       "related": [
         "quality-cargo-package-boundary",
         "repo-small-ripgrep"
       ],
       "path": "library/entries/repo-small-fd.md",
-      "card_sha256": "29c7ed08e3bdc82b2a67b7b3dd507e6bb226da95a5504a653d3661a540ad5709",
+      "card_sha256": "9e3b1ff417c7c2c38e86f4b100bc427781195bd22a9518626d7d59e1aee6b0c7",
       "sources": [
         {
           "url": "https://github.com/sharkdp/fd/blob/39886c0cb34453cda21163df0c0c76fc9c011a21/CONTRIBUTING.md",
           "title": "sharkdp/fd: CONTRIBUTING.md",
           "locator": "contribution expectations and behavioral changelog boundary",
-          "revision": "39886c0cb34453cda21163df0c0c76fc9c011a21"
+          "revision": "39886c0cb34453cda21163df0c0c76fc9c011a21",
+          "pinned": true
         },
         {
           "url": "https://github.com/sharkdp/fd/blob/39886c0cb34453cda21163df0c0c76fc9c011a21/Cargo.toml",
           "title": "sharkdp/fd: Cargo.toml",
           "locator": "binary path, feature flags and test dependencies",
-          "revision": "39886c0cb34453cda21163df0c0c76fc9c011a21"
+          "revision": "39886c0cb34453cda21163df0c0c76fc9c011a21",
+          "pinned": true
         },
         {
           "url": "https://github.com/sharkdp/fd/blob/39886c0cb34453cda21163df0c0c76fc9c011a21/src/cli.rs",
           "title": "sharkdp/fd: src/cli.rs",
           "locator": "Opts hidden/follow flags, conflicts and negations",
-          "revision": "39886c0cb34453cda21163df0c0c76fc9c011a21"
+          "revision": "39886c0cb34453cda21163df0c0c76fc9c011a21",
+          "pinned": true
         },
         {
           "url": "https://github.com/sharkdp/fd/blob/39886c0cb34453cda21163df0c0c76fc9c011a21/tests/tests.rs",
           "title": "sharkdp/fd: tests/tests.rs",
           "locator": "test_hidden, Windows attribute case, test_follow and filesystem boundaries",
-          "revision": "39886c0cb34453cda21163df0c0c76fc9c011a21"
+          "revision": "39886c0cb34453cda21163df0c0c76fc9c011a21",
+          "pinned": true
         }
       ]
     },
@@ -2591,38 +2727,42 @@
         ],
         "inspected_at": "2026-11-07",
         "freshness": "versioned",
-        "scope": "Fresh primary repository metadata and selected substantive source/configuration/test/documentation sections inspected at the pinned commit. No upstream code, command, CI, build or release was executed."
+        "scope": "Primary repository metadata and selected substantive source/configuration/test/documentation sections inspected at the pinned commit. No upstream code, command, CI, build or release was executed."
       },
       "related": [
         "quality-python-import-layout",
         "repo-large-django"
       ],
       "path": "library/entries/repo-small-flask.md",
-      "card_sha256": "232a5877bc8b4f71debb5664b39076be8c6fea084573cab11965971a2d52a3c2",
+      "card_sha256": "c4b3a5bc16e53547fd5f967dae06bdf5d14f9ae7f4047c1649c0d14908ed4850",
       "sources": [
         {
           "url": "https://github.com/pallets/flask/blob/49943b5a94413a530761350f04e896f76e8d620e/README.md",
           "title": "pallets/flask: README.md",
           "locator": "project-layout stance and simple application example",
-          "revision": "49943b5a94413a530761350f04e896f76e8d620e"
+          "revision": "49943b5a94413a530761350f04e896f76e8d620e",
+          "pinned": true
         },
         {
           "url": "https://github.com/pallets/flask/blob/49943b5a94413a530761350f04e896f76e8d620e/pyproject.toml",
           "title": "pallets/flask: pyproject.toml",
           "locator": "dependencies, Flit packaging, tests-min/tests-dev and docs/typing",
-          "revision": "49943b5a94413a530761350f04e896f76e8d620e"
+          "revision": "49943b5a94413a530761350f04e896f76e8d620e",
+          "pinned": true
         },
         {
           "url": "https://github.com/pallets/flask/blob/49943b5a94413a530761350f04e896f76e8d620e/src/flask/testing.py",
           "title": "pallets/flask: src/flask/testing.py",
           "locator": "session_transaction and open",
-          "revision": "49943b5a94413a530761350f04e896f76e8d620e"
+          "revision": "49943b5a94413a530761350f04e896f76e8d620e",
+          "pinned": true
         },
         {
           "url": "https://github.com/pallets/flask/blob/49943b5a94413a530761350f04e896f76e8d620e/tests/test_testing.py",
           "title": "pallets/flask: tests/test_testing.py",
           "locator": "session transaction, IPv6 and context cases",
-          "revision": "49943b5a94413a530761350f04e896f76e8d620e"
+          "revision": "49943b5a94413a530761350f04e896f76e8d620e",
+          "pinned": true
         }
       ]
     },
@@ -2659,7 +2799,7 @@
         ],
         "inspected_at": "2026-11-07",
         "freshness": "versioned",
-        "scope": "Fresh primary repository metadata and selected substantive source/configuration/test/documentation sections inspected at the pinned commit. No upstream code, command, CI, build or release was executed."
+        "scope": "Primary repository metadata and selected substantive source/configuration/test/documentation sections inspected at the pinned commit. No upstream code, command, CI, build or release was executed."
       },
       "related": [
         "docs-rust-api-contracts",
@@ -2667,37 +2807,42 @@
         "quality-go-module-workspace-boundaries"
       ],
       "path": "library/entries/repo-small-go-cmp.md",
-      "card_sha256": "9ef7097fe0718b1cb02f87627e27ab41c0cd37f40342a6200b776bb224b5d1e1",
+      "card_sha256": "0ed17f5e20cd93080ffc1cbac2ff6936eb938cbb69cde92141e10e6b15ec5780",
       "sources": [
         {
           "url": "https://github.com/google/go-cmp/blob/5deca1c7dab7d33c102d8d7a26794da148485563/CONTRIBUTING.md",
           "title": "google/go-cmp: CONTRIBUTING.md",
           "locator": "local review and contribution terms",
-          "revision": "5deca1c7dab7d33c102d8d7a26794da148485563"
+          "revision": "5deca1c7dab7d33c102d8d7a26794da148485563",
+          "pinned": true
         },
         {
           "url": "https://github.com/google/go-cmp/blob/5deca1c7dab7d33c102d8d7a26794da148485563/go.mod",
           "title": "google/go-cmp: go.mod",
           "locator": "module identity and Go directive",
-          "revision": "5deca1c7dab7d33c102d8d7a26794da148485563"
+          "revision": "5deca1c7dab7d33c102d8d7a26794da148485563",
+          "pinned": true
         },
         {
           "url": "https://github.com/google/go-cmp/blob/5deca1c7dab7d33c102d8d7a26794da148485563/cmp/compare.go",
           "title": "google/go-cmp: cmp/compare.go",
           "locator": "Equal, Diff and comparison invariants",
-          "revision": "5deca1c7dab7d33c102d8d7a26794da148485563"
+          "revision": "5deca1c7dab7d33c102d8d7a26794da148485563",
+          "pinned": true
         },
         {
           "url": "https://github.com/google/go-cmp/blob/5deca1c7dab7d33c102d8d7a26794da148485563/cmp/compare_test.go",
           "title": "google/go-cmp: cmp/compare_test.go",
           "locator": "TestDiff scenario reasons, panic expectations and golden updates",
-          "revision": "5deca1c7dab7d33c102d8d7a26794da148485563"
+          "revision": "5deca1c7dab7d33c102d8d7a26794da148485563",
+          "pinned": true
         },
         {
           "url": "https://github.com/google/go-cmp/blob/5deca1c7dab7d33c102d8d7a26794da148485563/.github/workflows/test.yml",
           "title": "google/go-cmp: .github/workflows/test.yml",
           "locator": "race tests, formatting and interpreter/platform matrix",
-          "revision": "5deca1c7dab7d33c102d8d7a26794da148485563"
+          "revision": "5deca1c7dab7d33c102d8d7a26794da148485563",
+          "pinned": true
         }
       ]
     },
@@ -2734,7 +2879,7 @@
         ],
         "inspected_at": "2026-11-07",
         "freshness": "versioned",
-        "scope": "Fresh primary repository metadata and selected substantive source/configuration/test/documentation sections inspected at the pinned commit. No upstream code, command, CI, build or release was executed."
+        "scope": "Primary repository metadata and selected substantive source/configuration/test/documentation sections inspected at the pinned commit. No upstream code, command, CI, build or release was executed."
       },
       "related": [
         "docs-google-change-review",
@@ -2744,43 +2889,49 @@
         "repo-large-vscode"
       ],
       "path": "library/entries/repo-small-p-limit.md",
-      "card_sha256": "aa2771581064eafdb45c4477eaf24af009b3613fcc47c70e078402c3d2c47a36",
+      "card_sha256": "2ff6b97041f37946037111c800542eb97680873e523907d02a22323bbd9da11f",
       "sources": [
         {
           "url": "https://github.com/sindresorhus/p-limit/blob/a8a6fbec4e0e866d6d779b10889bb4f5567e70eb/package.json",
           "title": "sindresorhus/p-limit: package.json",
           "locator": "exports, scripts.test, files and engines",
-          "revision": "a8a6fbec4e0e866d6d779b10889bb4f5567e70eb"
+          "revision": "a8a6fbec4e0e866d6d779b10889bb4f5567e70eb",
+          "pinned": true
         },
         {
           "url": "https://github.com/sindresorhus/p-limit/blob/a8a6fbec4e0e866d6d779b10889bb4f5567e70eb/index.js",
           "title": "sindresorhus/p-limit: index.js",
           "locator": "clearQueue and map error handling",
-          "revision": "a8a6fbec4e0e866d6d779b10889bb4f5567e70eb"
+          "revision": "a8a6fbec4e0e866d6d779b10889bb4f5567e70eb",
+          "pinned": true
         },
         {
           "url": "https://github.com/sindresorhus/p-limit/blob/a8a6fbec4e0e866d6d779b10889bb4f5567e70eb/index.d.ts",
           "title": "sindresorhus/p-limit: index.d.ts",
           "locator": "public API declarations",
-          "revision": "a8a6fbec4e0e866d6d779b10889bb4f5567e70eb"
+          "revision": "a8a6fbec4e0e866d6d779b10889bb4f5567e70eb",
+          "pinned": true
         },
         {
           "url": "https://github.com/sindresorhus/p-limit/blob/a8a6fbec4e0e866d6d779b10889bb4f5567e70eb/test.js",
           "title": "sindresorhus/p-limit: test.js",
           "locator": "clearQueue, iterable-error and concurrency scenarios",
-          "revision": "a8a6fbec4e0e866d6d779b10889bb4f5567e70eb"
+          "revision": "a8a6fbec4e0e866d6d779b10889bb4f5567e70eb",
+          "pinned": true
         },
         {
           "url": "https://github.com/sindresorhus/p-limit/blob/a8a6fbec4e0e866d6d779b10889bb4f5567e70eb/readme.md",
           "title": "sindresorhus/p-limit: readme.md",
           "locator": "API: rejectOnClear, map, clearQueue",
-          "revision": "a8a6fbec4e0e866d6d779b10889bb4f5567e70eb"
+          "revision": "a8a6fbec4e0e866d6d779b10889bb4f5567e70eb",
+          "pinned": true
         },
         {
           "url": "https://github.com/sindresorhus/p-limit/blob/a8a6fbec4e0e866d6d779b10889bb4f5567e70eb/.github/workflows/main.yml",
           "title": "sindresorhus/p-limit: .github/workflows/main.yml",
           "locator": "Node matrix and npm test",
-          "revision": "a8a6fbec4e0e866d6d779b10889bb4f5567e70eb"
+          "revision": "a8a6fbec4e0e866d6d779b10889bb4f5567e70eb",
+          "pinned": true
         }
       ]
     },
@@ -2817,44 +2968,49 @@
         ],
         "inspected_at": "2026-11-07",
         "freshness": "versioned",
-        "scope": "Fresh primary repository metadata and selected substantive source/configuration/test/documentation sections inspected at the pinned commit. No upstream code, command, CI, build or release was executed."
+        "scope": "Primary repository metadata and selected substantive source/configuration/test/documentation sections inspected at the pinned commit. No upstream code, command, CI, build or release was executed."
       },
       "related": [
         "docs-study-coverage-limits",
         "repo-small-click"
       ],
       "path": "library/entries/repo-small-pytest.md",
-      "card_sha256": "fc75cbc7f13375b4b91227f39ae5a52bae28d97518a9ba117187fdb370ae9d43",
+      "card_sha256": "3572921c74c186f6dadb20a9d40b19e42dcaa3961253574b72ebb6039ce41c98",
       "sources": [
         {
           "url": "https://github.com/pytest-dev/pytest/blob/171c924acfd66d03ab51d08da2509461da6233a7/CONTRIBUTING.rst",
           "title": "pytest-dev/pytest: CONTRIBUTING.rst",
           "locator": "reproduction guidance and documentation build/autodoc notes",
-          "revision": "171c924acfd66d03ab51d08da2509461da6233a7"
+          "revision": "171c924acfd66d03ab51d08da2509461da6233a7",
+          "pinned": true
         },
         {
           "url": "https://github.com/pytest-dev/pytest/blob/171c924acfd66d03ab51d08da2509461da6233a7/pyproject.toml",
           "title": "pytest-dev/pytest: pyproject.toml",
           "locator": "build backend and pytest testpaths/norecursedirs",
-          "revision": "171c924acfd66d03ab51d08da2509461da6233a7"
+          "revision": "171c924acfd66d03ab51d08da2509461da6233a7",
+          "pinned": true
         },
         {
           "url": "https://github.com/pytest-dev/pytest/blob/171c924acfd66d03ab51d08da2509461da6233a7/src/_pytest/pytester.py",
           "title": "pytest-dev/pytest: src/_pytest/pytester.py",
           "locator": "Pytester, runpytest and runpytest_subprocess",
-          "revision": "171c924acfd66d03ab51d08da2509461da6233a7"
+          "revision": "171c924acfd66d03ab51d08da2509461da6233a7",
+          "pinned": true
         },
         {
           "url": "https://github.com/pytest-dev/pytest/blob/171c924acfd66d03ab51d08da2509461da6233a7/testing/test_pytester.py",
           "title": "pytest-dev/pytest: testing/test_pytester.py",
           "locator": "makepyfile and inline-run module-cleanup tests",
-          "revision": "171c924acfd66d03ab51d08da2509461da6233a7"
+          "revision": "171c924acfd66d03ab51d08da2509461da6233a7",
+          "pinned": true
         },
         {
           "url": "https://github.com/pytest-dev/pytest/blob/171c924acfd66d03ab51d08da2509461da6233a7/tox.ini",
           "title": "pytest-dev/pytest: tox.ini",
           "locator": "testenv command and doctesting factor",
-          "revision": "171c924acfd66d03ab51d08da2509461da6233a7"
+          "revision": "171c924acfd66d03ab51d08da2509461da6233a7",
+          "pinned": true
         }
       ]
     },
@@ -2892,44 +3048,49 @@
         ],
         "inspected_at": "2026-11-07",
         "freshness": "versioned",
-        "scope": "Fresh primary repository metadata and selected substantive source/configuration/test/documentation sections inspected at the pinned commit. No upstream code, command, CI, build or release was executed."
+        "scope": "Primary repository metadata and selected substantive source/configuration/test/documentation sections inspected at the pinned commit. No upstream code, command, CI, build or release was executed."
       },
       "related": [
         "quality-python-build-metadata",
         "repo-small-click"
       ],
       "path": "library/entries/repo-small-requests.md",
-      "card_sha256": "14b9ed24193ee19058d089c2b44128a2928c2b096a2dadfdf58d93cdec7a6c2f",
+      "card_sha256": "7d6e51ffab55b701544970154976c2170b8e600e8175121864c4cc1ad19a744d",
       "sources": [
         {
           "url": "https://github.com/psf/requests/blob/3c7baaa05ab4aa49cc819ce3a819d260de19c157/README.md",
           "title": "psf/requests: README.md",
           "locator": "usage and supported-version statement",
-          "revision": "3c7baaa05ab4aa49cc819ce3a819d260de19c157"
+          "revision": "3c7baaa05ab4aa49cc819ce3a819d260de19c157",
+          "pinned": true
         },
         {
           "url": "https://github.com/psf/requests/blob/3c7baaa05ab4aa49cc819ce3a819d260de19c157/pyproject.toml",
           "title": "psf/requests: pyproject.toml",
           "locator": "project metadata, src package discovery and test dependencies",
-          "revision": "3c7baaa05ab4aa49cc819ce3a819d260de19c157"
+          "revision": "3c7baaa05ab4aa49cc819ce3a819d260de19c157",
+          "pinned": true
         },
         {
           "url": "https://github.com/psf/requests/blob/3c7baaa05ab4aa49cc819ce3a819d260de19c157/tox.ini",
           "title": "psf/requests: tox.ini",
           "locator": "interpreter/extras environments and pytest target",
-          "revision": "3c7baaa05ab4aa49cc819ce3a819d260de19c157"
+          "revision": "3c7baaa05ab4aa49cc819ce3a819d260de19c157",
+          "pinned": true
         },
         {
           "url": "https://github.com/psf/requests/blob/3c7baaa05ab4aa49cc819ce3a819d260de19c157/src/requests/sessions.py",
           "title": "psf/requests: src/requests/sessions.py",
           "locator": "rebuild_auth and merge_setting",
-          "revision": "3c7baaa05ab4aa49cc819ce3a819d260de19c157"
+          "revision": "3c7baaa05ab4aa49cc819ce3a819d260de19c157",
+          "pinned": true
         },
         {
           "url": "https://github.com/psf/requests/blob/3c7baaa05ab4aa49cc819ce3a819d260de19c157/tests/test_requests.py",
           "title": "psf/requests: tests/test_requests.py",
           "locator": "redirect authentication and should_strip_auth cases",
-          "revision": "3c7baaa05ab4aa49cc819ce3a819d260de19c157"
+          "revision": "3c7baaa05ab4aa49cc819ce3a819d260de19c157",
+          "pinned": true
         }
       ]
     },
@@ -2967,7 +3128,7 @@
         ],
         "inspected_at": "2026-11-07",
         "freshness": "versioned",
-        "scope": "Fresh primary repository metadata and selected substantive source/configuration/test/documentation sections inspected at the pinned commit. No upstream code, command, CI, build or release was executed."
+        "scope": "Primary repository metadata and selected substantive source/configuration/test/documentation sections inspected at the pinned commit. No upstream code, command, CI, build or release was executed."
       },
       "related": [
         "quality-cargo-package-boundary",
@@ -2976,37 +3137,42 @@
         "repo-small-fd"
       ],
       "path": "library/entries/repo-small-ripgrep.md",
-      "card_sha256": "56ff1a73effb97f42f5a8be39f70ffb2182061b3881d5316ba7c067addf992b8",
+      "card_sha256": "a3e6f7fd434b170118fb9d2dea79e5f019f8cc25053a9bd16bddce288e9bc965",
       "sources": [
         {
           "url": "https://github.com/BurntSushi/ripgrep/blob/91f5d22ef48bde459d90a8c7dbeab416e97d0f2b/Cargo.toml",
           "title": "BurntSushi/ripgrep: Cargo.toml",
           "locator": "binary target, autotests=false, explicit integration target and workspace members",
-          "revision": "91f5d22ef48bde459d90a8c7dbeab416e97d0f2b"
+          "revision": "91f5d22ef48bde459d90a8c7dbeab416e97d0f2b",
+          "pinned": true
         },
         {
           "url": "https://github.com/BurntSushi/ripgrep/blob/91f5d22ef48bde459d90a8c7dbeab416e97d0f2b/CONTRIBUTING.md",
           "title": "BurntSushi/ripgrep: CONTRIBUTING.md",
           "locator": "route to project contribution policy",
-          "revision": "91f5d22ef48bde459d90a8c7dbeab416e97d0f2b"
+          "revision": "91f5d22ef48bde459d90a8c7dbeab416e97d0f2b",
+          "pinned": true
         },
         {
           "url": "https://github.com/BurntSushi/ripgrep/blob/91f5d22ef48bde459d90a8c7dbeab416e97d0f2b/crates/core/flags/defs.rs",
           "title": "BurntSushi/ripgrep: crates/core/flags/defs.rs",
           "locator": "Follow/Hidden definitions, negated names, docs and parser tests",
-          "revision": "91f5d22ef48bde459d90a8c7dbeab416e97d0f2b"
+          "revision": "91f5d22ef48bde459d90a8c7dbeab416e97d0f2b",
+          "pinned": true
         },
         {
           "url": "https://github.com/BurntSushi/ripgrep/blob/91f5d22ef48bde459d90a8c7dbeab416e97d0f2b/tests/tests.rs",
           "title": "BurntSushi/ripgrep: tests/tests.rs",
           "locator": "integration modules and feature/regression routing",
-          "revision": "91f5d22ef48bde459d90a8c7dbeab416e97d0f2b"
+          "revision": "91f5d22ef48bde459d90a8c7dbeab416e97d0f2b",
+          "pinned": true
         },
         {
           "url": "https://github.com/BurntSushi/ripgrep/blob/91f5d22ef48bde459d90a8c7dbeab416e97d0f2b/tests/feature.rs",
           "title": "BurntSushi/ripgrep: tests/feature.rs",
           "locator": "encoding scenarios using Dir/TestCommand",
-          "revision": "91f5d22ef48bde459d90a8c7dbeab416e97d0f2b"
+          "revision": "91f5d22ef48bde459d90a8c7dbeab416e97d0f2b",
+          "pinned": true
         }
       ]
     },
@@ -3044,74 +3210,84 @@
         ],
         "inspected_at": "2026-11-07",
         "freshness": "versioned",
-        "scope": "Fresh primary repository metadata and selected substantive source/configuration/test/documentation sections inspected at the pinned commit. No upstream code, command, CI, build or release was executed."
+        "scope": "Primary repository metadata and selected substantive source/configuration/test/documentation sections inspected at the pinned commit. No upstream code, command, CI, build or release was executed."
       },
       "related": [
         "quality-generated-source-authority",
         "quality-go-module-workspace-boundaries"
       ],
       "path": "library/entries/repo-small-testify.md",
-      "card_sha256": "0fd9a535a1f4feb48ef26f695ce27f39cdb85dccf85c108ace56abc718bcc951",
+      "card_sha256": "f247f01bad02a932eb708e15974545e22f6f27af261c88f828fde196195e8704",
       "sources": [
         {
           "url": "https://github.com/stretchr/testify/blob/87a7b9d57689f6579db2da795ab8deeab29cb724/CONTRIBUTING.md",
           "title": "stretchr/testify: CONTRIBUTING.md",
           "locator": "API usefulness, maintenance expectations and review context",
-          "revision": "87a7b9d57689f6579db2da795ab8deeab29cb724"
+          "revision": "87a7b9d57689f6579db2da795ab8deeab29cb724",
+          "pinned": true
         },
         {
           "url": "https://github.com/stretchr/testify/blob/87a7b9d57689f6579db2da795ab8deeab29cb724/go.mod",
           "title": "stretchr/testify: go.mod",
           "locator": "module identity and supported-version comment",
-          "revision": "87a7b9d57689f6579db2da795ab8deeab29cb724"
+          "revision": "87a7b9d57689f6579db2da795ab8deeab29cb724",
+          "pinned": true
         },
         {
           "url": "https://github.com/stretchr/testify/blob/87a7b9d57689f6579db2da795ab8deeab29cb724/assert/assertions.go",
           "title": "stretchr/testify: assert/assertions.go",
           "locator": "Equal behavior and argument validation",
-          "revision": "87a7b9d57689f6579db2da795ab8deeab29cb724"
+          "revision": "87a7b9d57689f6579db2da795ab8deeab29cb724",
+          "pinned": true
         },
         {
           "url": "https://github.com/stretchr/testify/blob/87a7b9d57689f6579db2da795ab8deeab29cb724/assert/assertions_test.go",
           "title": "stretchr/testify: assert/assertions_test.go",
           "locator": "TestEqual table of semantic cases",
-          "revision": "87a7b9d57689f6579db2da795ab8deeab29cb724"
+          "revision": "87a7b9d57689f6579db2da795ab8deeab29cb724",
+          "pinned": true
         },
         {
           "url": "https://github.com/stretchr/testify/blob/87a7b9d57689f6579db2da795ab8deeab29cb724/require/requirements.go",
           "title": "stretchr/testify: require/requirements.go",
           "locator": "go:generate directive",
-          "revision": "87a7b9d57689f6579db2da795ab8deeab29cb724"
+          "revision": "87a7b9d57689f6579db2da795ab8deeab29cb724",
+          "pinned": true
         },
         {
           "url": "https://github.com/stretchr/testify/blob/87a7b9d57689f6579db2da795ab8deeab29cb724/require/require.go.tmpl",
           "title": "stretchr/testify: require/require.go.tmpl",
           "locator": "fatal wrapper template",
-          "revision": "87a7b9d57689f6579db2da795ab8deeab29cb724"
+          "revision": "87a7b9d57689f6579db2da795ab8deeab29cb724",
+          "pinned": true
         },
         {
           "url": "https://github.com/stretchr/testify/blob/87a7b9d57689f6579db2da795ab8deeab29cb724/require/require.go",
           "title": "stretchr/testify: require/require.go",
           "locator": "generated header and Equal forwarding",
-          "revision": "87a7b9d57689f6579db2da795ab8deeab29cb724"
+          "revision": "87a7b9d57689f6579db2da795ab8deeab29cb724",
+          "pinned": true
         },
         {
           "url": "https://github.com/stretchr/testify/blob/87a7b9d57689f6579db2da795ab8deeab29cb724/_codegen/main.go",
           "title": "stretchr/testify: _codegen/main.go",
           "locator": "source parsing and generation entrypoint",
-          "revision": "87a7b9d57689f6579db2da795ab8deeab29cb724"
+          "revision": "87a7b9d57689f6579db2da795ab8deeab29cb724",
+          "pinned": true
         },
         {
           "url": "https://github.com/stretchr/testify/blob/87a7b9d57689f6579db2da795ab8deeab29cb724/.ci.gogenerate.sh",
           "title": "stretchr/testify: .ci.gogenerate.sh",
           "locator": "generation and git-diff failure condition",
-          "revision": "87a7b9d57689f6579db2da795ab8deeab29cb724"
+          "revision": "87a7b9d57689f6579db2da795ab8deeab29cb724",
+          "pinned": true
         },
         {
           "url": "https://github.com/stretchr/testify/blob/87a7b9d57689f6579db2da795ab8deeab29cb724/.github/workflows/main.yml",
           "title": "stretchr/testify: .github/workflows/main.yml",
           "locator": "generation, format, vet and race-test routes",
-          "revision": "87a7b9d57689f6579db2da795ab8deeab29cb724"
+          "revision": "87a7b9d57689f6579db2da795ab8deeab29cb724",
+          "pinned": true
         }
       ]
     },
@@ -3151,56 +3327,63 @@
         ],
         "inspected_at": "2026-11-07",
         "freshness": "versioned",
-        "scope": "Fresh primary repository metadata and selected substantive source/configuration/test/documentation sections inspected at the pinned commit. No upstream code, command, CI, build or release was executed."
+        "scope": "Primary repository metadata and selected substantive source/configuration/test/documentation sections inspected at the pinned commit. No upstream code, command, CI, build or release was executed."
       },
       "related": [
         "quality-cargo-workspace-selection",
         "quality-generated-source-authority"
       ],
       "path": "library/entries/repo-small-uv.md",
-      "card_sha256": "5e4443138cb692ac2a68326d496f5cdc9b3b42bff84008ca927430400a79b408",
+      "card_sha256": "850c55d5cf8d44dd276e606f22d89f16c9ce070c6421001ee4631391a2da9016",
       "sources": [
         {
           "url": "https://github.com/astral-sh/uv/blob/5ce34500b8a3d16d24bc7576bd8ac64879091cea/CONTRIBUTING.md",
           "title": "astral-sh/uv: CONTRIBUTING.md",
           "locator": "snapshot testing and Documentation section",
-          "revision": "5ce34500b8a3d16d24bc7576bd8ac64879091cea"
+          "revision": "5ce34500b8a3d16d24bc7576bd8ac64879091cea",
+          "pinned": true
         },
         {
           "url": "https://github.com/astral-sh/uv/blob/5ce34500b8a3d16d24bc7576bd8ac64879091cea/.cargo/config.toml",
           "title": "astral-sh/uv: .cargo/config.toml",
           "locator": "cargo dev alias",
-          "revision": "5ce34500b8a3d16d24bc7576bd8ac64879091cea"
+          "revision": "5ce34500b8a3d16d24bc7576bd8ac64879091cea",
+          "pinned": true
         },
         {
           "url": "https://github.com/astral-sh/uv/blob/5ce34500b8a3d16d24bc7576bd8ac64879091cea/crates/uv-cli/src/lib.rs",
           "title": "astral-sh/uv: crates/uv-cli/src/lib.rs",
           "locator": "Cli, TopLevelArgs and command argument declarations",
-          "revision": "5ce34500b8a3d16d24bc7576bd8ac64879091cea"
+          "revision": "5ce34500b8a3d16d24bc7576bd8ac64879091cea",
+          "pinned": true
         },
         {
           "url": "https://github.com/astral-sh/uv/blob/5ce34500b8a3d16d24bc7576bd8ac64879091cea/crates/uv-dev/src/generate_cli_reference.rs",
           "title": "astral-sh/uv: crates/uv-dev/src/generate_cli_reference.rs",
           "locator": "Mode handling, Clap build and reference rendering",
-          "revision": "5ce34500b8a3d16d24bc7576bd8ac64879091cea"
+          "revision": "5ce34500b8a3d16d24bc7576bd8ac64879091cea",
+          "pinned": true
         },
         {
           "url": "https://github.com/astral-sh/uv/blob/5ce34500b8a3d16d24bc7576bd8ac64879091cea/.github/workflows/check-generated-files.yml",
           "title": "astral-sh/uv: .github/workflows/check-generated-files.yml",
           "locator": "DryRun versus selected Check calls",
-          "revision": "5ce34500b8a3d16d24bc7576bd8ac64879091cea"
+          "revision": "5ce34500b8a3d16d24bc7576bd8ac64879091cea",
+          "pinned": true
         },
         {
           "url": "https://github.com/astral-sh/uv/blob/5ce34500b8a3d16d24bc7576bd8ac64879091cea/.github/workflows/check-docs.yml",
           "title": "astral-sh/uv: .github/workflows/check-docs.yml",
           "locator": "reference regeneration followed by strict docs build",
-          "revision": "5ce34500b8a3d16d24bc7576bd8ac64879091cea"
+          "revision": "5ce34500b8a3d16d24bc7576bd8ac64879091cea",
+          "pinned": true
         },
         {
           "url": "https://github.com/astral-sh/uv/blob/5ce34500b8a3d16d24bc7576bd8ac64879091cea/.github/workflows/publish-docs.yml",
           "title": "astral-sh/uv: .github/workflows/publish-docs.yml",
           "locator": "release documentation generation and publication inputs",
-          "revision": "5ce34500b8a3d16d24bc7576bd8ac64879091cea"
+          "revision": "5ce34500b8a3d16d24bc7576bd8ac64879091cea",
+          "pinned": true
         }
       ]
     }

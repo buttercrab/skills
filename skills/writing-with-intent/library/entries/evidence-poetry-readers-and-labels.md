@@ -28,7 +28,8 @@
       "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11564748/",
       "title": "AI-generated poetry is indistinguishable from human-written poetry and is rated more favorably — Porter and Machery",
       "locator": "Study design before Results; Study 1 Results and reader-experience section; Study 2 framing design",
-      "revision": "Scientific Reports, 14 November 2024, doi:10.1038/s41598-024-76900-1"
+      "revision": "Scientific Reports, 14 November 2024, doi:10.1038/s41598-024-76900-1",
+      "pinned": true
     }
   ],
   "evidence": {
@@ -38,7 +39,7 @@
     ],
     "inspected_at": "2026-11-08",
     "freshness": "versioned",
-    "scope": "Fresh accessible passages cover poem selection, both study designs, Study 1 discrimination results and reader experience. Later PMC requests hit recaptcha and Nature redirected to inaccessible identity service; detailed Study 2 estimates were not re-read."
+    "scope": "Accessible passages cover poem selection, both study designs, Study 1 discrimination results and reader experience. The PMC and Nature full texts were not accessible, so the detailed Study 2 estimates were not re-read on 2026-11-08."
   },
   "reuse": "Original annotations and links only; no upstream prose, poems, datasets or study materials redistributed.",
   "related": []
@@ -59,5 +60,5 @@ Our application: define the target reader and evaluation question before compari
 
 ## Mismatches and limits
 
-These sampled poems and readers do not establish article quality, expert literary merit or present-model capability. No imitations are supplied here. Detailed label-effect estimates and perceived-originality exceptions require re-access before quantitative use; broad findings from the earlier dossier are not silently substituted. This card is strongest for the inspected Study 1 result and framing design.
+These sampled poems and readers do not establish article quality, expert literary merit or present-model capability. No imitations are supplied here. Detailed label-effect estimates and perceived-originality exceptions were not re-read on 2026-11-08 and require re-access before quantitative use. This card is strongest for the inspected Study 1 result and framing design.
 

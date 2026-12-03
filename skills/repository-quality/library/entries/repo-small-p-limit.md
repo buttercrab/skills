@@ -31,37 +31,43 @@
       "url": "https://github.com/sindresorhus/p-limit/blob/a8a6fbec4e0e866d6d779b10889bb4f5567e70eb/package.json",
       "title": "sindresorhus/p-limit: package.json",
       "locator": "exports, scripts.test, files and engines",
-      "revision": "a8a6fbec4e0e866d6d779b10889bb4f5567e70eb"
+      "revision": "a8a6fbec4e0e866d6d779b10889bb4f5567e70eb",
+      "pinned": true
     },
     {
       "url": "https://github.com/sindresorhus/p-limit/blob/a8a6fbec4e0e866d6d779b10889bb4f5567e70eb/index.js",
       "title": "sindresorhus/p-limit: index.js",
       "locator": "clearQueue and map error handling",
-      "revision": "a8a6fbec4e0e866d6d779b10889bb4f5567e70eb"
+      "revision": "a8a6fbec4e0e866d6d779b10889bb4f5567e70eb",
+      "pinned": true
     },
     {
       "url": "https://github.com/sindresorhus/p-limit/blob/a8a6fbec4e0e866d6d779b10889bb4f5567e70eb/index.d.ts",
       "title": "sindresorhus/p-limit: index.d.ts",
       "locator": "public API declarations",
-      "revision": "a8a6fbec4e0e866d6d779b10889bb4f5567e70eb"
+      "revision": "a8a6fbec4e0e866d6d779b10889bb4f5567e70eb",
+      "pinned": true
     },
     {
       "url": "https://github.com/sindresorhus/p-limit/blob/a8a6fbec4e0e866d6d779b10889bb4f5567e70eb/test.js",
       "title": "sindresorhus/p-limit: test.js",
       "locator": "clearQueue, iterable-error and concurrency scenarios",
-      "revision": "a8a6fbec4e0e866d6d779b10889bb4f5567e70eb"
+      "revision": "a8a6fbec4e0e866d6d779b10889bb4f5567e70eb",
+      "pinned": true
     },
     {
       "url": "https://github.com/sindresorhus/p-limit/blob/a8a6fbec4e0e866d6d779b10889bb4f5567e70eb/readme.md",
       "title": "sindresorhus/p-limit: readme.md",
       "locator": "API: rejectOnClear, map, clearQueue",
-      "revision": "a8a6fbec4e0e866d6d779b10889bb4f5567e70eb"
+      "revision": "a8a6fbec4e0e866d6d779b10889bb4f5567e70eb",
+      "pinned": true
     },
     {
       "url": "https://github.com/sindresorhus/p-limit/blob/a8a6fbec4e0e866d6d779b10889bb4f5567e70eb/.github/workflows/main.yml",
       "title": "sindresorhus/p-limit: .github/workflows/main.yml",
       "locator": "Node matrix and npm test",
-      "revision": "a8a6fbec4e0e866d6d779b10889bb4f5567e70eb"
+      "revision": "a8a6fbec4e0e866d6d779b10889bb4f5567e70eb",
+      "pinned": true
     }
   ],
   "evidence": {
@@ -70,7 +76,7 @@
     ],
     "inspected_at": "2026-11-07",
     "freshness": "versioned",
-    "scope": "Fresh primary repository metadata and selected substantive source/configuration/test/documentation sections inspected at the pinned commit. No upstream code, command, CI, build or release was executed."
+    "scope": "Primary repository metadata and selected substantive source/configuration/test/documentation sections inspected at the pinned commit. No upstream code, command, CI, build or release was executed."
   },
   "reuse": "Original annotations and primary-source links only; no upstream implementation, images or packages redistributed. License declarations are source facts, not legal advice.",
   "related": []

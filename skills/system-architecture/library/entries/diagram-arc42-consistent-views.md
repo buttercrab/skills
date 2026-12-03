@@ -30,31 +30,36 @@
       "url": "https://docs.arc42.org/section-3/",
       "title": "arc42 Context and scope",
       "locator": "Business versus technical context, interfaces and tabular alternatives",
-      "revision": "Mutable official documentation inspected 2026-11-07"
+      "revision": "Mutable official documentation inspected 2026-11-07",
+      "pinned": false
     },
     {
       "url": "https://docs.arc42.org/section-5/",
       "title": "arc42 Building block view",
       "locator": "Whitebox/blackbox responsibility, interfaces and code columns",
-      "revision": "Mutable official documentation inspected 2026-11-07"
+      "revision": "Mutable official documentation inspected 2026-11-07",
+      "pinned": false
     },
     {
       "url": "https://docs.arc42.org/section-6/",
       "title": "arc42 Runtime view",
       "locator": "Representative behavior and exception scenarios",
-      "revision": "Mutable official documentation inspected 2026-11-07"
+      "revision": "Mutable official documentation inspected 2026-11-07",
+      "pinned": false
     },
     {
       "url": "https://docs.arc42.org/section-7/",
       "title": "arc42 Deployment view",
       "locator": "Infrastructure and software mapping",
-      "revision": "Mutable official documentation inspected 2026-11-07"
+      "revision": "Mutable official documentation inspected 2026-11-07",
+      "pinned": false
     },
     {
       "url": "https://docs.arc42.org/section-10/",
       "title": "arc42 Quality requirements",
       "locator": "Specific usage/change scenarios and response measures",
-      "revision": "Mutable official documentation inspected 2026-11-07"
+      "revision": "Mutable official documentation inspected 2026-11-07",
+      "pinned": false
     }
   ],
   "evidence": {
@@ -63,7 +68,7 @@
     ],
     "inspected_at": "2026-11-07",
     "freshness": "live-at-inspection",
-    "scope": "Fresh official documentation text and selected source examples inspected. No source diagram image was visually viewed, and no parser, renderer, installed tool, generated output or system interaction was executed in this curation."
+    "scope": "Official documentation text and selected source examples inspected. No source diagram image was visually viewed, and no parser, renderer, installed tool, generated output or system interaction was executed in this curation."
   },
   "reuse": "Original annotations and source links only. No upstream images, manuals, implementations or packages redistributed; source-specific asset reuse rights must be checked before copying.",
   "related": [

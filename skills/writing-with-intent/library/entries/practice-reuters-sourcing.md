@@ -31,7 +31,8 @@
       "url": "https://reutersagency.com/about/standards-values/",
       "title": "Reuters Journalistic Standards",
       "locator": "Accuracy; Corrections; Sourcing; Quotes; Attribution (page lines 259–297)",
-      "revision": "Live page inspected 2026-11-08; no edition date displayed"
+      "revision": "Live page inspected 2026-11-08; no edition date displayed",
+      "pinned": false
     }
   ],
   "evidence": {

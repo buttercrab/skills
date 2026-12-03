@@ -29,7 +29,8 @@
       "url": "https://developers.google.com/style/voice",
       "title": "Google developer documentation style guide: Active voice",
       "locator": "Main guidance and Exceptions",
-      "revision": "Page last updated 2024-10-15; inspected 2026-11-08"
+      "revision": "Page last updated 2024-10-15; inspected 2026-11-08",
+      "pinned": true
     }
   ],
   "evidence": {

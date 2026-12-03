@@ -32,7 +32,8 @@
       "url": "https://culturedcode.com/things/",
       "title": "Things primary public page",
       "locator": "Simply Powerful section with Mac and iPhone task-list previews",
-      "revision": "not-versioned; live page inspected 2026-11-07"
+      "revision": "not-versioned; live page inspected 2026-11-07",
+      "pinned": false
     }
   ],
   "evidence": {
@@ -49,7 +50,7 @@
       "url": "https://culturedcode.com/things/",
       "locator": "Simply Powerful section with Mac and iPhone task-list previews",
       "observed": "The phone Today list and Mac project preview use light surfaces, colored navigation icons, restrained section labels, checkboxes and separated task groups.",
-      "method": "CUA Chrome screenshot viewed directly on 2026-11-07; approximately 1552px-wide desktop viewport."
+      "method": "Desktop browser screenshot viewed directly on 2026-11-07; approximately 1552px-wide viewport."
     }
   ],
   "reuse": "Source links and original annotations only. No third-party images, fonts, logos, source packages or media redistributed; asset reuse rights not established.",

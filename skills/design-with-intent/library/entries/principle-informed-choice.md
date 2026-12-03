@@ -27,7 +27,8 @@
       "url": "https://arxiv.org/html/1907.07032v2",
       "title": "Dark Patterns at Scale: Findings from a Crawl of 11K Shopping Websites",
       "locator": "Taxonomy section 3; crawl/method section 4; findings/examples section 5; limitations 6.4",
-      "revision": "Mathur et al., arXiv 1907.07032v2, 20 September 2019; DOI 10.1145/3359183"
+      "revision": "Mathur et al., arXiv 1907.07032v2, 20 September 2019; DOI 10.1145/3359183",
+      "pinned": true
     }
   ],
   "evidence": {
@@ -37,7 +38,7 @@
     ],
     "inspected_at": "2026-11-07",
     "freshness": "historical",
-    "scope": "Original taxonomy/method/limitations refreshed; historical text-oriented crawl and expert classification, not a new product audit or modern prevalence estimate."
+    "scope": "Original taxonomy/method/limitations inspected; historical text-oriented crawl and expert classification, not a new product audit or modern prevalence estimate."
   },
   "reuse": "Original decision annotation and source links only; no original paper, figures, data or third-party assets redistributed. Consult the source's terms for substantial reuse.",
   "related": [

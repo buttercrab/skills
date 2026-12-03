@@ -27,7 +27,8 @@
       "url": "https://github.com/obra/superpowers/blob/22f0b463e7a5e579904dd6211a520321035526f7/skills/brainstorming/SKILL.md",
       "title": "skills/brainstorming/SKILL.md",
       "locator": "Question cadence; approaches; design document; hard gate; visual companion",
-      "revision": "22f0b463e7a5e579904dd6211a520321035526f7"
+      "revision": "22f0b463e7a5e579904dd6211a520321035526f7",
+      "pinned": true
     }
   ],
   "evidence": {
@@ -38,7 +39,7 @@
     "freshness": "versioned",
     "scope": "Pinned brainstorming instruction body inspected; no workflow execution."
   },
-  "reuse": "Prior same-revision repository LICENSE inspected as MIT; original annotation/source link only.",
+  "reuse": "Repository LICENSE at the recorded revision recorded as MIT, not re-read on 2026-11-07; original annotation/source link only.",
   "related": [
     "tool-excalidraw",
     "tool-penpot"

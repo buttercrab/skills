@@ -27,13 +27,15 @@
       "url": "https://primer.style/",
       "title": "Primer",
       "locator": "Product UI; Brand UI; Octicons; accessibility; token routes",
-      "revision": "live documentation; not pinned to a source commit"
+      "revision": "live documentation; not pinned to a source commit",
+      "pinned": false
     },
     {
       "url": "https://primer.style/product/components/action-menu/",
       "title": "Action menu",
       "locator": "Component composition; availability and guideline routes",
-      "revision": "live documentation; not pinned to a source commit"
+      "revision": "live documentation; not pinned to a source commit",
+      "pinned": false
     }
   ],
   "evidence": {

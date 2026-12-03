@@ -29,13 +29,15 @@
       "url": "https://mermaid.js.org/syntax/stateDiagram.html",
       "title": "Mermaid State diagrams",
       "locator": "States/transitions, start/end, composite states, choice, fork/join and concurrency",
-      "revision": "Official docs display Mermaid 12.3.0; mutable page inspected 2026-11-07, not an installed-version observation"
+      "revision": "Official docs display Mermaid 12.3.0; mutable page inspected 2026-11-07, not an installed-version observation",
+      "pinned": false
     },
     {
       "url": "https://docs.arc42.org/section-6/",
       "title": "arc42 Runtime view",
       "locator": "Runtime scenario purpose and state-machine option",
-      "revision": "Mutable official documentation inspected 2026-11-07"
+      "revision": "Mutable official documentation inspected 2026-11-07",
+      "pinned": false
     }
   ],
   "evidence": {
@@ -44,7 +46,7 @@
     ],
     "inspected_at": "2026-11-07",
     "freshness": "live-at-inspection",
-    "scope": "Fresh official documentation text and selected source examples inspected. No source diagram image was visually viewed, and no parser, renderer, installed tool, generated output or system interaction was executed in this curation. The coordinator later syntax-checked this card’s original sketch with Mermaid 12.3.0 and DOM support; no rendering, source-image viewing or system validation was performed."
+    "scope": "Official documentation text and selected source examples inspected. No source diagram image was visually viewed. This card’s original sketch was syntax-checked with Mermaid 12.3.0 and DOM support; no renderer, generated output, system interaction or system validation was used."
   },
   "reuse": "Original annotations and source links only. No upstream images, manuals, implementations or packages redistributed; source-specific asset reuse rights must be checked before copying.",
   "related": [

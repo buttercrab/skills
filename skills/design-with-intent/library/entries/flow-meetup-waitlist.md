@@ -28,7 +28,8 @@
       "url": "https://help.meetup.com/hc/en-us/articles/41229648295181-How-to-Join-an-Event-Waitlist-on-Meetup",
       "title": "Meetup Help: How to Join an Event Waitlist",
       "locator": "What is a Waitlist; joining; promotion order; mandatory fees; status",
-      "revision": "not-versioned; documentation inspected 2026-11-07"
+      "revision": "not-versioned; documentation inspected 2026-11-07",
+      "pinned": false
     }
   ],
   "evidence": {

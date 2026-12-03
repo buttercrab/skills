@@ -32,49 +32,57 @@
       "url": "https://github.com/sharkdp/bat/blob/c231941daa363e67657216922135e3cc2d5a4f93/CONTRIBUTING.md",
       "title": "sharkdp/bat: CONTRIBUTING.md",
       "locator": "functional regression, syntax testing and changelog guidance",
-      "revision": "c231941daa363e67657216922135e3cc2d5a4f93"
+      "revision": "c231941daa363e67657216922135e3cc2d5a4f93",
+      "pinned": true
     },
     {
       "url": "https://github.com/sharkdp/bat/blob/c231941daa363e67657216922135e3cc2d5a4f93/Cargo.toml",
       "title": "sharkdp/bat: Cargo.toml",
       "locator": "build script, excluded asset sources and application features",
-      "revision": "c231941daa363e67657216922135e3cc2d5a4f93"
+      "revision": "c231941daa363e67657216922135e3cc2d5a4f93",
+      "pinned": true
     },
     {
       "url": "https://github.com/sharkdp/bat/blob/c231941daa363e67657216922135e3cc2d5a4f93/src/syntax_mapping/builtins/README.md",
       "title": "sharkdp/bat: src/syntax_mapping/builtins/README.md",
       "locator": "authored TOML organization and platform-specific inclusion",
-      "revision": "c231941daa363e67657216922135e3cc2d5a4f93"
+      "revision": "c231941daa363e67657216922135e3cc2d5a4f93",
+      "pinned": true
     },
     {
       "url": "https://github.com/sharkdp/bat/blob/c231941daa363e67657216922135e3cc2d5a4f93/build/main.rs",
       "title": "sharkdp/bat: build/main.rs",
       "locator": "mapping generation and application-only man/completion generation",
-      "revision": "c231941daa363e67657216922135e3cc2d5a4f93"
+      "revision": "c231941daa363e67657216922135e3cc2d5a4f93",
+      "pinned": true
     },
     {
       "url": "https://github.com/sharkdp/bat/blob/c231941daa363e67657216922135e3cc2d5a4f93/doc/assets.md",
       "title": "sharkdp/bat: doc/assets.md",
       "locator": "syntax source/highlighted regression workflow",
-      "revision": "c231941daa363e67657216922135e3cc2d5a4f93"
+      "revision": "c231941daa363e67657216922135e3cc2d5a4f93",
+      "pinned": true
     },
     {
       "url": "https://github.com/sharkdp/bat/blob/c231941daa363e67657216922135e3cc2d5a4f93/assets/create.sh",
       "title": "sharkdp/bat: assets/create.sh",
       "locator": "cache clearing, patches and asset generation",
-      "revision": "c231941daa363e67657216922135e3cc2d5a4f93"
+      "revision": "c231941daa363e67657216922135e3cc2d5a4f93",
+      "pinned": true
     },
     {
       "url": "https://github.com/sharkdp/bat/blob/c231941daa363e67657216922135e3cc2d5a4f93/tests/snapshot_tests.rs",
       "title": "sharkdp/bat: tests/snapshot_tests.rs",
       "locator": "feature-gated style snapshot scenarios",
-      "revision": "c231941daa363e67657216922135e3cc2d5a4f93"
+      "revision": "c231941daa363e67657216922135e3cc2d5a4f93",
+      "pinned": true
     },
     {
       "url": "https://github.com/sharkdp/bat/blob/c231941daa363e67657216922135e3cc2d5a4f93/.github/workflows/CICD.yml",
       "title": "sharkdp/bat: .github/workflows/CICD.yml",
       "locator": "updated syntax/theme build and ignored-by-default checks",
-      "revision": "c231941daa363e67657216922135e3cc2d5a4f93"
+      "revision": "c231941daa363e67657216922135e3cc2d5a4f93",
+      "pinned": true
     }
   ],
   "evidence": {
@@ -83,7 +91,7 @@
     ],
     "inspected_at": "2026-11-07",
     "freshness": "versioned",
-    "scope": "Fresh primary repository metadata and selected substantive source/configuration/test/documentation sections inspected at the pinned commit. No upstream code, command, CI, build or release was executed."
+    "scope": "Primary repository metadata and selected substantive source/configuration/test/documentation sections inspected at the pinned commit. No upstream code, command, CI, build or release was executed."
   },
   "reuse": "Original annotations and primary-source links only; no upstream implementation, images or packages redistributed. License declarations are source facts, not legal advice.",
   "related": []

@@ -32,7 +32,8 @@
       "url": "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill/blob/b7d5353e0130feb8c5574ef1251f8a1db1873ccb/.claude/skills/ui-ux-pro-max/SKILL.md",
       "title": ".claude/skills/ui-ux-pro-max/SKILL.md",
       "locator": "Query Contract; requirements; design system; persistence; RTL handling",
-      "revision": "b7d5353e0130feb8c5574ef1251f8a1db1873ccb"
+      "revision": "b7d5353e0130feb8c5574ef1251f8a1db1873ccb",
+      "pinned": true
     }
   ],
   "evidence": {

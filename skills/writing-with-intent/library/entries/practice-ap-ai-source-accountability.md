@@ -31,7 +31,8 @@
       "url": "https://www.ap.org/the-definitive-source/behind-the-news/standards-around-generative-ai/",
       "title": "Standards around generative AI — Nicole Meir, AP",
       "locator": "Main guidance and byline/date, lines 77–112",
-      "revision": "Published 2023-08-15; inspected 2026-11-08"
+      "revision": "Published 2023-08-15; inspected 2026-11-08",
+      "pinned": true
     }
   ],
   "evidence": {

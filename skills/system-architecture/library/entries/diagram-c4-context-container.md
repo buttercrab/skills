@@ -28,25 +28,29 @@
       "url": "https://c4model.com/diagrams/system-context",
       "title": "C4 System context diagram",
       "locator": "Scope, primary/supporting elements and intended audience",
-      "revision": "Mutable official documentation inspected 2026-11-07"
+      "revision": "Mutable official documentation inspected 2026-11-07",
+      "pinned": false
     },
     {
       "url": "https://c4model.com/diagrams/container",
       "title": "C4 Container diagram",
       "locator": "Container definition, scope and deployment limitation",
-      "revision": "Mutable official documentation inspected 2026-11-07"
+      "revision": "Mutable official documentation inspected 2026-11-07",
+      "pinned": false
     },
     {
       "url": "https://c4model.com/diagrams/notation",
       "title": "C4 Notation",
       "locator": "Diagrams, elements and relationships",
-      "revision": "Mutable official documentation inspected 2026-11-07"
+      "revision": "Mutable official documentation inspected 2026-11-07",
+      "pinned": false
     },
     {
       "url": "https://c4model.com/diagrams/checklist",
       "title": "C4 Review checklist",
       "locator": "Scope/type and relationship meaning",
-      "revision": "Mutable official documentation inspected 2026-11-07"
+      "revision": "Mutable official documentation inspected 2026-11-07",
+      "pinned": false
     }
   ],
   "evidence": {
@@ -55,7 +59,7 @@
     ],
     "inspected_at": "2026-11-07",
     "freshness": "live-at-inspection",
-    "scope": "Fresh official documentation text and selected source examples inspected. No source diagram image was visually viewed, and no parser, renderer, installed tool, generated output or system interaction was executed in this curation."
+    "scope": "Official documentation text and selected source examples inspected. No source diagram image was visually viewed, and no parser, renderer, installed tool, generated output or system interaction was executed in this curation."
   },
   "reuse": "Original annotations and source links only. No upstream images, manuals, implementations or packages redistributed; source-specific asset reuse rights must be checked before copying.",
   "related": [

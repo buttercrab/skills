@@ -4,7 +4,8 @@
   "record_count": 107,
   "status_counts": {
     "candidate": 1,
-    "curated": 106
+    "curated": 99,
+    "needs-review": 7
   },
   "resources": [
     {
@@ -46,13 +47,14 @@
         "flow-spotify-jam"
       ],
       "path": "library/entries/flow-airbnb-collaborative-wishlist.md",
-      "card_sha256": "199afbae3d76ec677868057b0b0af82e2040451fa02b4f488e558e0d7901b444",
+      "card_sha256": "1a82faacda57069ea8f4f47eb9e0365cc806fb20e465109468792b366cf0653d",
       "sources": [
         {
           "url": "https://www.airbnb.com/help/article/1236",
           "title": "Airbnb Help: Use wishlists to save listings",
           "locator": "Save to a wishlist; Collaborate; collaborative/view-only sharing; unavailable listings",
-          "revision": "not-versioned; documentation inspected 2026-11-07"
+          "revision": "not-versioned; documentation inspected 2026-11-07",
+          "pinned": false
         }
       ]
     },
@@ -87,7 +89,7 @@
           "documented-flow"
         ],
         "inspected_at": "2026-11-07",
-        "freshness": "historical",
+        "freshness": "live-at-inspection",
         "scope": "Relevant first-party documented sequence/state account inspected; no authenticated live product workflow exercised."
       },
       "related": [
@@ -96,13 +98,14 @@
         "flow-signal-usernames"
       ],
       "path": "library/entries/flow-discord-community-onboarding.md",
-      "card_sha256": "eb2d5585f71469fe196492e79cd753620cc0ee08244874b9985a6424f80c120b",
+      "card_sha256": "4899ed5ef50697e63802c362905d18d3dc093f3eea553774b5216d5adade24b4",
       "sources": [
         {
           "url": "https://support.discord.com/hc/en-us/articles/11074987197975-Community-Onboarding-FAQ",
           "title": "Discord Support: Community Onboarding FAQ",
           "locator": "Here is how it works; Default Channels; Customization Questions; post-join changes",
-          "revision": "2023-03-31 support account; live body inspected 2026-11-07"
+          "revision": "2023-03-31 support account; live body inspected 2026-11-07",
+          "pinned": false
         }
       ]
     },
@@ -145,13 +148,14 @@
         "visual-duolingo-welcome"
       ],
       "path": "library/entries/flow-duolingo-guided-path.md",
-      "card_sha256": "37ac95d14391d5d9b3ad15ebe15d2539c03c32a0e4a1404fc02979287bca2b25",
+      "card_sha256": "5f015b08f7b69400da7c2ee700b83932194447c5e05e683ffeb706c9155a3d7a",
       "sources": [
         {
           "url": "https://blog.duolingo.com/new-duolingo-home-screen-design/",
           "title": "Introducing the new Duolingo learning path",
           "locator": "Quick overview; learning-path explanation; progress-transfer and return-to-lesson FAQs",
-          "revision": "2022 launch account; source inspected 2026-11-07"
+          "revision": "2022 launch account; source inspected 2026-11-07",
+          "pinned": true
         }
       ]
     },
@@ -195,13 +199,14 @@
         "pattern-govuk-check-answers"
       ],
       "path": "library/entries/flow-etsy-custom-request.md",
-      "card_sha256": "be1005be50428aa70687395c3ed2eed707da54d86c5ef92fd2d49534538e34ec",
+      "card_sha256": "43f828d5ad4f642bc034e4e23b772213f08577f698a68af8f21215f6c06befa5",
       "sources": [
         {
           "url": "https://help.etsy.com/hc/en-us/articles/115015440167-How-to-Request-a-Personalized-or-Custom-Item",
           "title": "Etsy Help: Request a Personalized or Custom Item",
           "locator": "Personalize an item; Request custom item; After you send a request",
-          "revision": "not-versioned; documentation inspected 2026-11-07"
+          "revision": "not-versioned; documentation inspected 2026-11-07",
+          "pinned": false
         }
       ]
     },
@@ -243,13 +248,14 @@
         "visual-raycast-list-detail"
       ],
       "path": "library/entries/flow-figma-ui3-state-visibility.md",
-      "card_sha256": "eb2b92f18e966c037616b7f286e6343ef0f358dfd788ccf96836127a5427e5b5",
+      "card_sha256": "7d333bf3b4e8242039135520e6ddbb296c2448bb03c26157a1ce87562fae7175",
       "sources": [
         {
           "url": "https://www.figma.com/blog/our-approach-to-designing-ui3/",
           "title": "Figma on Figma: Our approach to designing UI3",
           "locator": "Docked panels; Blend modes: Bridging past and present; clip-content discussion",
-          "revision": "2024-10-01 first-party account"
+          "revision": "2024-10-01 first-party account",
+          "pinned": true
         }
       ]
     },
@@ -292,13 +298,14 @@
         "flow-mediawiki-review-publish"
       ],
       "path": "library/entries/flow-github-issue-forms.md",
-      "card_sha256": "e40684f89c6ed921ce6022943abffc4f1534c113a59ab4842f3e317b33d3619e",
+      "card_sha256": "83ee763fbdbba9367a65c32695c7748ebbcd69e8d3e1c6ea6d2822cc32fa2074",
       "sources": [
         {
           "url": "https://docs.github.com/en/communities/using-templates-to-encourage-useful-issues-and-pull-requests/configuring-issue-templates-for-your-repository",
           "title": "GitHub Docs: Configuring issue templates",
           "locator": "Creating templates; Creating issue forms; Configuring template chooser",
-          "revision": "not-versioned; documentation inspected 2026-11-07"
+          "revision": "not-versioned; documentation inspected 2026-11-07",
+          "pinned": false
         }
       ]
     },
@@ -340,13 +347,14 @@
         "flow-zotero-linked-annotations"
       ],
       "path": "library/entries/flow-google-docs-suggestions.md",
-      "card_sha256": "338eae491f5a0afde1641a1bd75400bcc42c40b9a2f4537c5c5cf4198786c3c0",
+      "card_sha256": "fbc557736317d7359c1cf9e02a14b9a101a3ba6aed5813cea2ce289baeb615b9",
       "sources": [
         {
           "url": "https://support.google.com/docs/answer/6033474",
           "title": "Google Docs Help: Suggest edits",
           "locator": "Suggest changes; Accept/reject one; Review suggested edits; permissions",
-          "revision": "not-versioned; documentation inspected 2026-11-07"
+          "revision": "not-versioned; documentation inspected 2026-11-07",
+          "pinned": false
         }
       ]
     },
@@ -388,13 +396,14 @@
         "flow-slack-catch-up"
       ],
       "path": "library/entries/flow-google-maps-offline.md",
-      "card_sha256": "8f6b130481b8d1441266ec9b33d853f93987bca91a2600b6253f87c6838050f5",
+      "card_sha256": "d4c47d31b1577e77384bd3954f92ae5e4e1d4de48d0386aaf050d6173dc827d4",
       "sources": [
         {
           "url": "https://support.google.com/maps/answer/6291838?hl=en",
           "title": "Google Maps Help: Download areas and navigate offline",
           "locator": "Select your own map; Use offline maps; Manage/update offline maps",
-          "revision": "not-versioned; documentation inspected 2026-11-07"
+          "revision": "not-versioned; documentation inspected 2026-11-07",
+          "pinned": false
         }
       ]
     },
@@ -443,13 +452,14 @@
         "visual-linear-product-proof"
       ],
       "path": "library/entries/flow-linear-triage-decisions.md",
-      "card_sha256": "fb60bcb5292fbd2c76712c57ba03da908ef88b7c0e479ee41e54b992d85d0efd",
+      "card_sha256": "93ec79ab7d21aafabea0f050ef303fe3c49349f0d5480353fe0d689d0b84adbc",
       "sources": [
         {
           "url": "https://linear.app/docs/triage",
           "title": "Linear Docs: Triage",
           "locator": "Basics → Create issues / Take actions; Configure",
-          "revision": "not-versioned; live documentation inspected 2026-11-07"
+          "revision": "not-versioned; live documentation inspected 2026-11-07",
+          "pinned": false
         }
       ]
     },
@@ -493,13 +503,14 @@
         "flow-google-docs-suggestions"
       ],
       "path": "library/entries/flow-mediawiki-review-publish.md",
-      "card_sha256": "1509a4592931747aaf8b162bb678763c4b9583621cce8585d447825c446a144c",
+      "card_sha256": "40982d4000c806e50617de9c1315f36e709618c08ab1483b52199e350657fdc5",
       "sources": [
         {
           "url": "https://www.mediawiki.org/wiki/Help:VisualEditor/User_guide/en",
           "title": "MediaWiki Help: VisualEditor User guide",
           "locator": "Publishing changes; Resume editing; switching editor; local-wiki differences",
-          "revision": "not-versioned; documentation inspected 2026-11-07"
+          "revision": "not-versioned; documentation inspected 2026-11-07",
+          "pinned": false
         }
       ]
     },
@@ -542,13 +553,14 @@
         "pattern-govuk-error-summary"
       ],
       "path": "library/entries/flow-meetup-waitlist.md",
-      "card_sha256": "fe74aa9b0ac0ce2b3b850891b35b5a7f9c1cc6dc5549356721eaedcfef1c14c2",
+      "card_sha256": "aa0dbf114ca0531e95f1a854a12d977c913b7a61f5cc8ce5d8237eab61b9f4f1",
       "sources": [
         {
           "url": "https://help.meetup.com/hc/en-us/articles/41229648295181-How-to-Join-an-Event-Waitlist-on-Meetup",
           "title": "Meetup Help: How to Join an Event Waitlist",
           "locator": "What is a Waitlist; joining; promotion order; mandatory fees; status",
-          "revision": "not-versioned; documentation inspected 2026-11-07"
+          "revision": "not-versioned; documentation inspected 2026-11-07",
+          "pinned": false
         }
       ]
     },
@@ -591,13 +603,14 @@
         "flow-linear-triage-decisions"
       ],
       "path": "library/entries/flow-notion-view-sharing.md",
-      "card_sha256": "2afb9db1f913c1ab9cb17a09222003c2840a8612bab348f43506581aa9203d02",
+      "card_sha256": "6d371ce115a02a86e38c142dab9afa8bfa635afaf774d23eebe69e734ca09dee",
       "sources": [
         {
           "url": "https://www.notion.com/help/views-filters-and-sorts",
           "title": "Notion Help: Views, filters, sorts and groups",
           "locator": "View settings; Open pages in; Filters; Sorts",
-          "revision": "not-versioned; documentation inspected 2026-11-07"
+          "revision": "not-versioned; documentation inspected 2026-11-07",
+          "pinned": false
         }
       ]
     },
@@ -641,13 +654,14 @@
         "system-polaris"
       ],
       "path": "library/entries/flow-shopify-checkout-layout.md",
-      "card_sha256": "3d96a4265e1a1ff273c7ecb9ebe3662d480b11374878a1a41842eae15a929b7f",
+      "card_sha256": "ed36ca1348c5d36ba4e9cd244ba88c4c50b78988f29db67e430f47789ae350dd",
       "sources": [
         {
           "url": "https://help.shopify.com/en/manual/checkout-settings/customize-checkout-configurations/one-page-checkout",
           "title": "Shopify Help: One-page checkout",
           "locator": "Comparing layouts; Change your checkout layout; language customizations",
-          "revision": "not-versioned; documentation inspected 2026-11-07"
+          "revision": "not-versioned; documentation inspected 2026-11-07",
+          "pinned": false
         }
       ]
     },
@@ -690,13 +704,14 @@
         "flow-steam-family-roles"
       ],
       "path": "library/entries/flow-signal-usernames.md",
-      "card_sha256": "4bae7fb456705a4ee53f42157ecb834d32058c4bdd84780f2f74a79e361f9003",
+      "card_sha256": "de59f11b9192edad430f7856adcf39d3b95b500d8643a2fdc1ec50454216576c",
       "sources": [
         {
           "url": "https://support.signal.org/hc/en-us/articles/6712070553754-Phone-Number-Privacy-and-Usernames",
           "title": "Signal Support: Phone Number Privacy and Usernames",
           "locator": "Phone-number settings and Android/iOS/Desktop paths; Share username; Start a chat by username; Receiving a message request via username",
-          "revision": "not-versioned; documentation inspected 2026-11-07"
+          "revision": "not-versioned; documentation inspected 2026-11-07",
+          "pinned": false
         }
       ]
     },
@@ -740,13 +755,14 @@
         "flow-linear-triage-decisions"
       ],
       "path": "library/entries/flow-slack-catch-up.md",
-      "card_sha256": "835f8769b63fdbb0cc305643c4cc7d4b9ce315e1dc4534e04d447570c6be25e6",
+      "card_sha256": "7623a7fd54d652c8c95525d7a243482474ddec6df1f15cbc37e1f68f4c776f8c",
       "sources": [
         {
           "url": "https://slack.com/help/articles/226410907-View-all-your-unread-messages",
           "title": "Slack Help: View all your unread messages",
           "locator": "View/Navigate unread messages; Mark as read; Refresh; Reply",
-          "revision": "not-versioned; documentation inspected 2026-11-07"
+          "revision": "not-versioned; documentation inspected 2026-11-07",
+          "pinned": false
         }
       ]
     },
@@ -792,13 +808,14 @@
         "principle-low-literacy-modalities"
       ],
       "path": "library/entries/flow-spotify-jam.md",
-      "card_sha256": "fb44abde445c1e8520445fc369e9a5010d4ca16c611117aeef068c77b9adc89d",
+      "card_sha256": "3dbfdc82167712639bad43d88f31bdddabba081806a631754dd3e3b994c67b58",
       "sources": [
         {
           "url": "https://support.spotify.com/na-en/article/jam/",
           "title": "Spotify Support: Start or join a Jam",
           "locator": "Start/share; Join/add tracks; participant controls; host settings",
-          "revision": "not-versioned; documentation inspected 2026-11-07"
+          "revision": "not-versioned; documentation inspected 2026-11-07",
+          "pinned": false
         }
       ]
     },
@@ -842,13 +859,14 @@
         "flow-spotify-jam"
       ],
       "path": "library/entries/flow-steam-family-roles.md",
-      "card_sha256": "c367253bc204434515178d10a6003612e93a6bab54dfb6698cea9e26d0cf2213",
+      "card_sha256": "56593256eab5d9977dbe884ef755ca7d7a3ebe34518eb1966fb8400740c7589a",
       "sources": [
         {
           "url": "https://help.steampowered.com/en/faqs/view/054C-3167-DD7F-49D4?l=english",
           "title": "Steam Support: Steam Families User Guide and FAQ",
           "locator": "Feature overview; setup; adult/child roles; purchase requests; sharing limitations",
-          "revision": "not-versioned; documentation inspected 2026-11-07"
+          "revision": "not-versioned; documentation inspected 2026-11-07",
+          "pinned": false
         }
       ]
     },
@@ -888,13 +906,14 @@
         "flow-google-docs-suggestions"
       ],
       "path": "library/entries/flow-zotero-linked-annotations.md",
-      "card_sha256": "02c771605baa7dca7a5d1ee07a2c05dcc1204b5c6a88e964f66801c03c527e24",
+      "card_sha256": "fbf61fb68d38cb7a291ee9528595483ba7fc3025096fe5d9b2ea8afd7358f60f",
       "sources": [
         {
           "url": "https://www.zotero.org/support/pdf_reader",
           "title": "Zotero Documentation: PDF Reader and Note Editor",
           "locator": "Creating annotations; Adding annotations to notes; Viewing an Annotation in Context",
-          "revision": "not-versioned; documentation inspected 2026-11-07"
+          "revision": "not-versioned; documentation inspected 2026-11-07",
+          "pinned": false
         }
       ]
     },
@@ -933,13 +952,14 @@
         "system-radix"
       ],
       "path": "library/entries/pattern-apg-combobox.md",
-      "card_sha256": "f68bc4102845c45784438bb230f57f03ce80c6d57ef49153c5d2cb66ddf5e582",
+      "card_sha256": "d7506aa0e09b8106141d10115ef3058c61df1429bd2cbc060f09570dd95b6e49",
       "sources": [
         {
           "url": "https://www.w3.org/WAI/ARIA/apg/patterns/combobox/",
           "title": "Combobox pattern",
           "locator": "About; keyboard interaction; roles/states/properties; editable and select-only distinctions",
-          "revision": "live documentation; not pinned to a source commit"
+          "revision": "live documentation; not pinned to a source commit",
+          "pinned": false
         }
       ]
     },
@@ -978,13 +998,14 @@
         "pattern-material-navigation-bar"
       ],
       "path": "library/entries/pattern-apg-tabs.md",
-      "card_sha256": "a62ed51a8c77f0a10362f57205b2c53b32e75c6e767f4a12088ef631475c949d",
+      "card_sha256": "d77b308375306c9aec45fe221c36103d7641d6b254e07731c0a20d1cd81e11c6",
       "sources": [
         {
           "url": "https://www.w3.org/WAI/ARIA/apg/patterns/tabs/",
           "title": "Tabs pattern",
           "locator": "About; keyboard interaction; automatic activation note; roles/states/properties",
-          "revision": "live documentation; not pinned to a source commit"
+          "revision": "live documentation; not pinned to a source commit",
+          "pinned": false
         }
       ]
     },
@@ -1024,7 +1045,7 @@
         ],
         "inspected_at": "2026-11-07",
         "freshness": "live-at-inspection",
-        "scope": "Onboarding text inspected in native Chrome; source-described learning paths only; no native tutorial or permission interaction."
+        "scope": "Onboarding text inspected in a desktop browser; source-described learning paths only; no native tutorial or permission interaction."
       },
       "related": [
         "pattern-carbon-empty-states",
@@ -1032,13 +1053,14 @@
         "tool-mobbin"
       ],
       "path": "library/entries/pattern-apple-onboarding.md",
-      "card_sha256": "a371cea1bfa97e8ea1c12ddc0600cccd3961167bc1fa4060c0d7eeeeaf58ac6c",
+      "card_sha256": "6daeab61386e2c4c2449fb7124cb99faea6d4b12760f194d3dc2f8dc3a8fed9f",
       "sources": [
         {
           "url": "https://developer.apple.com/design/human-interface-guidelines/onboarding",
           "title": "Onboarding",
           "locator": "Best practices; tutorials; tips; setup and permissions",
-          "revision": "Visible change log: 2024-06-10 clarification; 2023-06-21 visionOS"
+          "revision": "Visible change log: 2024-06-10 clarification; 2023-06-21 visionOS",
+          "pinned": true
         }
       ]
     },
@@ -1074,7 +1096,7 @@
         ],
         "inspected_at": "2026-11-07",
         "freshness": "live-at-inspection",
-        "scope": "Guidelines text and native Chrome sizing section inspected. Static density comparisons viewed; no live table actions executed."
+        "scope": "Guidelines text and sizing section inspected in a desktop browser. Static density comparisons viewed; no live table actions executed."
       },
       "related": [
         "flow-linear-triage-decisions",
@@ -1083,13 +1105,14 @@
         "system-polaris"
       ],
       "path": "library/entries/pattern-carbon-data-table.md",
-      "card_sha256": "67d8399e0ce20d2285601ae87ae15d2b497aac0ab296d41dd00ea3fbc4918905",
+      "card_sha256": "1be50d74d80c004ada8470a2ea0711d70f58822bf5a08c526dc97fd35046f015",
       "sources": [
         {
           "url": "https://www.carbondesignsystem.com/building-blocks/core/components/data-table/guidelines",
           "title": "Data table guidelines",
           "locator": "Sizing; selection and batch actions; expandable rows; toolbar; loading",
-          "revision": "Stable; page updated 2026-09-30; React context inspected"
+          "revision": "Stable; page updated 2026-09-30; React context inspected",
+          "pinned": true
         }
       ]
     },
@@ -1130,13 +1153,14 @@
         "system-carbon"
       ],
       "path": "library/entries/pattern-carbon-empty-states.md",
-      "card_sha256": "bb6b200bb1ed34eb5b925b4771ca007dd3da9daf51cc14f2ed46fd982ed82927",
+      "card_sha256": "f2651509dda3a46720b3200678847cf646e004307ef10681368410d334184ebe",
       "sources": [
         {
           "url": "https://www.carbondesignsystem.com/building-blocks/core/patterns/empty-states",
           "title": "Empty states",
           "locator": "Types; content; illustration and call-to-action guidance",
-          "revision": "Page updated 2026-08-11; not pinned"
+          "revision": "Page updated 2026-08-11; not pinned",
+          "pinned": false
         }
       ]
     },
@@ -1179,13 +1203,14 @@
         "system-radix"
       ],
       "path": "library/entries/pattern-fluent-dialog.md",
-      "card_sha256": "005325c39c327d992084e6b9cd67f951d077e3a0530dd972458e0a51561449f4",
+      "card_sha256": "4d38330acda9b844645b57acf5c256e63d62e0f669eb7a7bd17a43dc874c697e",
       "sources": [
         {
           "url": "https://fluent2.microsoft.design/components/web/react/core/dialog/usage",
           "title": "Dialog usage",
           "locator": "Types; behavior; dismissal; accessibility; form and scrolling guidance",
-          "revision": "Web React core dialog; preview status at inspection"
+          "revision": "Web React core dialog; preview status at inspection",
+          "pinned": true
         }
       ]
     },
@@ -1222,7 +1247,7 @@
         ],
         "inspected_at": "2026-11-07",
         "freshness": "live-at-inspection",
-        "scope": "Pattern explanation and HTML example inspected as text; embedded review screen visually inspected in native Chrome. Correction sequence documented, not executed."
+        "scope": "Pattern explanation and HTML example inspected as text; embedded review screen visually inspected in a desktop browser. Correction sequence documented, not executed."
       },
       "related": [
         "flow-etsy-custom-request",
@@ -1232,13 +1257,14 @@
         "system-govuk"
       ],
       "path": "library/entries/pattern-govuk-check-answers.md",
-      "card_sha256": "35e1c41ccf5b7e3110b0ff0b2845a49545babd0365ae16c86cf408ec18f8ac7a",
+      "card_sha256": "edf7ae9d1acf6488163a3b2857181d8347d5d0ff40189502f014821293c6d3cc",
       "sources": [
         {
           "url": "https://design-system.service.gov.uk/patterns/check-answers/",
           "title": "Check answers",
           "locator": "When to use; How it works; Let users go back and change their answers; HTML summary-list example",
-          "revision": "live documentation inspected 2026-11-07"
+          "revision": "live documentation inspected 2026-11-07",
+          "pinned": false
         }
       ]
     },
@@ -1281,13 +1307,14 @@
         "system-govuk"
       ],
       "path": "library/entries/pattern-govuk-error-summary.md",
-      "card_sha256": "60bfd24c4a05eeb7a4dbd1593391621f40e0db7329f9afe4e55049105372d58d",
+      "card_sha256": "29d0b5a196573ea777375b40d6d922052233199ac1a2884cc19eaa0f3086cc44",
       "sources": [
         {
           "url": "https://design-system.service.gov.uk/components/error-summary/",
           "title": "Error summary",
           "locator": "When to use; How it works; accessibility and focus guidance",
-          "revision": "live documentation; not pinned to a source commit"
+          "revision": "live documentation; not pinned to a source commit",
+          "pinned": false
         }
       ]
     },
@@ -1329,13 +1356,14 @@
         "system-govuk"
       ],
       "path": "library/entries/pattern-govuk-task-list.md",
-      "card_sha256": "2fb861367992c29a3cd13e5d51ad4d7b1d22a427729a47efeded9de8d15e1536",
+      "card_sha256": "07d745ea1f81012b3384023476f201b643c565d5d6be8a57b3bee05af62527bf",
       "sources": [
         {
           "url": "https://design-system.service.gov.uk/patterns/complete-multiple-tasks/",
           "title": "Complete multiple tasks",
           "locator": "When to use; How it works; task status and dependencies",
-          "revision": "live documentation; not pinned to a source commit"
+          "revision": "live documentation; not pinned to a source commit",
+          "pinned": false
         }
       ]
     },
@@ -1371,7 +1399,7 @@
         ],
         "inspected_at": "2026-11-07",
         "freshness": "live-at-inspection",
-        "scope": "Native Chrome overview text and static news-app illustration inspected; no working application navigation exercised."
+        "scope": "Overview text and static news-app illustration inspected in a desktop browser; no working application navigation exercised."
       },
       "related": [
         "pattern-apg-tabs",
@@ -1380,13 +1408,14 @@
         "system-gestalt"
       ],
       "path": "library/entries/pattern-material-navigation-bar.md",
-      "card_sha256": "50378737764bb159792c5ffcd9077d492755a76c679665b2473b6f13364900f0",
+      "card_sha256": "6f3abe2ad4bf2f9178187b61bf2cecd7ded3d73dd072ac48765d706218910863",
       "sources": [
         {
           "url": "https://m3.material.io/components/navigation-bar/overview",
           "title": "Navigation bar overview",
           "locator": "Usage; M3 Expressive update; availability; example navigation",
-          "revision": "Live page; M3 Expressive update May 2025; baseline identified as no longer recommended"
+          "revision": "Live page; M3 Expressive update May 2025; baseline identified as no longer recommended",
+          "pinned": false
         }
       ]
     },
@@ -1426,19 +1455,21 @@
         "system-primer"
       ],
       "path": "library/entries/pattern-primer-action-menu.md",
-      "card_sha256": "1a538edfbff0935f4bdee9cbe083af98112e753225f5350d95bcc53f611a0f43",
+      "card_sha256": "f320eeebaedeb24765cc5ec326abc6355a30b4e73a6826389dc7db40058b223e",
       "sources": [
         {
           "url": "https://primer.style/product/components/action-menu/guidelines/",
           "title": "Action menu guidelines",
           "locator": "Usage; content; hierarchy; disabled items; trailing visuals",
-          "revision": "live documentation; not pinned to a source commit"
+          "revision": "live documentation; not pinned to a source commit",
+          "pinned": false
         },
         {
           "url": "https://primer.style/product/components/action-menu/",
           "title": "Action menu",
           "locator": "Composition and use cases",
-          "revision": "live documentation; not pinned to a source commit"
+          "revision": "live documentation; not pinned to a source commit",
+          "pinned": false
         }
       ]
     },
@@ -1473,7 +1504,7 @@
         ],
         "inspected_at": "2026-11-07",
         "freshness": "live-at-inspection",
-        "scope": "API documentation read; public demo opened, initial field focus observed, Escape dismissal and trigger-focus return observed in native Chrome. No edit, Save or persistence test."
+        "scope": "API documentation read; public demo opened, initial field focus observed, Escape dismissal and trigger-focus return observed in a desktop browser. No edit, Save or persistence test."
       },
       "related": [
         "pattern-fluent-dialog",
@@ -1482,13 +1513,14 @@
         "tool-axe-core"
       ],
       "path": "library/entries/pattern-radix-dialog.md",
-      "card_sha256": "dc572bdfa7ee9fe0008656060e9f3faa059e93196f69f832b6f01c639e0d3452",
+      "card_sha256": "e3957220139a1cfee35ae35a1b4656d16823197758e944e829736e0c2e68c062",
       "sources": [
         {
           "url": "https://www.radix-ui.com/primitives/docs/components/dialog",
           "title": "Dialog",
           "locator": "Demo; anatomy; features; API; keyboard interactions; controlled async example",
-          "revision": "Component version 1.2.0 displayed at inspection"
+          "revision": "Component version 1.2.0 displayed at inspection",
+          "pinned": true
         }
       ]
     },
@@ -1531,25 +1563,28 @@
         "visual-toss-language-composition"
       ],
       "path": "library/entries/pattern-uswds-language.md",
-      "card_sha256": "e335f9e9ed6a1d52ee3cfcf5153b027f609b730088314154c0afc6dc2db6c86b",
+      "card_sha256": "d5e250a813ed03661a1b38d978a11f97ca2eaf66b15cc5e60b4b131c8869b8e4",
       "sources": [
         {
           "url": "https://designsystem.digital.gov/patterns/select-a-language/",
           "title": "Select a language",
           "locator": "Two languages; three or more; selected content; preferred-language routes",
-          "revision": "live documentation; not pinned to a source commit"
+          "revision": "live documentation; not pinned to a source commit",
+          "pinned": false
         },
         {
           "url": "https://designsystem.digital.gov/patterns/select-a-language/three-or-more-languages/",
           "title": "Three or more languages",
           "locator": "When to use; guidance; accessibility; latest updates",
-          "revision": "Published 2022-11-14; preview-link update 2024-04-11; live page read"
+          "revision": "Published 2022-11-14; preview-link update 2024-04-11; live page read",
+          "pinned": false
         },
         {
           "url": "https://designsystem.digital.gov/patterns/select-a-language/selected-content/",
           "title": "Selected multilingual content",
           "locator": "When to use; coverage distinction; meaningful destination and menu guidance",
-          "revision": "live documentation; not pinned to a source commit"
+          "revision": "live documentation; not pinned to a source commit",
+          "pinned": false
         }
       ]
     },
@@ -1558,7 +1593,7 @@
       "kind": "foundation",
       "title": "Separate visual appeal from the task being measured",
       "summary": "Use screenshot-preference and target-search research to avoid treating first impressions, cultural group averages, density and interactive usability as the same outcome.",
-      "status": "curated",
+      "status": "needs-review",
       "availability": "public",
       "facets": {
         "tasks": [
@@ -1584,7 +1619,7 @@
         ],
         "inspected_at": "2026-11-07",
         "freshness": "historical",
-        "scope": "Original PDF bodies refreshed; prior same-day method review preserved. These measure brief screenshot ratings or constrained search, not this catalog's interface quality."
+        "scope": "Original PDF bodies inspected; their methods not re-read on 2026-11-07. These measure brief screenshot ratings or constrained search, not this catalog's interface quality."
       },
       "related": [
         "principle-perceptual-grouping",
@@ -1592,19 +1627,21 @@
         "principle-usability-sampling"
       ],
       "path": "library/entries/principle-appeal-task-distinction.md",
-      "card_sha256": "4300e7588d20e3baeecbd77e9a0eddc1fec6d92d7fdcf2eee384627cf7e4c771",
+      "card_sha256": "7e3e2f875941df5ede0b0a9289e91d863196df22c6ac65924800b14dd20fcba8",
       "sources": [
         {
           "url": "https://www.eecs.harvard.edu/~kgajos/papers/2014/reinecke14visual.pdf",
           "title": "Quantifying Visual Preferences Around the World",
           "locator": "Methods pp.3–4; model; limitations p.9",
-          "revision": "Reinecke and Gajos, CHI 2014"
+          "revision": "Reinecke and Gajos, CHI 2014",
+          "pinned": true
         },
         {
           "url": "https://talaugust.github.io/assets/pdf/Baughan2020KeepIS.pdf",
           "title": "Keep it Simple: How Visual Complexity and Preferences Impact Search Efficiency",
           "locator": "Methods pp.2–4; statistical analysis; limitations p.8",
-          "revision": "Baughan et al., CHI 2020"
+          "revision": "Baughan et al., CHI 2020",
+          "pinned": true
         }
       ]
     },
@@ -1613,7 +1650,7 @@
       "kind": "foundation",
       "title": "Evaluate choice burden in context",
       "summary": "Use competing choice-overload evidence to investigate task difficulty, preference uncertainty and comparison structure instead of prescribing a universal option limit.",
-      "status": "curated",
+      "status": "needs-review",
       "availability": "public",
       "facets": {
         "tasks": [
@@ -1639,7 +1676,7 @@
         ],
         "inspected_at": "2026-11-07",
         "freshness": "historical",
-        "scope": "2010 original PDF retrieved again; the 2015 full-method/correction assessment is retained from earlier same-day source inspection. Its publisher abstract link is a reading locator, not a new full-paper inspection. Different inclusion/model choices do not establish one option count."
+        "scope": "2010 original PDF inspected; the 2015 full methods and correction not re-read on 2026-11-07. The 2015 publisher abstract link is a reading locator, not the full text. Different inclusion/model choices do not establish one option count."
       },
       "related": [
         "pattern-govuk-check-answers",
@@ -1648,25 +1685,28 @@
         "principle-preference-critiquing"
       ],
       "path": "library/entries/principle-choice-context.md",
-      "card_sha256": "2fecca1a7f3b6963a4d148a0b0bf5380dda07cadae0c8b79dab0f495fcd33056",
+      "card_sha256": "ea87c958a73df71f27974d77a55d8e06cc7151024099de3ea9da148715b51b5c",
       "sources": [
         {
           "url": "https://scheibehenne.de/ScheibehenneGreifenederTodd2010.pdf",
           "title": "Can There Ever Be Too Many Options?",
           "locator": "Methods pp.412–414; moderator analysis and discussion pp.417–419",
-          "revision": "2010; DOI 10.1086/651235"
+          "revision": "2010; DOI 10.1086/651235",
+          "pinned": true
         },
         {
           "url": "https://myscp.onlinelibrary.wiley.com/doi/abs/10.1016/j.jcps.2014.08.002",
           "title": "Choice overload: A conceptual review and meta-analysis",
           "locator": "Methods; results; comparison with prior meta-analysis",
-          "revision": "2015; DOI 10.1016/j.jcps.2014.08.002"
+          "revision": "2015; DOI 10.1016/j.jcps.2014.08.002",
+          "pinned": true
         },
         {
           "url": "https://myscp.onlinelibrary.wiley.com/doi/10.1016/j.jcps.2015.07.001",
           "title": "Corrigendum to Choice overload",
           "locator": "Corrections to page 348",
-          "revision": "Published online 2015; issue 2016"
+          "revision": "Published online 2015; issue 2016",
+          "pinned": true
         }
       ]
     },
@@ -1675,7 +1715,7 @@
       "kind": "foundation",
       "title": "Use alternatives to make critique concrete",
       "summary": "Compare meaningful alternatives to expose preferences and weaknesses while retaining the designer's responsibility to interpret feedback and propose solutions.",
-      "status": "curated",
+      "status": "needs-review",
       "availability": "public",
       "facets": {
         "tasks": [
@@ -1699,7 +1739,7 @@
         ],
         "inspected_at": "2026-11-07",
         "freshness": "historical",
-        "scope": "Original papers and same-day method review. Bounded thermostat-feedback and web-ad tasks; no agent or current-product evaluation."
+        "scope": "Original papers inspected; their methods not re-read on 2026-11-07. Bounded thermostat-feedback and web-ad tasks; no agent or current-product evaluation."
       },
       "related": [
         "principle-choice-context",
@@ -1708,19 +1748,21 @@
         "principle-preference-critiquing"
       ],
       "path": "library/entries/principle-comparative-critique.md",
-      "card_sha256": "1f03e1f0b71cbc95829385f7f16877d742f54bde719a6abb96ff7f68c6d90efd",
+      "card_sha256": "a6a4d4885dc34fb117b69cceb17623256731cf96897004b61896f58237f7f489",
       "sources": [
         {
           "url": "https://www.billbuxton.com/rightDesign.pdf",
           "title": "Getting the Right Design and the Design Right",
           "locator": "Method; participants; H1–H3 results; discussion",
-          "revision": "Tohidi et al., CHI 2006"
+          "revision": "Tohidi et al., CHI 2006",
+          "pinned": true
         },
         {
           "url": "https://hci.stanford.edu/publications/2010/parallel-prototyping/ParallelPrototyping2010-final.pdf",
           "title": "Parallel Prototyping Leads to Better Design Results",
           "locator": "Section 3 methods; measured ad outcomes; discussion",
-          "revision": "Dow et al., TOCHI 2010"
+          "revision": "Dow et al., TOCHI 2010",
+          "pinned": true
         }
       ]
     },
@@ -1751,8 +1793,8 @@
           "conceptual"
         ],
         "inspected_at": "2026-11-07",
-        "freshness": "historical",
-        "scope": "Original roadmap and same-day inspected interview guidance; methodological/practitioner advice, not a trial of this catalog workflow."
+        "freshness": "live-at-inspection",
+        "scope": "Original roadmap and live interview guidance inspected; methodological/practitioner advice, not a trial of this catalog workflow."
       },
       "related": [
         "principle-comparative-critique",
@@ -1760,19 +1802,21 @@
         "principle-mixed-initiative"
       ],
       "path": "library/entries/principle-contextual-elicitation.md",
-      "card_sha256": "4493a817fadfbb6b824ce3dfb19155a6636cb7770c979db9733b4f8200aedcbf",
+      "card_sha256": "0422e3a2c82889c3a45929a43a6c7bacc5b8e6b58171e54c8fdc841a75e2a06a",
       "sources": [
         {
           "url": "https://www.cs.toronto.edu/~sme/papers/2000/ICSE2000.pdf",
           "title": "Requirements Engineering: A Roadmap",
           "locator": "Sections 4.1–4.3 elicitation; section 7 agreement; section 8 evolution",
-          "revision": "Nuseibeh and Easterbrook, 2000"
+          "revision": "Nuseibeh and Easterbrook, 2000",
+          "pinned": true
         },
         {
           "url": "https://www.gov.uk/service-manual/user-research/using-in-depth-interviews",
           "title": "Using in-depth interviews",
           "locator": "Design the interview; Do the interview; After the interview",
-          "revision": "Live guidance; refreshed same-day research snapshot"
+          "revision": "Live guidance accessed 2026-11-07",
+          "pinned": false
         }
       ]
     },
@@ -1814,19 +1858,21 @@
         "principle-low-literacy-modalities"
       ],
       "path": "library/entries/principle-contextual-permissions.md",
-      "card_sha256": "41306466f54ff38018cd4e34bd54e558a3506aaae40435e5bc2bf50d4bee12d9",
+      "card_sha256": "1f8d7dece666f1bcea1d93dc66d6b73e757b9e250cc5f18efe22bc531744ef8d",
       "sources": [
         {
           "url": "https://developer.android.com/training/permissions/requesting",
           "title": "Request runtime permissions",
           "locator": "Basic principles; workflow; handle permission denial",
-          "revision": "Live platform documentation inspected 2026-11-07"
+          "revision": "Live platform documentation inspected 2026-11-07",
+          "pinned": false
         },
         {
           "url": "https://arxiv.org/pdf/1504.03747",
           "title": "Android Permissions Remystified: A Field Study on Contextual Integrity",
           "locator": "Section 3 methodology/exit survey; sections 5.1–5.2 expectations and blocking",
-          "revision": "Wijesekera et al., arXiv 1504.03747v1, 2015"
+          "revision": "Wijesekera et al., arXiv 1504.03747v1, 2015",
+          "pinned": true
         }
       ]
     },
@@ -1869,13 +1915,14 @@
         "principle-multilingual-layout"
       ],
       "path": "library/entries/principle-global-name-fields.md",
-      "card_sha256": "8834fccf16ddb51b8a59aa4a3ed8c63891e86047bf7caa7c51abb0b479933a5f",
+      "card_sha256": "8b8f7df0b577915e8fe1e0a1e03a8422e2f095468e61edcd061d7400ca819f50",
       "sources": [
         {
           "url": "https://www.w3.org/International/questions/qa-personal-names",
           "title": "Personal names around the world",
           "locator": "Scenarios; examples of differences; implications for field design",
-          "revision": "Live W3C internationalization guidance accessed 2026-11-07"
+          "revision": "Live W3C internationalization guidance accessed 2026-11-07",
+          "pinned": false
         }
       ]
     },
@@ -1916,19 +1963,21 @@
         "principle-usability-sampling"
       ],
       "path": "library/entries/principle-goals-signals-metrics.md",
-      "card_sha256": "308b11b5a0b9da18043f71a1839c7b8232940946df444e22be04a2da7f0219ae",
+      "card_sha256": "60414100dcc6d6d323f0dd94fa3b0698513a0d9260a9967d2c989d2839efe5e4",
       "sources": [
         {
           "url": "https://research.google/pubs/measuring-the-user-experience-on-a-large-scale-user-centered-metrics-for-web-applications/",
           "title": "Measuring the User Experience on a Large Scale",
           "locator": "Official publication entry and linked author-version paper",
-          "revision": "Rodden, Hutchinson and Fu, CHI 2010"
+          "revision": "Rodden, Hutchinson and Fu, CHI 2010",
+          "pinned": true
         },
         {
           "url": "https://static.googleusercontent.com/media/research.google.com/en//pubs/archive/36299.pdf",
           "title": "HEART metrics author version",
           "locator": "PULSE comparison; HEART; Goals–Signals–Metrics process and cases",
-          "revision": "Author version hosted by Google Research; 2010"
+          "revision": "Author version hosted by Google Research; 2010",
+          "pinned": true
         }
       ]
     },
@@ -1960,7 +2009,7 @@
         ],
         "inspected_at": "2026-11-07",
         "freshness": "historical",
-        "scope": "Original human-dialogue theory chapter refreshed. Application to agent design-state tracking is a proposed adaptation, not a tested mechanism."
+        "scope": "Original human-dialogue theory chapter inspected. Application to agent design-state tracking is a proposed adaptation, not a tested mechanism."
       },
       "related": [
         "principle-comparative-critique",
@@ -1968,13 +2017,14 @@
         "principle-preference-critiquing"
       ],
       "path": "library/entries/principle-grounding-feedback.md",
-      "card_sha256": "19ae96f9dabf19369c6248f37b6c308f1d27ad0ac06558bb929a16635fb48219",
+      "card_sha256": "f36dae24b1a3268463e1f5150d5dd98b4fe9629c884cf541c32bc254382dc1cc",
       "sources": [
         {
           "url": "https://web.stanford.edu/~clark/1990s/Clark%2C%20H.H.%20_%20Brennan%2C%20S.E.%20_Grounding%20in%20communication_%201991.pdf",
           "title": "Grounding in Communication",
           "locator": "Grounding criterion; Least Collaborative Effort; changes with purpose and medium",
-          "revision": "Clark and Brennan, 1991"
+          "revision": "Clark and Brennan, 1991",
+          "pinned": true
         }
       ]
     },
@@ -2005,7 +2055,7 @@
         ],
         "inspected_at": "2026-11-07",
         "freshness": "historical",
-        "scope": "Original guideline synthesis and practitioner-evaluation paper refreshed. Relevance/clarity evaluation is not causal proof of end-user improvement or generative-agent coverage."
+        "scope": "Original guideline synthesis and practitioner-evaluation paper inspected. Relevance/clarity evaluation is not causal proof of end-user improvement or generative-agent coverage."
       },
       "related": [
         "principle-contextual-permissions",
@@ -2014,13 +2064,14 @@
         "principle-mixed-initiative"
       ],
       "path": "library/entries/principle-human-ai-control.md",
-      "card_sha256": "b16c947f49ad1fc5692575ffc9f1348a7db3c0158f3348e5b104da2f86a75c35",
+      "card_sha256": "502b69e0a12a46bdd562008982e51842c9c1650c9a1f5fc9bc1e1882b0ad56d2",
       "sources": [
         {
           "url": "https://www.microsoft.com/en-us/research/wp-content/uploads/2019/01/Guidelines-for-Human-AI-Interaction-camera-ready.pdf",
           "title": "Guidelines for Human-AI Interaction",
           "locator": "Table 1; development/validation sections; Discussion and Future Work",
-          "revision": "Amershi et al., CHI 2019; DOI 10.1145/3290605.3300233"
+          "revision": "Amershi et al., CHI 2019; DOI 10.1145/3290605.3300233",
+          "pinned": true
         }
       ]
     },
@@ -2054,7 +2105,7 @@
         ],
         "inspected_at": "2026-11-07",
         "freshness": "historical",
-        "scope": "Original taxonomy/method/limitations refreshed; historical text-oriented crawl and expert classification, not a new product audit or modern prevalence estimate."
+        "scope": "Original taxonomy/method/limitations inspected; historical text-oriented crawl and expert classification, not a new product audit or modern prevalence estimate."
       },
       "related": [
         "principle-contextual-permissions",
@@ -2063,13 +2114,14 @@
         "visual-finch-companion"
       ],
       "path": "library/entries/principle-informed-choice.md",
-      "card_sha256": "68ef09a239ceb81eb64af1937abde88f734a18cb3dfe0ba56f2fa1ae8f31af58",
+      "card_sha256": "0913a702063344b38e578335d0805c5d5d93042a8cf59262790e5f3ca9f86b99",
       "sources": [
         {
           "url": "https://arxiv.org/html/1907.07032v2",
           "title": "Dark Patterns at Scale: Findings from a Crawl of 11K Shopping Websites",
           "locator": "Taxonomy section 3; crawl/method section 4; findings/examples section 5; limitations 6.4",
-          "revision": "Mathur et al., arXiv 1907.07032v2, 20 September 2019; DOI 10.1145/3359183"
+          "revision": "Mathur et al., arXiv 1907.07032v2, 20 September 2019; DOI 10.1145/3359183",
+          "pinned": true
         }
       ]
     },
@@ -2078,7 +2130,7 @@
       "kind": "foundation",
       "title": "Choose modalities with local users and task evidence",
       "summary": "Use novice/low-literacy mobile research to compare completion, errors, speed and assistance without assuming icons, voice or text-free design are universally intuitive.",
-      "status": "curated",
+      "status": "needs-review",
       "availability": "public",
       "facets": {
         "tasks": [
@@ -2103,7 +2155,7 @@
         ],
         "inspected_at": "2026-11-07",
         "freshness": "historical",
-        "scope": "2011 original PDF refreshed, prior same-day detailed methods review retained; exploratory 2006 context is supplementary. No contemporary device or locale trial."
+        "scope": "2011 original PDF inspected; its detailed methods not re-read on 2026-11-07; exploratory 2006 context is supplementary. No contemporary device or locale trial."
       },
       "related": [
         "flow-spotify-jam",
@@ -2112,19 +2164,21 @@
         "principle-multilingual-layout"
       ],
       "path": "library/entries/principle-low-literacy-modalities.md",
-      "card_sha256": "3b249917818c2123d27694835823a60473008568ce9ba19247f1b54fb1c34fb4",
+      "card_sha256": "5319a51d761f3d57edbff972e7e0caeace2fe8ef9ebda4c38a626943f733ee61",
       "sources": [
         {
           "url": "https://www.microsoft.com/en-us/research/wp-content/uploads/2016/02/ToCHI2711_Medhi.pdf",
           "title": "Designing Mobile Interfaces for Novice and Low-Literacy Users",
           "locator": "Table I; banking study sections 4.2–4.5; health-entry section 5; discussion",
-          "revision": "Medhi et al., TOCHI 18(1), 2011; DOI 10.1145/1959022.1959024"
+          "revision": "Medhi et al., TOCHI 18(1), 2011; DOI 10.1145/1959022.1959024",
+          "pinned": true
         },
         {
           "url": "https://www.microsoft.com/en-us/research/wp-content/uploads/2016/02/medhi_ictd2006.pdf",
           "title": "Text-Free User Interfaces for Illiterate and Semi-Literate Users",
           "locator": "Context, iterative design and exploratory prototype evaluation",
-          "revision": "ICTD 2006 manuscript; distinct from expanded journal versions"
+          "revision": "ICTD 2006 manuscript; distinct from expanded journal versions",
+          "pinned": true
         }
       ]
     },
@@ -2158,7 +2212,7 @@
         ],
         "inspected_at": "2026-11-07",
         "freshness": "historical",
-        "scope": "Original principles/prototype paper inspected; relevant dialogue, control, refinement and memory sections refreshed. No new experiment or current agent trial."
+        "scope": "Original principles/prototype paper inspected, including the dialogue, control, refinement and memory sections. No new experiment or current agent trial."
       },
       "related": [
         "principle-contextual-elicitation",
@@ -2166,13 +2220,14 @@
         "principle-human-ai-control"
       ],
       "path": "library/entries/principle-mixed-initiative.md",
-      "card_sha256": "ddc9556935ea35b9941757b12fa08e7fef81a48a6e430a7ba5eea3f60dbf37a9",
+      "card_sha256": "214e000d6b6e94e39d9e765436ad5fd4ea84ac16b7c8c6b92fd6561e59422ac9",
       "sources": [
         {
           "url": "https://erichorvitz.com/chi99horvitz.pdf",
           "title": "Principles of Mixed-Initiative User Interfaces",
           "locator": "pp.1–2, principles 2–11; LookOut account",
-          "revision": "CHI 1999; DOI 10.1145/302979.303030"
+          "revision": "CHI 1999; DOI 10.1145/302979.303030",
+          "pinned": true
         }
       ]
     },
@@ -2203,7 +2258,7 @@
           "source-inspected"
         ],
         "inspected_at": "2026-11-07",
-        "freshness": "versioned",
+        "freshness": "live-at-inspection",
         "scope": "Official explanatory RTL guidance and versioned Hangul draft inspected. Draft status and unfinished sections preserved; no native-reader or browser conformance test."
       },
       "related": [
@@ -2214,19 +2269,21 @@
         "visual-toss-language-composition"
       ],
       "path": "library/entries/principle-multilingual-layout.md",
-      "card_sha256": "312cd6ab66fafb7810678984b5911b133ebea0e81704246e29f9261a2f582060",
+      "card_sha256": "6286ec3469fd2dcd204991e7d482e0ccf208be1e185686ba8c7117e7a843a12e",
       "sources": [
         {
           "url": "https://www.w3.org/International/questions/qa-html-dir",
           "title": "Structural markup and right-to-left text in HTML",
           "locator": "Quick answer; base direction; forms; tables",
-          "revision": "Live W3C guidance accessed 2026-11-07"
+          "revision": "Live W3C guidance accessed 2026-11-07",
+          "pinned": false
         },
         {
           "url": "https://www.w3.org/TR/2026/DNOTE-klreq-20260321/",
           "title": "Requirements for Hangul Text Layout and Typography",
           "locator": "Status; section 4.1 fonts; section 7.1 line breaking and restrictions",
-          "revision": "W3C Group Note Draft, 21 March 2026"
+          "revision": "W3C Group Note Draft, 21 March 2026",
+          "pinned": true
         }
       ]
     },
@@ -2267,25 +2324,28 @@
         "tool-axe-core"
       ],
       "path": "library/entries/principle-native-semantics.md",
-      "card_sha256": "9643aa7a7bcaa54ded3b51b5ecb0556c86058365e65cf52bd50f3a9eb1c8da6e",
+      "card_sha256": "842879f3b3eeaff637bee6ffe02f23601c3f0a94647e890fc2e55b15ac84f013",
       "sources": [
         {
           "url": "https://www.w3.org/WAI/ARIA/apg/about/introduction/",
           "title": "APG Introduction",
           "locator": "APG is Not a Normative Standard; Exercise Caution If Deviating; APG is not a UI Design System",
-          "revision": "Live APG introduction inspected 2026-11-07"
+          "revision": "Live APG introduction inspected 2026-11-07",
+          "pinned": false
         },
         {
           "url": "https://www.w3.org/WAI/ARIA/apg/practices/read-me-first/",
           "title": "APG Read Me First",
           "locator": "A role is a promise; browser/assistive-technology support; mobile/touch limits",
-          "revision": "Live APG guidance accessed 2026-11-07"
+          "revision": "Live APG guidance accessed 2026-11-07",
+          "pinned": false
         },
         {
           "url": "https://www.w3.org/WAI/ARIA/apg/patterns/button/",
           "title": "APG Button Pattern",
           "locator": "Keyboard interaction; roles/states/properties; toggle-label alternatives",
-          "revision": "Live pattern accessed 2026-11-07"
+          "revision": "Live pattern accessed 2026-11-07",
+          "pinned": false
         }
       ]
     },
@@ -2294,7 +2354,7 @@
       "kind": "foundation",
       "title": "Navigation: scent, depth and learned location",
       "summary": "Compare navigation structures using realistic retrieval and repeated-use tasks rather than a fixed item-count rule.",
-      "status": "curated",
+      "status": "needs-review",
       "availability": "partial",
       "facets": {
         "tasks": [
@@ -2320,7 +2380,7 @@
         ],
         "inspected_at": "2026-11-07",
         "freshness": "historical",
-        "scope": "Original hierarchy paper refreshed; menu-model methods preserved from same-day inspected research. Current Canterbury endpoint timed out. No modern navigation experiment performed."
+        "scope": "Original hierarchy paper inspected; the menu-model methods not re-read on 2026-11-07 because the Canterbury copy was not accessible. No modern navigation experiment performed."
       },
       "related": [
         "principle-choice-context",
@@ -2328,19 +2388,21 @@
         "principle-usability-sampling"
       ],
       "path": "library/entries/principle-navigation-learning.md",
-      "card_sha256": "1caab5c8d30178b90465c2ccd72f7b88fbcf011a10556cf44e016272c2e5957e",
+      "card_sha256": "c1a13144219d6a640436b8398d8c20623350de2540541ff52c46cfaf4744c47d",
       "sources": [
         {
           "url": "https://www.microsoft.com/en-us/research/wp-content/uploads/2016/12/chi98_webdesign.pdf",
           "title": "Web Page Design: Implications of Memory, Structure and Scent for Information Retrieval",
           "locator": "Methods, results and discussion, pp.27–30",
-          "revision": "Larson and Czerwinski, CHI 1998"
+          "revision": "Larson and Czerwinski, CHI 1998",
+          "pinned": true
         },
         {
           "url": "https://www.csse.canterbury.ac.nz/andrew.cockburn/papers/paper191-cockburn.pdf",
           "title": "A Predictive Model of Menu Performance",
           "locator": "Model; calibration pp.630–632; real-design evaluation",
-          "revision": "Cockburn, Gutwin and Greenberg, CHI 2007"
+          "revision": "Cockburn, Gutwin and Greenberg, CHI 2007",
+          "pinned": true
         }
       ]
     },
@@ -2373,7 +2435,7 @@
         ],
         "inspected_at": "2026-11-07",
         "freshness": "historical",
-        "scope": "Original theory/discussion texts refreshed and prior research review retained. No new perception experiment or inspected product-screen comparison; no visual-match claim."
+        "scope": "Original theory/discussion texts inspected; the earlier research review not re-read on 2026-11-07. No new perception experiment or inspected product-screen comparison; no visual-match claim."
       },
       "related": [
         "principle-appeal-task-distinction",
@@ -2381,19 +2443,21 @@
         "standard-text-adaptation"
       ],
       "path": "library/entries/principle-perceptual-grouping.md",
-      "card_sha256": "cec82b0677897f2ff4246996f1307f2b912365a2a0686c967f3563e63f757051",
+      "card_sha256": "d579d5381b00b6d53e47a9284f44133226241788b03cb7ed820a2c424921be18",
       "sources": [
         {
           "url": "https://link.springer.com/content/pdf/10.3758/BF03200760.pdf",
           "title": "Rethinking perceptual organization: The role of uniform connectedness",
           "locator": "pp.29–42, grouping demonstrations and proposed framework",
-          "revision": "Palmer and Rock, 1994; DOI 10.3758/BF03200760"
+          "revision": "Palmer and Rock, 1994; DOI 10.3758/BF03200760",
+          "pinned": true
         },
         {
           "url": "https://link.springer.com/content/pdf/10.3758/BF03210956.pdf",
           "title": "The proper placement of uniform connectedness",
           "locator": "pp.509–514, serial-order critique and counterexamples",
-          "revision": "Peterson, 1994; DOI 10.3758/BF03210956"
+          "revision": "Peterson, 1994; DOI 10.3758/BF03210956",
+          "pinned": true
         }
       ]
     },
@@ -2402,7 +2466,7 @@
       "kind": "foundation",
       "title": "Discover preferences through critique and suggestions",
       "summary": "Use concrete examples to uncover missing preferences and escape a narrow initial framing, with careful limits on what a finite-catalog study establishes.",
-      "status": "curated",
+      "status": "needs-review",
       "availability": "public",
       "facets": {
         "tasks": [
@@ -2427,7 +2491,7 @@
         ],
         "inspected_at": "2026-11-07",
         "freshness": "historical",
-        "scope": "Original model/user-study paper and same-day methodological review; apartment-search setting, not open-ended art-direction validation."
+        "scope": "Original model/user-study paper inspected; its methods not re-read on 2026-11-07; apartment-search setting, not open-ended art-direction validation."
       },
       "related": [
         "principle-choice-context",
@@ -2436,13 +2500,14 @@
         "principle-informed-choice"
       ],
       "path": "library/entries/principle-preference-critiquing.md",
-      "card_sha256": "b5d1c115f2a20eddcd596596c184d94a216be8b19fe350d464e94d634fd43073",
+      "card_sha256": "11944cd5141d360b367ebcbb4b7b4f13525ce27d31059461feb2a81f600dd9d3",
       "sources": [
         {
           "url": "https://arxiv.org/pdf/1110.0026",
           "title": "Preference-based Search using Example-Critiquing with Suggestions",
           "locator": "Section 3 anchoring and suggestions; sections 5.1–5.2 user studies",
-          "revision": "JAIR 27 (2006), 465–503; arXiv 1110.0026v1"
+          "revision": "JAIR 27 (2006), 465–503; arXiv 1110.0026v1",
+          "pinned": true
         }
       ]
     },
@@ -2451,7 +2516,7 @@
       "kind": "foundation",
       "title": "Typography: distinguish preference, metrics and reading performance",
       "summary": "Evaluate type in its actual reader/task/rendering context; neither a preferred font nor an observed best-versus-worst contrast establishes a universal typeface choice.",
-      "status": "curated",
+      "status": "needs-review",
       "availability": "partial",
       "facets": {
         "tasks": [
@@ -2477,26 +2542,28 @@
         ],
         "inspected_at": "2026-11-07",
         "freshness": "historical",
-        "scope": "Earlier same-day original full-method reading and independent review are the retained evidence seed, not a new full-text inspection. Current PMC access returned a browser challenge and both font-paper endpoints timed out; exact results require reopening the originals."
+        "scope": "Original full methods and an independent review not re-read on 2026-11-07: the PMC copy and both font-paper endpoints were not accessible. Reopen the originals before quoting exact results."
       },
       "related": [
         "principle-appeal-task-distinction",
         "standard-text-adaptation"
       ],
       "path": "library/entries/principle-reading-typography.md",
-      "card_sha256": "e5abaa474208107b65b07906c8d06de0ea1cf4f992c705f8ebfc614c141c0fd6",
+      "card_sha256": "51d31e9a6ceb0a12c6933de90e80e1c65585911f506d3de030edf87d9f93d2a8",
       "sources": [
         {
           "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3428264/",
           "title": "Does Print Size Matter for Reading?",
           "locator": "Print-size metrics; x-height; fluent range; low-vision discussion",
-          "revision": "Legge and Bigelow, 2011"
+          "revision": "Legge and Bigelow, 2011",
+          "pinned": true
         },
         {
           "url": "https://jeffhuang.com/papers/Readability_TOCHI22.pdf",
           "title": "Towards Individuated Reading Experiences",
           "locator": "Sections 5.1.2, 6.1–6.2 and 7.3",
-          "revision": "Wallace et al., TOCHI 2022; DOI 10.1145/3502222"
+          "revision": "Wallace et al., TOCHI 2022; DOI 10.1145/3502222",
+          "pinned": true
         }
       ]
     },
@@ -2528,7 +2595,7 @@
         ],
         "inspected_at": "2026-11-07",
         "freshness": "historical",
-        "scope": "Original single-product/resampling study and original iterative-testing guidance refreshed. No new participant study or sample-size calculation."
+        "scope": "Original single-product/resampling study and original iterative-testing guidance inspected. No new participant study or sample-size calculation."
       },
       "related": [
         "principle-appeal-task-distinction",
@@ -2536,19 +2603,21 @@
         "principle-navigation-learning"
       ],
       "path": "library/entries/principle-usability-sampling.md",
-      "card_sha256": "a837e58d33f15d7caddca7d60e42b5418b0537071209bd415d85444cb0d3b5d3",
+      "card_sha256": "56c70723126a00c623fe153dcb13170253bf825a8e4d89b345b8e8191d81c225",
       "sources": [
         {
           "url": "https://link.springer.com/content/pdf/10.3758/BF03195514.pdf",
           "title": "Beyond the five-user assumption",
           "locator": "Method, Results and Analyses, Tables 1–2, Discussion, pp.379–382",
-          "revision": "Faulkner, 2003; DOI 10.3758/BF03195514"
+          "revision": "Faulkner, 2003; DOI 10.3758/BF03195514",
+          "pinned": true
         },
         {
           "url": "https://www.nngroup.com/articles/why-you-only-need-to-test-with-5-users/",
           "title": "Why You Only Need to Test with 5 Users",
           "locator": "Iterative Design; When To Test More Users",
-          "revision": "Jakob Nielsen, 18 March 2000"
+          "revision": "Jakob Nielsen, 18 March 2000",
+          "pinned": true
         }
       ]
     },
@@ -2589,13 +2658,14 @@
         "tool-playwright"
       ],
       "path": "library/entries/skill-android-adaptive.md",
-      "card_sha256": "de5c99b3051885e0a9e2171403f6493dbadc34b816f5bc93e4920368e13775ee",
+      "card_sha256": "e709dd7fcbc4de036bf1eec93da64a82d15796aa6c44f1975adbeb6c85b8586b",
       "sources": [
         {
           "url": "https://github.com/android/skills/blob/bf68e2d66a992a1e6aeb7e9263293cc23fcbf475/jetpack-compose/adaptive/SKILL.md",
           "title": "jetpack-compose/adaptive/SKILL.md",
           "locator": "Prerequisites; eight-step workflow; experimental API warnings; screenshot baseline instructions; foldable-tabletop.md",
-          "revision": "bf68e2d66a992a1e6aeb7e9263293cc23fcbf475"
+          "revision": "bf68e2d66a992a1e6aeb7e9263293cc23fcbf475",
+          "pinned": true
         }
       ]
     },
@@ -2636,13 +2706,14 @@
         "skill-ui-sh-design"
       ],
       "path": "library/entries/skill-anthropic-frontend-design.md",
-      "card_sha256": "bba98109f8d8187fbd2b3e6d601fe3ba54d1f8d902140c2dc7c8427fbc90c440",
+      "card_sha256": "e1bd97fe6c2f906af352fc3a8edfb70edbbf647369d88ff6ba93bfec38f2e15e",
       "sources": [
         {
           "url": "https://github.com/anthropics/skills/blob/2c5958ecac7cee2b583967a2c4981d0f4a75c579/skills/frontend-design/SKILL.md",
           "title": "frontend-design SKILL.md",
           "locator": "Ground your designs; Process; Restraint; More on writing",
-          "revision": "2c5958ecac7cee2b583967a2c4981d0f4a75c579"
+          "revision": "2c5958ecac7cee2b583967a2c4981d0f4a75c579",
+          "pinned": true
         }
       ]
     },
@@ -2682,13 +2753,14 @@
         "skill-ui-sh-design"
       ],
       "path": "library/entries/skill-baseline-ui.md",
-      "card_sha256": "bc7630a6822c9f878f53259a705ba40b031e0eedc338eec655e6369c3323baaa",
+      "card_sha256": "9b4b45c98dabe2dd29094b12fc1b8252f2ca85b915b74ae3504b829ccf88e6f0",
       "sources": [
         {
           "url": "https://github.com/ibelick/ui-skills/blob/00db7d656719c399c091f3ea138c6f42a7fa4d98/skills/baseline-ui/SKILL.md",
           "title": "skills/baseline-ui/SKILL.md",
           "locator": "Stack; Components; Interaction; Animation; Typography; Design",
-          "revision": "00db7d656719c399c091f3ea138c6f42a7fa4d98"
+          "revision": "00db7d656719c399c091f3ea138c6f42a7fa4d98",
+          "pinned": true
         }
       ]
     },
@@ -2729,13 +2801,14 @@
         "tool-figma-mcp"
       ],
       "path": "library/entries/skill-create-design-md.md",
-      "card_sha256": "7ea303d9798b71e8bbb0338fc5516d16f9f37faf922c070eb5cce7b6eade3563",
+      "card_sha256": "ef01aea7670f78346638753e484d21663a33a8a02b0e94e291aff9b2aadaf415",
       "sources": [
         {
           "url": "https://github.com/ibelick/ui-skills/blob/00db7d656719c399c091f3ea138c6f42a7fa4d98/skills/create-design-md/SKILL.md",
           "title": "skills/create-design-md/SKILL.md",
           "locator": "Choose the mode; Shared evidence pipeline; Trace evidence; Write; Validate",
-          "revision": "00db7d656719c399c091f3ea138c6f42a7fa4d98"
+          "revision": "00db7d656719c399c091f3ea138c6f42a7fa4d98",
+          "pinned": true
         }
       ]
     },
@@ -2778,13 +2851,14 @@
         "tool-playwright"
       ],
       "path": "library/entries/skill-fixing-accessibility.md",
-      "card_sha256": "9bb5b79146b3cfecb917d29536b91c842e1c521ef231826f717a954620750a17",
+      "card_sha256": "7160fa34f556ec57ee77bd6a7ea3635756060f47077dee6b4080311a2725fda2",
       "sources": [
         {
           "url": "https://github.com/ibelick/ui-skills/blob/00db7d656719c399c091f3ea138c6f42a7fa4d98/skills/fixing-accessibility/SKILL.md",
           "title": "skills/fixing-accessibility/SKILL.md",
           "locator": "Rule categories; quick reference; tool boundaries; common fixes",
-          "revision": "00db7d656719c399c091f3ea138c6f42a7fa4d98"
+          "revision": "00db7d656719c399c091f3ea138c6f42a7fa4d98",
+          "pinned": true
         }
       ]
     },
@@ -2825,13 +2899,14 @@
         "tool-lighthouse"
       ],
       "path": "library/entries/skill-fixing-motion-performance.md",
-      "card_sha256": "924ebb029007b7fdbc0b2ce748f1277a2feee6cba6cadde1745cf395a535bab0",
+      "card_sha256": "9c7d34530be6d1a1ac63a6e6f81f7954190d29e7ec991bceea64845167c96f97",
       "sources": [
         {
           "url": "https://github.com/ibelick/ui-skills/blob/00db7d656719c399c091f3ea138c6f42a7fa4d98/skills/fixing-motion-performance/SKILL.md",
           "title": "skills/fixing-motion-performance/SKILL.md",
           "locator": "Rendering glossary; choose mechanism; measurement; scroll; layers; tool boundaries",
-          "revision": "00db7d656719c399c091f3ea138c6f42a7fa4d98"
+          "revision": "00db7d656719c399c091f3ea138c6f42a7fa4d98",
+          "pinned": true
         }
       ]
     },
@@ -2878,25 +2953,28 @@
         "visual-poolsuite-retro-player"
       ],
       "path": "library/entries/skill-impeccable.md",
-      "card_sha256": "30a756699da7523daf8edd6d72e96a32af395b1dfbb568fcd10d0c3aad2165f4",
+      "card_sha256": "0bd316bf9f926e0143b4ae2385d14aa3dd4b32828f613f78cf704cbea0cd50fe",
       "sources": [
         {
           "url": "https://github.com/pbakaus/impeccable/blob/687bc381bc9091bf252c0a05303640561014a425/skill/SKILL.src.md",
           "title": "skill/SKILL.src.md",
           "locator": "Setup; Modes; Commands; Routing; brief/refinement semantics",
-          "revision": "687bc381bc9091bf252c0a05303640561014a425"
+          "revision": "687bc381bc9091bf252c0a05303640561014a425",
+          "pinned": true
         },
         {
           "url": "https://github.com/pbakaus/impeccable/blob/687bc381bc9091bf252c0a05303640561014a425/skill/reference/shape.md",
           "title": "skill/reference/shape.md",
           "locator": "Discovery interview; brief; Confirm and stop",
-          "revision": "687bc381bc9091bf252c0a05303640561014a425"
+          "revision": "687bc381bc9091bf252c0a05303640561014a425",
+          "pinned": true
         },
         {
           "url": "https://github.com/pbakaus/impeccable/blob/687bc381bc9091bf252c0a05303640561014a425/README.md",
           "title": "README.md",
           "locator": "Good to know: hooks and telemetry; deprecated craft alias",
-          "revision": "687bc381bc9091bf252c0a05303640561014a425"
+          "revision": "687bc381bc9091bf252c0a05303640561014a425",
+          "pinned": true
         }
       ]
     },
@@ -2937,13 +3015,14 @@
         "tool-storybook"
       ],
       "path": "library/entries/skill-shadcn-project-guidance.md",
-      "card_sha256": "3fa232f83585a26d1035904b8bcf4403cf8c7957611cb082c7b17eecc6c74272",
+      "card_sha256": "65297a9b88933d11158d1d81b08bdf8c1e6c94f0c31f73f17cf3bb5505f80646",
       "sources": [
         {
           "url": "https://github.com/shadcn-ui/ui/blob/42f3bb63b46a69e52a24bd005cdc9ec15ba7a7b9/skills/shadcn/SKILL.md",
           "title": "skills/shadcn/SKILL.md",
           "locator": "Project context; principles; rules; CLI; references",
-          "revision": "42f3bb63b46a69e52a24bd005cdc9ec15ba7a7b9"
+          "revision": "42f3bb63b46a69e52a24bd005cdc9ec15ba7a7b9",
+          "pinned": true
         }
       ]
     },
@@ -2984,13 +3063,14 @@
         "tool-penpot"
       ],
       "path": "library/entries/skill-superpowers-brainstorming.md",
-      "card_sha256": "3321c16c9d9070f30a9407d4796e715b37f40447a064ba6e7930b637a3cfad90",
+      "card_sha256": "b5d212c416c56796970da5a576f04b1baaeb6b4c3386d450d153101f691b89b5",
       "sources": [
         {
           "url": "https://github.com/obra/superpowers/blob/22f0b463e7a5e579904dd6211a520321035526f7/skills/brainstorming/SKILL.md",
           "title": "skills/brainstorming/SKILL.md",
           "locator": "Question cadence; approaches; design document; hard gate; visual companion",
-          "revision": "22f0b463e7a5e579904dd6211a520321035526f7"
+          "revision": "22f0b463e7a5e579904dd6211a520321035526f7",
+          "pinned": true
         }
       ]
     },
@@ -3032,13 +3112,14 @@
         "system-apple-hig"
       ],
       "path": "library/entries/skill-swiftui-expert.md",
-      "card_sha256": "6ac53ad88d4fc47154d5ad707246721f5c26132b04463788e98096dc51c197d7",
+      "card_sha256": "4cffa0d6cd1001a7676ccf9e1ec642a33572920a1395b35a7082dcd8317399e3",
       "sources": [
         {
           "url": "https://github.com/AvdLee/SwiftUI-Agent-Skill/blob/62bd760f005093d1e2e4de5db156e456a5f96400/skills/swiftui-expert-skill/SKILL.md",
           "title": "skills/swiftui-expert-skill/SKILL.md",
           "locator": "Workflow; reference router; layout-best-practices.md relative layout, context-agnostic views and safe areas",
-          "revision": "62bd760f005093d1e2e4de5db156e456a5f96400"
+          "revision": "62bd760f005093d1e2e4de5db156e456a5f96400",
+          "pinned": true
         }
       ]
     },
@@ -3078,13 +3159,14 @@
         "skill-taster"
       ],
       "path": "library/entries/skill-taste-frontend.md",
-      "card_sha256": "c4141b50ad88b0f1c7b0b50f0703021e92b85e60ead80e54f44145e9acd0bf39",
+      "card_sha256": "018df6207c0975783928039b864131042799ad762327a062f050be67624d6341",
       "sources": [
         {
           "url": "https://github.com/leonxlnx/taste-skill/blob/9b4bf937a1f69348126959c15d2f99a73e65699b/skills/taste-skill/SKILL.md",
           "title": "skills/taste-skill/SKILL.md",
           "locator": "House rules; business type; page plan; run; checklist; Never",
-          "revision": "9b4bf937a1f69348126959c15d2f99a73e65699b"
+          "revision": "9b4bf937a1f69348126959c15d2f99a73e65699b",
+          "pinned": true
         }
       ]
     },
@@ -3131,19 +3213,21 @@
         "visual-finch-companion"
       ],
       "path": "library/entries/skill-taster.md",
-      "card_sha256": "e14800d6c6be169b36e5c2aca979ff2455daa9bac4acef9be401e7a70c428b94",
+      "card_sha256": "f1cf87a3db10b58102d0f20e74ea1dac305c4dbfbdfad833b826bf5020990ba0",
       "sources": [
         {
           "url": "https://github.com/makim-414/taster/blob/d29fb63275483fda52303b6c65ecd9428e5a2a05/skills/taster/SKILL.md",
           "title": "skills/taster/SKILL.md",
           "locator": "Routing tables; taxonomy; Diagnose; Brand/System; Screens; Always",
-          "revision": "d29fb63275483fda52303b6c65ecd9428e5a2a05"
+          "revision": "d29fb63275483fda52303b6c65ecd9428e5a2a05",
+          "pinned": true
         },
         {
           "url": "https://github.com/makim-414/taster/blob/d29fb63275483fda52303b6c65ecd9428e5a2a05/skills/taster/references/brand.md",
           "title": "skills/taster/references/brand.md",
           "locator": "Brand absorption and font override policy",
-          "revision": "d29fb63275483fda52303b6c65ecd9428e5a2a05"
+          "revision": "d29fb63275483fda52303b6c65ecd9428e5a2a05",
+          "pinned": true
         }
       ]
     },
@@ -3185,13 +3269,14 @@
         "tool-ui-sh-picker"
       ],
       "path": "library/entries/skill-ui-sh-design.md",
-      "card_sha256": "ba8dc0e46cf6b7dd5547e00a1b28fb0faead42e04aec9f912a25851c25d2f330",
+      "card_sha256": "1ba5e7f9fd00b031fecffb256c6ded230595663b0519b1f4026373ef94d50610",
       "sources": [
         {
           "url": "local:ui-sh/design/SKILL.md",
           "title": "User-supplied ui.sh design skill",
           "locator": "Activation; Load First; Workflow; typography companion rules",
-          "revision": "installed/user-supplied snapshot inspected 2026-11-07; upstream version unknown"
+          "revision": "installed/user-supplied snapshot inspected 2026-11-07; upstream version unknown",
+          "pinned": true
         }
       ]
     },
@@ -3237,13 +3322,14 @@
         "tool-mobbin"
       ],
       "path": "library/entries/skill-ui-ux-pro-max.md",
-      "card_sha256": "fcf46937d8e423c9e7fe220f34ef996de3d888d48f5fe10afcc29442dfad2cec",
+      "card_sha256": "93c55354b7b3fd7e7f5f413799e93f12d5655273d49702d4fbc6e362cdf5f532",
       "sources": [
         {
           "url": "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill/blob/b7d5353e0130feb8c5574ef1251f8a1db1873ccb/.claude/skills/ui-ux-pro-max/SKILL.md",
           "title": ".claude/skills/ui-ux-pro-max/SKILL.md",
           "locator": "Query Contract; requirements; design system; persistence; RTL handling",
-          "revision": "b7d5353e0130feb8c5574ef1251f8a1db1873ccb"
+          "revision": "b7d5353e0130feb8c5574ef1251f8a1db1873ccb",
+          "pinned": true
         }
       ]
     },
@@ -3285,13 +3371,14 @@
         "tool-playwright"
       ],
       "path": "library/entries/skill-vercel-react-performance.md",
-      "card_sha256": "5b02780f7e8fedee73e5171da9d5ad27655ab4420c24e48910dbf1ac159f445b",
+      "card_sha256": "08f810a3f50f444e70a2d52697dbfc066931b39c83a1cdaaf25f5475c14857fe",
       "sources": [
         {
           "url": "https://github.com/vercel-labs/agent-skills/blob/1a2c79d4e6c4a2283dc2c614b6538cbe1ed5ca62/skills/react-best-practices/SKILL.md",
           "title": "skills/react-best-practices/SKILL.md",
           "locator": "Rule categories; Quick Reference; How to Use",
-          "revision": "1a2c79d4e6c4a2283dc2c614b6538cbe1ed5ca62"
+          "revision": "1a2c79d4e6c4a2283dc2c614b6538cbe1ed5ca62",
+          "pinned": true
         }
       ]
     },
@@ -3323,8 +3410,8 @@
           "source-inspected"
         ],
         "inspected_at": "2026-11-07",
-        "freshness": "versioned",
-        "scope": "Pinned entrypoint inspected; prior same-day rubric evidence retained. No review execution or rendered output inspected."
+        "freshness": "live-at-inspection",
+        "scope": "Pinned entrypoint inspected; the live guidelines rubric not re-read on 2026-11-07. No review execution or rendered output inspected."
       },
       "related": [
         "skill-fixing-accessibility",
@@ -3332,19 +3419,21 @@
         "tool-lighthouse"
       ],
       "path": "library/entries/skill-vercel-web-guidelines.md",
-      "card_sha256": "2df43b6554007f23908acee8519528acdf0dc29ff8357e52da34aac8ffc98a90",
+      "card_sha256": "4dd9ccd57cbd16ae8a73515c3f54b750e599f9a9205db2ae1c3b18433d5c0060",
       "sources": [
         {
           "url": "https://github.com/vercel-labs/agent-skills/blob/1a2c79d4e6c4a2283dc2c614b6538cbe1ed5ca62/skills/web-design-guidelines/SKILL.md",
           "title": "skills/web-design-guidelines/SKILL.md",
           "locator": "How It Works; Guidelines Source; Usage",
-          "revision": "1a2c79d4e6c4a2283dc2c614b6538cbe1ed5ca62"
+          "revision": "1a2c79d4e6c4a2283dc2c614b6538cbe1ed5ca62",
+          "pinned": true
         },
         {
           "url": "https://raw.githubusercontent.com/vercel-labs/web-interface-guidelines/main/command.md",
           "title": "Web Interface Guidelines",
           "locator": "Accessibility; Typography; Content; Motion; anti-patterns",
-          "revision": "mutable main; inspected in prior evidence pass 2026-11-07"
+          "revision": "mutable main; not re-read on 2026-11-07",
+          "pinned": false
         }
       ]
     },
@@ -3375,7 +3464,7 @@
           "source-inspected"
         ],
         "inspected_at": "2026-11-07",
-        "freshness": "versioned",
+        "freshness": "live-at-inspection",
         "scope": "Normative and informative clauses inspected. No keyboard, vestibular-accessibility or browser compatibility test performed."
       },
       "related": [
@@ -3385,31 +3474,35 @@
         "visual-monument-valley-world"
       ],
       "path": "library/entries/standard-focus-motion.md",
-      "card_sha256": "1937c50fee6eeabd7de8421d20956d20ab310ef5992c610f900d97206d536819",
+      "card_sha256": "0edeed5e7fc5ef7306e21b01782f64ae2e817b8bd80d58d803c8b65f73604630",
       "sources": [
         {
           "url": "https://www.w3.org/TR/2024/REC-WCAG22-20241212/",
           "title": "WCAG 2.2",
           "locator": "SC 2.4.7, 2.4.13, 2.2.2 and 2.3.3",
-          "revision": "Recommendation 12 December 2024"
+          "revision": "Recommendation 12 December 2024",
+          "pinned": true
         },
         {
           "url": "https://www.w3.org/WAI/WCAG22/Understanding/focus-visible.html",
           "title": "Understanding Focus Visible",
           "locator": "SC and mode-of-operation explanation",
-          "revision": "Level AA; accessed 2026-11-07"
+          "revision": "Level AA; accessed 2026-11-07",
+          "pinned": false
         },
         {
           "url": "https://www.w3.org/WAI/WCAG22/Understanding/focus-appearance.html",
           "title": "Understanding Focus Appearance",
           "locator": "SC; minimum area; contrast; exceptions",
-          "revision": "Level AAA; accessed 2026-11-07"
+          "revision": "Level AAA; accessed 2026-11-07",
+          "pinned": false
         },
         {
           "url": "https://www.w3.org/WAI/WCAG22/Understanding/animation-from-interactions.html",
           "title": "Understanding Animation from Interactions",
           "locator": "SC; essential exception; relation to automatic movement",
-          "revision": "Level AAA; accessed 2026-11-07"
+          "revision": "Level AAA; accessed 2026-11-07",
+          "pinned": false
         }
       ]
     },
@@ -3441,7 +3534,7 @@
           "source-inspected"
         ],
         "inspected_at": "2026-11-07",
-        "freshness": "versioned",
+        "freshness": "live-at-inspection",
         "scope": "Versioned normative criteria and live explanatory text inspected. No contrast measurements or rendered adaptation tests of a product."
       },
       "related": [
@@ -3451,31 +3544,35 @@
         "standard-wcag-conformance"
       ],
       "path": "library/entries/standard-text-adaptation.md",
-      "card_sha256": "17b420789309aba39a86eb3306abfa330063e3d75516aeb724269c3d0bbeb538",
+      "card_sha256": "05002c33b74261058613ff3cc0d81a77ac711cf847ae57b4454e65dfe9509e3f",
       "sources": [
         {
           "url": "https://www.w3.org/TR/2024/REC-WCAG22-20241212/",
           "title": "WCAG 2.2",
           "locator": "SC 1.4.3, 1.4.10, 1.4.11 and 1.4.12",
-          "revision": "Recommendation 12 December 2024"
+          "revision": "Recommendation 12 December 2024",
+          "pinned": true
         },
         {
           "url": "https://www.w3.org/WAI/WCAG22/Understanding/text-spacing.html",
           "title": "Understanding Text Spacing",
           "locator": "SC; notes; Author Responsibility",
-          "revision": "Informative explanation accessed 2026-11-07"
+          "revision": "Informative explanation accessed 2026-11-07",
+          "pinned": false
         },
         {
           "url": "https://www.w3.org/WAI/WCAG22/Understanding/reflow.html",
           "title": "Understanding Reflow",
           "locator": "SC; two-dimensional exceptions; reflowing applications",
-          "revision": "Informative explanation accessed 2026-11-07"
+          "revision": "Informative explanation accessed 2026-11-07",
+          "pinned": false
         },
         {
           "url": "https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html",
           "title": "Understanding Contrast Minimum",
           "locator": "Thresholds; large text; incidental and logo exceptions; rendering notes",
-          "revision": "Informative explanation accessed 2026-11-07"
+          "revision": "Informative explanation accessed 2026-11-07",
+          "pinned": false
         }
       ]
     },
@@ -3514,13 +3611,14 @@
         "tool-axe-core"
       ],
       "path": "library/entries/standard-wcag-conformance.md",
-      "card_sha256": "e083617f03017681952ceb6e9638fe502e60e1e18c15bb72bdb75a43818cd3ae",
+      "card_sha256": "e5952b6576dc792cb2d14fd6598e7c857ff9891816523fdc8d2632d1a5135c2d",
       "sources": [
         {
           "url": "https://www.w3.org/TR/2024/REC-WCAG22-20241212/",
           "title": "Web Content Accessibility Guidelines 2.2",
           "locator": "Introduction; Conformance Requirements 5.2.1–5.2.5; full-pages responsive-variation Note 3; Conformance Claims",
-          "revision": "W3C Recommendation, 12 December 2024"
+          "revision": "W3C Recommendation, 12 December 2024",
+          "pinned": true
         }
       ]
     },
@@ -3566,19 +3664,21 @@
         "system-spectrum"
       ],
       "path": "library/entries/system-apple-hig.md",
-      "card_sha256": "28022812141f106d303ef4e0bbed895d4801c61637e7cea06cc2dec89236a6c0",
+      "card_sha256": "43672f271a723b81fbba5417959f98e077ebb069ee01cbf65055586b73fa6a95",
       "sources": [
         {
           "url": "https://developer.apple.com/design/human-interface-guidelines/",
           "title": "Human Interface Guidelines",
           "locator": "Platform and topic navigation; route to onboarding",
-          "revision": "live documentation; not pinned to a source commit"
+          "revision": "live documentation; not pinned to a source commit",
+          "pinned": false
         },
         {
           "url": "https://developer.apple.com/design/human-interface-guidelines/onboarding",
           "title": "Onboarding",
           "locator": "Best practices; tutorials; setup and permissions; change log",
-          "revision": "Live guidance; visible change-log entries 2024-06-10 and 2023-06-21"
+          "revision": "Live guidance; visible change-log entries 2024-06-10 and 2023-06-21",
+          "pinned": false
         }
       ]
     },
@@ -3618,19 +3718,21 @@
         "system-primer"
       ],
       "path": "library/entries/system-atlassian.md",
-      "card_sha256": "ac3c8729430e7331f0e23195287b65711609a40ffa0e3b87df01ba4e5a077cde",
+      "card_sha256": "06f905b8302288da66450a8f1a5d98cc3bc5564dbb4af3f27f8b9afb91e55a90",
       "sources": [
         {
           "url": "https://atlassian.design/",
           "title": "Atlassian Design System",
           "locator": "Foundations; components; tokens and accessibility routes",
-          "revision": "live documentation; not pinned to a source commit"
+          "revision": "live documentation; not pinned to a source commit",
+          "pinned": false
         },
         {
           "url": "https://atlassian.design/foundations/typography",
           "title": "Typography",
           "locator": "Typefaces; product versus brand use; typography tokens; legacy and fallback considerations",
-          "revision": "live documentation; not pinned to a source commit"
+          "revision": "live documentation; not pinned to a source commit",
+          "pinned": false
         }
       ]
     },
@@ -3674,13 +3776,14 @@
         "system-spectrum"
       ],
       "path": "library/entries/system-carbon.md",
-      "card_sha256": "b77339992988f2ab8934041edd1fa2f8d2bdc77e2e6ef0ec12ccf8ae6f6eeb28",
+      "card_sha256": "275c982e431acda56b78067c360c6be17710ac98ef763d452ba11d997573f003",
       "sources": [
         {
           "url": "https://www.carbondesignsystem.com/",
           "title": "Carbon Design System",
           "locator": "System overview; foundations/components/patterns/data visualization; future v12 notice",
-          "revision": "live documentation; not pinned to a source commit"
+          "revision": "live documentation; not pinned to a source commit",
+          "pinned": false
         }
       ]
     },
@@ -3724,13 +3827,14 @@
         "system-carbon"
       ],
       "path": "library/entries/system-fluent2.md",
-      "card_sha256": "520fb51d1b734cc2cdcb14049193f7267a05372826adede84d37d1dfe1a360c7",
+      "card_sha256": "2fc925cc4ecf8c3e48e728b10c09f89b44b5d18674f665b24847fd63c65a52dd",
       "sources": [
         {
           "url": "https://fluent2.microsoft.design/",
           "title": "Fluent 2",
           "locator": "Overview; platform routes; design and development tools",
-          "revision": "live documentation; not pinned to a source commit"
+          "revision": "live documentation; not pinned to a source commit",
+          "pinned": false
         }
       ]
     },
@@ -3738,7 +3842,7 @@
       "id": "system-gestalt",
       "kind": "system",
       "title": "Pinterest Gestalt: investigation candidate",
-      "summary": "Public Pinterest system landing discovered; deeper guidance remains unverified in this research pass.",
+      "summary": "Public Pinterest system landing discovered; deeper guidance is unverified.",
       "status": "candidate",
       "availability": "partial",
       "facets": {
@@ -3769,25 +3873,28 @@
         "system-spectrum"
       ],
       "path": "library/entries/system-gestalt.md",
-      "card_sha256": "24a43ac81379f74e310c4a3f62c49c81d3cdccd88013cf95e38df1e85057be03",
+      "card_sha256": "cc05280a9527116c4e8b3eac41b7a3709883d134a13dcf78c98f8894799de3f9",
       "sources": [
         {
           "url": "https://gestalt.pinterest.systems/",
           "title": "Gestalt",
           "locator": "Landing description; foundations/components/get-started routes",
-          "revision": "live documentation; not pinned to a source commit"
+          "revision": "live documentation; not pinned to a source commit",
+          "pinned": false
         },
         {
           "url": "https://gestalt.pinterest.systems/v1/web/overview",
           "title": "Web overview",
           "locator": "Route opened, substantive component guidance not exposed",
-          "revision": "Access-limited snapshot; no version inferred from v1 path"
+          "revision": "Access-limited snapshot; no version inferred from v1 path",
+          "pinned": true
         },
         {
           "url": "https://gestalt.pinterest.systems/v1/foundations/overview",
           "title": "Foundations overview",
           "locator": "Route opened, substantive guidance not exposed",
-          "revision": "Access-limited snapshot"
+          "revision": "Access-limited snapshot",
+          "pinned": true
         }
       ]
     },
@@ -3832,13 +3939,14 @@
         "system-uswds"
       ],
       "path": "library/entries/system-govuk.md",
-      "card_sha256": "24791ac5f277d6f0b4af9246b61f7e450aa29f77a0257086742ade83ed6c6c0e",
+      "card_sha256": "10ceffd80cbe0f9d30ff42d854d5f822a3a435f88c01868d33d67e4849270cd7",
       "sources": [
         {
           "url": "https://design-system.service.gov.uk/",
           "title": "GOV.UK Design System",
           "locator": "Styles, Components, Patterns, Principles and accessibility links",
-          "revision": "live page; Frontend v6.6.0 announcement dated 2026-10-15"
+          "revision": "live page; Frontend v6.6.0 announcement dated 2026-10-15",
+          "pinned": false
         }
       ]
     },
@@ -3876,25 +3984,28 @@
         "system-carbon"
       ],
       "path": "library/entries/system-polaris.md",
-      "card_sha256": "a7db72a74a7edb5e9606fe8f49d2b3a33b38b2c890d16875c2cdcc26d4b45465",
+      "card_sha256": "659c2406e2e7bae2ae471a6f2da3349f8c2a99bf09eaac19208945cd3cb71b0d",
       "sources": [
         {
           "url": "https://shopify.dev/docs/api/polaris",
           "title": "Polaris",
           "locator": "Overview; app surfaces; App Home/Admin/Checkout/Customer/POS routes",
-          "revision": "polaris.shopify.com redirected here at inspection"
+          "revision": "polaris.shopify.com redirected here at inspection",
+          "pinned": true
         },
         {
           "url": "https://shopify.dev/docs/api/app-home/latest/web-components",
           "title": "App Home web components",
           "locator": "Component categories; current version selector",
-          "revision": "v2.0 latest shown at inspection; latest URL is mutable"
+          "revision": "v2.0 latest shown at inspection; latest URL is mutable",
+          "pinned": false
         },
         {
           "url": "https://shopify.dev/docs/api/app-home/latest",
           "title": "App Home",
           "locator": "App Bridge; web components; page-pattern routes; release channels",
-          "revision": "v2.0 latest at inspection"
+          "revision": "v2.0 latest at inspection",
+          "pinned": false
         }
       ]
     },
@@ -3934,19 +4045,21 @@
         "system-atlassian"
       ],
       "path": "library/entries/system-primer.md",
-      "card_sha256": "01ab21a6e9d95df1563707c5c8408d23687bf5efb0ec5d97aebc76f00fe1994b",
+      "card_sha256": "02a12040594691917b05a257d18aa784ffae9f06958dd1a16fa6f848af5d9ce5",
       "sources": [
         {
           "url": "https://primer.style/",
           "title": "Primer",
           "locator": "Product UI; Brand UI; Octicons; accessibility; token routes",
-          "revision": "live documentation; not pinned to a source commit"
+          "revision": "live documentation; not pinned to a source commit",
+          "pinned": false
         },
         {
           "url": "https://primer.style/product/components/action-menu/",
           "title": "Action menu",
           "locator": "Component composition; availability and guideline routes",
-          "revision": "live documentation; not pinned to a source commit"
+          "revision": "live documentation; not pinned to a source commit",
+          "pinned": false
         }
       ]
     },
@@ -3986,13 +4099,14 @@
         "pattern-radix-dialog"
       ],
       "path": "library/entries/system-radix.md",
-      "card_sha256": "4294486067656b91f3c37d1d04ced5cb19a02eccb75c7bea78a79e08587fdbf7",
+      "card_sha256": "b4ca52d185c26791ddfb0a0a94731c364ab80f3e1bb93ceeac6602320cef86ae",
       "sources": [
         {
           "url": "https://www.radix-ui.com/primitives/docs/overview/introduction",
           "title": "Radix Primitives introduction",
           "locator": "Unstyled primitives; composition; controlled state; accessibility design goals",
-          "revision": "live documentation; not pinned to a source commit"
+          "revision": "live documentation; not pinned to a source commit",
+          "pinned": false
         }
       ]
     },
@@ -4032,19 +4146,21 @@
         "system-gestalt"
       ],
       "path": "library/entries/system-spectrum.md",
-      "card_sha256": "8e6192de9fd56fd926733ede84d14c5ba2a0cbfed1b8524b7656185b7e76593c",
+      "card_sha256": "e607eba6256432e244e96216e495527e8306c46a66626cc00e621a1a69bd2494",
       "sources": [
         {
           "url": "https://spectrum.adobe.com/",
           "title": "Spectrum",
           "locator": "System overview; React/Web Components status; iOS/Android availability routes",
-          "revision": "live documentation; not pinned to a source commit"
+          "revision": "live documentation; not pinned to a source commit",
+          "pinned": false
         },
         {
           "url": "https://spectrum.adobe.com/web/rsp/components/accordion",
           "title": "Accordion component route",
           "locator": "Anatomy/options/states/behaviors/usage navigation only",
-          "revision": "Current routed documentation; implementation not pinned"
+          "revision": "Current routed documentation; implementation not pinned",
+          "pinned": false
         }
       ]
     },
@@ -4085,19 +4201,21 @@
         "system-govuk"
       ],
       "path": "library/entries/system-uswds.md",
-      "card_sha256": "dd169283ba0707e02a8fd5d5e0ee4ba8fdbb0182d1e7535bdddbbe9ba125c2ea",
+      "card_sha256": "091128af440384a6b8bde5c28244d328ca538095d150fc6d06ff09d9f968a261",
       "sources": [
         {
           "url": "https://designsystem.digital.gov/",
           "title": "U.S. Web Design System",
           "locator": "Components; patterns; tokens; utilities; templates; maturity model routes",
-          "revision": "Homepage download v3.14.0 at inspection"
+          "revision": "Homepage download v3.14.0 at inspection",
+          "pinned": true
         },
         {
           "url": "https://designsystem.digital.gov/patterns/create-a-user-profile/",
           "title": "Create a user profile",
           "locator": "Profile pattern structure and latest updates",
-          "revision": "Live page includes policy-dependent February 2025 changes"
+          "revision": "Live page includes policy-dependent February 2025 changes",
+          "pinned": false
         }
       ]
     },
@@ -4139,19 +4257,21 @@
         "tool-mobbin"
       ],
       "path": "library/entries/tool-awesome-design-md.md",
-      "card_sha256": "ac31fc11a2db344733fb79e8632784797a88dfb868e8620b98132242b48b24d1",
+      "card_sha256": "fa1584e4259f1dae5326360188dc853e7539b54673d99900e415b55c889fcfbc",
       "sources": [
         {
           "url": "https://github.com/VoltAgent/awesome-design-md/blob/fcc70284932276d085f01ef9f83edde90b1258cb/README.md",
           "title": "Awesome DESIGN.md collection",
           "locator": "Collection categories; design-document explanation",
-          "revision": "fcc70284932276d085f01ef9f83edde90b1258cb"
+          "revision": "fcc70284932276d085f01ef9f83edde90b1258cb",
+          "pinned": true
         },
         {
           "url": "https://github.com/VoltAgent/awesome-design-md/blob/fcc70284932276d085f01ef9f83edde90b1258cb/design-md/voltagent/DESIGN.md",
           "title": "Voltagent-inspired analysis",
           "locator": "Description; color/type/component fields",
-          "revision": "fcc70284932276d085f01ef9f83edde90b1258cb"
+          "revision": "fcc70284932276d085f01ef9f83edde90b1258cb",
+          "pinned": true
         }
       ]
     },
@@ -4196,19 +4316,21 @@
         "tool-playwright"
       ],
       "path": "library/entries/tool-axe-core.md",
-      "card_sha256": "4da48b8136546264e3afba0a949f30989fe977b8701368ebc657e053f6812bf7",
+      "card_sha256": "4372c6adc4d006a7a0d4b8715b9a06cb7b4664d01902649ed85ae6c9a8c4a6d0",
       "sources": [
         {
           "url": "https://github.com/dequelabs/axe-core/blob/develop/doc/API.md",
           "title": "Axe JavaScript Accessibility API",
           "locator": "Getting Started; API Notes; axe.run context/options/results",
-          "revision": "develop, inspected 2026-11-07; not-pinned"
+          "revision": "develop, inspected 2026-11-07; not-pinned",
+          "pinned": false
         },
         {
           "url": "https://playwright.dev/docs/accessibility-testing",
           "title": "Playwright accessibility testing",
           "locator": "Introduction disclaimer; Scanning a specific part of a page",
-          "revision": "live documentation inspected 2026-11-07"
+          "revision": "live documentation inspected 2026-11-07",
+          "pinned": false
         }
       ]
     },
@@ -4249,13 +4371,14 @@
         "tool-lighthouse"
       ],
       "path": "library/entries/tool-chrome-devtools-css.md",
-      "card_sha256": "92f08b7c5d32f9f8554cdc5b78295b3a50727136c3332fb1336ab522e5403f4f",
+      "card_sha256": "53bf3ed7a29eeb74d332274f666967b1e5a0d39a13f2d30fcb17b430e7cd36c3",
       "sources": [
         {
           "url": "https://developer.chrome.com/docs/devtools/css",
           "title": "View and change CSS",
           "locator": "Applied styles; class/pseudostate toggles; box model",
-          "revision": "live documentation inspected 2026-11-07"
+          "revision": "live documentation inspected 2026-11-07",
+          "pinned": false
         }
       ]
     },
@@ -4296,19 +4419,21 @@
         "tool-penpot"
       ],
       "path": "library/entries/tool-excalidraw.md",
-      "card_sha256": "8ec001da29065cdb8e96ba900a73184540da9526739e829785d2c72e1cf32029",
+      "card_sha256": "ccf19866e6246643be874fcef7f3d5511274732e3c703d6ae1aee6b050ce9b95",
       "sources": [
         {
           "url": "https://github.com/excalidraw/excalidraw/blob/master/README.md",
           "title": "Excalidraw README",
           "locator": "Editor features versus Excalidraw.com; exports and integrations",
-          "revision": "master inspected 2026-11-07; not-pinned"
+          "revision": "master inspected 2026-11-07; not-pinned",
+          "pinned": false
         },
         {
           "url": "https://plus.excalidraw.com/docs/sdk/excalidraw/faq",
           "title": "Excalidraw SDK FAQ",
           "locator": "Package collaboration support",
-          "revision": "live documentation inspected 2026-11-07"
+          "revision": "live documentation inspected 2026-11-07",
+          "pinned": false
         }
       ]
     },
@@ -4349,19 +4474,21 @@
         "tool-chrome-devtools-css"
       ],
       "path": "library/entries/tool-figma-mcp.md",
-      "card_sha256": "8b0c0885571bb5385e9190f4999cad5c74b4a5be98cae7889ed377d717072887",
+      "card_sha256": "705368ce44553670d6a763815d2729d8e1a6ea2474c27639814e81b1cc9ae236",
       "sources": [
         {
           "url": "https://developers.figma.com/docs/figma-mcp-server/tools-and-prompts/",
           "title": "Figma MCP tools and prompts",
           "locator": "Read/write indexes; get_design_context; screenshot; metadata; Code Connect; remote-only distinctions",
-          "revision": "live documentation inspected 2026-11-07"
+          "revision": "live documentation inspected 2026-11-07",
+          "pinned": false
         },
         {
           "url": "https://www.figma.com/dev-mode/",
           "title": "Figma Dev Mode",
           "locator": "Design-to-development context and component connection",
-          "revision": "live documentation inspected 2026-11-07"
+          "revision": "live documentation inspected 2026-11-07",
+          "pinned": false
         }
       ]
     },
@@ -4404,13 +4531,14 @@
         "tool-chrome-devtools-css"
       ],
       "path": "library/entries/tool-lighthouse.md",
-      "card_sha256": "fe6d59adadf9f2d5e39f4d7b0375bec9b3896f07730cd9144cf14516865be33b",
+      "card_sha256": "48743926528ee1b5729d6ff9ff6d40236b7c9c2cedb6e59732856e0ecd20b920",
       "sources": [
         {
           "url": "https://developer.chrome.com/docs/lighthouse/overview",
           "title": "Introduction to Lighthouse",
           "locator": "Workflow options; audit interpretation; local/authenticated DevTools; report sharing",
-          "revision": "live documentation inspected 2026-11-07"
+          "revision": "live documentation inspected 2026-11-07",
+          "pinned": false
         }
       ]
     },
@@ -4455,13 +4583,14 @@
         "tool-penpot"
       ],
       "path": "library/entries/tool-mobbin.md",
-      "card_sha256": "3e9efc7de357f49ff3d4712b77d86a34876782a1b438c5688c9d1136862e0379",
+      "card_sha256": "ebc08fe618cb634d07ed177bfe66c15ad95af07df8b9de8c5c7f8de28faebcb7",
       "sources": [
         {
           "url": "https://mobbin.com/",
           "title": "Mobbin public product page",
           "locator": "Reference library description; search examples; access links",
-          "revision": "live documentation inspected 2026-11-07"
+          "revision": "live documentation inspected 2026-11-07",
+          "pinned": false
         }
       ]
     },
@@ -4504,19 +4633,21 @@
         "tool-ui-sh-picker"
       ],
       "path": "library/entries/tool-penpot.md",
-      "card_sha256": "39ca5ed7d86193ad10cfa0f9b9c9f6ebcc6811a506faa55bfd259d4a01a75dd2",
+      "card_sha256": "d5012c6c4225df962ba5661f7747bd88bfc0b56b61de35551c85f17677680e52",
       "sources": [
         {
           "url": "https://help.penpot.app/user-guide/prototyping-testing/prototyping/",
           "title": "Penpot prototyping",
           "locator": "Connect boards; interaction triggers/actions; flow starting points",
-          "revision": "live documentation inspected 2026-11-07"
+          "revision": "live documentation inspected 2026-11-07",
+          "pinned": false
         },
         {
           "url": "https://penpot.app/features",
           "title": "Penpot features",
           "locator": "Design/prototyping; flex/grid layout; collaboration",
-          "revision": "live documentation inspected 2026-11-07"
+          "revision": "live documentation inspected 2026-11-07",
+          "pinned": false
         }
       ]
     },
@@ -4560,19 +4691,21 @@
         "tool-storybook"
       ],
       "path": "library/entries/tool-playwright.md",
-      "card_sha256": "847bb8c8fa9930abd803031f23b1ca11071cade46c0e0f8bfa58058fd71eb6eb",
+      "card_sha256": "3d755b83f45d05db69b821b7a4ca1e8e4c2d803b1e05f5d2e117fc0baf089679",
       "sources": [
         {
           "url": "https://playwright.dev/docs/accessibility-testing",
           "title": "Accessibility testing",
           "locator": "Introduction limitations; state activation before scan",
-          "revision": "live documentation inspected 2026-11-07"
+          "revision": "live documentation inspected 2026-11-07",
+          "pinned": false
         },
         {
           "url": "https://playwright.dev/docs/test-snapshots",
           "title": "Visual comparisons",
           "locator": "Introduction; environment warning; generating/updating screenshots",
-          "revision": "live documentation inspected 2026-11-07"
+          "revision": "live documentation inspected 2026-11-07",
+          "pinned": false
         }
       ]
     },
@@ -4613,19 +4746,21 @@
         "tool-playwright"
       ],
       "path": "library/entries/tool-storybook.md",
-      "card_sha256": "04bf227f43ea22810c7842f7df40a71c877e91d7568d29f30e18c4d2d47623f7",
+      "card_sha256": "472c9a9eade347d34f428f9345aafb29b5d01b79c807d67662328554cea13898",
       "sources": [
         {
           "url": "https://storybook.js.org/docs/writing-stories",
           "title": "How to write stories",
           "locator": "Story definition; args; CSF; state examples",
-          "revision": "Docs version 10.6 inspected 2026-11-07"
+          "revision": "Docs version 10.6 inspected 2026-11-07",
+          "pinned": true
         },
         {
           "url": "https://storybook.js.org/docs/writing-tests/interaction-testing",
           "title": "Interaction tests",
           "locator": "Initial state; play function; assertions",
-          "revision": "Docs version 10.6 inspected 2026-11-07"
+          "revision": "Docs version 10.6 inspected 2026-11-07",
+          "pinned": true
         }
       ]
     },
@@ -4665,13 +4800,14 @@
         "tool-penpot"
       ],
       "path": "library/entries/tool-ui-sh-picker.md",
-      "card_sha256": "fcb01e34ef67c0b4b2c61576d9dffe5029b100d80a4adb3f970561e30ba69476",
+      "card_sha256": "445814d09e8d5ad61935a0cdf03af64003cc25c0d17255ad24780994fbbab158",
       "sources": [
         {
           "url": "local:ui-sh/ideas/SKILL.md",
           "title": "User-supplied ui.sh ideas skill",
           "locator": "Activation; picker attributes; framework injection; selection; cleanup",
-          "revision": "installed/user-supplied snapshot 2026-11-07; upstream version unknown"
+          "revision": "installed/user-supplied snapshot 2026-11-07; upstream version unknown",
+          "pinned": true
         }
       ]
     },
@@ -4709,20 +4845,21 @@
         ],
         "inspected_at": "2026-11-07",
         "freshness": "live-at-inspection",
-        "scope": "Own native Chrome public HTTPS tab; desktop screenshot viewed directly. Public composition only; no account/product workflow or efficacy tested."
+        "scope": "Public HTTPS page viewed directly as a desktop browser screenshot. Public composition only; no account/product workflow or efficacy tested."
       },
       "related": [
         "visual-kagi-search-character",
         "visual-pudding-story-index"
       ],
       "path": "library/entries/visual-arena-text-led-community.md",
-      "card_sha256": "51fc77f4d70cfca674bfe418f6824d4c9957d3373d7622974b1b8d0872ebca2e",
+      "card_sha256": "ae44a8f3ba48916fce6e8f5d0d707c42ac0faa670619f44c8beebadf28a75b8e",
       "sources": [
         {
           "url": "https://www.are.na/",
           "title": "Are.na primary public page",
           "locator": "Desktop introduction and beginning of How it works",
-          "revision": "not-versioned; live page inspected 2026-11-07"
+          "revision": "not-versioned; live page inspected 2026-11-07",
+          "pinned": false
         }
       ]
     },
@@ -4760,20 +4897,21 @@
         ],
         "inspected_at": "2026-11-07",
         "freshness": "live-at-inspection",
-        "scope": "Own native Chrome public HTTPS tab; desktop screenshot viewed directly. Public composition only; no account/product workflow or efficacy tested."
+        "scope": "Public HTTPS page viewed directly as a desktop browser screenshot. Public composition only; no account/product workflow or efficacy tested."
       },
       "related": [
         "visual-duolingo-welcome",
         "visual-pudding-story-index"
       ],
       "path": "library/entries/visual-brilliant-visible-problems.md",
-      "card_sha256": "18aedfbb0b4800f3cf805fc307bb593a9800b4dc1775752f2d12318f3a8ca1a4",
+      "card_sha256": "7c71f9ea616ea3b01a35252d626ef668a527885301fc12693edece53d528a6db",
       "sources": [
         {
           "url": "https://brilliant.org/",
           "title": "Brilliant primary public page",
           "locator": "Desktop tutor hero and fan of mathematical/coding problem panels",
-          "revision": "not-versioned; live page inspected 2026-11-07"
+          "revision": "not-versioned; live page inspected 2026-11-07",
+          "pinned": false
         }
       ]
     },
@@ -4811,7 +4949,7 @@
         ],
         "inspected_at": "2026-11-07",
         "freshness": "live-at-inspection",
-        "scope": "Own native Chrome public HTTPS tab; actual desktop screenshot inspected. Marketing composition only; no product interaction or efficacy tested."
+        "scope": "Public HTTPS page inspected as an actual desktop browser screenshot. Marketing composition only; no product interaction or efficacy tested."
       },
       "related": [
         "flow-duolingo-guided-path",
@@ -4820,13 +4958,14 @@
         "visual-kagi-search-character"
       ],
       "path": "library/entries/visual-duolingo-welcome.md",
-      "card_sha256": "3c3c66987bc3a3c27a2c9d0d4ddb4aad02447926d8d604ec98db1910fff4e773",
+      "card_sha256": "86789127a020ce1c8b17003f8791dda2fa5cf52b331f323071b428e0065a44f7",
       "sources": [
         {
           "url": "https://www.duolingo.com/",
           "title": "Duolingo public website",
           "locator": "Desktop public landing-page first viewport",
-          "revision": "not-versioned; live page inspected 2026-11-07"
+          "revision": "not-versioned; live page inspected 2026-11-07",
+          "pinned": false
         }
       ]
     },
@@ -4864,7 +5003,7 @@
         ],
         "inspected_at": "2026-11-07",
         "freshness": "live-at-inspection",
-        "scope": "Own native Chrome public HTTPS tab; actual desktop screenshot inspected. Marketing composition only; no product interaction or efficacy tested."
+        "scope": "Public HTTPS page inspected as an actual desktop browser screenshot. Marketing composition only; no product interaction or efficacy tested."
       },
       "related": [
         "principle-informed-choice",
@@ -4874,13 +5013,14 @@
         "visual-headspace-service-branches"
       ],
       "path": "library/entries/visual-finch-companion.md",
-      "card_sha256": "11bfebab2c981e1c555f713f76195ece362615206d3dc4e53b074b4558462950",
+      "card_sha256": "16529bb958d38aab85e49ded546105cf3c2736f6b8bad8891869558a9035994e",
       "sources": [
         {
           "url": "https://finchcare.com/",
           "title": "Finch public website",
           "locator": "Public landing hero and footer-visible landscape after one downward scroll",
-          "revision": "not-versioned; live page inspected 2026-11-07"
+          "revision": "not-versioned; live page inspected 2026-11-07",
+          "pinned": false
         }
       ]
     },
@@ -4927,13 +5067,14 @@
         "visual-things-task-hierarchy"
       ],
       "path": "library/entries/visual-gentler-streak-data-companion.md",
-      "card_sha256": "8b2226232c5480ee0cd2841f4285aa1b0b286b13026aa78975bca7908c356a3c",
+      "card_sha256": "ace4881f4ec333d9671a162e91622a489921e37e8c21a9649a30ae65e210aa20",
       "sources": [
         {
           "url": "https://gentlerstories.com/gentlerstreak",
           "title": "Gentler Streak primary public page",
           "locator": "Desktop hero and embedded iPhone dashboard preview",
-          "revision": "not-versioned; live page inspected 2026-11-07"
+          "revision": "not-versioned; live page inspected 2026-11-07",
+          "pinned": false
         }
       ]
     },
@@ -4970,7 +5111,7 @@
         ],
         "inspected_at": "2026-11-07",
         "freshness": "live-at-inspection",
-        "scope": "Own native Chrome public HTTPS tab; desktop screenshot viewed directly. Public composition only; no account/product workflow or efficacy tested."
+        "scope": "Public HTTPS page viewed directly as a desktop browser screenshot. Public composition only; no account/product workflow or efficacy tested."
       },
       "related": [
         "visual-finch-companion",
@@ -4978,13 +5119,14 @@
         "visual-toss-language-composition"
       ],
       "path": "library/entries/visual-headspace-service-branches.md",
-      "card_sha256": "0a8b0fbdadb03f24ae8fd38478286ad8180acaeeccfb674e4f4ea26c7cc60e59",
+      "card_sha256": "7dfd4af07da9cb391d29c154f49e6883c21f3e524e7234f327c623ebedcf4dde",
       "sources": [
         {
           "url": "https://www.headspace.com/",
           "title": "Headspace primary public page",
           "locator": "Desktop hero with app/tools and online-therapy offer panels",
-          "revision": "not-versioned; live page inspected 2026-11-07"
+          "revision": "not-versioned; live page inspected 2026-11-07",
+          "pinned": false
         }
       ]
     },
@@ -5021,20 +5163,21 @@
         ],
         "inspected_at": "2026-11-07",
         "freshness": "live-at-inspection",
-        "scope": "Own native Chrome public HTTPS tab; desktop screenshot viewed directly. Public composition only; no account/product workflow or efficacy tested."
+        "scope": "Public HTTPS page viewed directly as a desktop browser screenshot. Public composition only; no account/product workflow or efficacy tested."
       },
       "related": [
         "visual-arena-text-led-community",
         "visual-duolingo-welcome"
       ],
       "path": "library/entries/visual-kagi-search-character.md",
-      "card_sha256": "f37f0d6d1417bec74be2f96d5665ef985af44ba9f7a71d7eac57931fb8358fa7",
+      "card_sha256": "7c8dd2bc731fe0c9d68a3568a9b425ff27cdef982e161f10f222ec5468b5161a",
       "sources": [
         {
           "url": "https://kagi.com/",
           "title": "Kagi primary public page",
           "locator": "Desktop public search hero; no query submitted",
-          "revision": "not-versioned; live page inspected 2026-11-07"
+          "revision": "not-versioned; live page inspected 2026-11-07",
+          "pinned": false
         }
       ]
     },
@@ -5074,7 +5217,7 @@
         ],
         "inspected_at": "2026-11-07",
         "freshness": "live-at-inspection",
-        "scope": "Own native Chrome public HTTPS tab; desktop screenshot viewed directly. Public composition only; no account/product workflow or efficacy tested."
+        "scope": "Public HTTPS page viewed directly as a desktop browser screenshot. Public composition only; no account/product workflow or efficacy tested."
       },
       "related": [
         "flow-linear-triage-decisions",
@@ -5082,13 +5225,14 @@
         "visual-things-task-hierarchy"
       ],
       "path": "library/entries/visual-linear-product-proof.md",
-      "card_sha256": "994ee089054e18a362b428d1470e3e2f53e8206bf5617b832ff94d43557b1380",
+      "card_sha256": "550388e44ccfdf89d01b2ab1f99a0ed6bf4cbd4aa6eb3236cea3c54bacccc581",
       "sources": [
         {
           "url": "https://linear.app/",
           "title": "Linear primary public page",
           "locator": "Loaded desktop hero and large issue/activity product representation",
-          "revision": "not-versioned; live page inspected 2026-11-07"
+          "revision": "not-versioned; live page inspected 2026-11-07",
+          "pinned": false
         }
       ]
     },
@@ -5125,7 +5269,7 @@
         ],
         "inspected_at": "2026-11-07",
         "freshness": "live-at-inspection",
-        "scope": "Own native Chrome navigation from public HTTPS root entry produced a viewed /mv3 game hero. Independent direct /mv3 navigation returned Page not found, so access is partial; no gameplay or installation tested."
+        "scope": "The /mv3 game hero was viewed in a desktop browser after navigating from the public HTTPS root; a direct /mv3 request returned Page not found, so access is partial; no gameplay or installation tested."
       },
       "related": [
         "standard-focus-motion",
@@ -5133,13 +5277,14 @@
         "visual-teenage-engineering-object"
       ],
       "path": "library/entries/visual-monument-valley-world.md",
-      "card_sha256": "e380a70aad41005c3c238627a48ba134d766d1d09b53e707c17b341fb8e44efa",
+      "card_sha256": "fad48c16dd8e269c1c3f30cee8d9a273ff331b1b8e245f994bd553ff2febf8cc",
       "sources": [
         {
           "url": "https://www.monumentvalleygame.com/?lang=en",
           "title": "Monument Valley III primary public page",
           "locator": "Root series entry opened the client-rendered /mv3 hero; direct /mv3 reload failed in independent cross-check.",
-          "revision": "not-versioned; live page inspected 2026-11-07"
+          "revision": "not-versioned; live page inspected 2026-11-07",
+          "pinned": false
         }
       ]
     },
@@ -5178,7 +5323,7 @@
         ],
         "inspected_at": "2026-11-07",
         "freshness": "live-at-inspection",
-        "scope": "Own native Chrome public HTTPS tab; desktop screenshot viewed directly. Public composition only; no account/product workflow or efficacy tested."
+        "scope": "Public HTTPS page viewed directly as a desktop browser screenshot. Public composition only; no account/product workflow or efficacy tested."
       },
       "related": [
         "skill-impeccable",
@@ -5186,13 +5331,14 @@
         "visual-raycast-list-detail"
       ],
       "path": "library/entries/visual-poolsuite-retro-player.md",
-      "card_sha256": "22272730b859dbc8ae34ef4842eb47cdb2e0ce52686a02e1567f677fba36551c",
+      "card_sha256": "70f2b85187092a1fa3d93401da54d9c528de23dbf0d3a88c8336fd9ee232d670",
       "sources": [
         {
           "url": "https://poolsuite.net/",
           "title": "Poolsuite primary public page",
           "locator": "Loaded public player desktop, stopped playback state",
-          "revision": "not-versioned; live page inspected 2026-11-07"
+          "revision": "not-versioned; live page inspected 2026-11-07",
+          "pinned": false
         }
       ]
     },
@@ -5229,7 +5375,7 @@
         ],
         "inspected_at": "2026-11-07",
         "freshness": "live-at-inspection",
-        "scope": "Own native Chrome public HTTPS tab; desktop screenshot viewed directly. Public composition only; no account/product workflow or efficacy tested."
+        "scope": "Public HTTPS page viewed directly as a desktop browser screenshot. Public composition only; no account/product workflow or efficacy tested."
       },
       "related": [
         "visual-arena-text-led-community",
@@ -5237,13 +5383,14 @@
         "visual-stripe-press-book-detail"
       ],
       "path": "library/entries/visual-pudding-story-index.md",
-      "card_sha256": "6a14f746650f2679bea2f15cc287da0a9be10d4a4bae95ec8b15b3d5a482ef0a",
+      "card_sha256": "9e0b2dd5f3003f0dbb033e70f44fb34a24469fe0e42f31e87b5cd1c333da6d57",
       "sources": [
         {
           "url": "https://pudding.cool/",
           "title": "The Pudding primary public page",
           "locator": "Desktop publication index, search/category row and first story rows",
-          "revision": "not-versioned; live page inspected 2026-11-07"
+          "revision": "not-versioned; live page inspected 2026-11-07",
+          "pinned": false
         }
       ]
     },
@@ -5284,7 +5431,7 @@
         ],
         "inspected_at": "2026-11-07",
         "freshness": "live-at-inspection",
-        "scope": "Own native Chrome public HTTPS tab; desktop screenshot viewed directly. Public composition only; no account/product workflow or efficacy tested."
+        "scope": "Public HTTPS page viewed directly as a desktop browser screenshot. Public composition only; no account/product workflow or efficacy tested."
       },
       "related": [
         "flow-figma-ui3-state-visibility",
@@ -5293,13 +5440,14 @@
         "visual-things-task-hierarchy"
       ],
       "path": "library/entries/visual-raycast-list-detail.md",
-      "card_sha256": "7c7318109babf3242c72a01d4f6aacb64098b8ce96ba954682560d7b178bfb6f",
+      "card_sha256": "475fdf7318bcd98d62f2a0e0f2e9ef90a324995a9bc40e85f058c8bde128cb20",
       "sources": [
         {
           "url": "https://www.raycast.com/",
           "title": "Raycast primary public page",
           "locator": "Take shortcuts, not detours section; clipboard-history product scene",
-          "revision": "not-versioned; live page inspected 2026-11-07"
+          "revision": "not-versioned; live page inspected 2026-11-07",
+          "pinned": false
         }
       ]
     },
@@ -5338,20 +5486,21 @@
         ],
         "inspected_at": "2026-11-07",
         "freshness": "live-at-inspection",
-        "scope": "Own native Chrome public HTTPS tab; desktop screenshot viewed directly. Public composition only; no account/product workflow or efficacy tested."
+        "scope": "Public HTTPS page viewed directly as a desktop browser screenshot. Public composition only; no account/product workflow or efficacy tested."
       },
       "related": [
         "visual-pudding-story-index",
         "visual-teenage-engineering-object"
       ],
       "path": "library/entries/visual-stripe-press-book-detail.md",
-      "card_sha256": "366541bd862b80517b7869556cafff3112ef000fec732f315f59da29645c44af",
+      "card_sha256": "49aa2da3a166f0f85f265c9a2f1af60f23c92160426aee4b003d921ae4d78e41",
       "sources": [
         {
           "url": "https://press.stripe.com/nomad-letters",
           "title": "Stripe Press primary public page",
           "locator": "Nomad Letters desktop detail page after content settled",
-          "revision": "not-versioned; live page inspected 2026-11-07"
+          "revision": "not-versioned; live page inspected 2026-11-07",
+          "pinned": false
         }
       ]
     },
@@ -5389,20 +5538,21 @@
         ],
         "inspected_at": "2026-11-07",
         "freshness": "live-at-inspection",
-        "scope": "Own native Chrome public HTTPS tab; desktop screenshot viewed directly. Public composition only; no account/product workflow or efficacy tested."
+        "scope": "Public HTTPS page viewed directly as a desktop browser screenshot. Public composition only; no account/product workflow or efficacy tested."
       },
       "related": [
         "visual-monument-valley-world",
         "visual-stripe-press-book-detail"
       ],
       "path": "library/entries/visual-teenage-engineering-object.md",
-      "card_sha256": "cf5a6683f0102bfee5816859f2a3bf204101c4d5f14c4c4fcdeb639e009fb30d",
+      "card_sha256": "78a1424660722dd224e56a75a19333a6bfa5e29fb6549b0ad44f6ba4572aa25a",
       "sources": [
         {
           "url": "https://teenage.engineering/",
           "title": "teenage engineering primary public page",
           "locator": "Loaded desktop homepage navigation and large device photograph",
-          "revision": "not-versioned; live page inspected 2026-11-07"
+          "revision": "not-versioned; live page inspected 2026-11-07",
+          "pinned": false
         }
       ]
     },
@@ -5450,13 +5600,14 @@
         "visual-toss-language-composition"
       ],
       "path": "library/entries/visual-things-task-hierarchy.md",
-      "card_sha256": "77f73d6e4cd3deecea8277f4377adb95b6d6a8b3a6aaaae81ccb5e258128dd83",
+      "card_sha256": "8ad22fbd38c5ae96675382f4c7f07ed90b76415095dcfd6c2788ca76e528ed96",
       "sources": [
         {
           "url": "https://culturedcode.com/things/",
           "title": "Things primary public page",
           "locator": "Simply Powerful section with Mac and iPhone task-list previews",
-          "revision": "not-versioned; live page inspected 2026-11-07"
+          "revision": "not-versioned; live page inspected 2026-11-07",
+          "pinned": false
         }
       ]
     },
@@ -5504,19 +5655,21 @@
         "visual-things-task-hierarchy"
       ],
       "path": "library/entries/visual-toss-language-composition.md",
-      "card_sha256": "fbfab9c71aed5a4b2830945d156a87f2655b950f2fbcf9283580bdac4e9c1bc7",
+      "card_sha256": "463862a773b89e572cfe21a3b530b2e667be8cc779321e764223b720634bf4b8",
       "sources": [
         {
           "url": "https://toss.im/",
           "title": "Toss primary public page",
           "locator": "Public desktop hero in English and Korean; visible ENG/KOR language navigation",
-          "revision": "not-versioned; live page inspected 2026-11-07"
+          "revision": "not-versioned; live page inspected 2026-11-07",
+          "pinned": false
         },
         {
           "url": "https://toss.im/en-us",
           "title": "Toss English public website",
           "locator": "English hero and ENG language menu",
-          "revision": "not-versioned; live page inspected 2026-11-07"
+          "revision": "not-versioned; live page inspected 2026-11-07",
+          "pinned": false
         }
       ]
     }

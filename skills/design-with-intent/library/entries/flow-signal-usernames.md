@@ -29,7 +29,8 @@
       "url": "https://support.signal.org/hc/en-us/articles/6712070553754-Phone-Number-Privacy-and-Usernames",
       "title": "Signal Support: Phone Number Privacy and Usernames",
       "locator": "Phone-number settings and Android/iOS/Desktop paths; Share username; Start a chat by username; Receiving a message request via username",
-      "revision": "not-versioned; documentation inspected 2026-11-07"
+      "revision": "not-versioned; documentation inspected 2026-11-07",
+      "pinned": false
     }
   ],
   "evidence": {

@@ -33,7 +33,8 @@
       "url": "https://linear.app/",
       "title": "Linear primary public page",
       "locator": "Loaded desktop hero and large issue/activity product representation",
-      "revision": "not-versioned; live page inspected 2026-11-07"
+      "revision": "not-versioned; live page inspected 2026-11-07",
+      "pinned": false
     }
   ],
   "evidence": {
@@ -43,14 +44,14 @@
     ],
     "inspected_at": "2026-11-07",
     "freshness": "live-at-inspection",
-    "scope": "Own native Chrome public HTTPS tab; desktop screenshot viewed directly. Public composition only; no account/product workflow or efficacy tested."
+    "scope": "Public HTTPS page viewed directly as a desktop browser screenshot. Public composition only; no account/product workflow or efficacy tested."
   },
   "visual_evidence": [
     {
       "url": "https://linear.app/",
       "locator": "Loaded desktop hero and large issue/activity product representation",
       "observed": "Large light headline sits above a dark framed product scene with persistent sidebar, issue details, activity discussion and an adjacent agent/review pane.",
-      "method": "CUA Chrome screenshot viewed directly on 2026-11-07; approximately 1552px-wide desktop viewport."
+      "method": "Desktop browser screenshot viewed directly on 2026-11-07; approximately 1552px-wide viewport."
     }
   ],
   "reuse": "Source links and original annotations only. No third-party images, fonts, logos, source packages or media redistributed; asset reuse rights not established.",

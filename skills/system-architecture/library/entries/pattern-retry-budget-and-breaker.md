@@ -34,19 +34,22 @@
       "url": "https://d1.awsstatic.com/builderslibrary/pdfs/timeouts-retries-and-backoff-with-jitter.pdf",
       "title": "Brooker: Timeouts, retries, and backoff with jitter",
       "locator": "PDF pp.2–5: timeout scope, layered retries, token buckets, jitter",
-      "revision": "2019 original PDF; inspected 2026-11-07"
+      "revision": "2019 original PDF; inspected 2026-11-07",
+      "pinned": true
     },
     {
       "url": "https://d1.awsstatic.com/builderslibrary/pdfs/making-retries-safe-with-idempotent-apis-malcolm-featonby.pdf",
       "title": "Featonby: Making retries safe with idempotent APIs",
       "locator": "PDF pp.2–4, 6–8: caller intent, atomic token/effect, late arrivals and mismatches",
-      "revision": "2020 original PDF; inspected 2026-11-07"
+      "revision": "2020 original PDF; inspected 2026-11-07",
+      "pinned": true
     },
     {
       "url": "https://martinfowler.com/bliki/CircuitBreaker.html",
       "title": "Fowler: Circuit Breaker",
       "locator": "closed/open/half-open example; error scope and client fallback",
-      "revision": "2014-03-06 practitioner article; inspected 2026-11-07"
+      "revision": "2014-03-06 practitioner article; inspected 2026-11-07",
+      "pinned": true
     }
   ],
   "evidence": {
@@ -56,7 +59,7 @@
     ],
     "inspected_at": "2026-11-07",
     "freshness": "historical",
-    "scope": "Fresh primary sections read as architectural guidance. No upstream implementation, diagram rendering/viewing, test, benchmark, failure injection or deployed service was exercised."
+    "scope": "Primary sections read as architectural guidance. No upstream implementation, diagram rendering/viewing, test, benchmark, failure injection or deployed service was exercised."
   },
   "reuse": "Original contextual annotations and primary links only. No upstream text, code, diagrams or assets redistributed; reuse rights for those artifacts are not inferred.",
   "related": [

@@ -27,7 +27,8 @@
       "url": "https://fluent2.microsoft.design/components/web/react/core/dialog/usage",
       "title": "Dialog usage",
       "locator": "Types; behavior; dismissal; accessibility; form and scrolling guidance",
-      "revision": "Web React core dialog; preview status at inspection"
+      "revision": "Web React core dialog; preview status at inspection",
+      "pinned": true
     }
   ],
   "evidence": {

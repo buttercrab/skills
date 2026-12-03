@@ -32,19 +32,22 @@
       "url": "https://martinfowler.com/bliki/StranglerFigApplication.html",
       "title": "Fowler: Strangler Fig",
       "locator": "outcomes, seams, transitional architecture and incremental learning",
-      "revision": "revised 2024-08-22 article; inspected 2026-11-07"
+      "revision": "revised 2024-08-22 article; inspected 2026-11-07",
+      "pinned": true
     },
     {
       "url": "https://martinfowler.com/articles/patterns-legacy-displacement/",
       "title": "Cartwright, Horn and Lewis: Patterns of Legacy Displacement",
       "locator": "four activities; middleware-removal seam, routing and contract account",
-      "revision": "2024-03-05 practitioner account; inspected 2026-11-07"
+      "revision": "2024-03-05 practitioner account; inspected 2026-11-07",
+      "pinned": true
     },
     {
       "url": "https://learn.microsoft.com/en-us/azure/architecture/patterns/strangler-fig",
       "title": "Microsoft: Strangler Fig pattern",
       "locator": "façade routing; coexistence dependencies; decommissioning and suitability",
-      "revision": "mutable first-party guidance; inspected 2026-11-07"
+      "revision": "mutable first-party guidance; inspected 2026-11-07",
+      "pinned": false
     }
   ],
   "evidence": {
@@ -54,7 +57,7 @@
     ],
     "inspected_at": "2026-11-07",
     "freshness": "live-at-inspection",
-    "scope": "Fresh primary sections read as architectural guidance. No upstream implementation, diagram rendering/viewing, test, benchmark, failure injection or deployed service was exercised."
+    "scope": "Primary sections read as architectural guidance. No upstream implementation, diagram rendering/viewing, test, benchmark, failure injection or deployed service was exercised."
   },
   "reuse": "Original contextual annotations and primary links only. No upstream text, code, diagrams or assets redistributed; reuse rights for those artifacts are not inferred.",
   "related": []

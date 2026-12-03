@@ -29,7 +29,8 @@
       "url": "https://m3.material.io/components/navigation-bar/overview",
       "title": "Navigation bar overview",
       "locator": "Usage; M3 Expressive update; availability; example navigation",
-      "revision": "Live page; M3 Expressive update May 2025; baseline identified as no longer recommended"
+      "revision": "Live page; M3 Expressive update May 2025; baseline identified as no longer recommended",
+      "pinned": false
     }
   ],
   "evidence": {
@@ -39,7 +40,7 @@
     ],
     "inspected_at": "2026-11-07",
     "freshness": "live-at-inspection",
-    "scope": "Native Chrome overview text and static news-app illustration inspected; no working application navigation exercised."
+    "scope": "Overview text and static news-app illustration inspected in a desktop browser; no working application navigation exercised."
   },
   "reuse": "Original annotation and source links only. No third-party code, fonts, brand assets or screenshots redistributed. License and asset-specific reuse terms were not verified; inspect the applicable upstream terms before copying.",
   "related": [
@@ -52,7 +53,7 @@
       "url": "https://m3.material.io/components/navigation-bar/overview",
       "locator": "Overview hero: phone news screen and bottom navigation",
       "observed": "Four labeled icon destinations are shown; For you has a selected pill around its star icon.",
-      "method": "Public HTTPS page screenshot and accessibility tree viewed in native Chrome through CUA."
+      "method": "Public HTTPS page screenshot and accessibility tree viewed in a desktop browser."
     }
   ]
 }
@@ -74,7 +75,7 @@ Borrow persistent orientation across views. For a reading app, distinguish Libra
 
 ## Mismatches and limits
 
-A workflow stepper, transient command menu and within-page tabs solve different problems. Compare APG tabs when panels share a page rather than serving as primary app destinations. The example was visually inspected in native Chrome; no destination switching, back-stack behavior or accessibility interaction was tested. Android/Flutter availability does not establish web support, and May 2025 guidance is a source snapshot requiring refresh.
+A workflow stepper, transient command menu and within-page tabs solve different problems. Compare APG tabs when panels share a page rather than serving as primary app destinations. The example was visually inspected in a desktop browser; no destination switching, back-stack behavior or accessibility interaction was tested. Android/Flutter availability does not establish web support, and May 2025 guidance is a source snapshot requiring refresh.
 
 ## Related resource roles
 

@@ -33,13 +33,15 @@
       "url": "https://toss.tech/article/50761",
       "title": "es-toolkit, 사내 작은 라이브러리가 전세계적인 라이브러리가 되기까지 — 박서진/이다용",
       "locator": "Opening and beginning; contributor and compatibility passages; start of future section, lines 11–108",
-      "revision": "Published 2026-06-22; inspected 2026-11-08"
+      "revision": "Published 2026-06-22; inspected 2026-11-08",
+      "pinned": true
     },
     {
       "url": "https://toss.tech/article/50693",
       "title": "es-toolkit: How a Small Internal Library Became a Global Project — Sojin Park/Dayong Lee",
       "locator": "Translation notice; corresponding opening and compatibility passages, lines 11–97",
-      "revision": "Published 2026-06-24; inspected 2026-11-08"
+      "revision": "Published 2026-06-24; inspected 2026-11-08",
+      "pinned": true
     }
   ],
   "evidence": {

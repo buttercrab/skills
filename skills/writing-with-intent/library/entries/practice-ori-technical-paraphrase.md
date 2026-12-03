@@ -31,7 +31,8 @@
       "url": "https://ori.hhs.gov/paraphrasing-highly-technical-language",
       "title": "Paraphrasing Highly-Technical Language — ORI educational guide",
       "locator": "Discussion, source paragraph, attempted paraphrase, and explicitly identified earlier faulty version, lines 7–36",
-      "revision": "Live page inspected 2026-11-08; no edition date displayed"
+      "revision": "Live page inspected 2026-11-08; no edition date displayed",
+      "pinned": false
     }
   ],
   "evidence": {

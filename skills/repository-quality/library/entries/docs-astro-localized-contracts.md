@@ -31,31 +31,36 @@
       "url": "https://github.com/withastro/docs/blob/c73a3bea5a635c1afce0f0516ff22ecb34a3d7d4/CONTRIBUTING.md",
       "title": "withastro/docs: CONTRIBUTING.md",
       "locator": "Types of Contributions; i18n; Pages generated from outside sources; maintainer release process",
-      "revision": "c73a3bea5a635c1afce0f0516ff22ecb34a3d7d4"
+      "revision": "c73a3bea5a635c1afce0f0516ff22ecb34a3d7d4",
+      "pinned": true
     },
     {
       "url": "https://github.com/withastro/docs/blob/c73a3bea5a635c1afce0f0516ff22ecb34a3d7d4/package.json",
       "title": "withastro/docs: package.json",
       "locator": "check, docgen, lint:linkcheck and lint:slugcheck scripts",
-      "revision": "c73a3bea5a635c1afce0f0516ff22ecb34a3d7d4"
+      "revision": "c73a3bea5a635c1afce0f0516ff22ecb34a3d7d4",
+      "pinned": true
     },
     {
       "url": "https://github.com/withastro/docs/blob/c73a3bea5a635c1afce0f0516ff22ecb34a3d7d4/src/content.config.ts",
       "title": "withastro/docs: src/content.config.ts",
       "locator": "docsCollectionSchema, docs collection and external loaders",
-      "revision": "c73a3bea5a635c1afce0f0516ff22ecb34a3d7d4"
+      "revision": "c73a3bea5a635c1afce0f0516ff22ecb34a3d7d4",
+      "pinned": true
     },
     {
       "url": "https://github.com/withastro/docs/blob/c73a3bea5a635c1afce0f0516ff22ecb34a3d7d4/scripts/lint-slugcheck.mjs",
       "title": "withastro/docs: scripts/lint-slugcheck.mjs",
       "locator": "English counterpart discovery and failure exit",
-      "revision": "c73a3bea5a635c1afce0f0516ff22ecb34a3d7d4"
+      "revision": "c73a3bea5a635c1afce0f0516ff22ecb34a3d7d4",
+      "pinned": true
     },
     {
       "url": "https://github.com/withastro/docs/blob/c73a3bea5a635c1afce0f0516ff22ecb34a3d7d4/.github/workflows/ci.yml",
       "title": "withastro/docs: .github/workflows/ci.yml",
       "locator": "astrocheck, eslint, slugcheck and linkcheck jobs",
-      "revision": "c73a3bea5a635c1afce0f0516ff22ecb34a3d7d4"
+      "revision": "c73a3bea5a635c1afce0f0516ff22ecb34a3d7d4",
+      "pinned": true
     }
   ],
   "evidence": {
@@ -64,7 +69,7 @@
     ],
     "inspected_at": "2026-11-07",
     "freshness": "versioned",
-    "scope": "Five pinned repository artifacts freshly read. Contributor entry and maintainer sections inspected, schema and slug checker followed into configured CI; no build or translation/deployment interaction."
+    "scope": "Five pinned repository artifacts read. Contributor entry and maintainer sections inspected, schema and slug checker followed into configured CI; no build or translation/deployment interaction."
   },
   "reuse": "Original annotation and source links only; no upstream files, screenshots, paper figures or tooling redistributed. Source-specific reuse terms must be checked before copying.",
   "related": [

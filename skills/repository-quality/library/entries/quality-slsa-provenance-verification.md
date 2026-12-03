@@ -27,13 +27,15 @@
       "url": "https://slsa.dev/spec/v1.2/build-track-basics",
       "title": "SLSA v1.2: Build Track Basics",
       "locator": "Build L0–L3; purpose and protection progression",
-      "revision": "Approved SLSA v1.2 Build track; read 2026-11-07"
+      "revision": "Approved SLSA v1.2 Build track; read 2026-11-07",
+      "pinned": true
     },
     {
       "url": "https://slsa.dev/spec/v1.2/verifying-artifacts",
       "title": "SLSA v1.2: Build Verifying artifacts",
       "locator": "How to verify; artifact digest/trust root; expected builder/source/buildType/externalParameters",
-      "revision": "Approved SLSA v1.2; read 2026-11-07"
+      "revision": "Approved SLSA v1.2; read 2026-11-07",
+      "pinned": true
     }
   ],
   "evidence": {

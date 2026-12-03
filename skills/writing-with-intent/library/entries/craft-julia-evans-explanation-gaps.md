@@ -30,7 +30,8 @@
       "url": "https://jvns.ca/blog/confusing-explanations/",
       "title": "Julia Evans: Patterns in confusing explanations",
       "locator": "All 13 patterns, especially audience assumptions, strained analogies, realistic examples, missing information, unsupported statements and what without why",
-      "revision": "Author post dated 2021-08-19; inspected 2026-11-08"
+      "revision": "Author post dated 2021-08-19; inspected 2026-11-08",
+      "pinned": true
     }
   ],
   "evidence": {

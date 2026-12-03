@@ -29,7 +29,8 @@
       "url": "https://help.etsy.com/hc/en-us/articles/115015440167-How-to-Request-a-Personalized-or-Custom-Item",
       "title": "Etsy Help: Request a Personalized or Custom Item",
       "locator": "Personalize an item; Request custom item; After you send a request",
-      "revision": "not-versioned; documentation inspected 2026-11-07"
+      "revision": "not-versioned; documentation inspected 2026-11-07",
+      "pinned": false
     }
   ],
   "evidence": {

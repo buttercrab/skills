@@ -29,7 +29,8 @@
       "url": "https://design-system.service.gov.uk/",
       "title": "GOV.UK Design System",
       "locator": "Styles, Components, Patterns, Principles and accessibility links",
-      "revision": "live page; Frontend v6.6.0 announcement dated 2026-10-15"
+      "revision": "live page; Frontend v6.6.0 announcement dated 2026-10-15",
+      "pinned": false
     }
   ],
   "evidence": {

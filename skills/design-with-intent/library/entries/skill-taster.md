@@ -31,13 +31,15 @@
       "url": "https://github.com/makim-414/taster/blob/d29fb63275483fda52303b6c65ecd9428e5a2a05/skills/taster/SKILL.md",
       "title": "skills/taster/SKILL.md",
       "locator": "Routing tables; taxonomy; Diagnose; Brand/System; Screens; Always",
-      "revision": "d29fb63275483fda52303b6c65ecd9428e5a2a05"
+      "revision": "d29fb63275483fda52303b6c65ecd9428e5a2a05",
+      "pinned": true
     },
     {
       "url": "https://github.com/makim-414/taster/blob/d29fb63275483fda52303b6c65ecd9428e5a2a05/skills/taster/references/brand.md",
       "title": "skills/taster/references/brand.md",
       "locator": "Brand absorption and font override policy",
-      "revision": "d29fb63275483fda52303b6c65ecd9428e5a2a05"
+      "revision": "d29fb63275483fda52303b6c65ecd9428e5a2a05",
+      "pinned": true
     }
   ],
   "evidence": {

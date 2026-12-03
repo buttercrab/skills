@@ -34,43 +34,50 @@
       "url": "https://github.com/astral-sh/uv/blob/5ce34500b8a3d16d24bc7576bd8ac64879091cea/CONTRIBUTING.md",
       "title": "astral-sh/uv: CONTRIBUTING.md",
       "locator": "snapshot testing and Documentation section",
-      "revision": "5ce34500b8a3d16d24bc7576bd8ac64879091cea"
+      "revision": "5ce34500b8a3d16d24bc7576bd8ac64879091cea",
+      "pinned": true
     },
     {
       "url": "https://github.com/astral-sh/uv/blob/5ce34500b8a3d16d24bc7576bd8ac64879091cea/.cargo/config.toml",
       "title": "astral-sh/uv: .cargo/config.toml",
       "locator": "cargo dev alias",
-      "revision": "5ce34500b8a3d16d24bc7576bd8ac64879091cea"
+      "revision": "5ce34500b8a3d16d24bc7576bd8ac64879091cea",
+      "pinned": true
     },
     {
       "url": "https://github.com/astral-sh/uv/blob/5ce34500b8a3d16d24bc7576bd8ac64879091cea/crates/uv-cli/src/lib.rs",
       "title": "astral-sh/uv: crates/uv-cli/src/lib.rs",
       "locator": "Cli, TopLevelArgs and command argument declarations",
-      "revision": "5ce34500b8a3d16d24bc7576bd8ac64879091cea"
+      "revision": "5ce34500b8a3d16d24bc7576bd8ac64879091cea",
+      "pinned": true
     },
     {
       "url": "https://github.com/astral-sh/uv/blob/5ce34500b8a3d16d24bc7576bd8ac64879091cea/crates/uv-dev/src/generate_cli_reference.rs",
       "title": "astral-sh/uv: crates/uv-dev/src/generate_cli_reference.rs",
       "locator": "Mode handling, Clap build and reference rendering",
-      "revision": "5ce34500b8a3d16d24bc7576bd8ac64879091cea"
+      "revision": "5ce34500b8a3d16d24bc7576bd8ac64879091cea",
+      "pinned": true
     },
     {
       "url": "https://github.com/astral-sh/uv/blob/5ce34500b8a3d16d24bc7576bd8ac64879091cea/.github/workflows/check-generated-files.yml",
       "title": "astral-sh/uv: .github/workflows/check-generated-files.yml",
       "locator": "DryRun versus selected Check calls",
-      "revision": "5ce34500b8a3d16d24bc7576bd8ac64879091cea"
+      "revision": "5ce34500b8a3d16d24bc7576bd8ac64879091cea",
+      "pinned": true
     },
     {
       "url": "https://github.com/astral-sh/uv/blob/5ce34500b8a3d16d24bc7576bd8ac64879091cea/.github/workflows/check-docs.yml",
       "title": "astral-sh/uv: .github/workflows/check-docs.yml",
       "locator": "reference regeneration followed by strict docs build",
-      "revision": "5ce34500b8a3d16d24bc7576bd8ac64879091cea"
+      "revision": "5ce34500b8a3d16d24bc7576bd8ac64879091cea",
+      "pinned": true
     },
     {
       "url": "https://github.com/astral-sh/uv/blob/5ce34500b8a3d16d24bc7576bd8ac64879091cea/.github/workflows/publish-docs.yml",
       "title": "astral-sh/uv: .github/workflows/publish-docs.yml",
       "locator": "release documentation generation and publication inputs",
-      "revision": "5ce34500b8a3d16d24bc7576bd8ac64879091cea"
+      "revision": "5ce34500b8a3d16d24bc7576bd8ac64879091cea",
+      "pinned": true
     }
   ],
   "evidence": {
@@ -79,7 +86,7 @@
     ],
     "inspected_at": "2026-11-07",
     "freshness": "versioned",
-    "scope": "Fresh primary repository metadata and selected substantive source/configuration/test/documentation sections inspected at the pinned commit. No upstream code, command, CI, build or release was executed."
+    "scope": "Primary repository metadata and selected substantive source/configuration/test/documentation sections inspected at the pinned commit. No upstream code, command, CI, build or release was executed."
   },
   "reuse": "Original annotations and primary-source links only; no upstream implementation, images or packages redistributed. License declarations are source facts, not legal advice.",
   "related": []
@@ -106,5 +113,5 @@ State source authority next to generated artifacts and make each validation mode
 
 ## Mismatches and limits
 
-No generator, docs server, test, release or publication ran during this research. Workflow configuration does not prove its live execution, credential access or deployed-page freshness. A guessed .github/workflows/docs.yml path returned 404; the inspected owning workflows are check-docs.yml and publish-docs.yml. This is an evidence-path correction, not evidence that documentation automation was absent.
+No generator, docs server, test, release or publication ran during this research. Workflow configuration does not prove its live execution, credential access or deployed-page freshness. The inspected owning workflows are check-docs.yml and publish-docs.yml.
 

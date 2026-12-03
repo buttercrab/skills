@@ -29,7 +29,8 @@
       "url": "https://design-system.service.gov.uk/patterns/check-answers/",
       "title": "Check answers",
       "locator": "When to use; How it works; Let users go back and change their answers; HTML summary-list example",
-      "revision": "live documentation inspected 2026-11-07"
+      "revision": "live documentation inspected 2026-11-07",
+      "pinned": false
     }
   ],
   "evidence": {
@@ -40,7 +41,7 @@
     ],
     "inspected_at": "2026-11-07",
     "freshness": "live-at-inspection",
-    "scope": "Pattern explanation and HTML example inspected as text; embedded review screen visually inspected in native Chrome. Correction sequence documented, not executed."
+    "scope": "Pattern explanation and HTML example inspected as text; embedded review screen visually inspected in a desktop browser. Correction sequence documented, not executed."
   },
   "reuse": "Link and original annotation only. GOV.UK page footer identifies Open Government Licence v3.0 except where stated; no upstream code, branding or assets redistributed.",
   "related": [
@@ -68,7 +69,7 @@
       "url": "https://design-system.service.gov.uk/patterns/check-answers/",
       "locator": "Embedded Check your answers review example",
       "observed": "GOV.UK blue header above grouped Personal details and Application details rows; labels, values and Change links align across horizontal dividers.",
-      "method": "Public HTTPS example viewed with native Chrome CUA screenshot and accessibility tree. No Change or submit interaction executed."
+      "method": "Public HTTPS example viewed in a desktop browser through a screenshot and the accessibility tree. No Change or submit interaction executed."
     }
   ]
 }

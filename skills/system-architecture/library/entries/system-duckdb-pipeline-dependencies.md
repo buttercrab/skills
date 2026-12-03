@@ -29,19 +29,22 @@
       "url": "https://duckdb.org/docs/2.0/internals/overview",
       "title": "DuckDB internals overview",
       "locator": "Parser/binder/logical optimizer/physical-plan stages",
-      "revision": "Stable URL redirected to documentation 2.0 on 2026-11-07; distinct from pinned source HEAD"
+      "revision": "Stable URL redirected to documentation 2.0 on 2026-11-07; distinct from pinned source HEAD",
+      "pinned": true
     },
     {
       "url": "https://github.com/duckdb/duckdb/blob/d4eea3f208d42ca4ee522aca23f5ea76f902b0ca/src/parallel/executor.cpp",
       "title": "duckdb/duckdb: src/parallel/executor.cpp",
       "locator": "ScheduleEventsInternal event construction, dependencies, cycle checks and initial scheduling, lines 52–155",
-      "revision": "d4eea3f208d42ca4ee522aca23f5ea76f902b0ca"
+      "revision": "d4eea3f208d42ca4ee522aca23f5ea76f902b0ca",
+      "pinned": true
     },
     {
       "url": "https://github.com/duckdb/duckdb/blob/d4eea3f208d42ca4ee522aca23f5ea76f902b0ca/src/parallel/pipeline_executor.cpp",
       "title": "duckdb/duckdb: src/parallel/pipeline_executor.cpp",
       "locator": "PipelineExecutor construction: local/global source/sink state, operators and DataChunk setup, lines 32–115",
-      "revision": "d4eea3f208d42ca4ee522aca23f5ea76f902b0ca"
+      "revision": "d4eea3f208d42ca4ee522aca23f5ea76f902b0ca",
+      "pinned": true
     }
   ],
   "evidence": {
@@ -50,7 +53,7 @@
     ],
     "inspected_at": "2026-11-07",
     "freshness": "versioned",
-    "scope": "Fresh version-2.0 primary overview and selected pinned executor/pipeline implementation inspected. No query execution, benchmark, pipeline graph capture or rendered diagram."
+    "scope": "Version-2.0 primary overview and selected pinned executor/pipeline implementation inspected. No query execution, benchmark, pipeline graph capture or rendered diagram."
   },
   "reuse": "Original contextual annotations and exact source links only. No upstream code, diagrams, assets or packages redistributed; no license or operational assurance inferred.",
   "related": []
@@ -81,4 +84,4 @@ Use one transformation view for parser/binder/plan representations and another t
 
 ## Mismatches and limits
 
-An initial guessed executor location returned 404; inspection used the owning src/parallel path. The selected source contains development features absent from a simplified overview. No query, plan, cycle test, scheduling trace, benchmark or parallelism claim was reproduced. A pipeline abstraction is not a reason to replace a simple sequential application.
+Inspection used the owning src/parallel path. The selected source contains development features absent from a simplified overview. No query, plan, cycle test, scheduling trace, benchmark or parallelism claim was reproduced. A pipeline abstraction is not a reason to replace a simple sequential application.

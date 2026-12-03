@@ -31,19 +31,22 @@
       "url": "https://valkey.io/topics/persistence/",
       "title": "Valkey persistence documentation",
       "locator": "RDB/AOF/no-persistence choices; multi-part AOF rewrite; fsync policy and truncation behavior",
-      "revision": "Live documentation read 2026-11-07; not a frozen release"
+      "revision": "Live documentation read 2026-11-07; not a frozen release",
+      "pinned": false
     },
     {
       "url": "https://github.com/valkey-io/valkey/blob/aa7545348b688b469d073a01ce4836ed637577f9/src/aof.c",
       "title": "valkey-io/valkey: src/aof.c",
       "locator": "Opening AOF manifest implementation: BASE/INCR/HISTORY ownership and rewrite lifecycle, lines 65–170",
-      "revision": "aa7545348b688b469d073a01ce4836ed637577f9"
+      "revision": "aa7545348b688b469d073a01ce4836ed637577f9",
+      "pinned": true
     },
     {
       "url": "https://github.com/valkey-io/valkey/blob/aa7545348b688b469d073a01ce4836ed637577f9/valkey.conf",
       "title": "valkey-io/valkey: valkey.conf",
       "locator": "appendfsync everysec and no-appendfsync-on-rewrite policy commentary/settings, around lines 1723–1790",
-      "revision": "aa7545348b688b469d073a01ce4836ed637577f9"
+      "revision": "aa7545348b688b469d073a01ce4836ed637577f9",
+      "pinned": true
     }
   ],
   "evidence": {
@@ -51,8 +54,8 @@
       "source-inspected"
     ],
     "inspected_at": "2026-11-07",
-    "freshness": "versioned",
-    "scope": "Fresh selected pinned AOF/configuration sections and live first-party persistence text inspected. Intended mechanisms only; no deployment, disk experiment or upstream execution."
+    "freshness": "live-at-inspection",
+    "scope": "Selected pinned AOF/configuration sections and live first-party persistence text inspected. Intended mechanisms only; no deployment, disk experiment or upstream execution."
   },
   "reuse": "Original contextual annotations and exact source links only. No upstream code, diagrams, assets or packages redistributed; no license or operational assurance inferred.",
   "related": []

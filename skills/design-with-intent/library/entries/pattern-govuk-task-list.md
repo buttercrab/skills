@@ -28,7 +28,8 @@
       "url": "https://design-system.service.gov.uk/patterns/complete-multiple-tasks/",
       "title": "Complete multiple tasks",
       "locator": "When to use; How it works; task status and dependencies",
-      "revision": "live documentation; not pinned to a source commit"
+      "revision": "live documentation; not pinned to a source commit",
+      "pinned": false
     }
   ],
   "evidence": {

@@ -30,25 +30,29 @@
       "url": "https://github.com/python/cpython/blob/6026791c977a1df2ff8a427aad294388992ae078/README.rst",
       "title": "python/cpython: README.rst",
       "locator": "Build instructions and contribution routing",
-      "revision": "6026791c977a1df2ff8a427aad294388992ae078"
+      "revision": "6026791c977a1df2ff8a427aad294388992ae078",
+      "pinned": true
     },
     {
       "url": "https://github.com/python/cpython/blob/6026791c977a1df2ff8a427aad294388992ae078/.github/workflows/build.yml",
       "title": "python/cpython: .github/workflows/build.yml",
       "locator": "check-generated-files, check-autoconf-regen and platform job conditions",
-      "revision": "6026791c977a1df2ff8a427aad294388992ae078"
+      "revision": "6026791c977a1df2ff8a427aad294388992ae078",
+      "pinned": true
     },
     {
       "url": "https://github.com/python/cpython/blob/6026791c977a1df2ff8a427aad294388992ae078/Lib/test/test_tcl.py",
       "title": "python/cpython: Lib/test/test_tcl.py",
       "locator": "test_setvar_evil, lines 604–627",
-      "revision": "6026791c977a1df2ff8a427aad294388992ae078"
+      "revision": "6026791c977a1df2ff8a427aad294388992ae078",
+      "pinned": true
     },
     {
       "url": "https://github.com/python/cpython/commit/6026791c977a1df2ff8a427aad294388992ae078",
       "title": "python/cpython: pinned change",
       "locator": "Modules/_tkinter.c AsObjNested/SetVar diff and paired Python regression",
-      "revision": "6026791c977a1df2ff8a427aad294388992ae078"
+      "revision": "6026791c977a1df2ff8a427aad294388992ae078",
+      "pinned": true
     }
   ],
   "evidence": {

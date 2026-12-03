@@ -29,13 +29,15 @@
       "url": "https://docs.npmjs.com/cli/v11/using-npm/workspaces/",
       "title": "npm CLI 11: Workspaces",
       "locator": "Defining/linking workspaces; commands; ordering; --if-present",
-      "revision": "CLI 11.21.2 documentation identifies itself Legacy; read 2026-11-07"
+      "revision": "CLI 11.21.2 documentation identifies itself Legacy; read 2026-11-07",
+      "pinned": true
     },
     {
       "url": "https://docs.npmjs.com/cli/v11/commands/npm-pack/",
       "title": "npm CLI 11: npm pack",
       "locator": "workspace/workspaces/include-workspace-root options",
-      "revision": "CLI 11.21.2 documentation; live read 2026-11-07"
+      "revision": "CLI 11.21.2 documentation; live read 2026-11-07",
+      "pinned": false
     }
   ],
   "evidence": {

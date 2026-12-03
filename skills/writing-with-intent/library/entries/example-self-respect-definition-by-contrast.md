@@ -29,7 +29,8 @@
       "url": "https://www.vogue.com/article/joan-didion-self-respect-essay-1961",
       "title": "Joan Didion — On Self-Respect",
       "locator": "Whole essay body; academic disappointment opening, approval/reputation distinction and ending",
-      "revision": "1961 essay; Vogue republication 2021-12-23; inspected 2026-11-08"
+      "revision": "1961 essay; Vogue republication 2021-12-23; inspected 2026-11-08",
+      "pinned": true
     }
   ],
   "evidence": {

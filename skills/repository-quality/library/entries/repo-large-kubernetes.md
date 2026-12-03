@@ -31,25 +31,29 @@
       "url": "https://github.com/kubernetes/kubernetes/blob/ac8d3ed1cdf6c8bb11e9d3eda8acf2a9f03915b8/staging/README.md",
       "title": "kubernetes/kubernetes: staging/README.md",
       "locator": "Authoritative copy, workspace use and repository creation workflow",
-      "revision": "ac8d3ed1cdf6c8bb11e9d3eda8acf2a9f03915b8"
+      "revision": "ac8d3ed1cdf6c8bb11e9d3eda8acf2a9f03915b8",
+      "pinned": true
     },
     {
       "url": "https://github.com/kubernetes/kubernetes/blob/ac8d3ed1cdf6c8bb11e9d3eda8acf2a9f03915b8/go.work",
       "title": "kubernetes/kubernetes: go.work",
       "locator": "Generated workspace and staged module use entries",
-      "revision": "ac8d3ed1cdf6c8bb11e9d3eda8acf2a9f03915b8"
+      "revision": "ac8d3ed1cdf6c8bb11e9d3eda8acf2a9f03915b8",
+      "pinned": true
     },
     {
       "url": "https://github.com/kubernetes/kubernetes/blob/ac8d3ed1cdf6c8bb11e9d3eda8acf2a9f03915b8/staging/publishing/import-restrictions.yaml",
       "title": "kubernetes/kubernetes: staging/publishing/import-restrictions.yaml",
       "locator": "Allowed imports and exclusions, first 100 lines",
-      "revision": "ac8d3ed1cdf6c8bb11e9d3eda8acf2a9f03915b8"
+      "revision": "ac8d3ed1cdf6c8bb11e9d3eda8acf2a9f03915b8",
+      "pinned": true
     },
     {
       "url": "https://github.com/kubernetes/kubernetes/blob/ac8d3ed1cdf6c8bb11e9d3eda8acf2a9f03915b8/hack/verify-imports.sh",
       "title": "kubernetes/kubernetes: hack/verify-imports.sh",
       "locator": "Import-verifier invocation and policy input",
-      "revision": "ac8d3ed1cdf6c8bb11e9d3eda8acf2a9f03915b8"
+      "revision": "ac8d3ed1cdf6c8bb11e9d3eda8acf2a9f03915b8",
+      "pinned": true
     }
   ],
   "evidence": {

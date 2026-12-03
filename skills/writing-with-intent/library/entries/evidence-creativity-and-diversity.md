@@ -29,7 +29,8 @@
       "url": "https://arxiv.org/pdf/2312.00506v3",
       "title": "Generative AI enhances individual creativity but reduces the collective diversity of novel content — Doshi and Hauser",
       "locator": "Results pp. 4–10; Discussion p. 11; Methods pp. 11–15 (PDF physical pages, one-based)",
-      "revision": "arXiv:2312.00506v3, 14 March 2024"
+      "revision": "arXiv:2312.00506v3, 14 March 2024",
+      "pinned": true
     }
   ],
   "evidence": {
@@ -39,7 +40,7 @@
     ],
     "inspected_at": "2026-11-08",
     "freshness": "versioned",
-    "scope": "Fresh reading of experiment design, participant exclusions, creativity results, embedding similarity definitions and discussion; no replication or professional-writer evaluation."
+    "scope": "Experiment design, participant exclusions, creativity results, embedding similarity definitions and discussion read; no replication or professional-writer evaluation."
   },
   "reuse": "Original annotations and links only; no upstream prose, poems, datasets or study materials redistributed.",
   "related": [

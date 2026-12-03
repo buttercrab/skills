@@ -28,7 +28,8 @@
       "url": "https://cognitect.com/blog/2011/11/15/documenting-architecture-decisions",
       "title": "Michael Nygard: Documenting Architecture Decisions",
       "locator": "Context; Decision; Status; Consequences; Experience Report",
-      "revision": "Original practice proposal, 2011-11-15"
+      "revision": "Original practice proposal, 2011-11-15",
+      "pinned": true
     }
   ],
   "evidence": {
@@ -38,7 +39,7 @@
     ],
     "inspected_at": "2026-11-07",
     "freshness": "historical",
-    "scope": "Fresh original practice proposal, record fields and short experience report read. No adoption intervention, project history or outcome study verified."
+    "scope": "Original practice proposal, record fields and short experience report read. No adoption intervention, project history or outcome study verified."
   },
   "reuse": "Original annotation and links only. No papers, figures, source packages or upstream assets redistributed; copying terms not adjudicated.",
   "related": [

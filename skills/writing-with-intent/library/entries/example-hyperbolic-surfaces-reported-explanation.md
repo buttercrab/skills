@@ -30,7 +30,8 @@
       "url": "https://www.quantamagazine.org/years-after-the-early-death-of-a-math-genius-her-ideas-gain-new-life-20250303/",
       "title": "Joseph Howlett — Years After the Early Death of a Math Genius, Her Ideas Gain New Life",
       "locator": "Whole story and correction notes; A Packed Thesis, Picking Up the Thread, Writing the Sequel, Revisiting the Tome, A Growing Legacy",
-      "revision": "2025-03-03; same-day clarification/correction notes present; inspected 2026-11-08"
+      "revision": "2025-03-03; same-day clarification/correction notes present; inspected 2026-11-08",
+      "pinned": true
     }
   ],
   "evidence": {

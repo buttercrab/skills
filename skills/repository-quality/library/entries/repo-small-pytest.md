@@ -31,31 +31,36 @@
       "url": "https://github.com/pytest-dev/pytest/blob/171c924acfd66d03ab51d08da2509461da6233a7/CONTRIBUTING.rst",
       "title": "pytest-dev/pytest: CONTRIBUTING.rst",
       "locator": "reproduction guidance and documentation build/autodoc notes",
-      "revision": "171c924acfd66d03ab51d08da2509461da6233a7"
+      "revision": "171c924acfd66d03ab51d08da2509461da6233a7",
+      "pinned": true
     },
     {
       "url": "https://github.com/pytest-dev/pytest/blob/171c924acfd66d03ab51d08da2509461da6233a7/pyproject.toml",
       "title": "pytest-dev/pytest: pyproject.toml",
       "locator": "build backend and pytest testpaths/norecursedirs",
-      "revision": "171c924acfd66d03ab51d08da2509461da6233a7"
+      "revision": "171c924acfd66d03ab51d08da2509461da6233a7",
+      "pinned": true
     },
     {
       "url": "https://github.com/pytest-dev/pytest/blob/171c924acfd66d03ab51d08da2509461da6233a7/src/_pytest/pytester.py",
       "title": "pytest-dev/pytest: src/_pytest/pytester.py",
       "locator": "Pytester, runpytest and runpytest_subprocess",
-      "revision": "171c924acfd66d03ab51d08da2509461da6233a7"
+      "revision": "171c924acfd66d03ab51d08da2509461da6233a7",
+      "pinned": true
     },
     {
       "url": "https://github.com/pytest-dev/pytest/blob/171c924acfd66d03ab51d08da2509461da6233a7/testing/test_pytester.py",
       "title": "pytest-dev/pytest: testing/test_pytester.py",
       "locator": "makepyfile and inline-run module-cleanup tests",
-      "revision": "171c924acfd66d03ab51d08da2509461da6233a7"
+      "revision": "171c924acfd66d03ab51d08da2509461da6233a7",
+      "pinned": true
     },
     {
       "url": "https://github.com/pytest-dev/pytest/blob/171c924acfd66d03ab51d08da2509461da6233a7/tox.ini",
       "title": "pytest-dev/pytest: tox.ini",
       "locator": "testenv command and doctesting factor",
-      "revision": "171c924acfd66d03ab51d08da2509461da6233a7"
+      "revision": "171c924acfd66d03ab51d08da2509461da6233a7",
+      "pinned": true
     }
   ],
   "evidence": {
@@ -64,7 +69,7 @@
     ],
     "inspected_at": "2026-11-07",
     "freshness": "versioned",
-    "scope": "Fresh primary repository metadata and selected substantive source/configuration/test/documentation sections inspected at the pinned commit. No upstream code, command, CI, build or release was executed."
+    "scope": "Primary repository metadata and selected substantive source/configuration/test/documentation sections inspected at the pinned commit. No upstream code, command, CI, build or release was executed."
   },
   "reuse": "Original annotations and primary-source links only; no upstream implementation, images or packages redistributed. License declarations are source facts, not legal advice.",
   "related": []

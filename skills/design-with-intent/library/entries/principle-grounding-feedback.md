@@ -25,7 +25,8 @@
       "url": "https://web.stanford.edu/~clark/1990s/Clark%2C%20H.H.%20_%20Brennan%2C%20S.E.%20_Grounding%20in%20communication_%201991.pdf",
       "title": "Grounding in Communication",
       "locator": "Grounding criterion; Least Collaborative Effort; changes with purpose and medium",
-      "revision": "Clark and Brennan, 1991"
+      "revision": "Clark and Brennan, 1991",
+      "pinned": true
     }
   ],
   "evidence": {
@@ -35,7 +36,7 @@
     ],
     "inspected_at": "2026-11-07",
     "freshness": "historical",
-    "scope": "Original human-dialogue theory chapter refreshed. Application to agent design-state tracking is a proposed adaptation, not a tested mechanism."
+    "scope": "Original human-dialogue theory chapter inspected. Application to agent design-state tracking is a proposed adaptation, not a tested mechanism."
   },
   "reuse": "Original annotation and primary-source links only; no standard text, paper, figures or third-party assets redistributed. Preserve W3C/author source-specific terms for substantial reproduction.",
   "related": [

@@ -32,19 +32,22 @@
       "url": "https://github.com/reactive-streams/reactive-streams-jvm/blob/a625d3aba756e9842ad1291a5b73f5db280b6168/README.md",
       "title": "Reactive Streams JVM specification",
       "locator": "Goals/Scope; API protocol; Publisher 1.1 and Subscriber 2.8",
-      "revision": "a625d3aba756e9842ad1291a5b73f5db280b6168; inspected 2026-11-07"
+      "revision": "a625d3aba756e9842ad1291a5b73f5db280b6168; inspected 2026-11-07",
+      "pinned": true
     },
     {
       "url": "https://doc.akka.io/libraries/akka-core/current/stream/stream-flows-and-basics.html",
       "title": "Akka Streams: basics",
       "locator": "Core concepts; Back-pressure explained; materialization",
-      "revision": "page labels 2.10.24; current URL inspected 2026-11-07"
+      "revision": "page labels 2.10.24; current URL inspected 2026-11-07",
+      "pinned": false
     },
     {
       "url": "https://doc.akka.io/libraries/akka-core/current/stream/stream-rate.html",
       "title": "Akka Streams: buffers and rate",
       "locator": "internal buffers; explicit overflow strategies; uncontrollable producers",
-      "revision": "page labels 2.10.24; current URL inspected 2026-11-07"
+      "revision": "page labels 2.10.24; current URL inspected 2026-11-07",
+      "pinned": false
     }
   ],
   "evidence": {
@@ -54,7 +57,7 @@
     ],
     "inspected_at": "2026-11-07",
     "freshness": "live-at-inspection",
-    "scope": "Fresh primary sections read as architectural guidance. No upstream implementation, diagram rendering/viewing, test, benchmark, failure injection or deployed service was exercised."
+    "scope": "Primary sections read as architectural guidance. No upstream implementation, diagram rendering/viewing, test, benchmark, failure injection or deployed service was exercised."
   },
   "reuse": "Original contextual annotations and primary links only. No upstream text, code, diagrams or assets redistributed; reuse rights for those artifacts are not inferred.",
   "related": [

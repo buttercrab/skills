@@ -28,7 +28,8 @@
       "url": "https://blog.duolingo.com/new-duolingo-home-screen-design/",
       "title": "Introducing the new Duolingo learning path",
       "locator": "Quick overview; learning-path explanation; progress-transfer and return-to-lesson FAQs",
-      "revision": "2022 launch account; source inspected 2026-11-07"
+      "revision": "2022 launch account; source inspected 2026-11-07",
+      "pinned": true
     }
   ],
   "evidence": {
@@ -63,7 +64,7 @@
       "url": "https://blog.duolingo.com/new-duolingo-home-screen-design/",
       "locator": "Quick overview before/after tree and path image",
       "observed": "Historical screenshots contrast a branching grid of skill icons with a vertically progressing path and an explicit Start marker.",
-      "method": "Own Chrome HTTPS tab; screenshot visually inspected using CUA on 2026-11-07."
+      "method": "Public HTTPS page screenshot visually inspected in a desktop browser on 2026-11-07."
     }
   ]
 }

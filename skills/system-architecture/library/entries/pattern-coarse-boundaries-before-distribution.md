@@ -30,13 +30,15 @@
       "url": "https://martinfowler.com/bliki/MonolithFirst.html",
       "title": "Fowler: Monolith First",
       "locator": "boundary uncertainty, alternatives and tentative-evidence caveat",
-      "revision": "2015-06-03 article; inspected 2026-11-07"
+      "revision": "2015-06-03 article; inspected 2026-11-07",
+      "pinned": true
     },
     {
       "url": "https://martinfowler.com/articles/dont-start-monolith.html",
       "title": "Tilkov: Don’t start with a monolith",
       "locator": "independent delivery, known domains, small-team exception and boundary-refactoring cost",
-      "revision": "2015-06-09 article; inspected 2026-11-07"
+      "revision": "2015-06-09 article; inspected 2026-11-07",
+      "pinned": true
     }
   ],
   "evidence": {
@@ -46,7 +48,7 @@
     ],
     "inspected_at": "2026-11-07",
     "freshness": "historical",
-    "scope": "Fresh primary sections read as architectural guidance. No upstream implementation, diagram rendering/viewing, test, benchmark, failure injection or deployed service was exercised."
+    "scope": "Primary sections read as architectural guidance. No upstream implementation, diagram rendering/viewing, test, benchmark, failure injection or deployed service was exercised."
   },
   "reuse": "Original contextual annotations and primary links only. No upstream text, code, diagrams or assets redistributed; reuse rights for those artifacts are not inferred.",
   "related": []

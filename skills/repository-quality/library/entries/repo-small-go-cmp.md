@@ -31,31 +31,36 @@
       "url": "https://github.com/google/go-cmp/blob/5deca1c7dab7d33c102d8d7a26794da148485563/CONTRIBUTING.md",
       "title": "google/go-cmp: CONTRIBUTING.md",
       "locator": "local review and contribution terms",
-      "revision": "5deca1c7dab7d33c102d8d7a26794da148485563"
+      "revision": "5deca1c7dab7d33c102d8d7a26794da148485563",
+      "pinned": true
     },
     {
       "url": "https://github.com/google/go-cmp/blob/5deca1c7dab7d33c102d8d7a26794da148485563/go.mod",
       "title": "google/go-cmp: go.mod",
       "locator": "module identity and Go directive",
-      "revision": "5deca1c7dab7d33c102d8d7a26794da148485563"
+      "revision": "5deca1c7dab7d33c102d8d7a26794da148485563",
+      "pinned": true
     },
     {
       "url": "https://github.com/google/go-cmp/blob/5deca1c7dab7d33c102d8d7a26794da148485563/cmp/compare.go",
       "title": "google/go-cmp: cmp/compare.go",
       "locator": "Equal, Diff and comparison invariants",
-      "revision": "5deca1c7dab7d33c102d8d7a26794da148485563"
+      "revision": "5deca1c7dab7d33c102d8d7a26794da148485563",
+      "pinned": true
     },
     {
       "url": "https://github.com/google/go-cmp/blob/5deca1c7dab7d33c102d8d7a26794da148485563/cmp/compare_test.go",
       "title": "google/go-cmp: cmp/compare_test.go",
       "locator": "TestDiff scenario reasons, panic expectations and golden updates",
-      "revision": "5deca1c7dab7d33c102d8d7a26794da148485563"
+      "revision": "5deca1c7dab7d33c102d8d7a26794da148485563",
+      "pinned": true
     },
     {
       "url": "https://github.com/google/go-cmp/blob/5deca1c7dab7d33c102d8d7a26794da148485563/.github/workflows/test.yml",
       "title": "google/go-cmp: .github/workflows/test.yml",
       "locator": "race tests, formatting and interpreter/platform matrix",
-      "revision": "5deca1c7dab7d33c102d8d7a26794da148485563"
+      "revision": "5deca1c7dab7d33c102d8d7a26794da148485563",
+      "pinned": true
     }
   ],
   "evidence": {
@@ -64,7 +69,7 @@
     ],
     "inspected_at": "2026-11-07",
     "freshness": "versioned",
-    "scope": "Fresh primary repository metadata and selected substantive source/configuration/test/documentation sections inspected at the pinned commit. No upstream code, command, CI, build or release was executed."
+    "scope": "Primary repository metadata and selected substantive source/configuration/test/documentation sections inspected at the pinned commit. No upstream code, command, CI, build or release was executed."
   },
   "reuse": "Original annotations and primary-source links only; no upstream implementation, images or packages redistributed. License declarations are source facts, not legal advice.",
   "related": []

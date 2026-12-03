@@ -28,7 +28,8 @@
       "url": "https://design-system.service.gov.uk/components/error-summary/",
       "title": "Error summary",
       "locator": "When to use; How it works; accessibility and focus guidance",
-      "revision": "live documentation; not pinned to a source commit"
+      "revision": "live documentation; not pinned to a source commit",
+      "pinned": false
     }
   ],
   "evidence": {

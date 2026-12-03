@@ -31,31 +31,36 @@
       "url": "https://github.com/golang/go/blob/3568f0bb1559a1d395f599af61ddb1c0e9b02201/CONTRIBUTING.md",
       "title": "golang/go: CONTRIBUTING.md",
       "locator": "Contribution and issue-context entry",
-      "revision": "3568f0bb1559a1d395f599af61ddb1c0e9b02201"
+      "revision": "3568f0bb1559a1d395f599af61ddb1c0e9b02201",
+      "pinned": true
     },
     {
       "url": "https://github.com/golang/go/blob/3568f0bb1559a1d395f599af61ddb1c0e9b02201/src/make.bash",
       "title": "golang/go: src/make.bash",
       "locator": "Bootstrap/environment contract, first 180 lines",
-      "revision": "3568f0bb1559a1d395f599af61ddb1c0e9b02201"
+      "revision": "3568f0bb1559a1d395f599af61ddb1c0e9b02201",
+      "pinned": true
     },
     {
       "url": "https://github.com/golang/go/blob/3568f0bb1559a1d395f599af61ddb1c0e9b02201/src/run.bash",
       "title": "golang/go: src/run.bash",
       "locator": "dist test invocation and test environment",
-      "revision": "3568f0bb1559a1d395f599af61ddb1c0e9b02201"
+      "revision": "3568f0bb1559a1d395f599af61ddb1c0e9b02201",
+      "pinned": true
     },
     {
       "url": "https://github.com/golang/go/blob/3568f0bb1559a1d395f599af61ddb1c0e9b02201/src/cmd/compile/internal/ssa/rewrite/riscv64latelower/rewriteRISCV64latelower.go",
       "title": "golang/go: src/cmd/compile/internal/ssa/rewrite/riscv64latelower/rewriteRISCV64latelower.go",
       "locator": "Generated-source header and dispatcher",
-      "revision": "3568f0bb1559a1d395f599af61ddb1c0e9b02201"
+      "revision": "3568f0bb1559a1d395f599af61ddb1c0e9b02201",
+      "pinned": true
     },
     {
       "url": "https://github.com/golang/go/commit/3568f0bb1559a1d395f599af61ddb1c0e9b02201",
       "title": "golang/go: pinned change",
       "locator": "BSET/BSETI rules, operation declarations, backend support, generated rewrites and target-profile codegen tests",
-      "revision": "3568f0bb1559a1d395f599af61ddb1c0e9b02201"
+      "revision": "3568f0bb1559a1d395f599af61ddb1c0e9b02201",
+      "pinned": true
     }
   ],
   "evidence": {

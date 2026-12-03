@@ -27,13 +27,15 @@
       "url": "https://atlassian.design/",
       "title": "Atlassian Design System",
       "locator": "Foundations; components; tokens and accessibility routes",
-      "revision": "live documentation; not pinned to a source commit"
+      "revision": "live documentation; not pinned to a source commit",
+      "pinned": false
     },
     {
       "url": "https://atlassian.design/foundations/typography",
       "title": "Typography",
       "locator": "Typefaces; product versus brand use; typography tokens; legacy and fallback considerations",
-      "revision": "live documentation; not pinned to a source commit"
+      "revision": "live documentation; not pinned to a source commit",
+      "pinned": false
     }
   ],
   "evidence": {

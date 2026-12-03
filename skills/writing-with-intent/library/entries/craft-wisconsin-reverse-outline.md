@@ -30,7 +30,8 @@
       "url": "https://writing.wisc.edu/handbook/processandstructure/reverseoutlines/",
       "title": "UW–Madison Writing Center: Creating a Reverse Outline",
       "locator": "How to Create a Reverse Outline; Use Your Reverse Outline to Answer Questions; An Example of a Reverse Outline",
-      "revision": "Undated living institutional handout; inspected 2026-11-08"
+      "revision": "Undated living institutional handout; inspected 2026-11-08",
+      "pinned": false
     }
   ],
   "evidence": {

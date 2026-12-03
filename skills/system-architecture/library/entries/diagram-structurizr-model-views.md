@@ -28,37 +28,43 @@
       "url": "https://docs.structurizr.com/dsl/language",
       "title": "Structurizr DSL language reference",
       "locator": "model/views; dynamic/deployment scope; stable view keys; export style notes",
-      "revision": "Mutable official documentation inspected 2026-11-07"
+      "revision": "Mutable official documentation inspected 2026-11-07",
+      "pinned": false
     },
     {
       "url": "https://docs.structurizr.com/dsl/identifiers",
       "title": "Structurizr Identifiers",
       "locator": "Element/relationship references and flat versus hierarchical scope",
-      "revision": "Mutable official documentation inspected 2026-11-07"
+      "revision": "Mutable official documentation inspected 2026-11-07",
+      "pinned": false
     },
     {
       "url": "https://docs.structurizr.com/dsl/implied-relationships",
       "title": "Structurizr Implied relationships",
       "locator": "Default creation and configurable strategies",
-      "revision": "Mutable official documentation inspected 2026-11-07"
+      "revision": "Mutable official documentation inspected 2026-11-07",
+      "pinned": false
     },
     {
       "url": "https://docs.structurizr.com/dsl/cookbook/dynamic-view/",
       "title": "Structurizr Dynamic view cookbook",
       "locator": "Two feature views over one static relationship",
-      "revision": "Mutable official documentation inspected 2026-11-07"
+      "revision": "Mutable official documentation inspected 2026-11-07",
+      "pinned": false
     },
     {
       "url": "https://docs.structurizr.com/dsl/cookbook/deployment-view/",
       "title": "Structurizr Deployment view cookbook",
       "locator": "Environment and instance mapping",
-      "revision": "Mutable official documentation inspected 2026-11-07"
+      "revision": "Mutable official documentation inspected 2026-11-07",
+      "pinned": false
     },
     {
       "url": "https://docs.structurizr.com/dsl/parser",
       "title": "Structurizr DSL parser",
       "locator": "Local/export versus browser feature support",
-      "revision": "Mutable official documentation inspected 2026-11-07"
+      "revision": "Mutable official documentation inspected 2026-11-07",
+      "pinned": false
     }
   ],
   "evidence": {
@@ -67,7 +73,7 @@
     ],
     "inspected_at": "2026-11-07",
     "freshness": "live-at-inspection",
-    "scope": "Fresh official documentation text and selected source examples inspected. No source diagram image was visually viewed, and no parser, renderer, installed tool, generated output or system interaction was executed in this curation."
+    "scope": "Official documentation text and selected source examples inspected. No source diagram image was visually viewed, and no parser, renderer, installed tool, generated output or system interaction was executed in this curation."
   },
   "reuse": "Original annotations and source links only. No upstream images, manuals, implementations or packages redistributed; source-specific asset reuse rights must be checked before copying.",
   "related": []
@@ -96,4 +102,4 @@ Model a small core of known relationships, then select the views that support cu
 
 ## Mismatches and limits
 
-A valid DSL does not prove deployment truth, complete contracts or correct failure handling. Includes, scripts, plugins and publication routes can read or execute beyond a simple diagram; selecting this resource does not authorize those effects. No parser, renderer, export, hosted workspace or script was run. The initial guessed cookbook identifier path was unavailable; the linked official Identifiers page was used instead.
+A valid DSL does not prove deployment truth, complete contracts or correct failure handling. Includes, scripts, plugins and publication routes can read or execute beyond a simple diagram; selecting this resource does not authorize those effects. No parser, renderer, export, hosted workspace or script was run.

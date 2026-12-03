@@ -30,37 +30,43 @@
       "url": "https://github.com/mdn/content/blob/288e644117c29285df2acf37a2ac97f57546a146/CONTRIBUTING.md",
       "title": "mdn/content: CONTRIBUTING.md",
       "locator": "Documentation conventions; Front matter; Moving documents; Redirecting a document",
-      "revision": "288e644117c29285df2acf37a2ac97f57546a146"
+      "revision": "288e644117c29285df2acf37a2ac97f57546a146",
+      "pinned": true
     },
     {
       "url": "https://github.com/mdn/content/blob/288e644117c29285df2acf37a2ac97f57546a146/package.json",
       "title": "mdn/content: package.json",
       "locator": "scripts content, lint:fm, start, build",
-      "revision": "288e644117c29285df2acf37a2ac97f57546a146"
+      "revision": "288e644117c29285df2acf37a2ac97f57546a146",
+      "pinned": true
     },
     {
       "url": "https://github.com/mdn/content/blob/288e644117c29285df2acf37a2ac97f57546a146/front-matter-config.json",
       "title": "mdn/content: front-matter-config.json",
       "locator": "schema.required, additionalProperties and slug/page-type cases",
-      "revision": "288e644117c29285df2acf37a2ac97f57546a146"
+      "revision": "288e644117c29285df2acf37a2ac97f57546a146",
+      "pinned": true
     },
     {
       "url": "https://github.com/mdn/content/blob/288e644117c29285df2acf37a2ac97f57546a146/scripts/front-matter_utils.js",
       "title": "mdn/content: scripts/front-matter_utils.js",
       "locator": "getAjvValidator and checkFrontMatter",
-      "revision": "288e644117c29285df2acf37a2ac97f57546a146"
+      "revision": "288e644117c29285df2acf37a2ac97f57546a146",
+      "pinned": true
     },
     {
       "url": "https://github.com/mdn/content/blob/288e644117c29285df2acf37a2ac97f57546a146/scripts/update-moved-file-links.js",
       "title": "mdn/content: scripts/update-moved-file-links.js",
       "locator": "--check; Git rename detection; link replacements",
-      "revision": "288e644117c29285df2acf37a2ac97f57546a146"
+      "revision": "288e644117c29285df2acf37a2ac97f57546a146",
+      "pinned": true
     },
     {
       "url": "https://github.com/mdn/content/blob/288e644117c29285df2acf37a2ac97f57546a146/.github/workflows/pr-check_redirects.yml",
       "title": "mdn/content: .github/workflows/pr-check_redirects.yml",
       "locator": "internal path filter and validate-redirects step",
-      "revision": "288e644117c29285df2acf37a2ac97f57546a146"
+      "revision": "288e644117c29285df2acf37a2ac97f57546a146",
+      "pinned": true
     }
   ],
   "evidence": {
@@ -69,7 +75,7 @@
     ],
     "inspected_at": "2026-11-07",
     "freshness": "versioned",
-    "scope": "Six pinned source artifacts freshly read; current branch SHA resolved through GitHub. No install, generator, linter, CI, preview or published redirect tested."
+    "scope": "Six pinned source artifacts read; current branch SHA resolved through GitHub. No install, generator, linter, CI, preview or published redirect tested."
   },
   "reuse": "Original annotation and source links only; no upstream files, screenshots, paper figures or tooling redistributed. Source-specific reuse terms must be checked before copying.",
   "related": []

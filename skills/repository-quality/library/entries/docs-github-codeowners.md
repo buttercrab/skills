@@ -27,7 +27,8 @@
       "url": "https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-code-owners",
       "title": "GitHub Docs: About code owners",
       "locator": "file location/base branch; syntax/last matching pattern; branch protection and multiple owners",
-      "revision": "Live official documentation inspected 2026-11-07"
+      "revision": "Live official documentation inspected 2026-11-07",
+      "pinned": false
     }
   ],
   "evidence": {
@@ -36,7 +37,7 @@
     ],
     "inspected_at": "2026-11-07",
     "freshness": "live-at-inspection",
-    "scope": "Official feature semantics freshly read, including syntax and enforcement sections; no repository settings, permissions or sample PR tested."
+    "scope": "Official feature semantics read, including syntax and enforcement sections; no repository settings, permissions or sample PR tested."
   },
   "reuse": "Original annotation and source links only; no upstream files, screenshots, paper figures or tooling redistributed. Source-specific reuse terms must be checked before copying.",
   "related": [

@@ -28,7 +28,8 @@
       "url": "https://www.microsoft.com/en-us/research/wp-content/uploads/2016/12/Time-Clocks-and-the-Ordering-of-Events-in-a-Distributed-System.pdf",
       "title": "Lamport: Time, Clocks, and the Ordering of Events in a Distributed System",
       "locator": "pp.558–560: partial ordering, event granularity, Clock Condition and its non-converse",
-      "revision": "CACM 21(7), 1978; original author-publication PDF"
+      "revision": "CACM 21(7), 1978; original author-publication PDF",
+      "pinned": true
     }
   ],
   "evidence": {
@@ -38,7 +39,7 @@
     ],
     "inspected_at": "2026-11-07",
     "freshness": "historical",
-    "scope": "Fresh original partial-order, event-granularity and Clock Condition sections read as text. Figures not viewed; no tracing/clock implementation or measurements verified."
+    "scope": "Original partial-order, event-granularity and Clock Condition sections read as text. Figures not viewed; no tracing/clock implementation or measurements verified."
   },
   "reuse": "Original annotation and links only. No papers, figures, source packages or upstream assets redistributed; copying terms not adjudicated.",
   "related": [

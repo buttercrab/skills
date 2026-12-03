@@ -29,19 +29,22 @@
       "url": "https://go.dev/doc/modules/managing-source",
       "title": "Go: Managing module source",
       "locator": "Choosing repository scope; independent versioning; single/multiple modules",
-      "revision": "Live documentation read 2026-11-07; not a pinned implementation revision"
+      "revision": "Live documentation read 2026-11-07; not a pinned implementation revision",
+      "pinned": false
     },
     {
       "url": "https://go.dev/ref/mod#workspaces",
       "title": "Go Modules Reference",
       "locator": "Workspaces; go.work use/replacement behavior; CI warning and committed-workspace exceptions",
-      "revision": "Live documentation read 2026-11-07; not a pinned implementation revision"
+      "revision": "Live documentation read 2026-11-07; not a pinned implementation revision",
+      "pinned": false
     },
     {
       "url": "https://go.dev/doc/modules/release-workflow",
       "title": "Go: Module release and versioning workflow",
       "locator": "Local unpublished client development; release/version progression",
-      "revision": "Live documentation read 2026-11-07; not a pinned implementation revision"
+      "revision": "Live documentation read 2026-11-07; not a pinned implementation revision",
+      "pinned": false
     }
   ],
   "evidence": {

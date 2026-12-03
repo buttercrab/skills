@@ -31,7 +31,8 @@
       "url": "https://finchcare.com/",
       "title": "Finch public website",
       "locator": "Public landing hero and footer-visible landscape after one downward scroll",
-      "revision": "not-versioned; live page inspected 2026-11-07"
+      "revision": "not-versioned; live page inspected 2026-11-07",
+      "pinned": false
     }
   ],
   "evidence": {
@@ -41,14 +42,14 @@
     ],
     "inspected_at": "2026-11-07",
     "freshness": "live-at-inspection",
-    "scope": "Own native Chrome public HTTPS tab; actual desktop screenshot inspected. Marketing composition only; no product interaction or efficacy tested."
+    "scope": "Public HTTPS page inspected as an actual desktop browser screenshot. Marketing composition only; no product interaction or efficacy tested."
   },
   "visual_evidence": [
     {
       "url": "https://finchcare.com/",
       "locator": "Public landing hero and footer-visible landscape after one downward scroll",
       "observed": "Outlined rounded headline, blue sky and green landscape surround two dressed bird companions, with store badges and a centered invitation.",
-      "method": "CUA Chrome screenshot viewed directly, 2026-11-07; approximately 1552px-wide desktop viewport."
+      "method": "Desktop browser screenshot viewed directly on 2026-11-07; approximately 1552px-wide viewport."
     }
   ],
   "reuse": "Link and original annotation only. No images, fonts, logos or upstream asset files redistributed; artwork reuse rights not established.",

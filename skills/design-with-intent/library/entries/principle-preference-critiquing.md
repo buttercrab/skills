@@ -4,7 +4,7 @@
   "kind": "foundation",
   "title": "Discover preferences through critique and suggestions",
   "summary": "Use concrete examples to uncover missing preferences and escape a narrow initial framing, with careful limits on what a finite-catalog study establishes.",
-  "status": "curated",
+  "status": "needs-review",
   "availability": "public",
   "facets": {
     "tasks": [
@@ -26,7 +26,8 @@
       "url": "https://arxiv.org/pdf/1110.0026",
       "title": "Preference-based Search using Example-Critiquing with Suggestions",
       "locator": "Section 3 anchoring and suggestions; sections 5.1–5.2 user studies",
-      "revision": "JAIR 27 (2006), 465–503; arXiv 1110.0026v1"
+      "revision": "JAIR 27 (2006), 465–503; arXiv 1110.0026v1",
+      "pinned": true
     }
   ],
   "evidence": {
@@ -37,7 +38,7 @@
     ],
     "inspected_at": "2026-11-07",
     "freshness": "historical",
-    "scope": "Original model/user-study paper and same-day methodological review; apartment-search setting, not open-ended art-direction validation."
+    "scope": "Original model/user-study paper inspected; its methods not re-read on 2026-11-07; apartment-search setting, not open-ended art-direction validation."
   },
   "reuse": "Original annotation and source links only; no papers, figures or third-party assets redistributed. Check source-specific terms before substantial reproduction.",
   "related": []

@@ -27,13 +27,15 @@
       "url": "https://github.com/dequelabs/axe-core/blob/develop/doc/API.md",
       "title": "Axe JavaScript Accessibility API",
       "locator": "Getting Started; API Notes; axe.run context/options/results",
-      "revision": "develop, inspected 2026-11-07; not-pinned"
+      "revision": "develop, inspected 2026-11-07; not-pinned",
+      "pinned": false
     },
     {
       "url": "https://playwright.dev/docs/accessibility-testing",
       "title": "Playwright accessibility testing",
       "locator": "Introduction disclaimer; Scanning a specific part of a page",
-      "revision": "live documentation inspected 2026-11-07"
+      "revision": "live documentation inspected 2026-11-07",
+      "pinned": false
     }
   ],
   "evidence": {

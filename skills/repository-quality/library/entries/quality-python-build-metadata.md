@@ -28,13 +28,15 @@
       "url": "https://packaging.python.org/en/latest/guides/writing-pyproject-toml/",
       "title": "PyPA: Writing your pyproject.toml",
       "locator": "Build backend; project/dependency groups/tool tables; scripts; requires-python; README/license fields",
-      "revision": "Live documentation read 2026-11-07; not a pinned implementation revision"
+      "revision": "Live documentation read 2026-11-07; not a pinned implementation revision",
+      "pinned": false
     },
     {
       "url": "https://peps.python.org/pep-0517/",
       "title": "PEP 517: build-system interface",
       "locator": "build_wheel/build_sdist hooks; optional requirements hooks; build environment",
-      "revision": "Final packaging PEP; substantive hook/environment sections read 2026-11-07"
+      "revision": "Final packaging PEP; substantive hook/environment sections read 2026-11-07",
+      "pinned": true
     }
   ],
   "evidence": {

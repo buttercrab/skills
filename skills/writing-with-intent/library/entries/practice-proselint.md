@@ -30,19 +30,22 @@
       "url": "https://github.com/amperser/proselint/blob/dbed789caae662d06c7c8a5a13dd31f1acd36f5c/README.md",
       "title": "proselint README",
       "locator": "Installation, Usage, Configuring, Check selection, Per-file checks and beginning of Checks table (lines 1–340)",
-      "revision": "dbed789caae662d06c7c8a5a13dd31f1acd36f5c"
+      "revision": "dbed789caae662d06c7c8a5a13dd31f1acd36f5c",
+      "pinned": true
     },
     {
       "url": "https://github.com/amperser/proselint/blob/dbed789caae662d06c7c8a5a13dd31f1acd36f5c/pyproject.toml",
       "title": "proselint project metadata",
       "locator": "Python requirement, dependencies, entry point, build backend and development tasks",
-      "revision": "dbed789caae662d06c7c8a5a13dd31f1acd36f5c"
+      "revision": "dbed789caae662d06c7c8a5a13dd31f1acd36f5c",
+      "pinned": true
     },
     {
       "url": "https://github.com/amperser/proselint/blob/dbed789caae662d06c7c8a5a13dd31f1acd36f5c/.pre-commit-hooks.yaml",
       "title": "proselint pre-commit declaration",
       "locator": "Python hook, file types and check argument",
-      "revision": "dbed789caae662d06c7c8a5a13dd31f1acd36f5c"
+      "revision": "dbed789caae662d06c7c8a5a13dd31f1acd36f5c",
+      "pinned": true
     }
   ],
   "evidence": {

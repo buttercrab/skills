@@ -27,7 +27,8 @@
       "url": "https://github.com/vercel-labs/agent-skills/blob/1a2c79d4e6c4a2283dc2c614b6538cbe1ed5ca62/skills/react-best-practices/SKILL.md",
       "title": "skills/react-best-practices/SKILL.md",
       "locator": "Rule categories; Quick Reference; How to Use",
-      "revision": "1a2c79d4e6c4a2283dc2c614b6538cbe1ed5ca62"
+      "revision": "1a2c79d4e6c4a2283dc2c614b6538cbe1ed5ca62",
+      "pinned": true
     }
   ],
   "evidence": {

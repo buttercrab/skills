@@ -32,37 +32,43 @@
       "url": "https://github.com/spf13/cobra/blob/adbc8813901bba65827259daa8e22ff94ec1f30e/CONTRIBUTING.md",
       "title": "spf13/cobra: CONTRIBUTING.md",
       "locator": "reproduction context and documented test commands",
-      "revision": "adbc8813901bba65827259daa8e22ff94ec1f30e"
+      "revision": "adbc8813901bba65827259daa8e22ff94ec1f30e",
+      "pinned": true
     },
     {
       "url": "https://github.com/spf13/cobra/blob/adbc8813901bba65827259daa8e22ff94ec1f30e/go.mod",
       "title": "spf13/cobra: go.mod",
       "locator": "module/dependency and Go directive",
-      "revision": "adbc8813901bba65827259daa8e22ff94ec1f30e"
+      "revision": "adbc8813901bba65827259daa8e22ff94ec1f30e",
+      "pinned": true
     },
     {
       "url": "https://github.com/spf13/cobra/blob/adbc8813901bba65827259daa8e22ff94ec1f30e/command.go",
       "title": "spf13/cobra: command.go",
       "locator": "ExecuteC and InitDefaultHelpCmd",
-      "revision": "adbc8813901bba65827259daa8e22ff94ec1f30e"
+      "revision": "adbc8813901bba65827259daa8e22ff94ec1f30e",
+      "pinned": true
     },
     {
       "url": "https://github.com/spf13/cobra/blob/adbc8813901bba65827259daa8e22ff94ec1f30e/command_test.go",
       "title": "spf13/cobra: command_test.go",
       "locator": "help command, shadowed flags and unknown-command scenarios",
-      "revision": "adbc8813901bba65827259daa8e22ff94ec1f30e"
+      "revision": "adbc8813901bba65827259daa8e22ff94ec1f30e",
+      "pinned": true
     },
     {
       "url": "https://github.com/spf13/cobra/blob/adbc8813901bba65827259daa8e22ff94ec1f30e/Makefile",
       "title": "spf13/cobra: Makefile",
       "locator": "test/richtest and install_deps",
-      "revision": "adbc8813901bba65827259daa8e22ff94ec1f30e"
+      "revision": "adbc8813901bba65827259daa8e22ff94ec1f30e",
+      "pinned": true
     },
     {
       "url": "https://github.com/spf13/cobra/blob/adbc8813901bba65827259daa8e22ff94ec1f30e/.github/workflows/test.yml",
       "title": "spf13/cobra: .github/workflows/test.yml",
       "locator": "test platforms/toolchains and macOS linker flags",
-      "revision": "adbc8813901bba65827259daa8e22ff94ec1f30e"
+      "revision": "adbc8813901bba65827259daa8e22ff94ec1f30e",
+      "pinned": true
     }
   ],
   "evidence": {
@@ -71,7 +77,7 @@
     ],
     "inspected_at": "2026-11-07",
     "freshness": "versioned",
-    "scope": "Fresh primary repository metadata and selected substantive source/configuration/test/documentation sections inspected at the pinned commit. No upstream code, command, CI, build or release was executed."
+    "scope": "Primary repository metadata and selected substantive source/configuration/test/documentation sections inspected at the pinned commit. No upstream code, command, CI, build or release was executed."
   },
   "reuse": "Original annotations and primary-source links only; no upstream implementation, images or packages redistributed. License declarations are source facts, not legal advice.",
   "related": []

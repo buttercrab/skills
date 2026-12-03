@@ -31,13 +31,15 @@
       "url": "https://developer.apple.com/design/human-interface-guidelines/",
       "title": "Human Interface Guidelines",
       "locator": "Platform and topic navigation; route to onboarding",
-      "revision": "live documentation; not pinned to a source commit"
+      "revision": "live documentation; not pinned to a source commit",
+      "pinned": false
     },
     {
       "url": "https://developer.apple.com/design/human-interface-guidelines/onboarding",
       "title": "Onboarding",
       "locator": "Best practices; tutorials; setup and permissions; change log",
-      "revision": "Live guidance; visible change-log entries 2024-06-10 and 2023-06-21"
+      "revision": "Live guidance; visible change-log entries 2024-06-10 and 2023-06-21",
+      "pinned": false
     }
   ],
   "evidence": {
@@ -63,7 +65,7 @@ Use when the experience belongs on an Apple platform and platform behavior matte
 
 ## What to inspect
 
-Use the platform and topic navigation to find the relevant guidance, then inspect a specific pattern and its implementation documentation. This review read the onboarding body and navigation in native Chrome. It did not inspect every foundation, component or platform-specific chapter.
+Use the platform and topic navigation to find the relevant guidance, then inspect a specific pattern and its implementation documentation. The inspection read the onboarding body and navigation in a desktop browser. It did not inspect every foundation, component or platform-specific chapter.
 
 ## What to borrow and adapt
 
@@ -71,4 +73,4 @@ Borrow platform-aware questions before choosing a layout: what does the operatin
 
 ## Mismatches and limits
 
-HIG is guidance for Apple ecosystems, not a complete web design system or an implementation library. A native-looking control does not prove native behavior. Cross-platform products may require shared product concepts with different platform presentations. The source was readable in native Chrome after the text extractor returned a JavaScript shell; no native application was launched and no full visual identity was evaluated.
+HIG is guidance for Apple ecosystems, not a complete web design system or an implementation library. A native-looking control does not prove native behavior. Cross-platform products may require shared product concepts with different platform presentations. The source was read in a desktop browser; no native application was launched and no full visual identity was evaluated.

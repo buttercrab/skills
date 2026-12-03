@@ -32,13 +32,15 @@
       "url": "https://microservices.io/patterns/data/saga.html",
       "title": "Richardson: Saga",
       "locator": "choreography/orchestration; explicit compensation; lack of isolation; client outcome",
-      "revision": "mutable original-author catalog; inspected 2026-11-07"
+      "revision": "mutable original-author catalog; inspected 2026-11-07",
+      "pinned": false
     },
     {
       "url": "https://learn.microsoft.com/en-us/azure/architecture/patterns/saga",
       "title": "Microsoft: Saga distributed transactions",
       "locator": "local commits, pivot concepts, compensation failures and data anomalies",
-      "revision": "mutable first-party guidance; inspected 2026-11-07"
+      "revision": "mutable first-party guidance; inspected 2026-11-07",
+      "pinned": false
     }
   ],
   "evidence": {
@@ -48,7 +50,7 @@
     ],
     "inspected_at": "2026-11-07",
     "freshness": "live-at-inspection",
-    "scope": "Fresh primary sections read as architectural guidance. No upstream implementation, diagram rendering/viewing, test, benchmark, failure injection or deployed service was exercised."
+    "scope": "Primary sections read as architectural guidance. No upstream implementation, diagram rendering/viewing, test, benchmark, failure injection or deployed service was exercised."
   },
   "reuse": "Original contextual annotations and primary links only. No upstream text, code, diagrams or assets redistributed; reuse rights for those artifacts are not inferred.",
   "related": [

@@ -29,13 +29,15 @@
       "url": "https://doc.rust-lang.org/cargo/commands/cargo-package.html",
       "title": "Cargo Book: cargo package",
       "locator": "Archive creation; normalized manifest; path dependencies; extracted build verification; --list; VCS information",
-      "revision": "Live documentation read 2026-11-07; not a pinned implementation revision"
+      "revision": "Live documentation read 2026-11-07; not a pinned implementation revision",
+      "pinned": false
     },
     {
       "url": "https://doc.rust-lang.org/cargo/commands/cargo-publish.html",
       "title": "Cargo Book: cargo publish",
       "locator": "Description; --dry-run; --no-verify; post-upload polling timeout",
-      "revision": "Live documentation read 2026-11-07; not a pinned implementation revision"
+      "revision": "Live documentation read 2026-11-07; not a pinned implementation revision",
+      "pinned": false
     }
   ],
   "evidence": {
