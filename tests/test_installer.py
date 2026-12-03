@@ -197,12 +197,13 @@ class InstallerTests(unittest.TestCase):
             self.assertFalse(os.path.lexists(directory / "audit-technical-work"))
 
     def test_excluding_a_dependency_of_an_included_skill_is_refused(self):
-        for index, arguments in enumerate((["--exclude", "code-style"],
-                                            ["--only", "review-code-style", "--exclude", "code-style"])):
+        for index, (arguments, requirer) in enumerate(((["--exclude", "code-style"], "refactor-by-invariant"),
+                                                       (["--only", "review-code-style", "--exclude", "code-style"],
+                                                        "review-code-style"))):
             with self.subTest(arguments=arguments):
                 environment, agent, codex, state = self.fixture(f"refused-exclude-{index}")
                 result = self.run_installer(arguments, environment=environment, expected=INCOMPLETE)
-                self.assertIn("--exclude code-style is a dependency of review-code-style", result.stderr)
+                self.assertIn(f"--exclude code-style is a dependency of {requirer}", result.stderr)
                 self.assertFalse(agent.exists())
                 self.assertFalse(codex.exists())
                 self.assertFalse(state.exists())

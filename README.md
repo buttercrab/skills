@@ -5,7 +5,7 @@ Task-focused skills, including catalog-backed design, repository-quality, system
 | Skill | Purpose | Invocation | Depends on |
 | --- | --- | --- | --- |
 | `audit-technical-work` | Check technical claims against current evidence and report defects or missing proof. | Normal discovery | — |
-| `refactor-by-invariant` | Preserve behavior while simplifying ownership and dependencies. | Normal discovery | — |
+| `refactor-by-invariant` | Plan and prove a behavior-preserving refactor toward the code-style target. | Normal discovery | `code-style` |
 | `propagate-contract-changes` | Carry a changed contract across definitions, producers, boundaries, and consumers. | Normal discovery | — |
 | `write-task-handoff` | Prepare a restartable continuation with current state, decisions, and evidence. | Normal discovery | — |
 | `research-with-evidence` | Synthesize supplied sources or discover and compare options. | Normal discovery | — |
