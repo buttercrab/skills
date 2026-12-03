@@ -11,8 +11,8 @@ import sys
 
 # Retain wire versions for existing preservation-journal manifests.
 MANIFEST_VERSION = "portfolio-source-manifest/v1"
-AMBIENT_PROFILE_VERSION = "portfolio-ambient-watch-profile/v1"
-REQUIRED_AMBIENT_CATEGORIES = {"python", "go", "cargo", "postgresql", "installer", "shell-config", "network-policy"}
+AMBIENT_PROFILE_VERSION = "portfolio-ambient-watch-profile/v2"
+REQUIRED_AMBIENT_CATEGORIES = {"python", "go", "installer", "shell-config", "network-policy"}
 
 
 class ContractError(ValueError):
@@ -227,22 +227,17 @@ def resolve_ambient_watch_profile(
     *,
     repo: str | Path,
     host_home: str | Path,
-    host_tmpdir: str | Path,
 ) -> list[str]:
     profile = strict_load(profile_path)
-    _exact_keys(profile, {"schema_version", "required_categories", "entries"})
+    _exact_keys(profile, {"schema_version", "entries"})
     if profile["schema_version"] != AMBIENT_PROFILE_VERSION:
         raise ContractError("unsupported ambient watch profile")
-    categories = profile["required_categories"]
-    if not isinstance(categories, list) or set(categories) != REQUIRED_AMBIENT_CATEGORIES or len(categories) != len(set(categories)):
-        raise ContractError("ambient watch profile must name every required category exactly once")
     entries = profile["entries"]
     if not isinstance(entries, list) or not entries:
         raise ContractError("ambient watch profile entries must be nonempty")
     bases = {
         "repo": Path(repo).expanduser().absolute(),
         "home": Path(host_home).expanduser().absolute(),
-        "tmp": Path(host_tmpdir).expanduser().absolute(),
     }
     observed_categories: set[str] = set()
     resolved: list[str] = []
@@ -255,7 +250,7 @@ def resolve_ambient_watch_profile(
         value = entry["path"]
         if category not in REQUIRED_AMBIENT_CATEGORIES:
             raise ContractError(f"unknown ambient watch category: {category}")
-        if base not in {"repo", "home", "tmp", "absolute"}:
+        if base not in {"repo", "home", "absolute"}:
             raise ContractError(f"unknown ambient watch base: {base}")
         if not isinstance(value, str) or not value or "\x00" in value or "\n" in value or "\r" in value:
             raise ContractError("ambient watch path must be nonempty single-line text")
@@ -295,7 +290,7 @@ def main(argv=None):
     state.add_argument("--repo", required=True)
     state.add_argument("--watch", action="append", default=[])
     watch = commands.add_parser("watch-paths")
-    for name in ("repo", "profile", "host-home", "host-tmpdir"):
+    for name in ("repo", "profile", "host-home"):
         watch.add_argument("--" + name, required=True)
     args = parser.parse_args(argv)
     try:
@@ -307,7 +302,7 @@ def main(argv=None):
         elif args.command == "state":
             result = state_snapshot(args.repo, args.watch)
         else:
-            for path in resolve_ambient_watch_profile(Path(args.profile), repo=args.repo, host_home=args.host_home, host_tmpdir=args.host_tmpdir):
+            for path in resolve_ambient_watch_profile(Path(args.profile), repo=args.repo, host_home=args.host_home):
                 print(path)
             return 0
         print(json.dumps(result, ensure_ascii=False, sort_keys=True))

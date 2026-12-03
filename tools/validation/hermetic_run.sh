@@ -2,7 +2,7 @@
 set -euo pipefail
 
 usage() {
-  echo "usage: hermetic_run.sh --repo PATH --receipt PATH --watch-profile PATH [--run-root PATH] [--watch PATH] [--network deny|loopback] [--seed-cargo-home PATH] [--seed-go-mod-cache PATH] [--seed-go-build-cache PATH] -- COMMAND..." >&2
+  echo "usage: hermetic_run.sh --repo PATH --receipt PATH --watch-profile PATH [--run-root PATH] [--watch PATH] [--network deny|loopback] [--seed-go-mod-cache PATH] [--seed-go-build-cache PATH] -- COMMAND..." >&2
   exit 64
 }
 
@@ -13,7 +13,6 @@ RUN_ROOT_ARG=""
 NETWORK_MODE="deny"
 WATCHES=()
 WATCH_PROFILE=""
-SEED_CARGO_HOME=""
 SEED_GO_MOD_CACHE=""
 SEED_GO_BUILD_CACHE=""
 
@@ -49,11 +48,6 @@ while [[ $# -gt 0 ]]; do
       NETWORK_MODE="$2"
       shift 2
       ;;
-    --seed-cargo-home)
-      [[ $# -ge 2 ]] || usage
-      SEED_CARGO_HOME="$2"
-      shift 2
-      ;;
     --seed-go-mod-cache)
       [[ $# -ge 2 ]] || usage
       SEED_GO_MOD_CACHE="$2"
@@ -85,7 +79,6 @@ RECEIPT="$(python3 -B -c 'from pathlib import Path; import sys; print(Path(sys.a
 WATCH_PROFILE="$(python3 -B -c 'from pathlib import Path; import sys; print(Path(sys.argv[1]).expanduser().absolute())' "$WATCH_PROFILE")"
 [[ -f "$WATCH_PROFILE" && ! -L "$WATCH_PROFILE" ]] || { echo "watch profile must be a regular non-symlink file" >&2; exit 2; }
 HOST_HOME="$(python3 -B -c 'from pathlib import Path; import os; print(Path(os.environ["HOME"]).expanduser().absolute())')"
-HOST_TMPDIR="$(python3 -B -c 'from pathlib import Path; import os; print(Path(os.environ.get("TMPDIR", "/tmp")).expanduser().absolute())')"
 if [[ "$RECEIPT" == "$REPO"/* && "$RECEIPT" != "$REPO/.planning/"* ]]; then
   echo "receipt inside repository must stay under .planning" >&2
   exit 2
@@ -113,8 +106,7 @@ trap cleanup EXIT INT TERM
 python3 -B "$SCRIPT_DIR/state_manifest.py" watch-paths \
   --repo "$REPO" \
   --profile "$WATCH_PROFILE" \
-  --host-home "$HOST_HOME" \
-  --host-tmpdir "$HOST_TMPDIR" >"$RUN_ROOT/watch-paths.txt"
+  --host-home "$HOST_HOME" >"$RUN_ROOT/watch-paths.txt"
 while IFS= read -r item; do
   [[ -n "$item" ]] || continue
   WATCHES+=("$item")
@@ -125,13 +117,10 @@ WATCH_PROFILE_DIGEST="$(python3 -B "$SCRIPT_DIR/state_manifest.py" hash "$WATCH_
 mkdir -m 700 \
   "$RUN_ROOT/home" \
   "$RUN_ROOT/tmp" \
-  "$RUN_ROOT/cargo-home" \
-  "$RUN_ROOT/cargo-target" \
   "$RUN_ROOT/go-cache" \
   "$RUN_ROOT/go-mod-cache" \
   "$RUN_ROOT/go-path" \
   "$RUN_ROOT/go-tmp" \
-  "$RUN_ROOT/postgres" \
   "$RUN_ROOT/installer"
 
 copy_seed() {
@@ -143,7 +132,6 @@ copy_seed() {
   chmod -R u+rwX,go-rwx "$destination"
 }
 
-[[ -z "$SEED_CARGO_HOME" ]] || copy_seed "$SEED_CARGO_HOME" "$RUN_ROOT/cargo-home" "Cargo"
 [[ -z "$SEED_GO_MOD_CACHE" ]] || copy_seed "$SEED_GO_MOD_CACHE" "$RUN_ROOT/go-mod-cache" "Go module"
 [[ -z "$SEED_GO_BUILD_CACHE" ]] || copy_seed "$SEED_GO_BUILD_CACHE" "$RUN_ROOT/go-cache" "Go build"
 
@@ -153,9 +141,6 @@ export HOME="$RUN_ROOT/home"
 export TMPDIR="$RUN_ROOT/tmp"
 export PYTHONDONTWRITEBYTECODE=1
 export PYTHONPYCACHEPREFIX="$RUN_ROOT/python-cache"
-export CARGO_HOME="$RUN_ROOT/cargo-home"
-export CARGO_TARGET_DIR="$RUN_ROOT/cargo-target"
-export CARGO_NET_OFFLINE=true
 export GOCACHE="$RUN_ROOT/go-cache"
 export GOMODCACHE="$RUN_ROOT/go-mod-cache"
 export GOPATH="$RUN_ROOT/go-path"

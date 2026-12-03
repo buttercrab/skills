@@ -1,4 +1,5 @@
 .DS_Store
+# Agent Mail was deleted, but older checkouts may still hold its local tokens here.
 .agent-mail/
 .env
 .env/
@@ -9,6 +10,4 @@ __pycache__/
 .planning/
 
 # Generated local binaries.
-integrations/agent-mail/bin/
-integrations/agent-mail/target/
 integrations/front-agent/scripts/front-agent-bin

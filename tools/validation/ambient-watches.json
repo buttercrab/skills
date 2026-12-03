@@ -1,24 +1,10 @@
 {
-  "schema_version": "portfolio-ambient-watch-profile/v1",
-  "required_categories": [
-    "python",
-    "go",
-    "cargo",
-    "postgresql",
-    "installer",
-    "shell-config",
-    "network-policy"
-  ],
+  "schema_version": "portfolio-ambient-watch-profile/v2",
   "entries": [
     {"category": "python", "base": "home", "path": "Library/Caches/pip"},
     {"category": "python", "base": "home", "path": ".cache/uv"},
     {"category": "go", "base": "home", "path": "Library/Caches/go-build"},
     {"category": "go", "base": "home", "path": "go/pkg/mod"},
-    {"category": "cargo", "base": "home", "path": ".cargo/registry/cache"},
-    {"category": "cargo", "base": "home", "path": ".cargo/registry/index"},
-    {"category": "cargo", "base": "home", "path": ".cargo/git"},
-    {"category": "postgresql", "base": "tmp", "path": "agent-mail-http-test"},
-    {"category": "postgresql", "base": "tmp", "path": "agent-mail-mcp-test"},
     {"category": "installer", "base": "home", "path": ".agents/skills"},
     {"category": "installer", "base": "home", "path": ".codex/skills"},
     {"category": "installer", "base": "home", "path": ".claude/skills"},

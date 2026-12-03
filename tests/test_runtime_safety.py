@@ -17,8 +17,6 @@ import state_manifest as receipts
 PRESERVATION_PATH = ROOT / "legacy/align-work/scripts/preservation_journal.py"
 HERMETIC_RUNNER = ROOT / "tools/validation/hermetic_run.sh"
 AMBIENT_CAPTURE = ROOT / "tools/validation/ambient_baseline.py"
-AGENT_HTTP = ROOT / "integrations/agent-mail/scripts/real_postgres_http_test.sh"
-AGENT_MCP = ROOT / "integrations/agent-mail/scripts/real_postgres_mcp_test.sh"
 
 def load_preservation_module():
     spec = importlib.util.spec_from_file_location("preservation_journal", PRESERVATION_PATH)
@@ -64,10 +62,9 @@ class AmbientWatchProfileTests(unittest.TestCase):
     def test_shipped_profile_watches_every_installer_target(self):
         home = Path("/home/watched")
         watched = receipts.resolve_ambient_watch_profile(
-            ROOT / "tools/validation/ambient-watches-v1.json",
+            ROOT / "tools/validation/ambient-watches.json",
             repo=ROOT,
             host_home=home,
-            host_tmpdir="/tmp/watched",
         )
         for target in skills_installer.TARGETS:
             with self.subTest(target=target.env_var):
@@ -286,7 +283,7 @@ class PreservationJournalTests(unittest.TestCase):
 
 class HermeticRunnerTests(unittest.TestCase):
     def setUp(self):
-        if self._testMethodName.startswith("test_runner_requires") or self._testMethodName.startswith("test_agent_mail_scripts"):
+        if self._testMethodName.startswith("test_runner_requires"):
             return
         if not shutil.which("sandbox-exec"):
             self.skipTest("technical isolation unavailable: sandbox-exec missing")
@@ -309,7 +306,6 @@ class HermeticRunnerTests(unittest.TestCase):
             json.dumps(
                 {
                     "schema_version": receipts.AMBIENT_PROFILE_VERSION,
-                    "required_categories": categories,
                     "entries": [
                         {"category": category, "base": "absolute", "path": str(receipt.parent / f"watch-{category}")}
                         for category in categories
@@ -405,15 +401,15 @@ class HermeticRunnerTests(unittest.TestCase):
             base = Path(temp)
             repo = base / "repo"
             repo.mkdir()
-            seed = base / "cargo-seed"
+            seed = base / "go-mod-seed"
             seed.mkdir()
             (seed / "marker").write_text("local")
             receipt = base / "receipt.json"
             result, _ = self.run_hermetic(
                 repo,
                 receipt,
-                ["/bin/bash", "-c", 'test "$(cat "$CARGO_HOME/marker")" = local'],
-                runner_options=["--seed-cargo-home", str(seed)],
+                ["/bin/bash", "-c", 'test "$(cat "$GOMODCACHE/marker")" = local'],
+                runner_options=["--seed-go-mod-cache", str(seed)],
             )
             self.assertEqual(result.returncode, 0, result.stderr)
 
@@ -453,66 +449,6 @@ class HermeticRunnerTests(unittest.TestCase):
             )
             result, _ = self.run_hermetic(repo, receipt, ["python3", "-B", "-c", program], network="loopback")
             self.assertEqual(result.returncode, 0, result.stderr)
-
-    def test_agent_mail_scripts_require_runner_and_have_no_tmp_escape(self):
-        for path in (AGENT_HTTP, AGENT_MCP):
-            with self.subTest(path=path.name):
-                text = path.read_text()
-                self.assertIn("HERMETIC_RUN_ACTIVE", text)
-                self.assertIn("$RUN_ROOT/agent-mail-", text)
-                self.assertNotIn("mktemp -d /tmp/agent-mail", text)
-
-    def test_agent_mail_failure_before_postgres_stays_hermetic(self):
-        with tempfile.TemporaryDirectory() as temp:
-            base = Path(temp)
-            repo = base / "repo"
-            repo.mkdir()
-            for script in (AGENT_HTTP, AGENT_MCP):
-                with self.subTest(script=script.name):
-                    receipt = base / f"{script.stem}-before.json"
-                    result, run_root = self.run_hermetic(
-                        repo,
-                        receipt,
-                        [
-                            "/usr/bin/env",
-                            "AGENT_MAIL_TEST_FAIL_AT=before-postgres",
-                            "/bin/bash",
-                            str(script),
-                        ],
-                        network="loopback",
-                    )
-                    self.assertEqual(result.returncode, 97, result.stderr)
-                    self.assertFalse(run_root.exists())
-                    data = json.loads(receipt.read_text())
-                    self.assertEqual(data["verdict"], "failed")
-                    self.assertTrue(data["state_unchanged"])
-                    self.assertLessEqual(len(data["failure_summary"]), 4096)
-
-    @unittest.skipUnless(shutil.which("pg_config") or shutil.which("initdb"), "PostgreSQL tools unavailable")
-    def test_agent_mail_failure_after_postgres_stays_hermetic(self):
-        with tempfile.TemporaryDirectory() as temp:
-            base = Path(temp)
-            repo = base / "repo"
-            repo.mkdir()
-            for script in (AGENT_HTTP, AGENT_MCP):
-                with self.subTest(script=script.name):
-                    receipt = base / f"{script.stem}-after.json"
-                    result, run_root = self.run_hermetic(
-                        repo,
-                        receipt,
-                        [
-                            "/usr/bin/env",
-                            "AGENT_MAIL_TEST_FAIL_AT=after-postgres",
-                            "/bin/bash",
-                            str(script),
-                        ],
-                        network="loopback",
-                    )
-                    self.assertEqual(result.returncode, 98, result.stderr)
-                    self.assertFalse(run_root.exists())
-                    data = json.loads(receipt.read_text())
-                    self.assertEqual(data["verdict"], "failed")
-                    self.assertTrue(data["state_unchanged"])
 
 
 class AmbientBaselineTests(unittest.TestCase):

@@ -99,14 +99,13 @@ Selected non-link targets are rejected. Replaced links remain in same-filesystem
 
 ## Preserved software
 
-The installable catalog is only `skills/*/SKILL.md`. Retiring instructions did not remove their useful software or change deployed services:
+The installable catalog is only `skills/*/SKILL.md`. The repository also keeps this software, which is not installed as a skill:
 
-- `integrations/agent-mail/`: Rust/PostgreSQL service and operational documentation.
 - `integrations/front-agent/`: legacy gateway/main protocol runtime; separate from the new coordinator.
 - `legacy/align-work/`: existing packet validation, recovery, transfer, and preservation helpers.
 - `tools/validation/`: isolated local runner, state manifests, and baseline checks.
 
-Credentials and operational state remain in the ignored `.env/`, `.agent-mail/`, and `.planning/` locations. Preserved software is not installed as a skill.
+Credentials and operational state remain in the ignored `.env/` and `.planning/` locations.
 
 ## Validate
 
@@ -116,9 +115,8 @@ Use an isolated dependency environment rather than modifying the system Python:
 uv run --with pyyaml --with jsonschema python -B -m unittest discover -s tests
 uv run --with pyyaml --with jsonschema python -B -m unittest discover -s legacy/align-work/tests
 (cd integrations/front-agent && GOPROXY=off go test ./... -count=1 -timeout=60s)
-cargo test --locked --manifest-path integrations/agent-mail/Cargo.toml
 ```
 
 Use the installed skill-creator's `quick_validate.py` on each active skill. Packaging checks validate metadata, discovery policy, and resource links. Behavioral trials inspect actual agent decisions and task outcomes; text matching is not behavioral proof.
 
-The isolation runner needs macOS `sandbox-exec`; PostgreSQL integration checks additionally need local PostgreSQL tools. See `tools/validation/README.md`. Public MCP smoke creates persistent production records and requires separate production authorization; it is not a local validation step.
+The isolation runner needs macOS `sandbox-exec`. See `tools/validation/README.md`.

@@ -1,7 +1,6 @@
 package frontagent
 
 import (
-	"encoding/hex"
 	"os"
 	"path/filepath"
 	"regexp"
@@ -12,14 +11,10 @@ import (
 )
 
 var (
-	examplePID           = regexp.MustCompile(`PID: \d+`)
-	exampleIdentityLine  = regexp.MustCompile(`(?m)^\S+ identity: (\S+)$`)
-	exampleIdentityFlag  = regexp.MustCompile(`--identity (\S+)`)
-	exampleTranscript    = regexp.MustCompile("(?s)```text transcript\n(.*?)\n```")
-	serverIdentityFn     = regexp.MustCompile(`(?s)pub fn identity\(\).*?\n}`)
-	serverIdentityFormat = regexp.MustCompile(`format!\("\{adjective\}-\{noun\}-\{\}", hex::encode\(&raw\[(\d+)\.\.\]\)\)`)
-	serverIdentityRaw    = regexp.MustCompile(`let mut raw = \[0_u8; (\d+)\];`)
-	serverWord           = regexp.MustCompile(`"([a-z]+)"`)
+	examplePID          = regexp.MustCompile(`PID: \d+`)
+	exampleIdentityLine = regexp.MustCompile(`(?m)^\S+ identity: (\S+)$`)
+	exampleIdentityFlag = regexp.MustCompile(`--identity (\S+)`)
+	exampleTranscript   = regexp.MustCompile("(?s)```text transcript\n(.*?)\n```")
 )
 
 func TestStartupExamplesAreCLIOutput(t *testing.T) {
@@ -67,50 +62,14 @@ func TestStartupExamplesAreCLIOutput(t *testing.T) {
 			t.Fatalf("transcript %q is not what the CLI prints.\ndoc:\n%s\n\nCLI:\n%s", command, want, got)
 		}
 	}
-	isServerIdentity := serverIdentityShape(t)
 	for _, identity := range docIdentities {
-		if !isServerIdentity(identity) {
-			t.Fatalf("examples.md shows identity %s, which the Agent Mail server cannot generate", identity)
+		if err := validateIdentity(identity); err != nil {
+			t.Fatalf("examples.md shows identity %s: %v", identity, err)
 		}
 	}
 	for _, match := range exampleIdentityFlag.FindAllStringSubmatch(doc, -1) {
 		if !slices.Contains(docIdentities, match[1]) {
 			t.Fatalf("examples.md uses identity %s, but its transcripts print %v", match[1], docIdentities)
 		}
-	}
-}
-
-func serverIdentityShape(t *testing.T) func(string) bool {
-	t.Helper()
-	source, err := os.ReadFile(filepath.Join("..", "..", "..", "agent-mail", "rust", "agent-mail-server", "src", "id.rs"))
-	if err != nil {
-		t.Fatal(err)
-	}
-	body := serverIdentityFn.FindString(string(source))
-	format := serverIdentityFormat.FindStringSubmatch(body)
-	rawLen := serverIdentityRaw.FindStringSubmatch(body)
-	_, adjectives, _ := strings.Cut(body, "const ADJECTIVES")
-	adjectives, nouns, _ := strings.Cut(adjectives, "const NOUNS")
-	nouns, _, _ = strings.Cut(nouns, ";")
-	if format == nil || rawLen == nil || nouns == "" {
-		t.Fatalf("id.rs identity() no longer has the shape this test reads:\n%s", body)
-	}
-	words := func(list string) []string {
-		var out []string
-		for _, match := range serverWord.FindAllStringSubmatch(list, -1) {
-			out = append(out, match[1])
-		}
-		return out
-	}
-	adjectiveWords, nounWords := words(adjectives), words(nouns)
-	start, _ := strconv.Atoi(format[1])
-	size, _ := strconv.Atoi(rawLen[1])
-	return func(identity string) bool {
-		parts := strings.Split(identity, "-")
-		if len(parts) != 3 || len(parts[2]) != 2*(size-start) || strings.ToLower(parts[2]) != parts[2] {
-			return false
-		}
-		_, err := hex.DecodeString(parts[2])
-		return err == nil && slices.Contains(adjectiveWords, parts[0]) && slices.Contains(nounWords, parts[1])
 	}
 }
