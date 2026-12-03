@@ -2,6 +2,8 @@
 
 Date: 2026-11-07. The first catalog-backed design edition delivers **107 annotated resources**: 16 skills, 11 tools, 34 product/flow/visual examples, 24 systems/patterns and 22 foundations. There are 106 curated entries and one partially inspected candidate. Start with the [library](../../../skills/design-with-intent/library/index.md), [operating skill](../../../skills/design-with-intent/SKILL.md) or [curation record](../../research/design-library/index.md).
 
+Dated [errata](errata.md) correct this record without changing it.
+
 The skill discovers relevant and neighboring resources, asks about consequential missing human direction, compares fit and mismatches, and carries selected mechanisms into the requested artifact. Detailed briefs, explicit creative delegation, exploration without a final choice and narrow repairs have separate proportional paths. Reading a third-party skill does not install or activate it.
 
 Later revision: the [master-skill development iteration](master-skill-iteration.md) changes operating guidance after the frozen trials. Results below concern the archived catalog-v1 instructions; they do not evaluate that later wording.

@@ -2,6 +2,8 @@
 
 Date: 2026-11-07 (Asia/Seoul). Status: installable repository pilot; source/logic observations are available, rendered acceptance and effectiveness remain unestablished. This task did not install or replace the user's existing global design skills.
 
+Dated [errata](errata.md) correct this record without changing it.
+
 ## Result
 
 The [skill](../../../skills/design-with-intent/SKILL.md) and four conditional references are written. They support discovering existing context, asking about consequential human direction, honoring a sufficient brief or creative delegation, carrying answers into an implementation, and checking the relevant flow. The [focused research](../../research/design-pilot/questioning-research.md) contains 14 substantively inspected and three partial sources, with application limits.

@@ -112,7 +112,7 @@ The installable catalog is only `skills/*/SKILL.md`. Retiring instructions did n
 - `tools/evidence-brief/` and `tools/technical-landscape/`: optional validators for the former structured formats.
 - `tools/validation/`: isolated local runner, state manifests, and baseline checks.
 
-Credentials and operational state remain in the ignored `.env/`, `.agent-mail/`, and `.planning/` locations. Preserved software is not installed as a skill. See [migration details](docs/migration.md) and [validation evidence](docs/validation.md).
+Credentials and operational state remain in the ignored `.env/`, `.agent-mail/`, and `.planning/` locations. Preserved software is not installed as a skill.
 
 ## Validate
 

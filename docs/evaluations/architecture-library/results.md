@@ -2,6 +2,8 @@
 
 Edition begun: 2026-11-07; completion record: 2026-11-08 (Asia/Seoul). Delivered the [system-architecture skill](../../../skills/system-architecture/SKILL.md), [44-resource library](../../../skills/system-architecture/library/index.md), [reading paths](../../../skills/system-architecture/library/PATHS.md) and [original diagram examples](../../../skills/system-architecture/references/diagram-contract.md). The deliverable is reusable guidance and evidence, not changes to example systems.
 
+Dated [errata](errata.md) correct this record without changing it.
+
 ## Delivered resources and operating behavior
 
 Ten system cases, twelve pattern contrasts, twelve foundation entries, seven notation resources and three tools: **43 curated, one partial candidate**. Cards contain 100 selected links / 93 distinct source URLs and approximately 11,000 original body words. These are resources/locations, not independent studies or exhaustive coverage. [Research inventory and source reviews](../../research/architecture-library/index.md) preserve primary sections, pinned revisions, conditions, disagreements and access gaps.
