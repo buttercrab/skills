@@ -1,6 +1,8 @@
 ---
 name: review-code-style
 description: Review code against the code-style skill as an independent, harsh critic. Gate a design note or a diff with a solve, partial, or patch verdict, or sweep a whole repository with per-unit critics, cross-cutting passes and a critic-reviewed synthesis, ending in a self-contained, decision-first full report. Use when asked to critic-review a design or pull request against the code style, or to review an entire repository or large area against it.
+metadata:
+  dependencies: code-style
 ---
 
 # Review Code Style

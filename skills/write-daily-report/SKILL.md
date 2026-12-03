@@ -21,9 +21,18 @@ Preparing a report is read-only project work. Do not launch evals, training, job
 
 ## Select material information
 
-Apply this compact gate even when `prioritize-important-information` is unavailable:
+Apply this importance test, copied from `prioritize-important-information`, even when that skill is unavailable:
 
-- Does the fact change a decision, goal status, next action, risk, ETA, or trust?
+A fact is important when omitting it could cause a wrong decision or action. Surface a fact when it materially changes at least one of:
+
+- the decision the user should make;
+- whether the goal or milestone is achieved, on track, or late;
+- the next action, owner, dependency, or stopping condition;
+- risk, cost, safety, irreversibility, or ETA; or
+- trust in a prior claim, result, source, or agent action.
+
+Then ask:
+
 - Is it requested but not done, failed, contradictory, stale, uncertain, or outside scope?
 - Did an easier proxy, partial run, or different metric get presented in place of the exact requested gate?
 

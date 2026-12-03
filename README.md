@@ -1,24 +1,24 @@
 # Personal agent skills
 
-Task-focused skills, including catalog-backed design, repository-quality, system-architecture and writing libraries. Each works independently; there is no portfolio router or required planning framework.
+Task-focused skills, including catalog-backed design, repository-quality, system-architecture and writing libraries. Each works independently except for the dependencies it declares, which the installer adds; there is no portfolio router or required planning framework.
 
-| Skill | Purpose | Invocation |
-| --- | --- | --- |
-| `audit-technical-work` | Check technical claims against current evidence and report defects or missing proof. | Normal discovery |
-| `refactor-by-invariant` | Preserve behavior while simplifying ownership and dependencies. | Normal discovery |
-| `propagate-contract-changes` | Carry a changed contract across definitions, producers, boundaries, and consumers. | Normal discovery |
-| `write-task-handoff` | Prepare a restartable continuation with current state, decisions, and evidence. | Normal discovery |
-| `research-with-evidence` | Synthesize supplied sources or discover and compare options. | Normal discovery |
-| `coordinate-work` | Keep the conversation with the user while workers, or a lead session running parallel lanes, execute. | Explicit opt-in only |
-| `maintain-project-dashboard` | Maintain a durable project dashboard with current evidence. | Normal discovery |
-| `prioritize-important-information` | Surface decision-changing information before activity detail. | Normal discovery |
-| `write-daily-report` | Summarize a day with material outcomes and one next action. | Normal discovery |
-| `design-with-intent` | Discover and compare design resources, elicit human direction, and apply selected ideas through flows, craft and verification. | Normal discovery |
-| `repository-quality` | Assess repository maintenance paths, select contextual examples, and make bounded structure/docs/validation improvements. | Normal discovery |
-| `system-architecture` | Compare system boundaries, state and failure tradeoffs, then explain the decision with purpose-specific diagrams. | Normal discovery |
-| `writing-with-intent` | Shape and revise articles around human purpose, reader needs, evidence and author voice using contextual craft references. | Normal discovery |
-| `code-style` | Keep each fact in one place, cover every case with one mechanism, and carry the design in types when writing, reviewing, or refactoring code. | Normal discovery |
-| `review-code-style` | Critic-review a design or diff against the code style with a verdict, or sweep a whole repository into a decision-first full report. | Normal discovery |
+| Skill | Purpose | Invocation | Depends on |
+| --- | --- | --- | --- |
+| `audit-technical-work` | Check technical claims against current evidence and report defects or missing proof. | Normal discovery | — |
+| `refactor-by-invariant` | Preserve behavior while simplifying ownership and dependencies. | Normal discovery | — |
+| `propagate-contract-changes` | Carry a changed contract across definitions, producers, boundaries, and consumers. | Normal discovery | — |
+| `write-task-handoff` | Prepare a restartable continuation with current state, decisions, and evidence. | Normal discovery | — |
+| `research-with-evidence` | Synthesize supplied sources or discover and compare options. | Normal discovery | — |
+| `coordinate-work` | Keep the conversation with the user while workers, or a lead session running parallel lanes, execute. | Explicit opt-in only | — |
+| `maintain-project-dashboard` | Maintain a durable project dashboard with current evidence. | Normal discovery | — |
+| `prioritize-important-information` | Surface decision-changing information before activity detail. | Normal discovery | — |
+| `write-daily-report` | Summarize a day with material outcomes and one next action. | Normal discovery | — |
+| `design-with-intent` | Discover and compare design resources, elicit human direction, and apply selected ideas through flows, craft and verification. | Normal discovery | — |
+| `repository-quality` | Assess repository maintenance paths, select contextual examples, and make bounded structure/docs/validation improvements. | Normal discovery | — |
+| `system-architecture` | Compare system boundaries, state and failure tradeoffs, then explain the decision with purpose-specific diagrams. | Normal discovery | — |
+| `writing-with-intent` | Shape and revise articles around human purpose, reader needs, evidence and author voice using contextual craft references. | Normal discovery | — |
+| `code-style` | Keep each fact in one place, cover every case with one mechanism, and carry the design in types when writing, reviewing, or refactoring code. | Normal discovery | — |
+| `review-code-style` | Critic-review a design or diff against the code style with a verdict, or sweep a whole repository into a decision-first full report. | Normal discovery | `code-style` |
 
 ## Design resource library
 
@@ -91,7 +91,7 @@ To add or refresh a resource, follow the [library maintenance path](docs/library
 ./install.sh --exclude coordinate-work
 ```
 
-Python 3 is the only installer prerequisite. Full installation links every skill under `skills/` into `~/.agents/skills`, `~/.codex/skills` and `~/.claude/skills`.
+Python 3 is the only installer prerequisite. Full installation links every skill under `skills/` into `~/.agents/skills`, `~/.codex/skills` and `~/.claude/skills`. A skill declares the skills it needs as `metadata.dependencies` in its `SKILL.md` frontmatter. `--only` also installs the dependencies of the named skills and reports what it added, and `--exclude` refuses to remove a dependency of a skill that stays included.
 
 Claude Code discovers personal skills in `~/.claude/skills` and supports symlinked skill folders ([official documentation](https://code.claude.com/docs/en/skills#choose-where-skills-load)). The installer links each complete skill directory, including its reference library. Override target paths with `AGENT_SKILLS_DIR`, `CODEX_SKILLS_DIR` or `CLAUDE_SKILLS_DIR` when needed.
 

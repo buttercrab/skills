@@ -9,7 +9,7 @@ from pathlib import Path
 import signal
 import sys
 
-from .catalog import discover_catalog, parse_names
+from .catalog import closure, discover_catalog, parse_names
 from .config import InstallConfig
 from .errors import InstallError
 from .hooks import Boundary, Hooks, Stage
@@ -20,7 +20,8 @@ from .transaction import build_transaction, commit, recover
 
 def install(args, hooks: Hooks, new_transaction_id: Callable[[], TransactionId]) -> int:
     repo = Path(args.repo).resolve(strict=True)
-    names = set(discover_catalog(repo))
+    catalog = discover_catalog(repo)
+    names = set(catalog)
     if args.list_mode:
         if args.only or args.exclude:
             raise InstallError("--list cannot be combined with --only or --exclude")
@@ -30,7 +31,14 @@ def install(args, hooks: Hooks, new_transaction_id: Callable[[], TransactionId])
 
     only = parse_names(args.only, "--only", names)
     excluded = parse_names(args.exclude, "--exclude", names)
-    selected = sorted((only if args.only else names) - excluded)
+    required_by = closure(catalog, (only if args.only else names) - excluded)
+    for name in sorted(excluded):
+        if name in required_by:
+            raise InstallError(f"--exclude {name} is a dependency of {required_by[name]}")
+    added = sorted(name for name, requirer in required_by.items() if requirer is not None)
+    if added:
+        print(f"Added dependencies of the selected skills: {', '.join(added)}")
+    selected = sorted(required_by)
     if not selected:
         print("No skills selected; no target directories changed.")
         return 0

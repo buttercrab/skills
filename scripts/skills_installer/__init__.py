@@ -2,7 +2,7 @@
 
 errors       InstallError, the one failure every module raises
 paths        canonical absolute paths, directory-chain checks, exact links and directory fsync
-catalog      installable skill names in this checkout
+catalog      installable skills in this checkout, their declared dependencies and the closure
 config       the install targets and InstallConfig, read once from the environment
 hooks        Hooks and the closed Boundary type a test observes or interrupts through main()
 state        the private state directory and its all-target lock
@@ -11,7 +11,7 @@ transaction  planning, applying, committing, rolling back and recovering a journ
 cli          the command line: arguments, signals and the install sequence
 """
 
-from .catalog import discover_catalog
+from .catalog import DEPENDENCY_SEPARATOR, declared_dependencies, discover_catalog
 from .cli import main
 from .config import TARGETS
 from .errors import InstallError
@@ -19,6 +19,6 @@ from .hooks import Boundary, Hooks, Stage
 from .journal import Journal, TransactionId
 
 __all__ = [
-    "TARGETS", "Boundary", "Hooks", "InstallError", "Journal", "Stage", "TransactionId",
-    "discover_catalog", "main",
+    "DEPENDENCY_SEPARATOR", "TARGETS", "Boundary", "Hooks", "InstallError", "Journal", "Stage", "TransactionId",
+    "declared_dependencies", "discover_catalog", "main",
 ]

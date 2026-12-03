@@ -41,9 +41,18 @@ When observed activity conflicts with governing intent, show both and label the 
 
 ## Select what belongs on the dashboard
 
-Apply this compact gate even when `prioritize-important-information` is unavailable:
+Apply this importance test, copied from `prioritize-important-information`, even when that skill is unavailable:
 
-- Does the fact change a decision, goal status, next action, risk, ETA, or trust?
+A fact is important when omitting it could cause a wrong decision or action. Surface a fact when it materially changes at least one of:
+
+- the decision the user should make;
+- whether the goal or milestone is achieved, on track, or late;
+- the next action, owner, dependency, or stopping condition;
+- risk, cost, safety, irreversibility, or ETA; or
+- trust in a prior claim, result, source, or agent action.
+
+Then ask:
+
 - Is it needed to operate the project rather than reconstruct its history?
 - Does it satisfy the exact named acceptance gate, or is it only proxy evidence?
 

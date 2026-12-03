@@ -169,6 +169,60 @@ class InstallerTests(unittest.TestCase):
         result = self.run_installer(["--only", "unknown-skill"], environment=invalid, expected=1)
         self.assertIn("unknown skill", result.stderr)
 
+    def test_only_adds_the_dependency_closure(self):
+        environment, agent, codex, state = self.fixture("closure")
+        result = self.run_installer(["--only", "review-code-style"], environment=environment)
+        self.assertIn("Added dependencies of the selected skills: code-style", result.stdout)
+        for directory in (agent, codex, Path(environment["CLAUDE_SKILLS_DIR"])):
+            self.assert_link(directory, "review-code-style")
+            self.assert_link(directory, "code-style")
+            self.assertFalse(os.path.lexists(directory / "audit-technical-work"))
+
+    def test_excluding_a_dependency_of_an_included_skill_is_refused(self):
+        for index, arguments in enumerate((["--exclude", "code-style"],
+                                            ["--only", "review-code-style", "--exclude", "code-style"])):
+            with self.subTest(arguments=arguments):
+                environment, agent, codex, state = self.fixture(f"refused-exclude-{index}")
+                result = self.run_installer(arguments, environment=environment, expected=1)
+                self.assertIn("--exclude code-style is a dependency of review-code-style", result.stderr)
+                self.assertFalse(agent.exists())
+                self.assertFalse(codex.exists())
+                self.assertFalse(state.exists())
+
+    def test_declared_dependencies_must_name_installable_skills(self):
+        repo = self.root / "declared"
+        skill = repo / "skills" / "needs-other"
+        skill.mkdir(parents=True)
+        (skill / "SKILL.md").write_text("---\nname: needs-other\nmetadata:\n  dependencies: missing-skill\n---\n")
+        with self.assertRaisesRegex(skills_installer.InstallError, "needs-other declares a dependency"):
+            skills_installer.discover_catalog(repo)
+
+    def test_dependency_decoder_accepts_one_form_and_refuses_every_other(self):
+        decode = skills_installer.declared_dependencies
+        self.assertEqual((), decode("---\nname: a\n---\n"))
+        self.assertEqual(("b",), decode("---\nname: a\nmetadata:\n  owner: x\n  dependencies: b\n---\n"))
+        self.assertEqual(("b", "c"), decode("---\nmetadata:\n  dependencies: b, c\nname: a\n---\n"))
+        self.assertEqual(("b",), decode("---\n# about\nname: a\n\nmetadata:\n  dependencies: b\n---\n"))
+        self.assertEqual((), decode("---\nname: a\n---\nmetadata:\n  dependencies: b\n"))
+        refused = {
+            "no frontmatter": "# a\n",
+            "block list": "---\nmetadata:\n  dependencies:\n    - b\n---\n",
+            "flow map": "---\nmetadata: {dependencies: b}\n---\n",
+            "four-space indent": "---\nmetadata:\n    dependencies: b\n---\n",
+            "quoted": '---\nmetadata:\n  dependencies: "b"\n---\n',
+            "empty item": "---\nmetadata:\n  dependencies: b, , c\n---\n",
+            "comma without space": "---\nmetadata:\n  dependencies: b,c\n---\n",
+            "empty value": "---\nmetadata:\n  dependencies: \n---\n",
+            "repeated metadata": "---\nmetadata:\n  dependencies: b\nmetadata:\n  owner: x\n---\n",
+            "repeated dependencies": "---\nmetadata:\n  dependencies: b\n  dependencies: c\n---\n",
+            "quoted key": '---\n"metadata":\n  dependencies: b\n---\n',
+            "blank line in metadata": "---\nmetadata:\n\n  dependencies: b\n---\n",
+            "comment in metadata": "---\nmetadata:\n# why\n  dependencies: b\n---\n",
+        }
+        for shape, text in refused.items():
+            with self.subTest(shape=shape), self.assertRaises(skills_installer.InstallError):
+                decode(text)
+
     def test_list_finds_the_package_under_safe_path(self):
         environment = os.environ.copy()
         environment["PYTHONSAFEPATH"] = "1"
