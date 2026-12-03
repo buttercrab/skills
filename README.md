@@ -101,9 +101,7 @@ Selected non-link targets are rejected. Replaced links remain in same-filesystem
 
 The installable catalog is only `skills/*/SKILL.md`. The repository also keeps this software, which is not installed as a skill:
 
-- `integrations/front-agent/`: legacy gateway/main protocol runtime; separate from the new coordinator.
-- `legacy/align-work/`: existing packet validation, recovery, transfer, and preservation helpers.
-- `tools/validation/`: isolated local runner, state manifests, and baseline checks.
+- `tools/validation/`: isolated local runner, state snapshots, and baseline checks.
 
 Credentials and operational state remain in the ignored `.env/` and `.planning/` locations.
 
@@ -113,8 +111,6 @@ Exit codes follow the [exit-code table](docs/exit-codes.md). Use an isolated dep
 
 ```bash
 uv run --with pyyaml --with jsonschema python -B -m unittest discover -s tests
-uv run --with pyyaml --with jsonschema python -B -m unittest discover -s legacy/align-work/tests
-(cd integrations/front-agent && GOPROXY=off go test ./... -count=1 -timeout=60s)
 ```
 
 Use the installed skill-creator's `quick_validate.py` on each active skill. Packaging checks validate metadata, discovery policy, and resource links. Behavioral trials inspect actual agent decisions and task outcomes; text matching is not behavioral proof.

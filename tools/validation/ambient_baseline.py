@@ -124,7 +124,7 @@ def capture(repo_value: str, roots: dict[str, str]) -> dict:
 
     pycache_directories: list[dict] = []
     pyc_files: list[dict] = []
-    for base_name in ("skills", "scripts", "tests", "tools", "integrations", "legacy"):
+    for base_name in ("skills", "scripts", "tests", "tools"):
         base = repo / base_name
         if not base.exists():
             continue

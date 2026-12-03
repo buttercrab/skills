@@ -1,10 +1,8 @@
 {
-  "schema_version": "portfolio-ambient-watch-profile/v2",
+  "schema_version": "portfolio-ambient-watch-profile/v3",
   "entries": [
     {"category": "python", "base": "home", "path": "Library/Caches/pip"},
     {"category": "python", "base": "home", "path": ".cache/uv"},
-    {"category": "go", "base": "home", "path": "Library/Caches/go-build"},
-    {"category": "go", "base": "home", "path": "go/pkg/mod"},
     {"category": "installer", "base": "home", "path": ".agents/skills"},
     {"category": "installer", "base": "home", "path": ".codex/skills"},
     {"category": "installer", "base": "home", "path": ".claude/skills"},

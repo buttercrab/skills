@@ -63,7 +63,7 @@ These helper tests use temporary packages and Python's standard library. They ch
 uv run --with pyyaml python -B -m unittest discover -s tests -p test_skill_packages.py
 ```
 
-The broader [repository validation instructions](../README.md#validate) cover other components. A library annotation edit does not require running unrelated legacy services or production smoke tests. Behavior-changing instructions warrant an appropriate actual-task check; preserve its scope and observed limitations rather than testing for the presence of preferred wording.
+The broader [repository validation instructions](../README.md#validate) cover other components. A library annotation edit does not require running checks for unrelated components. Behavior-changing instructions warrant an appropriate actual-task check; preserve its scope and observed limitations rather than testing for the presence of preferred wording.
 
 ## 5. Understand what consumers receive
 

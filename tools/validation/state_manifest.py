@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Canonical source manifests and ambient state snapshots for isolated checks.
+"""Ambient state snapshots and watch-profile expansion for isolated checks.
 
 The program only reads, so an operating-system error is always input it could not read.
 """
@@ -15,10 +15,8 @@ import sys
 sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "scripts"))
 from outcome import Outcome
 
-# Retain wire versions for existing preservation-journal manifests.
-MANIFEST_VERSION = "portfolio-source-manifest/v1"
-AMBIENT_PROFILE_VERSION = "portfolio-ambient-watch-profile/v2"
-REQUIRED_AMBIENT_CATEGORIES = {"python", "go", "installer", "shell-config", "network-policy"}
+AMBIENT_PROFILE_VERSION = "portfolio-ambient-watch-profile/v3"
+REQUIRED_AMBIENT_CATEGORIES = {"python", "installer", "shell-config", "network-policy"}
 
 
 class ContractError(ValueError):
@@ -73,84 +71,6 @@ def digest_file(path: Path) -> str:
         for chunk in iter(lambda: handle.read(1024 * 1024), b""):
             hasher.update(chunk)
     return hasher.hexdigest()
-
-def _relative_path(value: str) -> str:
-    if "\x00" in value:
-        raise ContractError("path contains NUL")
-    path = PurePosixPath(value)
-    if path.is_absolute() or not path.parts or any(part in {"", ".", ".."} for part in path.parts):
-        raise ContractError(f"path must be normalized repository-relative POSIX text: {value!r}")
-    normalized = path.as_posix()
-    if normalized != value:
-        raise ContractError(f"path is not normalized: {value!r}")
-    return normalized
-
-def _root(value: str | Path) -> Path:
-    raw = Path(value).expanduser().absolute()
-    if raw.is_symlink():
-        raise ContractError(f"repository root must not be a symlink: {raw}")
-    try:
-        root = raw.resolve(strict=True)
-    except OSError as exc:
-        raise ContractError(f"repository root is unavailable: {raw}", Outcome.INCOMPLETE) from exc
-    if not root.is_dir():
-        raise ContractError(f"repository root is not a directory: {root}")
-    return root
-
-def _reject_symlink_parents(root: Path, relative: str) -> Path:
-    current = root
-    parts = PurePosixPath(relative).parts
-    for part in parts[:-1]:
-        current = current / part
-        try:
-            info = current.lstat()
-        except FileNotFoundError:
-            break
-        if stat.S_ISLNK(info.st_mode):
-            raise ContractError(f"intermediate path is a symlink: {current}")
-        if not stat.S_ISDIR(info.st_mode):
-            raise ContractError(f"intermediate path is not a directory: {current}")
-    return root.joinpath(*parts)
-
-def manifest_entry(root: Path, relative: str) -> dict:
-    relative = _relative_path(relative)
-    path = _reject_symlink_parents(root, relative)
-    try:
-        info = path.lstat()
-    except FileNotFoundError:
-        return {"path": relative, "type": "absent"}
-    mode = f"{stat.S_IMODE(info.st_mode):04o}"
-    if stat.S_ISREG(info.st_mode):
-        return {
-            "path": relative,
-            "type": "regular",
-            "mode": mode,
-            "sha256": digest_file(path),
-            "size": info.st_size,
-            "nlink": info.st_nlink,
-        }
-    if stat.S_ISLNK(info.st_mode):
-        target = os.fsencode(os.readlink(path))
-        return {
-            "path": relative,
-            "type": "symlink",
-            "mode": mode,
-            "sha256": hashlib.sha256(target).hexdigest(),
-            "size": len(target),
-        }
-    raise ContractError(f"manifest inputs must be regular files, symlinks, or absent: {relative}")
-
-def build_manifest(root_value: str | Path, paths: list[str]) -> dict:
-    root = _root(root_value)
-    normalized = [_relative_path(item) for item in paths]
-    if not normalized or len(normalized) != len(set(normalized)):
-        raise ContractError("manifest paths must be nonempty and unique")
-    entries = [manifest_entry(root, item) for item in sorted(normalized, key=lambda item: item.encode("utf-8"))]
-    return {
-        "schema_version": MANIFEST_VERSION,
-        "repository_root": str(root),
-        "entries": entries,
-    }
 
 def tree_manifest(path_value: str | Path, excluded_names: set[str] | None = None) -> dict:
     path = Path(path_value).expanduser().absolute()
@@ -291,9 +211,6 @@ def _exact_keys(value: dict, expected: set[str]) -> None:
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     commands = parser.add_subparsers(dest="command", required=True)
-    manifest = commands.add_parser("manifest")
-    manifest.add_argument("--root", required=True)
-    manifest.add_argument("path", nargs="+")
     hash_command = commands.add_parser("hash")
     hash_command.add_argument("json_file")
     state = commands.add_parser("state")
@@ -304,10 +221,7 @@ def main(argv=None):
         watch.add_argument("--" + name, required=True)
     args = parser.parse_args(argv)
     try:
-        if args.command == "manifest":
-            value = build_manifest(args.root, args.path)
-            result = {"manifest": value, "digest": digest_value(value)}
-        elif args.command == "hash":
+        if args.command == "hash":
             result = {"digest": digest_value(strict_load(Path(args.json_file)))}
         elif args.command == "state":
             result = state_snapshot(args.repo, args.watch)

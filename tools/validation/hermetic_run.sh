@@ -3,7 +3,7 @@ set -Eeuo pipefail
 trap 'exit 2' ERR
 
 usage() {
-  echo "usage: hermetic_run.sh --repo PATH --receipt PATH --watch-profile PATH [--run-root PATH] [--watch PATH] [--network deny|loopback] [--seed-go-mod-cache PATH] [--seed-go-build-cache PATH] -- COMMAND..." >&2
+  echo "usage: hermetic_run.sh --repo PATH --receipt PATH --watch-profile PATH [--run-root PATH] [--watch PATH] [--network deny|loopback] -- COMMAND..." >&2
   exit 2
 }
 
@@ -14,8 +14,6 @@ RUN_ROOT_ARG=""
 NETWORK_MODE="deny"
 WATCHES=()
 WATCH_PROFILE=""
-SEED_GO_MOD_CACHE=""
-SEED_GO_BUILD_CACHE=""
 
 while [[ $# -gt 0 ]]; do
   case "$1" in
@@ -47,16 +45,6 @@ while [[ $# -gt 0 ]]; do
     --network)
       [[ $# -ge 2 ]] || usage
       NETWORK_MODE="$2"
-      shift 2
-      ;;
-    --seed-go-mod-cache)
-      [[ $# -ge 2 ]] || usage
-      SEED_GO_MOD_CACHE="$2"
-      shift 2
-      ;;
-    --seed-go-build-cache)
-      [[ $# -ge 2 ]] || usage
-      SEED_GO_BUILD_CACHE="$2"
       shift 2
       ;;
     --)
@@ -118,38 +106,13 @@ WATCH_PROFILE_DIGEST="$(python3 -B "$SCRIPT_DIR/state_manifest.py" hash "$WATCH_
 
 mkdir -m 700 \
   "$RUN_ROOT/home" \
-  "$RUN_ROOT/tmp" \
-  "$RUN_ROOT/go-cache" \
-  "$RUN_ROOT/go-mod-cache" \
-  "$RUN_ROOT/go-path" \
-  "$RUN_ROOT/go-tmp" \
-  "$RUN_ROOT/installer"
-
-copy_seed() {
-  local source="$1"
-  local destination="$2"
-  local label="$3"
-  [[ -d "$source" && ! -L "$source" ]] || { echo "$label seed is unavailable or unsafe: $source" >&2; exit 2; }
-  cp -R "$source/." "$destination/"
-  chmod -R u+rwX,go-rwx "$destination"
-}
-
-[[ -z "$SEED_GO_MOD_CACHE" ]] || copy_seed "$SEED_GO_MOD_CACHE" "$RUN_ROOT/go-mod-cache" "Go module"
-[[ -z "$SEED_GO_BUILD_CACHE" ]] || copy_seed "$SEED_GO_BUILD_CACHE" "$RUN_ROOT/go-cache" "Go build"
+  "$RUN_ROOT/tmp"
 
 export RUN_ROOT
-export HERMETIC_RUN_ACTIVE=1
 export HOME="$RUN_ROOT/home"
 export TMPDIR="$RUN_ROOT/tmp"
 export PYTHONDONTWRITEBYTECODE=1
 export PYTHONPYCACHEPREFIX="$RUN_ROOT/python-cache"
-export GOCACHE="$RUN_ROOT/go-cache"
-export GOMODCACHE="$RUN_ROOT/go-mod-cache"
-export GOPATH="$RUN_ROOT/go-path"
-export GOTMPDIR="$RUN_ROOT/go-tmp"
-export GOTOOLCHAIN=local
-export GOPROXY=off
-export GOSUMDB=off
 
 SNAPSHOT_ARGS=(state --repo "$REPO")
 for item in "${WATCHES[@]}"; do

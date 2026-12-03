@@ -1,6 +1,6 @@
 # Exit codes
 
-These programs exit with one of three codes: `install.sh`, each resource library's `scripts/catalog.py`, and `tools/validation/hermetic_run.sh`, `state_manifest.py` and `ambient_baseline.py`. `integrations/front-agent` does not follow the table yet, because its future is a separate owner decision.
+Every command-line program in the repository exits with one of three codes: `install.sh`, each resource library's `scripts/catalog.py`, and `tools/validation/hermetic_run.sh`, `state_manifest.py` and `ambient_baseline.py`. The checkers kept inside the dated records under `docs/evaluations` and `docs/research` are records, not programs this table covers.
 
 | Code | Outcome | Meaning |
 | ---: | --- | --- |

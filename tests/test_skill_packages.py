@@ -90,8 +90,7 @@ class SkillPackageTests(unittest.TestCase):
         self.assertTrue(copies)
 
     def test_retired_tools_are_not_discoverable_skills(self):
-        for directory in ('integrations', 'legacy', 'tools'):
-            self.assertFalse(list((ROOT / directory).rglob('SKILL.md')))
+        self.assertFalse(list((ROOT / 'tools').rglob('SKILL.md')))
 
 if __name__ == '__main__':
     unittest.main()

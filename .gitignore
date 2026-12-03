@@ -8,6 +8,3 @@
 __pycache__/
 *.py[cod]
 .planning/
-
-# Generated local binaries.
-integrations/front-agent/scripts/front-agent-bin
