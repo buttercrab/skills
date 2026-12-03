@@ -11,7 +11,7 @@ Required metadata:
 - `facets`: unique slug lists for `tasks`, `contexts`, `qualities`, `scale`. Labels come from each facet's closed set; [VOCABULARY.md](VOCABULARY.md) states the label rules.
 - `sources`: nonempty objects with `url`, `title`, `locator`, `revision`. Prefer immutable commit URLs for inspected code and version/section IDs for standards/papers. Mutable documentation needs an explicit access/version boundary.
 - `evidence`: mode list, `inspected_at` ISO date, `freshness` (`versioned`, `live-at-inspection`, `historical`, `unknown`), and `scope`. Modes: `source-inspected`, `documented-flow`, `visual-inspected`, `interaction-tested`, `empirical`, `conceptual`, `discovery-only`, `partial`. Reading implementation/config/tests is not execution, deployed topology or current operational guarantees.
-- `reuse`: original annotations and links, copying/asset limits; `related`: existing card IDs.
+- `reuse`: original annotations and links, copying/asset limits; `related`: existing card IDs. Each relation is stored once, on the card whose ID sorts first in code-point order (`-` before digits before letters), so it lists only IDs that sort after its own; the generated views and `show` list each relation on both cards. A relation is undirected.
 
 Required body sections for all cards: `## When to use`, `## What to inspect`, `## What to borrow and adapt`, `## Mismatches and limits`.
 

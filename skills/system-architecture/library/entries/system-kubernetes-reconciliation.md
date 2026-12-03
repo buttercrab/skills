@@ -54,10 +54,7 @@
     "scope": "Fresh selected pinned ReplicaSet/expectation implementation and live controller documentation inspected. No controller/test execution, convergence proof or deployed cluster observation."
   },
   "reuse": "Original contextual annotations and exact source links only. No upstream code, diagrams, assets or packages redistributed; no license or operational assurance inferred.",
-  "related": [
-    "foundation-end-to-end-guarantees",
-    "diagram-mermaid-state-ownership"
-  ]
+  "related": []
 }
 ---
 

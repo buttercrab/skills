@@ -57,7 +57,6 @@
   },
   "reuse": "Repository LICENSE and skill declaration inspected as Apache-2.0. Original annotation and links only; no suite redistributed.",
   "related": [
-    "skill-anthropic-frontend-design",
     "skill-superpowers-brainstorming",
     "skill-taster",
     "visual-poolsuite-retro-player"

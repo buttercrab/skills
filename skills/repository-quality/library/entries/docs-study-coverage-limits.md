@@ -42,7 +42,10 @@
   "reuse": "Original annotation and source links only; no upstream files, screenshots, paper figures or tooling redistributed. Source-specific reuse terms must be checked before copying.",
   "related": [
     "quality-python-distribution-checks",
-    "repo-large-django"
+    "repo-large-cpython",
+    "repo-large-django",
+    "repo-small-go-cmp",
+    "repo-small-pytest"
   ]
 }
 ---

@@ -47,8 +47,9 @@
   },
   "reuse": "Original annotations and source links only. No upstream images, manuals, implementations or packages redistributed; source-specific asset reuse rights must be checked before copying.",
   "related": [
-    "system-raft-host-integration",
-    "diagram-c4-context-container"
+    "diagram-plantuml-explicit-view-types",
+    "system-postgresql-process-isolation",
+    "system-raft-host-integration"
   ]
 }
 ---

@@ -49,8 +49,7 @@
   },
   "reuse": "Original annotations and links only; no copied passages, full-article paraphrase, or style-cloning instructions.",
   "related": [
-    "practice-toss-bilingual-technical-story",
-    "evidence-cultural-context"
+    "practice-toss-bilingual-technical-story"
   ]
 }
 ---

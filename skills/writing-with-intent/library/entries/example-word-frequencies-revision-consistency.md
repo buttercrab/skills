@@ -48,7 +48,6 @@
   },
   "reuse": "Original craft analysis and links only. Do not redistribute the article or imitate the author’s distinctive voice.",
   "related": [
-    "craft-diataxis-reader-purpose",
     "practice-ori-technical-paraphrase"
   ]
 }

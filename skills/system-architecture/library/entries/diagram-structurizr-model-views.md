@@ -70,10 +70,7 @@
     "scope": "Fresh official documentation text and selected source examples inspected. No source diagram image was visually viewed, and no parser, renderer, installed tool, generated output or system interaction was executed in this curation."
   },
   "reuse": "Original annotations and source links only. No upstream images, manuals, implementations or packages redistributed; source-specific asset reuse rights must be checked before copying.",
-  "related": [
-    "diagram-c4-runtime-scenario",
-    "diagram-arc42-consistent-views"
-  ]
+  "related": []
 }
 ---
 

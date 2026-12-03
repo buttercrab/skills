@@ -41,7 +41,6 @@
   },
   "reuse": "Repository LICENSE inspected as MIT. Original annotation only; validate copied examples and dependencies independently.",
   "related": [
-    "skill-android-adaptive",
     "skill-vercel-react-performance",
     "system-apple-hig"
   ]

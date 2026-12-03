@@ -54,7 +54,8 @@
   ],
   "reuse": "Link and original annotation only. No upstream screenshots, assets or instructions redistributed; page-specific copying terms not established.",
   "related": [
-    "flow-linear-triage-decisions"
+    "flow-linear-triage-decisions",
+    "visual-raycast-list-detail"
   ],
   "visual_evidence": [
     {

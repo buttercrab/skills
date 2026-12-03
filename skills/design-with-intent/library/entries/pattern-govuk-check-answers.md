@@ -44,9 +44,10 @@
   },
   "reuse": "Link and original annotation only. GOV.UK page footer identifies Open Government Licence v3.0 except where stated; no upstream code, branding or assets redistributed.",
   "related": [
-    "system-govuk",
+    "pattern-govuk-error-summary",
+    "pattern-govuk-task-list",
     "principle-choice-context",
-    "flow-etsy-custom-request"
+    "system-govuk"
   ],
   "flow_evidence": [
     {

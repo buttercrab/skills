@@ -40,7 +40,6 @@
   },
   "reuse": "Prior same-revision repository LICENSE inspected as MIT; original annotation/source link only.",
   "related": [
-    "skill-impeccable",
     "tool-excalidraw",
     "tool-penpot"
   ]

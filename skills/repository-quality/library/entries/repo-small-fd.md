@@ -61,8 +61,7 @@
   },
   "reuse": "Original annotations and primary-source links only; no upstream implementation, images or packages redistributed. License declarations are source facts, not legal advice.",
   "related": [
-    "repo-small-ripgrep",
-    "quality-cargo-package-boundary"
+    "repo-small-ripgrep"
   ]
 }
 ---

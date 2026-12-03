@@ -44,10 +44,7 @@
     "scope": "Original single-product/resampling study and original iterative-testing guidance refreshed. No new participant study or sample-size calculation."
   },
   "reuse": "Original annotation and links to original material; no paper, illustrations or third-party software redistributed. Check source-specific terms before substantial reproduction.",
-  "related": [
-    "principle-goals-signals-metrics",
-    "principle-appeal-task-distinction"
-  ]
+  "related": []
 }
 ---
 

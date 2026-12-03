@@ -57,8 +57,9 @@
   ],
   "reuse": "Original annotation and source links only. No upstream assets or instructions redistributed; page-specific reuse rights not established.",
   "related": [
+    "flow-google-docs-suggestions",
     "flow-shopify-checkout-layout",
-    "flow-google-docs-suggestions"
+    "pattern-govuk-check-answers"
   ]
 }
 ---

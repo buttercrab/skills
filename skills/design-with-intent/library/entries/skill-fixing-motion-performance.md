@@ -40,8 +40,8 @@
   },
   "reuse": "Repository LICENSE inspected as MIT at the recorded revision. Original annotation and source links; no upstream code or full instructions copied.",
   "related": [
-    "tool-lighthouse",
-    "skill-vercel-react-performance"
+    "skill-vercel-react-performance",
+    "tool-lighthouse"
   ]
 }
 ---

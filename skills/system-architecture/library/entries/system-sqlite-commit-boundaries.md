@@ -56,10 +56,7 @@
     "scope": "Fresh selected pinned pager/WAL comments and live first-party rollback documentation inspected. Source-contract interpretation only; no code, crash test, storage experiment or diagram rendering."
   },
   "reuse": "Original contextual annotations and exact source links only. No upstream code, diagrams, assets or packages redistributed; no license or operational assurance inferred.",
-  "related": [
-    "foundation-transaction-isolation",
-    "diagram-mermaid-state-ownership"
-  ]
+  "related": []
 }
 ---
 

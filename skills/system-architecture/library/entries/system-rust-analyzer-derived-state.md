@@ -56,10 +56,7 @@
     "scope": "Fresh pinned architecture prose and selected syntax/IDE implementation contracts inspected. Referenced image not viewed; no runtime, query-performance or diagram-rendering observation."
   },
   "reuse": "Original contextual annotations and exact source links only. No upstream code, diagrams, assets or packages redistributed; no license or operational assurance inferred.",
-  "related": [
-    "foundation-information-hiding",
-    "pattern-cache-aside-authority"
-  ]
+  "related": []
 }
 ---
 

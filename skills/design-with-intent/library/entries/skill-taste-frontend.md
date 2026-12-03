@@ -40,7 +40,6 @@
   },
   "reuse": "Root LICENSE inspected as MIT at this revision. Original annotation only; third-party photos, logos and kit assets need their own applicable rights.",
   "related": [
-    "skill-anthropic-frontend-design",
     "skill-taster"
   ]
 }

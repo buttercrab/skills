@@ -42,8 +42,8 @@
   },
   "reuse": "Original annotation and links only. No papers, figures, source packages or upstream assets redistributed; copying terms not adjudicated.",
   "related": [
-    "foundation-linearizability-histories",
-    "foundation-flp-model-lead"
+    "foundation-flp-model-lead",
+    "foundation-linearizability-histories"
   ]
 }
 ---

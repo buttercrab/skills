@@ -42,9 +42,8 @@
   },
   "reuse": "Original annotation and source links only. No third-party code, fonts, brand assets or screenshots redistributed. License and asset-specific reuse terms were not verified; inspect the applicable upstream terms before copying.",
   "related": [
-    "system-radix",
-    "pattern-fluent-dialog",
     "standard-focus-motion",
+    "system-radix",
     "tool-axe-core"
   ],
   "visual_evidence": [

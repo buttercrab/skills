@@ -53,8 +53,8 @@
   ],
   "reuse": "Link and original annotation only. No images, fonts, logos or upstream asset files redistributed; artwork reuse rights not established.",
   "related": [
-    "visual-duolingo-welcome",
-    "principle-informed-choice"
+    "visual-gentler-streak-data-companion",
+    "visual-headspace-service-branches"
   ]
 }
 ---

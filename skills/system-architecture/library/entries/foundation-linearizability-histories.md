@@ -43,8 +43,8 @@
   },
   "reuse": "Original annotation and links only. No papers, figures, source packages or upstream assets redistributed; copying terms not adjudicated.",
   "related": [
-    "foundation-cap-model",
-    "foundation-transaction-isolation"
+    "foundation-transaction-isolation",
+    "system-raft-host-integration"
   ]
 }
 ---

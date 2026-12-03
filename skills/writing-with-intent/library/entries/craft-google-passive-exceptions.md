@@ -44,7 +44,10 @@
   "reuse": "Original annotations and application contrasts with links; no source passages, examples, images or author-voice imitation redistributed.",
   "related": [
     "craft-gopen-swan-information-order",
-    "craft-mailchimp-voice-tone"
+    "craft-mailchimp-voice-tone",
+    "craft-orwell-language-agency",
+    "practice-vale",
+    "practice-write-good"
   ]
 }
 ---

@@ -47,7 +47,9 @@
   },
   "reuse": "Original annotation and source links only; no upstream files, screenshots, paper figures or tooling redistributed. Source-specific reuse terms must be checked before copying.",
   "related": [
+    "docs-rust-api-contracts",
     "docs-study-google-review",
+    "repo-large-node",
     "repo-small-p-limit"
   ]
 }

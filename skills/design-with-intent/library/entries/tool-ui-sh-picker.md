@@ -39,10 +39,7 @@
     "scope": "User-supplied/installed ideas instructions inspected locally. Exact upstream/license, hosted script and picker behavior unverified."
   },
   "reuse": "Local provenance/license unresolved. Original annotation and optional local identifier only; no skill or hosted script copied.",
-  "related": [
-    "skill-ui-sh-design",
-    "tool-penpot"
-  ]
+  "related": []
 }
 ---
 

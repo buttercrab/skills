@@ -41,8 +41,7 @@
   },
   "reuse": "Root LICENSE.md inspected as MIT. Only original annotation and source links provided; preserve applicable terms when copying components.",
   "related": [
-    "tool-storybook",
-    "skill-fixing-accessibility"
+    "tool-storybook"
   ]
 }
 ---

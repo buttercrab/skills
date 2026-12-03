@@ -55,7 +55,9 @@
   "reuse": "Original annotations and source links only. Upstream source, standards text, binaries and assets are not redistributed; this is not a legal opinion.",
   "related": [
     "repo-large-kubernetes",
-    "repo-small-go-cmp"
+    "repo-small-cobra",
+    "repo-small-go-cmp",
+    "repo-small-testify"
   ]
 }
 ---

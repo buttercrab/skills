@@ -56,9 +56,12 @@
   ],
   "reuse": "Link and original annotation only. No upstream screenshots, assets or instructions redistributed; page-specific copying terms not established.",
   "related": [
-    "flow-figma-ui3-state-visibility",
+    "flow-notion-view-sharing",
+    "flow-slack-catch-up",
     "pattern-carbon-data-table",
-    "principle-goals-signals-metrics"
+    "pattern-carbon-empty-states",
+    "principle-goals-signals-metrics",
+    "visual-linear-product-proof"
   ]
 }
 ---

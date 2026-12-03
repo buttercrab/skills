@@ -41,10 +41,7 @@
     "scope": "Whole essay body read; publisher’s composition anecdote not independent draft evidence."
   },
   "reuse": "Original craft analysis and links only. Do not redistribute the article or imitate the author’s distinctive voice.",
-  "related": [
-    "example-crane-wife-braided-inquiry",
-    "craft-unc-argument"
-  ]
+  "related": []
 }
 ---
 

@@ -37,9 +37,7 @@
   },
   "reuse": "Original annotation and link to W3C standard; no standard text or examples redistributed. Follow the source's W3C terms for substantial reproduction.",
   "related": [
-    "standard-text-adaptation",
-    "standard-focus-motion",
-    "principle-native-semantics"
+    "tool-axe-core"
   ]
 }
 ---

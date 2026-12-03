@@ -57,8 +57,7 @@
   },
   "reuse": "Original contextual annotations and exact source links only. No upstream code, diagrams, assets or packages redistributed; no license or operational assurance inferred.",
   "related": [
-    "system-rust-analyzer-derived-state",
-    "foundation-information-hiding"
+    "system-rust-analyzer-derived-state"
   ]
 }
 ---

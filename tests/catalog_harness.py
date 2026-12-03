@@ -177,7 +177,7 @@ class CatalogContract:
                 m['facets'][field] = [*self.LIBRARY.facets[field], 'undeclared-label']
                 self.card(m)
                 with self.assertRaisesRegex(catalog.CatalogError, rf'facets\.{field} .*undeclared-label'):
-                    catalog.load_cards(self.root)
+                    catalog.load_cards(self.root).checked()
                 self.card()
                 with self.assertRaisesRegex(catalog.CatalogError, 'undeclared-label'):
                     catalog.Query.parse('', {}, {field: ['undeclared-label']})
@@ -214,7 +214,7 @@ class CatalogContract:
             catalog.verify(self.root)
         catalog.build(self.root)
         catalog.verify(self.root)
-        self.assertIn('retain the original user input', catalog.load_cards(self.root)[0]['body'])
+        self.assertIn('retain the original user input', catalog.load_cards(self.root).checked()[0].body)
 
     def test_declared_sections_are_required_for_their_kind_only(self):
         catalog = self.catalog
@@ -223,20 +223,20 @@ class CatalogContract:
                 with self.subTest(kind=kind, section=section):
                     self.card(self.metadata(kind=kind), body=self.body(kind, without={section}))
                     with self.assertRaisesRegex(catalog.CatalogError, f'body requires ## {re.escape(section)}'):
-                        catalog.load_cards(self.root)
+                        catalog.load_cards(self.root).checked()
                     self.card(self.metadata(kind=kind), body=self.body(kind, empty={section}))
                     with self.assertRaisesRegex(catalog.CatalogError, f'## {re.escape(section)} requires annotation'):
-                        catalog.load_cards(self.root)
+                        catalog.load_cards(self.root).checked()
             with self.subTest(kind=kind):
                 self.card(self.metadata(kind=kind), body=self.body(kind))
-                self.assertEqual(kind, catalog.load_cards(self.root)[0]['meta']['kind'])
+                self.assertEqual(kind, catalog.load_cards(self.root).checked()[0].meta['kind'])
 
     def test_source_inspection_does_not_claim_or_require_flow_receipts(self):
         self.card()
-        card = self.catalog.load_cards(self.root)[0]
-        self.assertEqual(['source-inspected'], card['meta']['evidence']['mode'])
-        self.assertNotIn('flow_evidence', card['meta'])
-        self.assertNotIn('interaction_evidence', card['meta'])
+        card = self.catalog.load_cards(self.root).checked()[0]
+        self.assertEqual(['source-inspected'], card.meta['evidence']['mode'])
+        self.assertNotIn('flow_evidence', card.meta)
+        self.assertNotIn('interaction_evidence', card.meta)
 
     def test_discovery_only_cannot_be_promoted_but_historical_evidence_can(self):
         catalog = self.catalog
@@ -245,19 +245,19 @@ class CatalogContract:
         m['evidence']['inspected_at'] = None
         self.card(m)
         with self.assertRaisesRegex(catalog.CatalogError, 'curated'):
-            catalog.load_cards(self.root)
+            catalog.load_cards(self.root).checked()
         m['status'] = 'candidate'
         self.card(m)
-        self.assertEqual('candidate', catalog.load_cards(self.root)[0]['meta']['status'])
+        self.assertEqual('candidate', catalog.load_cards(self.root).checked()[0].meta['status'])
         self.card(self.metadata())
-        self.assertEqual('historical', catalog.load_cards(self.root)[0]['meta']['evidence']['freshness'])
+        self.assertEqual('historical', catalog.load_cards(self.root).checked()[0].meta['evidence']['freshness'])
 
     def test_partial_only_is_not_a_curated_inspection(self):
         m = self.metadata()
         m['evidence']['mode'] = ['partial']
         self.card(m)
         with self.assertRaisesRegex(self.catalog.CatalogError, 'substantive evidence'):
-            self.catalog.load_cards(self.root)
+            self.catalog.load_cards(self.root).checked()
 
     def test_visual_and_interaction_claims_require_specific_receipts(self):
         catalog = self.catalog
@@ -265,52 +265,93 @@ class CatalogContract:
         m['evidence']['mode'] = ['visual-inspected', 'interaction-tested']
         self.card(m)
         with self.assertRaisesRegex(catalog.CatalogError, 'visual_evidence'):
-            catalog.load_cards(self.root)
+            catalog.load_cards(self.root).checked()
         m['visual_evidence'] = [{'url': 'https://example.org/screen', 'locator': 'Empty view',
                                  'observed': 'A separate recovery button.', 'method': 'Synthetic test receipt.'}]
         m['flow_evidence'] = [{'url': 'https://example.org/flow', 'locator': 'Correction',
                                'sequence': ['Invalid', 'Corrected', 'Complete'], 'method': 'Synthetic test receipt.'}]
         self.card(m)
         with self.assertRaisesRegex(catalog.CatalogError, 'interaction_evidence'):
-            catalog.load_cards(self.root)
+            catalog.load_cards(self.root).checked()
         m['interaction_evidence'] = [{'url': 'https://example.org/flow', 'actions': ['Correct input'],
                                       'observed': 'Completion shown.', 'method': 'Synthetic test receipt.'}]
         self.card(m)
-        self.assertEqual(1, len(catalog.load_cards(self.root)))
+        self.assertEqual(1, len(catalog.load_cards(self.root).checked()))
 
     def test_related_ids_must_resolve_and_not_self_reference(self):
         catalog, first, second = self.catalog, self.LIBRARY.first, self.LIBRARY.second
-        self.card(self.metadata(related=['missing-resource']))
+        self.card(self.metadata(related=['zz-missing-resource']))
         with self.assertRaisesRegex(catalog.CatalogError, 'unknown related ID'):
-            catalog.load_cards(self.root)
+            catalog.load_cards(self.root).checked()
         self.card(self.metadata(related=[first]))
         with self.assertRaisesRegex(catalog.CatalogError, 'itself'):
-            catalog.load_cards(self.root)
+            catalog.load_cards(self.root).checked()
         self.card(self.metadata(related=[second]))
         self.card(self.metadata(second))
-        self.assertEqual(2, len(catalog.load_cards(self.root)))
+        self.assertEqual(2, len(catalog.load_cards(self.root).checked()))
+
+    def test_a_relation_is_stored_once_on_the_card_whose_id_sorts_first(self):
+        catalog, first, second = self.catalog, self.LIBRARY.first, self.LIBRARY.second
+        self.card(self.metadata(first))
+        self.card(self.metadata(second, related=[first]))
+        with self.assertRaisesRegex(catalog.CatalogError, f'{second}.md:\n  - related .*{first}'):
+            catalog.load_cards(self.root).checked()
+        self.card(self.metadata(first, related=[second]))
+        with self.assertRaisesRegex(catalog.CatalogError, f'{second}.md:\n  - related .*{first}'):
+            catalog.load_cards(self.root).checked()
+        self.card(self.metadata(second))
+        self.assertEqual(2, len(catalog.load_cards(self.root).checked()))
+
+    def test_views_list_every_relation_on_both_cards(self):
+        catalog = self.catalog
+        ids = [f'{self.LIBRARY.kind}-{n}' for n in ('a', 'b', 'c', 'd')]
+        stored = {ids[0]: [ids[2], ids[1]], ids[1]: [ids[2]], ids[2]: [], ids[3]: []}
+        for identity, related in stored.items():
+            self.card(self.metadata(identity, related=related))
+        catalog.build(self.root)
+        records = {r['id']: r['related'] for r in json.loads((self.root / 'library/index.json').read_text())['resources']}
+        edges = {frozenset((a, b)) for a, related in stored.items() for b in related}
+        self.assertEqual({a: sorted(b for edge in edges if a in edge for b in edge - {a}) for a in ids}, records)
+        listed = self.run_catalog('list', '--json')
+        self.assertEqual(records, {r['id']: r['related'] for r in json.loads(listed.stdout)})
+        rows = {identity: next(line for line in (self.root / 'library/index.md').read_text().splitlines()
+                               if f'(entries/{identity}.md)' in line.split(' | ')[0])
+                for identity in ids}
+        for identity, related in records.items():
+            with self.subTest(identity=identity):
+                self.assertEqual([f'entries/{r}.md' for r in related], re.findall(r'\]\((entries/[^)]+)\)', rows[identity].split(' | ')[-1]))
+
+    def test_loaded_cards_keep_stored_relations_apart_from_derived_ones(self):
+        catalog = self.catalog
+        first, second = self.LIBRARY.first, self.LIBRARY.second
+        self.card(self.metadata(first, related=[second]))
+        self.card(self.metadata(second))
+        cards = {card.meta['id']: card for card in catalog.load_cards(self.root).checked()}
+        self.assertEqual(([second], (), (second,)), (cards[first].meta['related'], cards[first].linked_from, cards[first].related))
+        self.assertEqual(([], (first,), (first,)), (cards[second].meta['related'], cards[second].linked_from, cards[second].related))
+        self.assertEqual([[second], [first]], [catalog.compact(cards[i])['related'] for i in (first, second)])
 
     def test_duplicate_json_keys_are_rejected_not_silently_overwritten(self):
         first = self.LIBRARY.first
         path = self.card()
         path.write_text(path.read_text().replace(f'"id": "{first}",', f'"id": "{first}", "id": "replacement",'))
         with self.assertRaisesRegex(self.catalog.CatalogError, 'duplicate JSON key'):
-            self.catalog.load_cards(self.root)
+            self.catalog.load_cards(self.root).checked()
 
     def test_non_json_constants_and_file_urls_are_rejected(self):
         catalog = self.catalog
         path = self.card()
         path.write_text(path.read_text().replace('"related": []', '"related": [], "extra": NaN'))
         with self.assertRaisesRegex(catalog.CatalogError, 'non-JSON numeric constant'):
-            catalog.load_cards(self.root)
+            catalog.load_cards(self.root).checked()
         self.card(body=self.body() + '\n[private](file:///private/tmp/private.md)\n')
         with self.assertRaisesRegex(catalog.CatalogError, 'unsupported Markdown link scheme'):
-            catalog.load_cards(self.root)
+            catalog.load_cards(self.root).checked()
 
     def test_card_identity_and_filename_agree(self):
         self.card(filename='different-name.md')
         with self.assertRaisesRegex(self.catalog.CatalogError, 'filename'):
-            self.catalog.load_cards(self.root)
+            self.catalog.load_cards(self.root).checked()
 
     def test_internal_links_and_symlinks_cannot_escape_portable_package(self):
         catalog = self.catalog
@@ -318,12 +359,12 @@ class CatalogContract:
         outside.write_text('outside package')
         self.card(body=self.body() + '\n[private](../../../private.md)\n')
         with self.assertRaisesRegex(catalog.CatalogError, 'escapes package'):
-            catalog.load_cards(self.root)
+            catalog.load_cards(self.root).checked()
         path = self.card()
         path.unlink()
         path.symlink_to(outside)
         with self.assertRaises(catalog.CatalogError):
-            catalog.load_cards(self.root)
+            catalog.load_cards(self.root).checked()
 
     def test_generated_destination_symlink_cannot_overwrite_another_file(self):
         catalog = self.catalog
@@ -409,17 +450,68 @@ class CatalogContract:
         self.assertEqual(FAILED, result.returncode)
         self.assertIn(leftover.name, result.stderr)
 
-    def test_show_reads_only_the_requested_card(self):
+    def test_show_prints_the_card_and_the_relations_stored_on_other_cards(self):
+        first, second = self.LIBRARY.first, self.LIBRARY.second
+        cards = {first: self.card(self.metadata(first, related=[second])), second: self.card(self.metadata(second))}
+        for identity, linked_from in ((first, 'none'), (second, first)):
+            with self.subTest(identity=identity):
+                shown = self.run_catalog('show', identity)
+                self.assertEqual(PASSED, shown.returncode, shown.stderr)
+                self.assertEqual(cards[identity].read_text()
+                                 + f'\nGenerated (not in this card): related cards that list this one: {linked_from}\n',
+                                 shown.stdout)
+
+    def test_show_prints_a_valid_card_while_another_card_is_invalid(self):
         shown_card = self.card()
         self.card(self.metadata(self.LIBRARY.second, status='unreviewed'))
         shown = self.run_catalog('show', self.LIBRARY.first)
-        self.assertEqual(PASSED, shown.returncode, shown.stderr)
-        self.assertEqual(shown_card.read_text(), shown.stdout)
+        self.assertEqual(INCOMPLETE, shown.returncode, shown.stderr)
+        self.assertEqual(shown_card.read_text()
+                         + '\nGenerated (not in this card): related cards that list this one: none\n', shown.stdout)
+        self.assertIn(f'{self.LIBRARY.second}.md:\n  - status must be one of', shown.stderr)
         for command in (['show', self.LIBRARY.second], ['validate'], ['list']):
             with self.subTest(command=command):
                 result = self.run_catalog(*command)
                 self.assertEqual(FAILED, result.returncode)
                 self.assertIn(f'{self.LIBRARY.second}.md:\n  - status must be one of', result.stderr)
+
+    def test_show_is_incomplete_whenever_a_card_did_not_load(self):
+        first, second = self.LIBRARY.first, self.LIBRARY.second
+        broken = {
+            'earlier card': (second, self.metadata(first, status='unreviewed'), None),
+            'later card': (first, self.metadata(second, status='unreviewed'), None),
+            'stem that differs from its id': (second, self.metadata('aa-renamed', related=[second]), 'zz-renamed.md'),
+        }
+        for case, (shown_id, meta, filename) in broken.items():
+            with self.subTest(case=case):
+                for path in (self.root / 'library/entries').glob('*.md'):
+                    path.unlink()
+                shown_card = self.card(self.metadata(shown_id))
+                broken_card = self.card(meta, filename=filename)
+                shown = self.run_catalog('show', shown_id)
+                self.assertEqual(INCOMPLETE, shown.returncode, shown.stderr)
+                self.assertTrue(shown.stdout.startswith(shown_card.read_text()), shown.stdout)
+                self.assertIn(f'{broken_card.name}:', shown.stderr)
+                self.assertIn(f'may be incomplete because {broken_card.stem} did not load', shown.stderr)
+
+    def test_show_checks_the_card_alone_and_validate_checks_its_related_ids(self):
+        shown_card = self.card(self.metadata(related=['zz-missing-resource']))
+        shown = self.run_catalog('show', self.LIBRARY.first)
+        self.assertEqual(PASSED, shown.returncode, shown.stderr)
+        self.assertTrue(shown.stdout.startswith(shown_card.read_text()), shown.stdout)
+        result = self.run_catalog('validate')
+        self.assertEqual(FAILED, result.returncode)
+        self.assertIn('unknown related ID zz-missing-resource', result.stderr)
+
+    def test_loaded_catalog_keeps_the_cards_that_parsed_beside_the_errors(self):
+        catalog = self.catalog
+        self.card()
+        self.card(self.metadata(self.LIBRARY.second, status='unreviewed'))
+        loaded = catalog.load_cards(self.root)
+        self.assertEqual([self.LIBRARY.first], [card.meta['id'] for card in loaded.cards])
+        self.assertEqual([self.LIBRARY.second], list(loaded.unloaded))
+        with self.assertRaisesRegex(catalog.CatalogError, f'{self.LIBRARY.second}.md:'):
+            loaded.checked()
 
     def test_outcomes_are_the_exit_code_table(self):
         self.assertEqual(CODES, {outcome.name.lower(): outcome.value for outcome in self.catalog.Outcome})
@@ -458,15 +550,6 @@ class CatalogContract:
         result = self.run_catalog('show', self.LIBRARY.second)
         self.assertEqual(INCOMPLETE, result.returncode, result.stderr)
 
-    def test_show_checks_the_card_alone_and_validate_checks_its_related_ids(self):
-        shown_card = self.card(self.metadata(related=['missing-resource']))
-        shown = self.run_catalog('show', self.LIBRARY.first)
-        self.assertEqual(PASSED, shown.returncode, shown.stderr)
-        self.assertEqual(shown_card.read_text(), shown.stdout)
-        result = self.run_catalog('validate')
-        self.assertEqual(FAILED, result.returncode)
-        self.assertIn('unknown related ID missing-resource', result.stderr)
-
     def test_search_runs_without_external_executables(self):
         self.card()
         result = self.run_catalog('find', 'example.org', '--kind', self.LIBRARY.kind, '--json', env={'PATH': ''})
@@ -481,7 +564,7 @@ class CatalogContract:
         m['sources'][0]['url'] = 'local:optional-user-reference'
         self.card(m)
         with self.assertRaisesRegex(catalog.CatalogError, 'local-only'):
-            catalog.load_cards(self.root)
+            catalog.load_cards(self.root).checked()
         m['availability'] = 'local-only'
         self.card(m)
         catalog.build(self.root)
@@ -490,7 +573,7 @@ class CatalogContract:
     def test_sources_and_evidence_are_searchable_with_explicit_match_fields(self):
         catalog = self.catalog
         self.card()
-        cards = catalog.load_cards(self.root)
+        cards = catalog.load_cards(self.root).checked()
         found = catalog.select(cards, self.query('example.org historical'))
         self.assertEqual(['sources'], found[0][1]['example.org'])
         self.assertEqual(['evidence'], found[0][1]['historical'])
@@ -523,7 +606,7 @@ class CatalogContract:
                 m['sources'][0]['url'] = url
                 self.card(m)
                 with self.assertRaises(self.catalog.CatalogError):
-                    self.catalog.load_cards(self.root)
+                    self.catalog.load_cards(self.root).checked()
 
     def test_filters_use_all_query_terms_and_all_repeated_facet_values(self):
         catalog = self.catalog
@@ -532,9 +615,9 @@ class CatalogContract:
         other = self.metadata(self.LIBRARY.second, summary='Explore quiet illustration.')
         other['facets'][field] = [self.other_label(field)]
         self.card(other, body=self.body().replace('Compare repeated operations', 'Explore unfamiliar material'))
-        cards = catalog.load_cards(self.root)
+        cards = catalog.load_cards(self.root).checked()
         found = catalog.select(cards, self.query('compare correction', **{flag: self.LIBRARY.facets[f] for f, (flag, _) in catalog.FACETS.items()}))
-        self.assertEqual([self.LIBRARY.first], [c['meta']['id'] for c, _ in found])
+        self.assertEqual([self.LIBRARY.first], [c.meta['id'] for c, _ in found])
         self.assertIn('annotation', found[0][1]['correction'])
         self.assertFalse(catalog.select(cards, self.query('compare illustration')))
         self.assertFalse(catalog.select(cards, self.query(**{flag: [self.LIBRARY.facets[field][0], self.other_label(field)]})))

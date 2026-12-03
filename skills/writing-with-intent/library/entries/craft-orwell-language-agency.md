@@ -43,8 +43,7 @@
   },
   "reuse": "Original annotations and application contrasts with links; no source passages, examples, images or author-voice imitation redistributed.",
   "related": [
-    "example-elephant-compromised-narrator",
-    "craft-google-passive-exceptions"
+    "example-elephant-compromised-narrator"
   ]
 }
 ---

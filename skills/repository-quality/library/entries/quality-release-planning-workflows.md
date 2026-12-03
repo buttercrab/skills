@@ -79,8 +79,7 @@
   },
   "reuse": "Original annotations and source links only. Upstream source, standards text, binaries and assets are not redistributed; this is not a legal opinion.",
   "related": [
-    "quality-versioning-and-human-release-notes",
-    "quality-npm-workspace-scope"
+    "quality-versioning-and-human-release-notes"
   ]
 }
 ---

@@ -47,7 +47,6 @@
   },
   "reuse": "Original annotation and links only. No upstream software, screenshots, templates or proprietary assets redistributed.",
   "related": [
-    "tool-excalidraw",
     "tool-ui-sh-picker"
   ]
 }

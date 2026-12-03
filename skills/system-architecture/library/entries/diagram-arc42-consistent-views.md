@@ -67,8 +67,9 @@
   },
   "reuse": "Original annotations and source links only. No upstream images, manuals, implementations or packages redistributed; source-specific asset reuse rights must be checked before copying.",
   "related": [
-    "foundation-quality-scenarios",
-    "diagram-c4-runtime-scenario"
+    "diagram-c4-runtime-scenario",
+    "diagram-structurizr-model-views",
+    "foundation-quality-scenarios"
   ]
 }
 ---

@@ -11,7 +11,7 @@ Required metadata:
 - `facets`: unique slug lists `tasks`, `genres`, `languages`, `contexts`. Labels come from each facet's closed set; [VOCABULARY.md](VOCABULARY.md) states the label rules. Contexts describe actual readers/conditions/evidence, not good/bad authorship labels.
 - `sources`: nonempty objects with `url`, `title`, `locator`, `revision`. Precise original sections/passages/version/diffs; mutable sources need inspection date and scoped claims. No invented author/editing history or inaccessible-article summary from a snippet.
 - `evidence`: `mode` list, `inspected_at` ISO date, `freshness` (`versioned`, `live-at-inspection`, `historical`, `unknown`), `scope`. Modes: `source-inspected`, `documented-flow`, `visual-inspected`, `interaction-tested`, `empirical`, `conceptual`, `discovery-only`, `partial`. Craft reading is not reader testing, causal improvement or proof of human/AI origin. Empirical studies need actual method/result/limit inspection, not abstract-only promotion.
-- `reuse`: original analysis and links; no substantial quotations/full-article paraphrase or style-cloning instructions. `related`: existing IDs.
+- `reuse`: original analysis and links; no substantial quotations/full-article paraphrase or style-cloning instructions. `related`: existing IDs. Each relation is stored once, on the card whose ID sorts first in code-point order (`-` before digits before letters), so it lists only IDs that sort after its own; the generated views and `show` list each relation on both cards. A relation is undirected.
 
 Required body sections: `## When to use`, `## What to inspect`, `## What to borrow and adapt`, `## Mismatches and limits`.
 

@@ -43,8 +43,9 @@
   },
   "reuse": "Original annotations and application contrasts with links; no source passages, examples, images or author-voice imitation redistributed.",
   "related": [
-    "practice-toss-bilingual-technical-story",
-    "example-crane-wife-braided-inquiry"
+    "example-crane-wife-braided-inquiry",
+    "example-ten-years-reframe-promise",
+    "practice-toss-bilingual-technical-story"
   ]
 }
 ---

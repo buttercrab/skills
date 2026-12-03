@@ -46,11 +46,8 @@
   },
   "reuse": "Documentation linked with original annotation. Library redistribution/license not audited in this card; obtain relevant terms before copying packages.",
   "related": [
-    "skill-fixing-accessibility",
-    "tool-playwright",
     "tool-lighthouse",
-    "standard-wcag-conformance",
-    "principle-native-semantics"
+    "tool-playwright"
   ]
 }
 ---

@@ -46,10 +46,7 @@
     "scope": "Official public tool index and Dev Mode explanation inspected. No connected account, design file or MCP execution."
   },
   "reuse": "Original annotation and links only. No upstream software, screenshots, templates or proprietary assets redistributed.",
-  "related": [
-    "skill-create-design-md",
-    "tool-chrome-devtools-css"
-  ]
+  "related": []
 }
 ---
 

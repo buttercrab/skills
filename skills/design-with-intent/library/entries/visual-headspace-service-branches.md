@@ -52,8 +52,7 @@
   ],
   "reuse": "Source links and original annotations only. No third-party images, fonts, logos, source packages or media redistributed; asset reuse rights not established.",
   "related": [
-    "visual-finch-companion",
-    "visual-gentler-streak-data-companion"
+    "visual-toss-language-composition"
   ]
 }
 ---

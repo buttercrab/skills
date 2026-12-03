@@ -54,7 +54,6 @@
   },
   "reuse": "Original annotations and source links only. No upstream images, manuals, implementations or packages redistributed; source-specific asset reuse rights must be checked before copying.",
   "related": [
-    "diagram-c4-deployment-mapping",
     "diagram-structurizr-model-views"
   ]
 }

@@ -194,8 +194,14 @@ def parse_card(path, root):
                 errors.append(f'facets.{field} must be a unique list of lowercase hyphenated labels')
             elif undeclared := [label for label in labels if label not in FACETS[field][1]]:
                 errors.append(f'facets.{field} labels are not declared in FACETS: {", ".join(undeclared)}')
-    if not strings(meta.get('related'), labels=True):
+    related = meta.get('related')
+    if not strings(related, labels=True):
         errors.append('related must be a unique list of resource IDs')
+    elif identity in related:
+        errors.append('related must not link to itself')
+    elif isinstance(identity, str) and (earlier := [other for other in related if other < identity]):
+        errors.append(f'related lists IDs that sort before {identity}: {", ".join(earlier)}; '
+                      'store each relation once, on the card whose ID sorts first')
     sources = meta.get('sources')
     if not isinstance(sources, list) or not sources:
         errors.append('sources must contain at least one source')
@@ -293,39 +299,65 @@ def entries(root):
     return entry_dir
 
 
+class Card(NamedTuple):
+    meta: dict
+    body: str
+    text: str
+    path: str
+    sha256: str
+    linked_from: tuple[str, ...]
+
+    @property
+    def related(self):
+        return tuple(sorted({*self.meta['related'], *self.linked_from}))
+
+
+class Catalog(NamedTuple):
+    cards: tuple[Card, ...]
+    unloaded: dict[str, CatalogError]
+    errors: tuple[str, ...]
+
+    def checked(self):
+        if self.errors:
+            unread = any(error.outcome is Outcome.INCOMPLETE for error in self.unloaded.values())
+            raise CatalogError('\n'.join(self.errors), Outcome.INCOMPLETE if unread else Outcome.FAILED)
+        return self.cards
+
+
 def load_cards(root):
     root = root.resolve()
-    cards, errors, unread = [], [], False
+    parsed, unloaded, errors = [], {}, []
     for path in sorted(path for path in entries(root).iterdir() if path.name.endswith('.md')):
         try:
-            cards.append(parse_card(path, root))
+            parsed.append(parse_card(path, root))
         except CatalogError as exc:
+            unloaded[path.stem] = exc
             errors.append(str(exc))
-            unread = unread or exc.outcome is Outcome.INCOMPLETE
-    if not cards and not errors:
+    if not parsed and not errors:
         errors.append('catalog has no resource cards')
     by_id = {}
-    for card in cards:
+    for card in parsed:
         identity = card['meta']['id']
         if identity in by_id:
             errors.append(f'duplicate resource ID: {identity}')
         by_id[identity] = card
-    for card in cards:
+    linked_from = {identity: [] for identity in by_id}
+    for card in parsed:
         for related in card['meta']['related']:
-            if related == card['meta']['id']:
-                errors.append(f'{card["path"]}: related must not link to itself')
-            elif related not in by_id:
+            if related in by_id:
+                linked_from[related].append(card['meta']['id'])
+            else:
                 errors.append(f'{card["path"]}: unknown related ID {related}')
-    if errors:
-        raise CatalogError('\n'.join(errors), Outcome.INCOMPLETE if unread else Outcome.FAILED)
-    return cards
+    cards = tuple(Card(**card, linked_from=tuple(sorted(linked_from[card['meta']['id']]))) for card in parsed)
+    return Catalog(cards, unloaded, tuple(errors))
 
 
 def compact(card):
-    m = card['meta']
-    return {key: m[key] for key in ('id', 'kind', 'title', 'summary', 'status', 'availability', 'facets', 'evidence', 'related')} | {
-        'path': card['path'],
-        'card_sha256': card['sha256'],
+    m = card.meta
+    return {key: m[key] for key in ('id', 'kind', 'title', 'summary', 'status', 'availability', 'facets', 'evidence')} | {
+        'related': list(card.related),
+        'path': card.path,
+        'card_sha256': card.sha256,
         'sources': [{k: s[k] for k in ('url', 'title', 'locator', 'revision')} for s in m['sources']],
     }
 
@@ -358,7 +390,7 @@ def generated(cards):
         if not subset:
             lines += ['No entries yet; this is a coverage gap.', '']
             continue
-        lines += ['| Resource | Helps with / applicability | Evidence and access |', '| --- | --- | --- |']
+        lines += ['| Resource | Helps with / applicability | Evidence and access | Related |', '| --- | --- | --- | --- |']
         for r in sorted(subset, key=lambda r: (r['status'] != 'curated', r['title'].casefold(), r['id'])):
             path = Path(r['path']).relative_to('library').as_posix()
             source = r['sources'][0]
@@ -368,7 +400,8 @@ def generated(cards):
             facts = '; '.join(f'{field}: ' + ', '.join(r['facets'][field]) for field in SUMMARY_FACETS)
             applicability = r['summary'] + ' ' + facts[:1].upper() + facts[1:]
             detail = f'{r["status"]}; {r["availability"]}; {", ".join(evidence["mode"])}; {stamp}; {evidence["freshness"]}'
-            lines.append(f'| [{md_text(r["title"])}]({path}) · {source_link} | {md_text(applicability)} | {md_text(detail)} |')
+            related = ', '.join(f'[{other}](entries/{other}.md)' for other in r['related'])
+            lines.append(f'| [{md_text(r["title"])}]({path}) · {source_link} | {md_text(applicability)} | {md_text(detail)} | {related} |')
         lines.append('')
     lines += ['## Evidence limits', '',
               'Metadata validates declarations and read paths, not the truth of every annotation. '
@@ -378,7 +411,7 @@ def generated(cards):
 
 
 def views(root):
-    cards = load_cards(root)
+    cards = load_cards(root).checked()
     json_view, md_view = generated(cards)
     try:
         outputs = {root / 'library' / 'index.json': json_view.encode('utf-8'), root / 'library' / 'index.md': md_view.encode('utf-8')}
@@ -447,13 +480,13 @@ def replace_file(destination, data):
 
 
 def searchable_fields(card):
-    m = card['meta']
+    m = card.meta
     fields = {k: str(m[k]) for k in ('id', 'kind', 'title', 'summary', 'status', 'availability')}
     fields.update({k: ' '.join(m['facets'][k]) for k in FACETS})
     fields['sources'] = ' '.join(str(s[k]) for s in m['sources'] for k in ('url', 'title', 'locator', 'revision'))
     fields['evidence'] = ' '.join(m['evidence']['mode']) + ' ' + ' '.join(
         str(m['evidence'][k] or '') for k in ('scope', 'freshness', 'inspected_at'))
-    fields['annotation'] = card['body']
+    fields['annotation'] = card.body
     return fields
 
 
@@ -488,7 +521,7 @@ def select(cards, query):
     # Results retain deterministic ID order; no popularity or unexplained score.
     selected = []
     for card in cards:
-        m = card['meta']
+        m = card.meta
         if any(allowed and m[field] not in allowed for field, allowed in zip(CLOSED_FIELDS, query.closed)):
             continue
         if any(not all(v in m['facets'][field] for v in required) for field, required in zip(FACETS, query.facets)):
@@ -510,32 +543,42 @@ def run_validate(root, args):
 
 
 def run_show(root, args):
-    entry_dir = entries(root)
     if not ID_RE.fullmatch(args.id):
         raise CatalogError('show expects a resource ID, not a path')
-    path = entry_dir / f'{args.id}.md'
-    if not (path.exists() or path.is_symlink()):
+    catalog = load_cards(root)
+    if args.id in catalog.unloaded:
+        raise catalog.unloaded[args.id]
+    card = next((card for card in catalog.cards if card.meta['id'] == args.id), None)
+    if card is None:
         raise CatalogError(f'unknown resource ID: {args.id}')
-    print(parse_card(path, root)['text'], end='')
+    print(card.text, end='')
+    print(f'\nGenerated (not in this card): related cards that list this one: {", ".join(card.linked_from) or "none"}')
+    if not catalog.errors:
+        return
+    problems = 'the catalog has invalid cards:\n' + '\n'.join(catalog.errors)
+    if catalog.unloaded:
+        raise CatalogError(f'{problems}\nrelated cards that list {args.id} may be incomplete because '
+                           f'{", ".join(sorted(catalog.unloaded))} did not load', Outcome.INCOMPLETE)
+    print(f'catalog: {problems}', file=sys.stderr)
 
 
 def run_list(root, args):
-    selected = select(load_cards(root), Query.from_args(args))
+    selected = select(load_cards(root).checked(), Query.from_args(args))
     if args.json:
         print(json.dumps([compact(c) | {'matches': matches} for c, matches in selected], ensure_ascii=False, indent=2))
     else:
         for card, matches in selected:
-            m = card['meta']
+            m = card.meta
             print(f'{m["id"]} [{m["kind"]}; {m["status"]}; {m["availability"]}] {m["title"]}')
-            print(f'  {m["summary"]}\n  {card["path"]}')
+            print(f'  {m["summary"]}\n  {card.path}')
             if matches:
                 print('  matched: ' + '; '.join(f'{term} in {", ".join(fields)}' for term, fields in matches.items()))
         print(f'{len(selected)} match(es)', file=sys.stderr)
 
 
 def run_facets(root, args):
-    selected = select(load_cards(root), Query.from_args(args))
-    counts = {field: dict(sorted(Counter(value for c, _ in selected for value in c['meta']['facets'][field]).items()))
+    selected = select(load_cards(root).checked(), Query.from_args(args))
+    counts = {field: dict(sorted(Counter(value for c, _ in selected for value in c.meta['facets'][field]).items()))
               for field in FACETS}
     if args.json:
         print(json.dumps({'resource_count': len(selected), 'facets': counts}, ensure_ascii=False, indent=2))
@@ -562,7 +605,7 @@ def parser():
         for flag, _ in FACETS.values():
             s.add_argument('--' + flag, action='append', default=[])
         s.add_argument('--json', action='store_true', help='output structured records and query-match fields')
-    s = sub.add_parser('show', help='print one canonical resource card')
+    s = sub.add_parser('show', help='print one canonical resource card and the cards that list it as related')
     s.set_defaults(run=run_show)
     s.add_argument('id', help='exact resource ID, never a filesystem path')
     return p

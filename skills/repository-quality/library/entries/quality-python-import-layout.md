@@ -48,8 +48,7 @@
   },
   "reuse": "Original annotations and source links only. Upstream source, standards text, binaries and assets are not redistributed; this is not a legal opinion.",
   "related": [
-    "repo-small-flask",
-    "quality-python-build-metadata"
+    "repo-small-flask"
   ]
 }
 ---

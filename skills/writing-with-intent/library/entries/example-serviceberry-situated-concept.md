@@ -40,10 +40,7 @@
     "scope": "Whole essay body read; economics literature, biological mechanisms and attributed interviews not independently verified."
   },
   "reuse": "Original craft analysis and links only. Do not redistribute the article or imitate the author’s distinctive voice.",
-  "related": [
-    "craft-unc-argument",
-    "evidence-cultural-context"
-  ]
+  "related": []
 }
 ---
 

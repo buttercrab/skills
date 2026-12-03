@@ -49,6 +49,8 @@
   "reuse": "Original annotations and source links only. Upstream source, standards text, binaries and assets are not redistributed; this is not a legal opinion.",
   "related": [
     "quality-cargo-workspace-selection",
+    "repo-small-bat",
+    "repo-small-fd",
     "repo-small-ripgrep"
   ]
 }

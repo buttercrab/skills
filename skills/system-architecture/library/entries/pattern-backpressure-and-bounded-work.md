@@ -58,7 +58,6 @@
   },
   "reuse": "Original contextual annotations and primary links only. No upstream text, code, diagrams or assets redistributed; reuse rights for those artifacts are not inferred.",
   "related": [
-    "foundation-overload-capacity",
     "system-duckdb-pipeline-dependencies"
   ]
 }

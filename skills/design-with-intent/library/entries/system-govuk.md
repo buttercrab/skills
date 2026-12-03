@@ -42,9 +42,7 @@
   },
   "reuse": "Link and original annotation only. GOV.UK page footer identifies Open Government Licence v3.0 except where stated; no upstream code, branding or assets redistributed.",
   "related": [
-    "pattern-govuk-check-answers",
-    "pattern-govuk-error-summary",
-    "pattern-govuk-task-list"
+    "system-uswds"
   ]
 }
 ---

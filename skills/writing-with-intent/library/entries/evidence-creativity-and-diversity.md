@@ -43,8 +43,7 @@
   },
   "reuse": "Original annotations and links only; no upstream prose, poems, datasets or study materials redistributed.",
   "related": [
-    "evidence-cultural-context",
-    "evidence-collaboration-and-agency"
+    "evidence-cultural-context"
   ]
 }
 ---

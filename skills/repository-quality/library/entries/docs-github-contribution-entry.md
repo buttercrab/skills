@@ -47,8 +47,9 @@
   },
   "reuse": "Original annotation and source links only; no upstream files, screenshots, paper figures or tooling redistributed. Source-specific reuse terms must be checked before copying.",
   "related": [
-    "repo-small-click",
-    "docs-mdn-content-contracts"
+    "docs-mdn-content-contracts",
+    "docs-study-change-questions",
+    "repo-small-click"
   ]
 }
 ---

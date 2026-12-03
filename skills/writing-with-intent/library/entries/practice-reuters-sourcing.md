@@ -43,10 +43,7 @@
     "scope": "Inspected these standards sections, not the complete Reuters handbook or evidence of newsroom compliance."
   },
   "reuse": "Original annotations and links only; no copied passages, full-article paraphrase, or style-cloning instructions.",
-  "related": [
-    "practice-ap-corrections",
-    "evidence-claim-verification"
-  ]
+  "related": []
 }
 ---
 

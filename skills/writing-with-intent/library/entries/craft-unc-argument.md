@@ -44,8 +44,9 @@
   },
   "reuse": "Original annotations and application contrasts with links; no source passages, examples, images or author-voice imitation redistributed.",
   "related": [
-    "example-serviceberry-situated-concept",
-    "evidence-capability-boundary"
+    "evidence-capability-boundary",
+    "example-self-respect-definition-by-contrast",
+    "example-serviceberry-situated-concept"
   ]
 }
 ---

@@ -53,8 +53,8 @@
   },
   "reuse": "Original contextual annotations and primary links only. No upstream text, code, diagrams or assets redistributed; reuse rights for those artifacts are not inferred.",
   "related": [
-    "system-rust-analyzer-derived-state",
-    "pattern-cqrs-model-separation"
+    "pattern-cqrs-model-separation",
+    "system-rust-analyzer-derived-state"
   ]
 }
 ---

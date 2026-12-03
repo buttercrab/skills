@@ -62,7 +62,6 @@
   },
   "reuse": "Original annotations and source links only. No upstream files or media redistributed; project-specific license statements are evidence, not legal advice.",
   "related": [
-    "quality-npm-workspace-scope",
     "repo-small-p-limit"
   ]
 }

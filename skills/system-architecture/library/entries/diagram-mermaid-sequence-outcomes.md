@@ -49,6 +49,7 @@
   "reuse": "Original annotations and source links only. No upstream images, manuals, implementations or packages redistributed; source-specific asset reuse rights must be checked before copying.",
   "related": [
     "foundation-end-to-end-guarantees",
+    "pattern-request-reply-versus-messaging",
     "system-nats-delivery-effects"
   ]
 }

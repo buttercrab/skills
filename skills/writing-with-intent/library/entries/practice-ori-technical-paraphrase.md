@@ -43,10 +43,7 @@
     "scope": "Read complete main discussion including embedded original and prior-version passages; earlier standalone edition and underlying Science study not independently inspected."
   },
   "reuse": "Original annotations and links only; no copied passages, full-article paraphrase, or style-cloning instructions.",
-  "related": [
-    "craft-gopen-swan-information-order",
-    "practice-ori-attribution"
-  ]
+  "related": []
 }
 ---
 

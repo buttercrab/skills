@@ -45,9 +45,8 @@
   },
   "reuse": "Original annotation and source links only; no papers, figures or third-party assets redistributed. Check source-specific terms before substantial reproduction.",
   "related": [
-    "principle-mixed-initiative",
-    "principle-comparative-critique",
-    "principle-global-name-fields"
+    "principle-global-name-fields",
+    "principle-mixed-initiative"
   ]
 }
 ---

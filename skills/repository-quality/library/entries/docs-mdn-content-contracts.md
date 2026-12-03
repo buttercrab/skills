@@ -72,10 +72,7 @@
     "scope": "Six pinned source artifacts freshly read; current branch SHA resolved through GitHub. No install, generator, linter, CI, preview or published redirect tested."
   },
   "reuse": "Original annotation and source links only; no upstream files, screenshots, paper figures or tooling redistributed. Source-specific reuse terms must be checked before copying.",
-  "related": [
-    "docs-astro-localized-contracts",
-    "docs-diataxis-reader-needs"
-  ]
+  "related": []
 }
 ---
 

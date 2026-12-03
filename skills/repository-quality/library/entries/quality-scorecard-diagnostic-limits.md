@@ -46,7 +46,6 @@
   },
   "reuse": "Original annotations and source links only. Upstream source, standards text, binaries and assets are not redistributed; this is not a legal opinion.",
   "related": [
-    "docs-github-codeowners",
     "quality-slsa-provenance-verification"
   ]
 }

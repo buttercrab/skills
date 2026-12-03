@@ -69,7 +69,8 @@
   },
   "reuse": "Original annotations and primary-source links only; no upstream implementation, images or packages redistributed. License declarations are source facts, not legal advice.",
   "related": [
-    "quality-python-distribution-checks",
+    "repo-small-cobra",
+    "repo-small-pytest",
     "repo-small-requests"
   ]
 }

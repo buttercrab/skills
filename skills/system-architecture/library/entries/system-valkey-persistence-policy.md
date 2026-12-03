@@ -55,10 +55,7 @@
     "scope": "Fresh selected pinned AOF/configuration sections and live first-party persistence text inspected. Intended mechanisms only; no deployment, disk experiment or upstream execution."
   },
   "reuse": "Original contextual annotations and exact source links only. No upstream code, diagrams, assets or packages redistributed; no license or operational assurance inferred.",
-  "related": [
-    "foundation-slo-measurement",
-    "foundation-transaction-isolation"
-  ]
+  "related": []
 }
 ---
 

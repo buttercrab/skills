@@ -52,7 +52,9 @@
   },
   "reuse": "Original annotation and primary-source links only; no standard text, paper, figures or third-party assets redistributed. Preserve W3C/author source-specific terms for substantial reproduction.",
   "related": [
-    "standard-focus-motion"
+    "standard-focus-motion",
+    "standard-wcag-conformance",
+    "tool-axe-core"
   ]
 }
 ---

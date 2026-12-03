@@ -61,10 +61,7 @@
     "scope": "Pinned primary source/configuration/documentation and specified diff portions read. No upstream code, generator, test, build, CI, publication or remote mutation executed."
   },
   "reuse": "Original annotations and source links only. No upstream files or media redistributed; project-specific license statements are evidence, not legal advice.",
-  "related": [
-    "quality-go-module-workspace-boundaries",
-    "quality-generated-source-authority"
-  ]
+  "related": []
 }
 ---
 

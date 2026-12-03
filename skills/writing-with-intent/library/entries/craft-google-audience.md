@@ -51,7 +51,9 @@
   "reuse": "Original annotations and application contrasts with links; no source passages, examples, images or author-voice imitation redistributed.",
   "related": [
     "craft-julia-evans-explanation-gaps",
-    "example-inside-git-inspectable-objects"
+    "example-inside-git-inspectable-objects",
+    "example-life-expectancy-definition-before-causes",
+    "example-words-reader-test"
   ]
 }
 ---

@@ -42,10 +42,7 @@
     "scope": "Whole substantive article body read; linked studies, interactive chart controls and full endnotes not audited."
   },
   "reuse": "Original craft analysis and links only. Do not redistribute the article or imitate the author’s distinctive voice.",
-  "related": [
-    "evidence-claim-verification",
-    "craft-google-audience"
-  ]
+  "related": []
 }
 ---
 

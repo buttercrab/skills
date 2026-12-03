@@ -45,7 +45,8 @@
   "reuse": "Original annotations and application contrasts with links; no source passages, examples, images or author-voice imitation redistributed.",
   "related": [
     "craft-unc-paragraph-development",
-    "example-momentum-revision-reader-questions"
+    "example-momentum-revision-reader-questions",
+    "practice-ori-technical-paraphrase"
   ]
 }
 ---

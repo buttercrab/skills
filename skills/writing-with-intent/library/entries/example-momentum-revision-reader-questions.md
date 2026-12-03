@@ -47,10 +47,7 @@
     "scope": "Actual pinned before/after patch read; published opening inspected, not whole article or interactive behavior."
   },
   "reuse": "Original craft analysis and links only. Do not redistribute the article or imitate the author’s distinctive voice.",
-  "related": [
-    "craft-gopen-swan-information-order",
-    "craft-wisconsin-reverse-outline"
-  ]
+  "related": []
 }
 ---
 

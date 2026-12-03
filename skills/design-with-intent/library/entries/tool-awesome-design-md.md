@@ -47,7 +47,6 @@
   },
   "reuse": "Original annotation and links only. No third-party design document, product assets or branding redistributed; license scope must be checked before copying a selected file.",
   "related": [
-    "skill-create-design-md",
     "tool-mobbin"
   ]
 }

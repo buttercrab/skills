@@ -43,10 +43,7 @@
     "scope": "Fresh reading of entity ambiguity examples, grouping definition, human annotation procedure, 300-paragraph results and scope limitations; no model rerun."
   },
   "reuse": "Original annotations and links only; no upstream prose, poems, datasets or study materials redistributed.",
-  "related": [
-    "evidence-claim-verification",
-    "craft-unc-paragraph-development"
-  ]
+  "related": []
 }
 ---
 

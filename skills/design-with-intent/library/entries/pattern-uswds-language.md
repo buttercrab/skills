@@ -53,9 +53,9 @@
   },
   "reuse": "Original annotation and source links only. No third-party code, fonts, brand assets or screenshots redistributed. License and asset-specific reuse terms were not verified; inspect the applicable upstream terms before copying.",
   "related": [
-    "system-uswds",
-    "system-govuk",
     "principle-multilingual-layout",
+    "system-govuk",
+    "system-uswds",
     "visual-toss-language-composition"
   ],
   "flow_evidence": [

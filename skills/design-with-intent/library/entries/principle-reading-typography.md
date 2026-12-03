@@ -48,7 +48,6 @@
   },
   "reuse": "Original decision annotation and source links only; no original paper, figures, data or third-party assets redistributed. Consult the source's terms for substantial reuse.",
   "related": [
-    "principle-appeal-task-distinction",
     "standard-text-adaptation"
   ]
 }

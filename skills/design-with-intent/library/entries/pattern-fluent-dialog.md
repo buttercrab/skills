@@ -41,8 +41,10 @@
   },
   "reuse": "Original annotation and source links only. No third-party code, fonts, brand assets or screenshots redistributed. License and asset-specific reuse terms were not verified; inspect the applicable upstream terms before copying.",
   "related": [
+    "pattern-primer-action-menu",
+    "pattern-radix-dialog",
     "system-fluent2",
-    "pattern-radix-dialog"
+    "system-radix"
   ],
   "flow_evidence": [
     {

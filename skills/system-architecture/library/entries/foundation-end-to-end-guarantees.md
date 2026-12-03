@@ -43,7 +43,9 @@
   },
   "reuse": "Original annotation and links only. No papers, figures, source packages or upstream assets redistributed; copying terms not adjudicated.",
   "related": [
+    "pattern-retry-budget-and-breaker",
     "pattern-transactional-outbox",
+    "system-kubernetes-reconciliation",
     "system-nats-delivery-effects"
   ]
 }

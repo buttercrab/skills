@@ -42,8 +42,8 @@
   },
   "reuse": "Original annotation and source links only; no upstream files, screenshots, paper figures or tooling redistributed. Source-specific reuse terms must be checked before copying.",
   "related": [
-    "repo-small-go-cmp",
-    "docs-google-change-review"
+    "quality-versioning-and-human-release-notes",
+    "repo-small-go-cmp"
   ]
 }
 ---

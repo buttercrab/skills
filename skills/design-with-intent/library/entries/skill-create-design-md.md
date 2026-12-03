@@ -40,9 +40,9 @@
   },
   "reuse": "Repository LICENSE inspected as MIT at the recorded revision. Original annotation and source links; no upstream code or full instructions copied.",
   "related": [
+    "tool-awesome-design-md",
     "tool-chrome-devtools-css",
-    "tool-figma-mcp",
-    "tool-awesome-design-md"
+    "tool-figma-mcp"
   ]
 }
 ---

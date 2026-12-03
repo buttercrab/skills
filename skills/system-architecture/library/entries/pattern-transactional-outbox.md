@@ -52,8 +52,7 @@
   },
   "reuse": "Original contextual annotations and primary links only. No upstream text, code, diagrams or assets redistributed; reuse rights for those artifacts are not inferred.",
   "related": [
-    "system-nats-delivery-effects",
-    "pattern-saga-compensation"
+    "system-nats-delivery-effects"
   ]
 }
 ---

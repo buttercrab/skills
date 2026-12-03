@@ -41,10 +41,7 @@
     "scope": "Fresh accessible passages cover poem selection, both study designs, Study 1 discrimination results and reader experience. Later PMC requests hit recaptcha and Nature redirected to inaccessible identity service; detailed Study 2 estimates were not re-read."
   },
   "reuse": "Original annotations and links only; no upstream prose, poems, datasets or study materials redistributed.",
-  "related": [
-    "evidence-detector-bias",
-    "evidence-cultural-context"
-  ]
+  "related": []
 }
 ---
 

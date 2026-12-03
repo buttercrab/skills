@@ -57,10 +57,7 @@
     }
   ],
   "reuse": "Original annotation and source links only. No upstream assets or instructions redistributed; page-specific reuse rights not established.",
-  "related": [
-    "flow-signal-usernames",
-    "flow-spotify-jam"
-  ],
+  "related": [],
   "visual_evidence": [
     {
       "url": "https://help.steampowered.com/en/faqs/view/054C-3167-DD7F-49D4?l=english",

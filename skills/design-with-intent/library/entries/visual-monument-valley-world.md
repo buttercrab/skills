@@ -53,8 +53,7 @@
   "reuse": "Source links and original annotations only. No third-party images, fonts, logos, source packages or media redistributed; asset reuse rights not established.",
   "related": [
     "visual-poolsuite-retro-player",
-    "visual-teenage-engineering-object",
-    "standard-focus-motion"
+    "visual-teenage-engineering-object"
   ]
 }
 ---

@@ -42,7 +42,6 @@
   },
   "reuse": "Original craft analysis and links only. Do not redistribute the article or imitate the author’s distinctive voice.",
   "related": [
-    "craft-jack-hart-theme",
     "practice-reuters-sourcing"
   ]
 }

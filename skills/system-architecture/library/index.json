@@ -42,11 +42,12 @@
         "scope": "Fresh official documentation text and selected source examples inspected. No source diagram image was visually viewed, and no parser, renderer, installed tool, generated output or system interaction was executed in this curation."
       },
       "related": [
-        "foundation-quality-scenarios",
-        "diagram-c4-runtime-scenario"
+        "diagram-c4-runtime-scenario",
+        "diagram-structurizr-model-views",
+        "foundation-quality-scenarios"
       ],
       "path": "library/entries/diagram-arc42-consistent-views.md",
-      "card_sha256": "65b398a6b59fe08264fe7b29aa3c1ceed06bd6395a6f56e0bf4cc8ecdf0c28e3",
+      "card_sha256": "fc0bd49d856ef1f205056daa9647b0816ba8857ca02cd718727c896a288e7c69",
       "sources": [
         {
           "url": "https://docs.arc42.org/section-3/",
@@ -113,11 +114,13 @@
         "scope": "Fresh official documentation text and selected source examples inspected. No source diagram image was visually viewed, and no parser, renderer, installed tool, generated output or system interaction was executed in this curation."
       },
       "related": [
+        "diagram-c4-deployment-mapping",
+        "diagram-mermaid-flow-boundaries",
         "foundation-information-hiding",
         "system-postgresql-process-isolation"
       ],
       "path": "library/entries/diagram-c4-context-container.md",
-      "card_sha256": "ed3aee2715a6def3c9b1a60b986cddc6b8dc648bc6e70fd4d1b08a2bb581040e",
+      "card_sha256": "2897bf3cf1b1f311554567ac4383c70c7ad66babef99179253963594b01e0698",
       "sources": [
         {
           "url": "https://c4model.com/diagrams/system-context",
@@ -178,11 +181,13 @@
         "scope": "Fresh official documentation text and selected source examples inspected. No source diagram image was visually viewed, and no parser, renderer, installed tool, generated output or system interaction was executed in this curation."
       },
       "related": [
-        "system-raft-host-integration",
-        "diagram-c4-context-container"
+        "diagram-c4-context-container",
+        "diagram-plantuml-explicit-view-types",
+        "system-postgresql-process-isolation",
+        "system-raft-host-integration"
       ],
       "path": "library/entries/diagram-c4-deployment-mapping.md",
-      "card_sha256": "fbf16230ac28072515cc1da2fc0e6f096279d3b6a0ef2f2a0a3dba431b892efd",
+      "card_sha256": "f31bcb37ef163365c531d28dba664fe57655e5bff9c9b3d65597afe39d8a9a23",
       "sources": [
         {
           "url": "https://c4model.com/diagrams/deployment",
@@ -231,11 +236,14 @@
         "scope": "Fresh official documentation text and selected source examples inspected. No source diagram image was visually viewed, and no parser, renderer, installed tool, generated output or system interaction was executed in this curation."
       },
       "related": [
+        "diagram-arc42-consistent-views",
         "diagram-mermaid-sequence-outcomes",
-        "pattern-transactional-outbox"
+        "diagram-structurizr-model-views",
+        "pattern-transactional-outbox",
+        "system-duckdb-pipeline-dependencies"
       ],
       "path": "library/entries/diagram-c4-runtime-scenario.md",
-      "card_sha256": "909418d5f53455f3d1961402fd3731ebac561d8085525b9d947162138ad43ffa",
+      "card_sha256": "20307471a4ca4518e907bde665380d8cb233323ff0e3b701dbd380d0bff2e2b9",
       "sources": [
         {
           "url": "https://c4model.com/diagrams/dynamic",
@@ -289,7 +297,7 @@
         "diagram-mermaid-parse-boundary"
       ],
       "path": "library/entries/diagram-mermaid-flow-boundaries.md",
-      "card_sha256": "37d7626129b11ba055dbdef3865458a54b915c0bdacadb1c2c4331df8309e4ab",
+      "card_sha256": "7671faad9cba041cbb81773190e5958914662e5d5e42b7caca04152fd8133628",
       "sources": [
         {
           "url": "https://mermaid.js.org/syntax/flowchart.html",
@@ -337,6 +345,7 @@
         "scope": "Fresh official documentation text and selected source examples inspected. No source diagram image was visually viewed, and no parser, renderer, installed tool, generated output or system interaction was executed in this curation."
       },
       "related": [
+        "diagram-mermaid-flow-boundaries",
         "diagram-mermaid-sequence-outcomes",
         "diagram-mermaid-state-ownership"
       ],
@@ -391,11 +400,14 @@
         "scope": "Fresh official documentation text and selected source examples inspected. No source diagram image was visually viewed, and no parser, renderer, installed tool, generated output or system interaction was executed in this curation. The coordinator later syntax-checked this card’s original sketch with Mermaid 12.3.0 and DOM support; no rendering, source-image viewing or system validation was performed. The coordinator also read the official entity-code rule after development outputs exposed unescaped message semicolons."
       },
       "related": [
+        "diagram-c4-runtime-scenario",
+        "diagram-mermaid-parse-boundary",
         "foundation-end-to-end-guarantees",
+        "pattern-request-reply-versus-messaging",
         "system-nats-delivery-effects"
       ],
       "path": "library/entries/diagram-mermaid-sequence-outcomes.md",
-      "card_sha256": "ce555cdfcaa4a52fdeebbbb1d12c12693b16209d3f57c5ebd722f5f1beb681d6",
+      "card_sha256": "e146d39107e6e632676f65623f4cd215247fc4a677d148539a67827ddd4170e5",
       "sources": [
         {
           "url": "https://mermaid.js.org/syntax/sequenceDiagram.html",
@@ -445,11 +457,13 @@
         "scope": "Fresh official documentation text and selected source examples inspected. No source diagram image was visually viewed, and no parser, renderer, installed tool, generated output or system interaction was executed in this curation. The coordinator later syntax-checked this card’s original sketch with Mermaid 12.3.0 and DOM support; no rendering, source-image viewing or system validation was performed."
       },
       "related": [
+        "diagram-mermaid-parse-boundary",
         "foundation-transaction-isolation",
+        "system-kubernetes-reconciliation",
         "system-sqlite-commit-boundaries"
       ],
       "path": "library/entries/diagram-mermaid-state-ownership.md",
-      "card_sha256": "d2ae7ff0509ee6c2a1770cf4b018e013f965e6d1274cfbf3a5231e6e7f6fafc5",
+      "card_sha256": "b697be5734bda150b859667c46fe926c6e51562daa28ae0d28fdba6e0ad69a9f",
       "sources": [
         {
           "url": "https://mermaid.js.org/syntax/stateDiagram.html",
@@ -503,7 +517,7 @@
         "diagram-structurizr-model-views"
       ],
       "path": "library/entries/diagram-plantuml-explicit-view-types.md",
-      "card_sha256": "c2b2cf395a278de69628ebb583b1265922e5c40745770081f184fa6ff0250ce2",
+      "card_sha256": "7980e4e632c50227bab5f567b811e4144d401698c519ef4f6d2c1dbd6542b2e3",
       "sources": [
         {
           "url": "https://plantuml.com/component-diagram",
@@ -558,11 +572,12 @@
         "scope": "Fresh official documentation text and selected source examples inspected. No source diagram image was visually viewed, and no parser, renderer, installed tool, generated output or system interaction was executed in this curation."
       },
       "related": [
+        "diagram-arc42-consistent-views",
         "diagram-c4-runtime-scenario",
-        "diagram-arc42-consistent-views"
+        "diagram-plantuml-explicit-view-types"
       ],
       "path": "library/entries/diagram-structurizr-model-views.md",
-      "card_sha256": "79b99fe2d15a236e550ad0916ee77eaa5e12c96cf8c18afb98605566a1a0c1b9",
+      "card_sha256": "b742ba11ed0950b5dfcae40c8fbe4365a20480a003678a2b16da5fcc0a277f29",
       "sources": [
         {
           "url": "https://docs.structurizr.com/dsl/language",
@@ -636,11 +651,11 @@
         "scope": "Fresh original model, theorem construction and partial-synchrony sections read. Formal result retained under stated assumptions; no implementation or failure injection."
       },
       "related": [
-        "foundation-linearizability-histories",
-        "foundation-flp-model-lead"
+        "foundation-flp-model-lead",
+        "foundation-linearizability-histories"
       ],
       "path": "library/entries/foundation-cap-model.md",
-      "card_sha256": "62945dd481752e6d11fe8bf11fbe13346307cc021bf0172d7d06fa4da4b287b8",
+      "card_sha256": "0beb544c711d62360eb6242f1987e3453423044b306a6b2e3f0e6a8ca9665c0d",
       "sources": [
         {
           "url": "https://sites.cs.ucsb.edu/~rich/class/cs293b-cloud/papers/cap-proof.pdf",
@@ -830,11 +845,14 @@
         "scope": "Fresh original-paper argument, duplicate suppression and sequencing sections read. No current infrastructure, code path or runtime experiment inspected."
       },
       "related": [
+        "diagram-mermaid-sequence-outcomes",
+        "pattern-retry-budget-and-breaker",
         "pattern-transactional-outbox",
+        "system-kubernetes-reconciliation",
         "system-nats-delivery-effects"
       ],
       "path": "library/entries/foundation-end-to-end-guarantees.md",
-      "card_sha256": "c0d6bb1118288ed8b16ede93994f85a9451491ba8c3c97483671fe1626753052",
+      "card_sha256": "8dd473135fe1670d3db39efbf9545f577d620e3bca94b7f164fec14129843c12",
       "sources": [
         {
           "url": "https://web.mit.edu/saltzer/www/publications/endtoend/endtoend.pdf",
@@ -881,7 +899,7 @@
         "system-raft-host-integration"
       ],
       "path": "library/entries/foundation-flp-model-lead.md",
-      "card_sha256": "10e9bc776136d1e62578b6200dc04f1a6639aa365c7ede8c67663e6a85fadb35",
+      "card_sha256": "eab0cc6c207c8401d43bf191d792e8811a406fd8795af05023dcaeacfceccd40",
       "sources": [
         {
           "url": "https://groups.csail.mit.edu/tds/papers/Lynch/jacm85.pdf",
@@ -924,11 +942,14 @@
         "scope": "Fresh selected original-paper model, alternatives and overhead sections read as text. No implementation, experiment or visual figure inspection."
       },
       "related": [
+        "diagram-c4-context-container",
+        "pattern-coarse-boundaries-before-distribution",
         "pattern-ports-and-adapters",
+        "system-bazel-dependency-evaluation",
         "system-rust-analyzer-derived-state"
       ],
       "path": "library/entries/foundation-information-hiding.md",
-      "card_sha256": "fd07cd98e181bf5ed4a41de20ee070b40cbd0fa64165b48a1e3e5c1c12c658af",
+      "card_sha256": "6fbbf8fc3ba512377cb529f0d021adea9458a14cdb5c2effe661ec99a73317af",
       "sources": [
         {
           "url": "https://john.cs.olemiss.edu/~hcc/csci555/notes/localcopy/Parnas_Criteria_Decomposing.pdf",
@@ -974,10 +995,12 @@
       },
       "related": [
         "foundation-cap-model",
-        "foundation-transaction-isolation"
+        "foundation-causal-order",
+        "foundation-transaction-isolation",
+        "system-raft-host-integration"
       ],
       "path": "library/entries/foundation-linearizability-histories.md",
-      "card_sha256": "604d297668f88ffca3b292d5ebe6e218ffab2b358d602707bc255d46041ec224",
+      "card_sha256": "7d9fdc44150626bf61a15e9783801271be8ab2a950d1417c54c050b16f2ca6c5",
       "sources": [
         {
           "url": "https://cs.brown.edu/~mph/HerlihyW90/p463-herlihy.pdf",
@@ -1025,11 +1048,12 @@
         "scope": "Fresh first-party capacity, resource-exhaustion, queue-management and degradation sections read. No load tests, simulations or current Google topology verified."
       },
       "related": [
+        "foundation-slo-measurement",
         "pattern-backpressure-and-bounded-work",
         "pattern-retry-budget-and-breaker"
       ],
       "path": "library/entries/foundation-overload-capacity.md",
-      "card_sha256": "8491556df77dcd0a42d43ca88a2fa462642815cf78a62ac6fb62e7c4e483af2e",
+      "card_sha256": "52aa61924ed617daa6a2f9881b1d4b4e69640b6a8524512438d76a5228d693b4",
       "sources": [
         {
           "url": "https://sre.google/sre-book/handling-overload/",
@@ -1080,11 +1104,12 @@
         "scope": "Fresh method-author overview and scenario forms read. No project scenario validation, empirical comparison or ISO standard text inspected."
       },
       "related": [
-        "foundation-slo-measurement",
-        "diagram-arc42-consistent-views"
+        "diagram-arc42-consistent-views",
+        "foundation-decision-records",
+        "foundation-slo-measurement"
       ],
       "path": "library/entries/foundation-quality-scenarios.md",
-      "card_sha256": "112838030dfda6d072df59129857e24ba31c1ad45f83af21a15850019b9cd619",
+      "card_sha256": "9bc8438459026509060b98e9902c967d525bbdc263be6c6c9106e3666c91341f",
       "sources": [
         {
           "url": "https://docs.arc42.org/section-10/",
@@ -1130,10 +1155,11 @@
       },
       "related": [
         "foundation-overload-capacity",
+        "foundation-quality-scenarios",
         "system-valkey-persistence-policy"
       ],
       "path": "library/entries/foundation-slo-measurement.md",
-      "card_sha256": "b028363beb1ea862b51995b4de4c2ec0f6590951f512281ac6128f89337bfb9a",
+      "card_sha256": "5b497e9fe4e3a1f045ecdfdc8a9278370957c15e9c92f72fa989d9d9c61b915e",
       "sources": [
         {
           "url": "https://sre.google/workbook/implementing-slos/",
@@ -1178,11 +1204,15 @@
         "scope": "Fresh version18 official isolation table, level definitions, anomaly example and retry sections read. No server, transaction or external effect tested."
       },
       "related": [
+        "diagram-mermaid-state-ownership",
+        "foundation-linearizability-histories",
+        "pattern-cqrs-model-separation",
         "pattern-saga-compensation",
-        "system-sqlite-commit-boundaries"
+        "system-sqlite-commit-boundaries",
+        "system-valkey-persistence-policy"
       ],
       "path": "library/entries/foundation-transaction-isolation.md",
-      "card_sha256": "56d1d83a2e8be6410064ea9dba9f91e7507b7aa60545a11ad1c4e7ee1e9f1c92",
+      "card_sha256": "be8753a14b4cc954b5d9536c6c9f8e35f5b5d59d42417e1a663518d909037d6c",
       "sources": [
         {
           "url": "https://www.postgresql.org/docs/18/transaction-iso.html",
@@ -1234,7 +1264,7 @@
         "system-duckdb-pipeline-dependencies"
       ],
       "path": "library/entries/pattern-backpressure-and-bounded-work.md",
-      "card_sha256": "484d2cb1329c3c160c0d53657665100af3f0095a8ebbce084958750de20ae15d",
+      "card_sha256": "b3b6d4eccea5ebd0de7c40ddc53df189c79b208993c266e4d9fe939b49f57ccc",
       "sources": [
         {
           "url": "https://github.com/reactive-streams/reactive-streams-jvm/blob/a625d3aba756e9842ad1291a5b73f5db280b6168/README.md",
@@ -1298,7 +1328,7 @@
         "pattern-coarse-boundaries-before-distribution"
       ],
       "path": "library/entries/pattern-bounded-context-and-state-ownership.md",
-      "card_sha256": "b0738aa5431b42b9e45b4dc29ddcbd9019d4fb9bfa32d44b46632fe9e2649b57",
+      "card_sha256": "b0495ae94e7111b273972d2edf64ed9e39e529e70dcca4cda05c623389b508a1",
       "sources": [
         {
           "url": "https://martinfowler.com/bliki/BoundedContext.html",
@@ -1353,11 +1383,11 @@
         "scope": "Fresh primary sections read as architectural guidance. No upstream implementation, diagram rendering/viewing, test, benchmark, failure injection or deployed service was exercised."
       },
       "related": [
-        "system-rust-analyzer-derived-state",
-        "pattern-cqrs-model-separation"
+        "pattern-cqrs-model-separation",
+        "system-rust-analyzer-derived-state"
       ],
       "path": "library/entries/pattern-cache-aside-authority.md",
-      "card_sha256": "750736d22c686696de6657d1ffb46f292df99ae1a79e2678b357421dfea537e9",
+      "card_sha256": "0e881af5b1dfc33c0a03b8999962b9de0a4ff32c525c9582b6284feebf3e6e79",
       "sources": [
         {
           "url": "https://learn.microsoft.com/en-us/azure/architecture/patterns/cache-aside",
@@ -1409,11 +1439,12 @@
         "scope": "Fresh primary sections read as architectural guidance. No upstream implementation, diagram rendering/viewing, test, benchmark, failure injection or deployed service was exercised."
       },
       "related": [
+        "foundation-conway-coordination",
         "foundation-information-hiding",
         "pattern-bounded-context-and-state-ownership"
       ],
       "path": "library/entries/pattern-coarse-boundaries-before-distribution.md",
-      "card_sha256": "c57a3072ae65cf8fd4793747db45d60ce9c580cdad9f53b06be246d3638745e5",
+      "card_sha256": "b61d7d7989d37c08d1ec9e74fbcfe898d38bfc6cad34dde39f142350426b58e7",
       "sources": [
         {
           "url": "https://martinfowler.com/bliki/MonolithFirst.html",
@@ -1468,11 +1499,12 @@
         "scope": "Fresh primary sections read as architectural guidance. No upstream implementation, diagram rendering/viewing, test, benchmark, failure injection or deployed service was exercised."
       },
       "related": [
-        "pattern-event-sourcing-replay",
-        "foundation-transaction-isolation"
+        "foundation-transaction-isolation",
+        "pattern-cache-aside-authority",
+        "pattern-event-sourcing-replay"
       ],
       "path": "library/entries/pattern-cqrs-model-separation.md",
-      "card_sha256": "63c54ae5a817ad2fad98d23b029b4452b63c4b03ea32e60eff4a7c6aaa8a69f9",
+      "card_sha256": "47b09587770cd664efc0292413e27d72bf2becefa9f76d311c62d2d92907c2aa",
       "sources": [
         {
           "url": "https://martinfowler.com/bliki/CQRS.html",
@@ -1528,11 +1560,11 @@
         "scope": "Fresh primary sections read as architectural guidance. No upstream implementation, diagram rendering/viewing, test, benchmark, failure injection or deployed service was exercised."
       },
       "related": [
-        "system-temporal-replay-activities",
-        "pattern-cqrs-model-separation"
+        "pattern-cqrs-model-separation",
+        "system-temporal-replay-activities"
       ],
       "path": "library/entries/pattern-event-sourcing-replay.md",
-      "card_sha256": "251d210da52140d294c0b7e018467a8e812cf0eb7c9a698eaf6e73e7ee5bb108",
+      "card_sha256": "b890e98376710429c527ff7c40badc2c3de248f591d64c5567eee0780a5a6931",
       "sources": [
         {
           "url": "https://martinfowler.com/eaaDev/EventSourcing.html",
@@ -1588,7 +1620,7 @@
         "pattern-strangler-transitional-architecture"
       ],
       "path": "library/entries/pattern-ports-and-adapters.md",
-      "card_sha256": "ada9aaeae943d744b12f15ef92dd29ff452ae3141977929d74a8070e43a2f414",
+      "card_sha256": "dd5907bf4c274a3bd2451ddcb217ea6930b2b767f4d7a37a91b6c8c942bc8e85",
       "sources": [
         {
           "url": "https://alistair.cockburn.us/hexagonal-architecture",
@@ -1635,11 +1667,12 @@
         "scope": "Fresh primary sections read as architectural guidance. No upstream implementation, diagram rendering/viewing, test, benchmark, failure injection or deployed service was exercised."
       },
       "related": [
-        "pattern-transactional-outbox",
-        "diagram-mermaid-sequence-outcomes"
+        "diagram-mermaid-sequence-outcomes",
+        "foundation-causal-order",
+        "pattern-transactional-outbox"
       ],
       "path": "library/entries/pattern-request-reply-versus-messaging.md",
-      "card_sha256": "da4da7d8e29b9c01a825f0698523d95834d544334c954a5e59f5d7a41af0c424",
+      "card_sha256": "2e88d9d9fa46edc2ecb1d49c0e7d1324e2c884411cb065f2874ea32f555a770e",
       "sources": [
         {
           "url": "https://microservices.io/patterns/communication-style/rpi.html",
@@ -1701,11 +1734,12 @@
         "scope": "Fresh primary sections read as architectural guidance. No upstream implementation, diagram rendering/viewing, test, benchmark, failure injection or deployed service was exercised."
       },
       "related": [
+        "foundation-end-to-end-guarantees",
         "foundation-overload-capacity",
-        "foundation-end-to-end-guarantees"
+        "system-temporal-replay-activities"
       ],
       "path": "library/entries/pattern-retry-budget-and-breaker.md",
-      "card_sha256": "5f74960bc72e591aec46dbab3909d64304c9177a30df9e49c82ab7d42370b32e",
+      "card_sha256": "c398251d167df1d33ee3a9eee66dc29bfcd999064bbc9bc24cc12ab7d0452ee9",
       "sources": [
         {
           "url": "https://d1.awsstatic.com/builderslibrary/pdfs/timeouts-retries-and-backoff-with-jitter.pdf",
@@ -1765,11 +1799,11 @@
         "scope": "Fresh primary sections read as architectural guidance. No upstream implementation, diagram rendering/viewing, test, benchmark, failure injection or deployed service was exercised."
       },
       "related": [
-        "pattern-transactional-outbox",
-        "foundation-transaction-isolation"
+        "foundation-transaction-isolation",
+        "pattern-transactional-outbox"
       ],
       "path": "library/entries/pattern-saga-compensation.md",
-      "card_sha256": "74c6d5ea701c0959d0f7eb18d4e0c26908acba262c5f3e2f4ed3b4bc721148e4",
+      "card_sha256": "036d9d02a2bfb92f19ed3dc177de57993cd30e6f5da4a07d46d06c85248edc44",
       "sources": [
         {
           "url": "https://microservices.io/patterns/data/saga.html",
@@ -1827,7 +1861,7 @@
         "pattern-ports-and-adapters"
       ],
       "path": "library/entries/pattern-strangler-transitional-architecture.md",
-      "card_sha256": "e757a5bedd1c44cebbc8dd1831314f5cc8ec91c4af03d8f721095f52060cb791",
+      "card_sha256": "d9910f0790430cb5f585536caa64eedf75c5f68636cb0c7168f6864f4d99222c",
       "sources": [
         {
           "url": "https://martinfowler.com/bliki/StranglerFigApplication.html",
@@ -1887,11 +1921,14 @@
         "scope": "Fresh primary sections read as architectural guidance. No upstream implementation, diagram rendering/viewing, test, benchmark, failure injection or deployed service was exercised."
       },
       "related": [
-        "system-nats-delivery-effects",
-        "pattern-saga-compensation"
+        "diagram-c4-runtime-scenario",
+        "foundation-end-to-end-guarantees",
+        "pattern-request-reply-versus-messaging",
+        "pattern-saga-compensation",
+        "system-nats-delivery-effects"
       ],
       "path": "library/entries/pattern-transactional-outbox.md",
-      "card_sha256": "817d748286599c8dde7d17050a4c94142639669a4020023db1a29e900511a524",
+      "card_sha256": "2b8211f0606874143b0e2a522b0300955071bd09a6a7aeb96a11c0fad4ba7768",
       "sources": [
         {
           "url": "https://microservices.io/patterns/data/transactional-outbox.html",
@@ -1944,11 +1981,11 @@
         "scope": "Fresh pinned core interfaces and live first-party evaluation/model documentation inspected. No build or cache/invalidation experiment, generated graph or visual rendering."
       },
       "related": [
-        "system-rust-analyzer-derived-state",
-        "foundation-information-hiding"
+        "foundation-information-hiding",
+        "system-rust-analyzer-derived-state"
       ],
       "path": "library/entries/system-bazel-dependency-evaluation.md",
-      "card_sha256": "b69fb27683e7f6226463520774bddb2f797e90d1531ea53501c9bc20dc3879d2",
+      "card_sha256": "35dbff5b77924070b46d4326425e979cb4668c6f9e61e39c317053671699b770",
       "sources": [
         {
           "url": "https://bazel.build/reference/skyframe",
@@ -2004,11 +2041,11 @@
         "scope": "Fresh version-2.0 primary overview and selected pinned executor/pipeline implementation inspected. No query execution, benchmark, pipeline graph capture or rendered diagram."
       },
       "related": [
-        "pattern-backpressure-and-bounded-work",
-        "diagram-c4-runtime-scenario"
+        "diagram-c4-runtime-scenario",
+        "pattern-backpressure-and-bounded-work"
       ],
       "path": "library/entries/system-duckdb-pipeline-dependencies.md",
-      "card_sha256": "1a9567089e4959b8db1f289f250185e3ef38133dcf36db9314a911dd78a04b2b",
+      "card_sha256": "979a55720fd98339c0496e94cce00797a5b896fda1c8379bcc2f91fe371bf959",
       "sources": [
         {
           "url": "https://duckdb.org/docs/2.0/internals/overview",
@@ -2065,11 +2102,11 @@
         "scope": "Fresh selected pinned ReplicaSet/expectation implementation and live controller documentation inspected. No controller/test execution, convergence proof or deployed cluster observation."
       },
       "related": [
-        "foundation-end-to-end-guarantees",
-        "diagram-mermaid-state-ownership"
+        "diagram-mermaid-state-ownership",
+        "foundation-end-to-end-guarantees"
       ],
       "path": "library/entries/system-kubernetes-reconciliation.md",
-      "card_sha256": "6a65cff958771193ed5cdec734e45b57910d91c292486f62dc747d297a293e16",
+      "card_sha256": "0db174db89a596ad28b105959d549726e30683a419a887ba126f919b5c93da0e",
       "sources": [
         {
           "url": "https://kubernetes.io/docs/concepts/architecture/controller/",
@@ -2128,11 +2165,12 @@
         "scope": "Fresh first-party delivery/ack text and selected pinned consumer source inspected. Old route redirect recorded. No broker, external side effect, upstream program or rendered diagram executed."
       },
       "related": [
-        "pattern-transactional-outbox",
-        "foundation-end-to-end-guarantees"
+        "diagram-mermaid-sequence-outcomes",
+        "foundation-end-to-end-guarantees",
+        "pattern-transactional-outbox"
       ],
       "path": "library/entries/system-nats-delivery-effects.md",
-      "card_sha256": "89b37403306292ea101ebc94f7924a1193f557ba775cdf1d64d6950ab612432f",
+      "card_sha256": "1ee3ccee6bfa2019d2df343864bbdc583fd79e2ea2bb7a88053e37c1f638b3ad",
       "sources": [
         {
           "url": "https://docs.nats.io/learn/jetstream/delivery-and-acknowledgment",
@@ -2193,7 +2231,7 @@
         "diagram-c4-deployment-mapping"
       ],
       "path": "library/entries/system-postgresql-process-isolation.md",
-      "card_sha256": "d7954d911c8eca3ee69edb2b4476ba4754791b2ebec6aac7b5d6c1cd314e47c1",
+      "card_sha256": "858b8ad391fe5756950d63a6b33a24d4823da72fa93a11582499967bc2c63d11",
       "sources": [
         {
           "url": "https://www.postgresql.org/docs/current/tutorial-arch.html",
@@ -2251,11 +2289,12 @@
         "scope": "Fresh pinned README, Ready and Storage contracts inspected. No algorithm execution, formal proof reproduction, transport/storage integration or runtime fault testing."
       },
       "related": [
-        "foundation-linearizability-histories",
-        "diagram-c4-deployment-mapping"
+        "diagram-c4-deployment-mapping",
+        "foundation-flp-model-lead",
+        "foundation-linearizability-histories"
       ],
       "path": "library/entries/system-raft-host-integration.md",
-      "card_sha256": "0215f9b38f6b3368f9afcd9fbbc680fa969a4f1fb4bc02384bd51b1dcbf68afb",
+      "card_sha256": "3fceaf1f8bb3b897f6cb8445adc942ce2776c0cef4cbfded3e0607f1c18b7c7d",
       "sources": [
         {
           "url": "https://github.com/etcd-io/raft/blob/c51f010c851edd0dada5af41bafbf68e54617767/README.md",
@@ -2315,10 +2354,11 @@
       },
       "related": [
         "foundation-information-hiding",
-        "pattern-cache-aside-authority"
+        "pattern-cache-aside-authority",
+        "system-bazel-dependency-evaluation"
       ],
       "path": "library/entries/system-rust-analyzer-derived-state.md",
-      "card_sha256": "57cde03f38ec92e6ec730e079cfc7cd6725898f7d73d64308af081dc2339aa04",
+      "card_sha256": "6668e0c1b144535781421f721f7e9158840f30e074a1b54ed07a3dffab9f6e9e",
       "sources": [
         {
           "url": "https://github.com/rust-lang/rust-analyzer/blob/55effabb762bbd0a21c5af530ea447bd6772881d/docs/book/src/contributing/architecture.md",
@@ -2377,11 +2417,11 @@
         "scope": "Fresh selected pinned pager/WAL comments and live first-party rollback documentation inspected. Source-contract interpretation only; no code, crash test, storage experiment or diagram rendering."
       },
       "related": [
-        "foundation-transaction-isolation",
-        "diagram-mermaid-state-ownership"
+        "diagram-mermaid-state-ownership",
+        "foundation-transaction-isolation"
       ],
       "path": "library/entries/system-sqlite-commit-boundaries.md",
-      "card_sha256": "80d2d7678cec58389a13a06c2ff69e3295eb9b443d3e0ac9f5bfbe7d1623eab4",
+      "card_sha256": "506fca345ab5016d0c3777dca3df6919ec5b37fb95a8fe30c09676897a1dfb12",
       "sources": [
         {
           "url": "https://sqlite.org/atomiccommit.html",
@@ -2444,7 +2484,7 @@
         "pattern-retry-budget-and-breaker"
       ],
       "path": "library/entries/system-temporal-replay-activities.md",
-      "card_sha256": "41c787e6a5e3c02cc65a383880e48a9fc263d6ca7a53df03db5542f7e0101cda",
+      "card_sha256": "d867fb2159b4c078918c1627ead726fb9e54cdd5d3b8bd2c2687fee126a4bb35",
       "sources": [
         {
           "url": "https://github.com/temporalio/sdk-go/blob/72dabe87bba70ab346a4688c13b974dc181aa892/workflow/doc.go",
@@ -2506,7 +2546,7 @@
         "foundation-transaction-isolation"
       ],
       "path": "library/entries/system-valkey-persistence-policy.md",
-      "card_sha256": "f30483d3746deb5402eb62ee5ad8ac61b73f785a43fbdfefd3e949fadbed31fa",
+      "card_sha256": "5fd5f12657dc2952fe58c6859710255e5906d6779def290d0c21da03a596a791",
       "sources": [
         {
           "url": "https://valkey.io/topics/persistence/",

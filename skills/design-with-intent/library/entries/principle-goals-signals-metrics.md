@@ -46,8 +46,8 @@
   },
   "reuse": "Original annotation and links to original material; no paper, illustrations or third-party software redistributed. Check source-specific terms before substantial reproduction.",
   "related": [
-    "principle-usability-sampling",
-    "principle-human-ai-control"
+    "principle-human-ai-control",
+    "principle-usability-sampling"
   ]
 }
 ---

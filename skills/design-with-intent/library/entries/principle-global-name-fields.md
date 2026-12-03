@@ -42,6 +42,7 @@
   },
   "reuse": "Original annotation and primary-source links only; no standard text, paper, figures or third-party assets redistributed. Preserve W3C/author source-specific terms for substantial reproduction.",
   "related": [
+    "principle-low-literacy-modalities",
     "principle-multilingual-layout"
   ]
 }

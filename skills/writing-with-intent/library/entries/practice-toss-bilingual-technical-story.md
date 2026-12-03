@@ -51,10 +51,7 @@
     "scope": "Read specified text passages in both versions. Not whole-piece or visual analysis; benchmarks, adoption counts and translations were not independently validated."
   },
   "reuse": "Original annotations and links only; no copied passages, full-article paraphrase, or style-cloning instructions.",
-  "related": [
-    "craft-mailchimp-voice-tone",
-    "practice-korean-public-language"
-  ]
+  "related": []
 }
 ---
 

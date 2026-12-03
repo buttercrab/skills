@@ -73,10 +73,7 @@
     "scope": "Fresh primary repository metadata and selected substantive source/configuration/test/documentation sections inspected at the pinned commit. No upstream code, command, CI, build or release was executed."
   },
   "reuse": "Original annotations and primary-source links only; no upstream implementation, images or packages redistributed. License declarations are source facts, not legal advice.",
-  "related": [
-    "quality-npm-artifact-exports",
-    "repo-large-vscode"
-  ]
+  "related": []
 }
 ---
 

@@ -43,9 +43,7 @@
   },
   "reuse": "Original annotation and links only. No upstream software, screenshots, templates or proprietary assets redistributed.",
   "related": [
-    "tool-awesome-design-md",
-    "tool-penpot",
-    "pattern-apple-onboarding"
+    "tool-penpot"
   ]
 }
 ---

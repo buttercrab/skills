@@ -38,9 +38,8 @@
   },
   "reuse": "Original annotation and links to original material; no paper, illustrations or third-party software redistributed. Check source-specific terms before substantial reproduction.",
   "related": [
-    "principle-mixed-initiative",
-    "principle-contextual-permissions",
-    "principle-informed-choice"
+    "principle-informed-choice",
+    "principle-mixed-initiative"
   ]
 }
 ---

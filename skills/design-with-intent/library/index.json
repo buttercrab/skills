@@ -92,10 +92,11 @@
       },
       "related": [
         "flow-duolingo-guided-path",
-        "flow-meetup-waitlist"
+        "flow-meetup-waitlist",
+        "flow-signal-usernames"
       ],
       "path": "library/entries/flow-discord-community-onboarding.md",
-      "card_sha256": "7ef940cf78ff3796501f2e3b651f58fbb143ca8ed609d94ed43b60d7d3b60744",
+      "card_sha256": "eb2d5585f71469fe196492e79cd753620cc0ee08244874b9985a6424f80c120b",
       "sources": [
         {
           "url": "https://support.discord.com/hc/en-us/articles/11074987197975-Community-Onboarding-FAQ",
@@ -140,10 +141,11 @@
         "scope": "Relevant first-party documented sequence/state account inspected; no authenticated live product workflow exercised."
       },
       "related": [
-        "flow-discord-community-onboarding"
+        "flow-discord-community-onboarding",
+        "visual-duolingo-welcome"
       ],
       "path": "library/entries/flow-duolingo-guided-path.md",
-      "card_sha256": "48e6ad6c834f5a5cdfe6d7ab63f8676f68ed94e436b38bc1d62105f301cfdbc9",
+      "card_sha256": "37ac95d14391d5d9b3ad15ebe15d2539c03c32a0e4a1404fc02979287bca2b25",
       "sources": [
         {
           "url": "https://blog.duolingo.com/new-duolingo-home-screen-design/",
@@ -188,11 +190,12 @@
         "scope": "Relevant first-party documented sequence/state account inspected; no authenticated live product workflow exercised."
       },
       "related": [
+        "flow-google-docs-suggestions",
         "flow-shopify-checkout-layout",
-        "flow-google-docs-suggestions"
+        "pattern-govuk-check-answers"
       ],
       "path": "library/entries/flow-etsy-custom-request.md",
-      "card_sha256": "d2e5802e4585cf170aca8571ea62da57b699e9b29da12239f18a395981ae8be0",
+      "card_sha256": "be1005be50428aa70687395c3ed2eed707da54d86c5ef92fd2d49534538e34ec",
       "sources": [
         {
           "url": "https://help.etsy.com/hc/en-us/articles/115015440167-How-to-Request-a-Personalized-or-Custom-Item",
@@ -236,10 +239,11 @@
         "scope": "Historical first-party redesign account read; embedded blend-mode and clip-content exploration screenshots visually inspected. No authenticated current-product interaction."
       },
       "related": [
-        "flow-linear-triage-decisions"
+        "flow-linear-triage-decisions",
+        "visual-raycast-list-detail"
       ],
       "path": "library/entries/flow-figma-ui3-state-visibility.md",
-      "card_sha256": "cd756d4458fbb974a072998a6b68334d01026823936c3cfb0e990132597bfb20",
+      "card_sha256": "eb2b92f18e966c037616b7f286e6343ef0f358dfd788ccf96836127a5427e5b5",
       "sources": [
         {
           "url": "https://www.figma.com/blog/our-approach-to-designing-ui3/",
@@ -331,11 +335,12 @@
         "scope": "Relevant first-party documented sequence/state account inspected; no authenticated live product workflow exercised."
       },
       "related": [
+        "flow-etsy-custom-request",
         "flow-mediawiki-review-publish",
-        "flow-etsy-custom-request"
+        "flow-zotero-linked-annotations"
       ],
       "path": "library/entries/flow-google-docs-suggestions.md",
-      "card_sha256": "abf8447c3fc186d249a92f4f4de6eb9006e734914dfea62bc448645932d63e33",
+      "card_sha256": "338eae491f5a0afde1641a1bd75400bcc42c40b9a2f4537c5c5cf4198786c3c0",
       "sources": [
         {
           "url": "https://support.google.com/docs/answer/6033474",
@@ -429,11 +434,16 @@
       },
       "related": [
         "flow-figma-ui3-state-visibility",
+        "flow-github-issue-forms",
+        "flow-notion-view-sharing",
+        "flow-slack-catch-up",
         "pattern-carbon-data-table",
-        "principle-goals-signals-metrics"
+        "pattern-carbon-empty-states",
+        "principle-goals-signals-metrics",
+        "visual-linear-product-proof"
       ],
       "path": "library/entries/flow-linear-triage-decisions.md",
-      "card_sha256": "854d962062988d563915ac983130d7bb72fe20d9062fa58ed961c838ce778acd",
+      "card_sha256": "fb60bcb5292fbd2c76712c57ba03da908ef88b7c0e479ee41e54b992d85d0efd",
       "sources": [
         {
           "url": "https://linear.app/docs/triage",
@@ -479,11 +489,11 @@
         "scope": "Relevant first-party documented sequence/state account inspected; no authenticated live product workflow exercised."
       },
       "related": [
-        "flow-google-docs-suggestions",
-        "flow-github-issue-forms"
+        "flow-github-issue-forms",
+        "flow-google-docs-suggestions"
       ],
       "path": "library/entries/flow-mediawiki-review-publish.md",
-      "card_sha256": "640586bcfbd807b7fba2b921cea32bd7395c71dcad72d458733f4a0f5b3c7943",
+      "card_sha256": "1509a4592931747aaf8b162bb678763c4b9583621cce8585d447825c446a144c",
       "sources": [
         {
           "url": "https://www.mediawiki.org/wiki/Help:VisualEditor/User_guide/en",
@@ -527,12 +537,12 @@
         "scope": "Relevant first-party documented sequence/state account inspected; no authenticated live product workflow exercised."
       },
       "related": [
-        "flow-shopify-checkout-layout",
         "flow-discord-community-onboarding",
+        "flow-shopify-checkout-layout",
         "pattern-govuk-error-summary"
       ],
       "path": "library/entries/flow-meetup-waitlist.md",
-      "card_sha256": "4e31810b0aec5cb6560eeb9338c80877aa0763ca275600d0e10d78262371a632",
+      "card_sha256": "fe74aa9b0ac0ce2b3b850891b35b5a7f9c1cc6dc5549356721eaedcfef1c14c2",
       "sources": [
         {
           "url": "https://help.meetup.com/hc/en-us/articles/41229648295181-How-to-Join-an-Event-Waitlist-on-Meetup",
@@ -581,7 +591,7 @@
         "flow-linear-triage-decisions"
       ],
       "path": "library/entries/flow-notion-view-sharing.md",
-      "card_sha256": "088f44c536e94e913924ec99f42f1093ba9a8c2534219d6ea9a157e0a8319b77",
+      "card_sha256": "2afb9db1f913c1ab9cb17a09222003c2840a8612bab348f43506581aa9203d02",
       "sources": [
         {
           "url": "https://www.notion.com/help/views-filters-and-sorts",
@@ -627,10 +637,11 @@
       },
       "related": [
         "flow-etsy-custom-request",
-        "flow-meetup-waitlist"
+        "flow-meetup-waitlist",
+        "system-polaris"
       ],
       "path": "library/entries/flow-shopify-checkout-layout.md",
-      "card_sha256": "dc02c1e85bc501c71af6bc3301a12209de77d3c24435fb03334872aa84d1caae",
+      "card_sha256": "3d96a4265e1a1ff273c7ecb9ebe3662d480b11374878a1a41842eae15a929b7f",
       "sources": [
         {
           "url": "https://help.shopify.com/en/manual/checkout-settings/customize-checkout-configurations/one-page-checkout",
@@ -675,11 +686,11 @@
         "scope": "First-party Android/iOS/Desktop settings and actor-specific contact account read; support website and shared URL are not evidence of a web client. No account settings or messaging exercised."
       },
       "related": [
-        "flow-steam-family-roles",
-        "flow-discord-community-onboarding"
+        "flow-discord-community-onboarding",
+        "flow-steam-family-roles"
       ],
       "path": "library/entries/flow-signal-usernames.md",
-      "card_sha256": "282118e395ff9e418075ec5a6ea1e82bc37e3148643d309d84b93d9b3a425ba1",
+      "card_sha256": "4bae7fb456705a4ee53f42157ecb834d32058c4bdd84780f2f74a79e361f9003",
       "sources": [
         {
           "url": "https://support.signal.org/hc/en-us/articles/6712070553754-Phone-Number-Privacy-and-Usernames",
@@ -725,11 +736,11 @@
         "scope": "Relevant first-party documented sequence/state account inspected; no authenticated live product workflow exercised."
       },
       "related": [
-        "flow-linear-triage-decisions",
-        "flow-google-maps-offline"
+        "flow-google-maps-offline",
+        "flow-linear-triage-decisions"
       ],
       "path": "library/entries/flow-slack-catch-up.md",
-      "card_sha256": "5d81a58e7fd7f15cac8662f28241eeb69048928129630a2173a7e46f1047ddc6",
+      "card_sha256": "835f8769b63fdbb0cc305643c4cc7d4b9ce315e1dc4534e04d447570c6be25e6",
       "sources": [
         {
           "url": "https://slack.com/help/articles/226410907-View-all-your-unread-messages",
@@ -781,7 +792,7 @@
         "principle-low-literacy-modalities"
       ],
       "path": "library/entries/flow-spotify-jam.md",
-      "card_sha256": "39462859fa08476dc85d41ab7e892ddfb807809ce1034c40964f00e61c943f3a",
+      "card_sha256": "fb44abde445c1e8520445fc369e9a5010d4ca16c611117aeef068c77b9adc89d",
       "sources": [
         {
           "url": "https://support.spotify.com/na-en/article/jam/",
@@ -831,7 +842,7 @@
         "flow-spotify-jam"
       ],
       "path": "library/entries/flow-steam-family-roles.md",
-      "card_sha256": "73773716bcbb9087ff7c7fcb181b2c2f7e991abef5e22fad2774e0df6d279175",
+      "card_sha256": "c367253bc204434515178d10a6003612e93a6bab54dfb6698cea9e26d0cf2213",
       "sources": [
         {
           "url": "https://help.steampowered.com/en/faqs/view/054C-3167-DD7F-49D4?l=english",
@@ -877,7 +888,7 @@
         "flow-google-docs-suggestions"
       ],
       "path": "library/entries/flow-zotero-linked-annotations.md",
-      "card_sha256": "9cb56163acefe209cd19521ec9dc747113631a673edc9155c21eb100564f2719",
+      "card_sha256": "02c771605baa7dca7a5d1ee07a2c05dcc1204b5c6a88e964f66801c03c527e24",
       "sources": [
         {
           "url": "https://www.zotero.org/support/pdf_reader",
@@ -917,11 +928,12 @@
         "scope": "Source text inspected; no visual inspection or live component execution."
       },
       "related": [
-        "system-radix",
-        "pattern-primer-action-menu"
+        "pattern-apg-tabs",
+        "pattern-primer-action-menu",
+        "system-radix"
       ],
       "path": "library/entries/pattern-apg-combobox.md",
-      "card_sha256": "43834933dd3028152ec64527def35c3616bc7be7f1a0388644fee47fd2cb4883",
+      "card_sha256": "f68bc4102845c45784438bb230f57f03ce80c6d57ef49153c5d2cb66ddf5e582",
       "sources": [
         {
           "url": "https://www.w3.org/WAI/ARIA/apg/patterns/combobox/",
@@ -962,11 +974,11 @@
         "scope": "Source text inspected; no visual inspection or live component execution."
       },
       "related": [
-        "pattern-material-navigation-bar",
-        "pattern-apg-combobox"
+        "pattern-apg-combobox",
+        "pattern-material-navigation-bar"
       ],
       "path": "library/entries/pattern-apg-tabs.md",
-      "card_sha256": "ffba83c55ef23dc039be50b928721044587d48c4af74d4b618af9e1ac17290de",
+      "card_sha256": "a62ed51a8c77f0a10362f57205b2c53b32e75c6e767f4a12088ef631475c949d",
       "sources": [
         {
           "url": "https://www.w3.org/WAI/ARIA/apg/patterns/tabs/",
@@ -1015,11 +1027,12 @@
         "scope": "Onboarding text inspected in native Chrome; source-described learning paths only; no native tutorial or permission interaction."
       },
       "related": [
+        "pattern-carbon-empty-states",
         "system-apple-hig",
-        "pattern-carbon-empty-states"
+        "tool-mobbin"
       ],
       "path": "library/entries/pattern-apple-onboarding.md",
-      "card_sha256": "ceac95910e26674ac61446925165c5681bb2e578fa9df762aa50f47233d517e0",
+      "card_sha256": "a371cea1bfa97e8ea1c12ddc0600cccd3961167bc1fa4060c0d7eeeeaf58ac6c",
       "sources": [
         {
           "url": "https://developer.apple.com/design/human-interface-guidelines/onboarding",
@@ -1064,11 +1077,13 @@
         "scope": "Guidelines text and native Chrome sizing section inspected. Static density comparisons viewed; no live table actions executed."
       },
       "related": [
+        "flow-linear-triage-decisions",
+        "pattern-carbon-empty-states",
         "system-carbon",
-        "pattern-carbon-empty-states"
+        "system-polaris"
       ],
       "path": "library/entries/pattern-carbon-data-table.md",
-      "card_sha256": "087b60a83b363c665fe91984d6f0cbdbf1658742b1ac00ec361324ac05937314",
+      "card_sha256": "67d8399e0ce20d2285601ae87ae15d2b497aac0ab296d41dd00ea3fbc4918905",
       "sources": [
         {
           "url": "https://www.carbondesignsystem.com/building-blocks/core/components/data-table/guidelines",
@@ -1109,12 +1124,13 @@
         "scope": "Source text inspected; no visual inspection or live component execution."
       },
       "related": [
-        "system-carbon",
+        "flow-linear-triage-decisions",
+        "pattern-apple-onboarding",
         "pattern-carbon-data-table",
-        "flow-linear-triage-decisions"
+        "system-carbon"
       ],
       "path": "library/entries/pattern-carbon-empty-states.md",
-      "card_sha256": "6fa81bfdb6828c028aa9c671f19cb004a73f1c808accf0a7417afcb079b7abe3",
+      "card_sha256": "bb6b200bb1ed34eb5b925b4771ca007dd3da9daf51cc14f2ed46fd982ed82927",
       "sources": [
         {
           "url": "https://www.carbondesignsystem.com/building-blocks/core/patterns/empty-states",
@@ -1157,11 +1173,13 @@
         "scope": "Source text inspected; no visual inspection or live component execution."
       },
       "related": [
+        "pattern-primer-action-menu",
+        "pattern-radix-dialog",
         "system-fluent2",
-        "pattern-radix-dialog"
+        "system-radix"
       ],
       "path": "library/entries/pattern-fluent-dialog.md",
-      "card_sha256": "8d4f22dac259b45aecbc71567cb52f32ecabaedfb7d70b7da4663759c14f0571",
+      "card_sha256": "005325c39c327d992084e6b9cd67f951d077e3a0530dd972458e0a51561449f4",
       "sources": [
         {
           "url": "https://fluent2.microsoft.design/components/web/react/core/dialog/usage",
@@ -1207,12 +1225,14 @@
         "scope": "Pattern explanation and HTML example inspected as text; embedded review screen visually inspected in native Chrome. Correction sequence documented, not executed."
       },
       "related": [
-        "system-govuk",
+        "flow-etsy-custom-request",
+        "pattern-govuk-error-summary",
+        "pattern-govuk-task-list",
         "principle-choice-context",
-        "flow-etsy-custom-request"
+        "system-govuk"
       ],
       "path": "library/entries/pattern-govuk-check-answers.md",
-      "card_sha256": "db8990885dbbdb76167fde339543508a73f670ea676a77bc8604311957f6bd12",
+      "card_sha256": "35e1c41ccf5b7e3110b0ff0b2845a49545babd0365ae16c86cf408ec18f8ac7a",
       "sources": [
         {
           "url": "https://design-system.service.gov.uk/patterns/check-answers/",
@@ -1256,11 +1276,12 @@
         "scope": "Source text inspected; no visual inspection or live component execution."
       },
       "related": [
-        "system-govuk",
-        "pattern-govuk-check-answers"
+        "flow-meetup-waitlist",
+        "pattern-govuk-check-answers",
+        "system-govuk"
       ],
       "path": "library/entries/pattern-govuk-error-summary.md",
-      "card_sha256": "c4e43b25cd797466c5ebafd67ad8d9867874267e96da01328c58667dbb4010bb",
+      "card_sha256": "60bfd24c4a05eeb7a4dbd1593391621f40e0db7329f9afe4e55049105372d58d",
       "sources": [
         {
           "url": "https://design-system.service.gov.uk/components/error-summary/",
@@ -1304,11 +1325,11 @@
         "scope": "Source text inspected; no visual inspection or live component execution."
       },
       "related": [
-        "system-govuk",
-        "pattern-govuk-check-answers"
+        "pattern-govuk-check-answers",
+        "system-govuk"
       ],
       "path": "library/entries/pattern-govuk-task-list.md",
-      "card_sha256": "63cc6d7d9d86e06bee98bd694b07245b990bd3c0e80a18f944743f8157c5a7da",
+      "card_sha256": "2fb861367992c29a3cd13e5d51ad4d7b1d22a427729a47efeded9de8d15e1536",
       "sources": [
         {
           "url": "https://design-system.service.gov.uk/patterns/complete-multiple-tasks/",
@@ -1354,11 +1375,12 @@
       },
       "related": [
         "pattern-apg-tabs",
+        "skill-android-adaptive",
         "system-apple-hig",
-        "skill-android-adaptive"
+        "system-gestalt"
       ],
       "path": "library/entries/pattern-material-navigation-bar.md",
-      "card_sha256": "e886c21407416ae0615002fd44efcbda1df56055ab017fb00c3f7983e341e507",
+      "card_sha256": "50378737764bb159792c5ffcd9077d492755a76c679665b2473b6f13364900f0",
       "sources": [
         {
           "url": "https://m3.material.io/components/navigation-bar/overview",
@@ -1399,12 +1421,12 @@
         "scope": "Source text inspected; no visual inspection or live component execution."
       },
       "related": [
-        "system-primer",
         "pattern-apg-combobox",
-        "pattern-fluent-dialog"
+        "pattern-fluent-dialog",
+        "system-primer"
       ],
       "path": "library/entries/pattern-primer-action-menu.md",
-      "card_sha256": "ebd1d0b59624722bfa03d44a1a705ec4bd0ef267b845e7de122acbc580c58e21",
+      "card_sha256": "1a538edfbff0935f4bdee9cbe083af98112e753225f5350d95bcc53f611a0f43",
       "sources": [
         {
           "url": "https://primer.style/product/components/action-menu/guidelines/",
@@ -1454,13 +1476,13 @@
         "scope": "API documentation read; public demo opened, initial field focus observed, Escape dismissal and trigger-focus return observed in native Chrome. No edit, Save or persistence test."
       },
       "related": [
-        "system-radix",
         "pattern-fluent-dialog",
         "standard-focus-motion",
+        "system-radix",
         "tool-axe-core"
       ],
       "path": "library/entries/pattern-radix-dialog.md",
-      "card_sha256": "410eea7bb3fd9f738a41809bc848bf82ea8bbd610e4ffda1957e8bcea66a5169",
+      "card_sha256": "dc572bdfa7ee9fe0008656060e9f3faa059e93196f69f832b6f01c639e0d3452",
       "sources": [
         {
           "url": "https://www.radix-ui.com/primitives/docs/components/dialog",
@@ -1503,13 +1525,13 @@
         "scope": "Source text inspected; no visual inspection or live component execution."
       },
       "related": [
-        "system-uswds",
-        "system-govuk",
         "principle-multilingual-layout",
+        "system-govuk",
+        "system-uswds",
         "visual-toss-language-composition"
       ],
       "path": "library/entries/pattern-uswds-language.md",
-      "card_sha256": "e486d88580c1b8e40c94363c06e2cad017be27295aae8433806dc6bf63c50273",
+      "card_sha256": "e335f9e9ed6a1d52ee3cfcf5153b027f609b730088314154c0afc6dc2db6c86b",
       "sources": [
         {
           "url": "https://designsystem.digital.gov/patterns/select-a-language/",
@@ -1565,12 +1587,12 @@
         "scope": "Original PDF bodies refreshed; prior same-day method review preserved. These measure brief screenshot ratings or constrained search, not this catalog's interface quality."
       },
       "related": [
-        "principle-reading-typography",
         "principle-perceptual-grouping",
+        "principle-reading-typography",
         "principle-usability-sampling"
       ],
       "path": "library/entries/principle-appeal-task-distinction.md",
-      "card_sha256": "eaeb9923d63b9f3e9fa71b8f9fe93a9a810ea5382d360225b09eea9245de4b33",
+      "card_sha256": "4300e7588d20e3baeecbd77e9a0eddc1fec6d92d7fdcf2eee384627cf7e4c771",
       "sources": [
         {
           "url": "https://www.eecs.harvard.edu/~kgajos/papers/2014/reinecke14visual.pdf",
@@ -1620,11 +1642,13 @@
         "scope": "2010 original PDF retrieved again; the 2015 full-method/correction assessment is retained from earlier same-day source inspection. Its publisher abstract link is a reading locator, not a new full-paper inspection. Different inclusion/model choices do not establish one option count."
       },
       "related": [
+        "pattern-govuk-check-answers",
+        "principle-comparative-critique",
         "principle-navigation-learning",
         "principle-preference-critiquing"
       ],
       "path": "library/entries/principle-choice-context.md",
-      "card_sha256": "bfb229a071f4f76f9a6a53712f4bb4da000321bf66cd78440038b9e6378e83ff",
+      "card_sha256": "2fecca1a7f3b6963a4d148a0b0bf5380dda07cadae0c8b79dab0f495fcd33056",
       "sources": [
         {
           "url": "https://scheibehenne.de/ScheibehenneGreifenederTodd2010.pdf",
@@ -1678,12 +1702,13 @@
         "scope": "Original papers and same-day method review. Bounded thermostat-feedback and web-ad tasks; no agent or current-product evaluation."
       },
       "related": [
-        "principle-preference-critiquing",
         "principle-choice-context",
-        "principle-grounding-feedback"
+        "principle-contextual-elicitation",
+        "principle-grounding-feedback",
+        "principle-preference-critiquing"
       ],
       "path": "library/entries/principle-comparative-critique.md",
-      "card_sha256": "78fcfc44f5def143a970f6960cca20f6c08483123e65048106be7b14694374e9",
+      "card_sha256": "1f03e1f0b71cbc95829385f7f16877d742f54bde719a6abb96ff7f68c6d90efd",
       "sources": [
         {
           "url": "https://www.billbuxton.com/rightDesign.pdf",
@@ -1730,12 +1755,12 @@
         "scope": "Original roadmap and same-day inspected interview guidance; methodological/practitioner advice, not a trial of this catalog workflow."
       },
       "related": [
-        "principle-mixed-initiative",
         "principle-comparative-critique",
-        "principle-global-name-fields"
+        "principle-global-name-fields",
+        "principle-mixed-initiative"
       ],
       "path": "library/entries/principle-contextual-elicitation.md",
-      "card_sha256": "13c6eb6b437306c8aeb7baadf7b296494eae89a7688cb70eb0d814d960ea36f9",
+      "card_sha256": "4493a817fadfbb6b824ce3dfb19155a6636cb7770c979db9733b4f8200aedcbf",
       "sources": [
         {
           "url": "https://www.cs.toronto.edu/~sme/papers/2000/ICSE2000.pdf",
@@ -1785,10 +1810,11 @@
       },
       "related": [
         "principle-human-ai-control",
-        "principle-informed-choice"
+        "principle-informed-choice",
+        "principle-low-literacy-modalities"
       ],
       "path": "library/entries/principle-contextual-permissions.md",
-      "card_sha256": "46be81e7cf05fb62ef981777e321036b378cb507ab38adec3d6c503944e12860",
+      "card_sha256": "41306466f54ff38018cd4e34bd54e558a3506aaae40435e5bc2bf50d4bee12d9",
       "sources": [
         {
           "url": "https://developer.android.com/training/permissions/requesting",
@@ -1838,10 +1864,12 @@
         "scope": "Original explanatory scenarios and field-design implications inspected. Not an exhaustive cultural survey or empirical comparison of this product's forms."
       },
       "related": [
+        "principle-contextual-elicitation",
+        "principle-low-literacy-modalities",
         "principle-multilingual-layout"
       ],
       "path": "library/entries/principle-global-name-fields.md",
-      "card_sha256": "4f8cf1f370bacf64afd18fea58488fac2d8683ba3949ee1d06deba0387afc5cd",
+      "card_sha256": "8834fccf16ddb51b8a59aa4a3ed8c63891e86047bf7caa7c51abb0b479933a5f",
       "sources": [
         {
           "url": "https://www.w3.org/International/questions/qa-personal-names",
@@ -1883,11 +1911,12 @@
         "scope": "Official publication entry and linked four-page author paper inspected; framework/practitioner examples, not a controlled validation of every metric."
       },
       "related": [
-        "principle-usability-sampling",
-        "principle-human-ai-control"
+        "flow-linear-triage-decisions",
+        "principle-human-ai-control",
+        "principle-usability-sampling"
       ],
       "path": "library/entries/principle-goals-signals-metrics.md",
-      "card_sha256": "57d9389e9f085863f93e23d4cee59d0181fe9f9ab1960024c85ce7331fdb6b7b",
+      "card_sha256": "308b11b5a0b9da18043f71a1839c7b8232940946df444e22be04a2da7f0219ae",
       "sources": [
         {
           "url": "https://research.google/pubs/measuring-the-user-experience-on-a-large-scale-user-centered-metrics-for-web-applications/",
@@ -1934,6 +1963,7 @@
         "scope": "Original human-dialogue theory chapter refreshed. Application to agent design-state tracking is a proposed adaptation, not a tested mechanism."
       },
       "related": [
+        "principle-comparative-critique",
         "principle-mixed-initiative",
         "principle-preference-critiquing"
       ],
@@ -1978,12 +2008,13 @@
         "scope": "Original guideline synthesis and practitioner-evaluation paper refreshed. Relevance/clarity evaluation is not causal proof of end-user improvement or generative-agent coverage."
       },
       "related": [
-        "principle-mixed-initiative",
         "principle-contextual-permissions",
-        "principle-informed-choice"
+        "principle-goals-signals-metrics",
+        "principle-informed-choice",
+        "principle-mixed-initiative"
       ],
       "path": "library/entries/principle-human-ai-control.md",
-      "card_sha256": "33d0b6c4d9bce488eb4e44f76623293540304f98a46864946889ade5575d0391",
+      "card_sha256": "b16c947f49ad1fc5692575ffc9f1348a7db3c0158f3348e5b104da2f86a75c35",
       "sources": [
         {
           "url": "https://www.microsoft.com/en-us/research/wp-content/uploads/2019/01/Guidelines-for-Human-AI-Interaction-camera-ready.pdf",
@@ -2026,11 +2057,13 @@
         "scope": "Original taxonomy/method/limitations refreshed; historical text-oriented crawl and expert classification, not a new product audit or modern prevalence estimate."
       },
       "related": [
+        "principle-contextual-permissions",
+        "principle-human-ai-control",
         "principle-preference-critiquing",
-        "principle-contextual-permissions"
+        "visual-finch-companion"
       ],
       "path": "library/entries/principle-informed-choice.md",
-      "card_sha256": "e09380c02d4d2d84d355fd7e244706376beac5ee26d252c5e458405f6b324fd4",
+      "card_sha256": "68ef09a239ceb81eb64af1937abde88f734a18cb3dfe0ba56f2fa1ae8f31af58",
       "sources": [
         {
           "url": "https://arxiv.org/html/1907.07032v2",
@@ -2073,12 +2106,13 @@
         "scope": "2011 original PDF refreshed, prior same-day detailed methods review retained; exploratory 2006 context is supplementary. No contemporary device or locale trial."
       },
       "related": [
+        "flow-spotify-jam",
+        "principle-contextual-permissions",
         "principle-global-name-fields",
-        "principle-multilingual-layout",
-        "principle-contextual-permissions"
+        "principle-multilingual-layout"
       ],
       "path": "library/entries/principle-low-literacy-modalities.md",
-      "card_sha256": "2c37d3cfb02b73576c61e5d0ca0af0fd145ca77fec6318b7fe13cbc2f9c8c70f",
+      "card_sha256": "3b249917818c2123d27694835823a60473008568ce9ba19247f1b54fb1c34fb4",
       "sources": [
         {
           "url": "https://www.microsoft.com/en-us/research/wp-content/uploads/2016/02/ToCHI2711_Medhi.pdf",
@@ -2132,7 +2166,7 @@
         "principle-human-ai-control"
       ],
       "path": "library/entries/principle-mixed-initiative.md",
-      "card_sha256": "8feeb8f536b1d6c89b8aa63bd227d54251cafd51d90c2d7f7f4bd67dba6b963f",
+      "card_sha256": "ddc9556935ea35b9941757b12fa08e7fef81a48a6e430a7ba5eea3f60dbf37a9",
       "sources": [
         {
           "url": "https://erichorvitz.com/chi99horvitz.pdf",
@@ -2173,11 +2207,14 @@
         "scope": "Official explanatory RTL guidance and versioned Hangul draft inspected. Draft status and unfinished sections preserved; no native-reader or browser conformance test."
       },
       "related": [
+        "pattern-uswds-language",
         "principle-global-name-fields",
-        "standard-text-adaptation"
+        "principle-low-literacy-modalities",
+        "standard-text-adaptation",
+        "visual-toss-language-composition"
       ],
       "path": "library/entries/principle-multilingual-layout.md",
-      "card_sha256": "97ec7a3f623d3ab5016fc1acab73eec788b151d4c6f4060ddffce50947063dda",
+      "card_sha256": "312cd6ab66fafb7810678984b5911b133ebea0e81704246e29f9261a2f582060",
       "sources": [
         {
           "url": "https://www.w3.org/International/questions/qa-html-dir",
@@ -2225,10 +2262,12 @@
         "scope": "APG Introduction, Read Me First and button pattern inspected, not executed. Informative patterns illustrate permitted variations; they are not a production-ready design system or universal compatibility guarantees."
       },
       "related": [
-        "standard-focus-motion"
+        "standard-focus-motion",
+        "standard-wcag-conformance",
+        "tool-axe-core"
       ],
       "path": "library/entries/principle-native-semantics.md",
-      "card_sha256": "c8973a3f470f911ebe3645e01c1da3c07a37b020b2f990efefc7b501a352bcb9",
+      "card_sha256": "9643aa7a7bcaa54ded3b51b5ecb0556c86058365e65cf52bd50f3a9eb1c8da6e",
       "sources": [
         {
           "url": "https://www.w3.org/WAI/ARIA/apg/about/introduction/",
@@ -2285,10 +2324,11 @@
       },
       "related": [
         "principle-choice-context",
+        "principle-perceptual-grouping",
         "principle-usability-sampling"
       ],
       "path": "library/entries/principle-navigation-learning.md",
-      "card_sha256": "6f6f4e98f0928d1a4b6f630ab2a59c1562dc43c87375f429cd730e6f469d2de6",
+      "card_sha256": "1caab5c8d30178b90465c2ccd72f7b88fbcf011a10556cf44e016272c2e5957e",
       "sources": [
         {
           "url": "https://www.microsoft.com/en-us/research/wp-content/uploads/2016/12/chi98_webdesign.pdf",
@@ -2336,11 +2376,12 @@
         "scope": "Original theory/discussion texts refreshed and prior research review retained. No new perception experiment or inspected product-screen comparison; no visual-match claim."
       },
       "related": [
+        "principle-appeal-task-distinction",
         "principle-navigation-learning",
         "standard-text-adaptation"
       ],
       "path": "library/entries/principle-perceptual-grouping.md",
-      "card_sha256": "7fa3666edab906bf4a4c46f24fa22a658c2fe36463def9d20efa9269edafec2d",
+      "card_sha256": "cec82b0677897f2ff4246996f1307f2b912365a2a0686c967f3563e63f757051",
       "sources": [
         {
           "url": "https://link.springer.com/content/pdf/10.3758/BF03200760.pdf",
@@ -2389,11 +2430,13 @@
         "scope": "Original model/user-study paper and same-day methodological review; apartment-search setting, not open-ended art-direction validation."
       },
       "related": [
+        "principle-choice-context",
         "principle-comparative-critique",
+        "principle-grounding-feedback",
         "principle-informed-choice"
       ],
       "path": "library/entries/principle-preference-critiquing.md",
-      "card_sha256": "79931c6d51ecd4e7f7dade328c0ac377a431b2e6bbac1e06e6a21571a33ce91c",
+      "card_sha256": "b5d1c115f2a20eddcd596596c184d94a216be8b19fe350d464e94d634fd43073",
       "sources": [
         {
           "url": "https://arxiv.org/pdf/1110.0026",
@@ -2441,7 +2484,7 @@
         "standard-text-adaptation"
       ],
       "path": "library/entries/principle-reading-typography.md",
-      "card_sha256": "9f2a26b426ac80c3c4d6664292c64f541d1b67eb9fdf3d9be3157031520291f3",
+      "card_sha256": "e5abaa474208107b65b07906c8d06de0ea1cf4f992c705f8ebfc614c141c0fd6",
       "sources": [
         {
           "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3428264/",
@@ -2488,11 +2531,12 @@
         "scope": "Original single-product/resampling study and original iterative-testing guidance refreshed. No new participant study or sample-size calculation."
       },
       "related": [
+        "principle-appeal-task-distinction",
         "principle-goals-signals-metrics",
-        "principle-appeal-task-distinction"
+        "principle-navigation-learning"
       ],
       "path": "library/entries/principle-usability-sampling.md",
-      "card_sha256": "b9d5af97aa9155b7013934893c8d452ec86c350ca268f56c2f0664e2aeb9ead6",
+      "card_sha256": "a837e58d33f15d7caddca7d60e42b5418b0537071209bd415d85444cb0d3b5d3",
       "sources": [
         {
           "url": "https://link.springer.com/content/pdf/10.3758/BF03195514.pdf",
@@ -2540,12 +2584,12 @@
         "scope": "Full pinned entrypoint and foldable-tabletop.md inspected; root Apache 2.0 license opening inspected. No build, migration, screenshot or device test."
       },
       "related": [
+        "pattern-material-navigation-bar",
         "skill-swiftui-expert",
-        "tool-playwright",
-        "pattern-material-navigation-bar"
+        "tool-playwright"
       ],
       "path": "library/entries/skill-android-adaptive.md",
-      "card_sha256": "a60e597833fa4b86d6472adcfa453e026e4f2d5e54c609797ce0cd1e89d189c0",
+      "card_sha256": "de5c99b3051885e0a9e2171403f6493dbadc34b816f5bc93e4920368e13775ee",
       "sources": [
         {
           "url": "https://github.com/android/skills/blob/bf68e2d66a992a1e6aeb7e9263293cc23fcbf475/jetpack-compose/adaptive/SKILL.md",
@@ -2633,12 +2677,12 @@
         "scope": "Full pinned instruction body inspected. No tool execution or visual output inspected."
       },
       "related": [
-        "skill-ui-sh-design",
         "skill-fixing-accessibility",
-        "skill-fixing-motion-performance"
+        "skill-fixing-motion-performance",
+        "skill-ui-sh-design"
       ],
       "path": "library/entries/skill-baseline-ui.md",
-      "card_sha256": "30892fefc2a0ccb0ca51b0cdfb1eff075db5516f47a6956f28a04cdead121307",
+      "card_sha256": "bc7630a6822c9f878f53259a705ba40b031e0eedc338eec655e6369c3323baaa",
       "sources": [
         {
           "url": "https://github.com/ibelick/ui-skills/blob/00db7d656719c399c091f3ea138c6f42a7fa4d98/skills/baseline-ui/SKILL.md",
@@ -2680,12 +2724,12 @@
         "scope": "Full pinned skill instruction and schema/export sections inspected; no generated document or CLI execution."
       },
       "related": [
+        "tool-awesome-design-md",
         "tool-chrome-devtools-css",
-        "tool-figma-mcp",
-        "tool-awesome-design-md"
+        "tool-figma-mcp"
       ],
       "path": "library/entries/skill-create-design-md.md",
-      "card_sha256": "22f18d6307766167bafdb8c49a625b564764a2cf5e31256ac80333f3c1e2a003",
+      "card_sha256": "7ea303d9798b71e8bbb0338fc5516d16f9f37faf922c070eb5cce7b6eade3563",
       "sources": [
         {
           "url": "https://github.com/ibelick/ui-skills/blob/00db7d656719c399c091f3ea138c6f42a7fa4d98/skills/create-design-md/SKILL.md",
@@ -2727,12 +2771,14 @@
         "scope": "Full pinned skill instructions and examples inspected; no assistive-technology or browser testing."
       },
       "related": [
+        "skill-baseline-ui",
+        "skill-shadcn-project-guidance",
+        "skill-vercel-web-guidelines",
         "tool-axe-core",
-        "tool-playwright",
-        "skill-vercel-web-guidelines"
+        "tool-playwright"
       ],
       "path": "library/entries/skill-fixing-accessibility.md",
-      "card_sha256": "8bed107c88fecf6158c23b9bd01021634f76edbf14480f9df895f9f82c153a21",
+      "card_sha256": "9bb5b79146b3cfecb917d29536b91c842e1c521ef231826f717a954620750a17",
       "sources": [
         {
           "url": "https://github.com/ibelick/ui-skills/blob/00db7d656719c399c091f3ea138c6f42a7fa4d98/skills/fixing-accessibility/SKILL.md",
@@ -2774,11 +2820,12 @@
         "scope": "Full pinned instruction body inspected; no animation/profiling execution."
       },
       "related": [
-        "tool-lighthouse",
-        "skill-vercel-react-performance"
+        "skill-baseline-ui",
+        "skill-vercel-react-performance",
+        "tool-lighthouse"
       ],
       "path": "library/entries/skill-fixing-motion-performance.md",
-      "card_sha256": "530d6204c874c8d57a2381c5d87c6c521317375ecf1480001fa0868c21229c4e",
+      "card_sha256": "924ebb029007b7fdbc0b2ce748f1277a2feee6cba6cadde1745cf395a535bab0",
       "sources": [
         {
           "url": "https://github.com/ibelick/ui-skills/blob/00db7d656719c399c091f3ea138c6f42a7fa4d98/skills/fixing-motion-performance/SKILL.md",
@@ -2831,7 +2878,7 @@
         "visual-poolsuite-retro-player"
       ],
       "path": "library/entries/skill-impeccable.md",
-      "card_sha256": "6946750869a7de76913a7fb214d56ed6ee8a14c80d269b9d9c68c74eacb64c44",
+      "card_sha256": "30a756699da7523daf8edd6d72e96a32af395b1dfbb568fcd10d0c3aad2165f4",
       "sources": [
         {
           "url": "https://github.com/pbakaus/impeccable/blob/687bc381bc9091bf252c0a05303640561014a425/skill/SKILL.src.md",
@@ -2886,11 +2933,11 @@
         "scope": "Pinned skill instructions and root license inspected; no CLI commands or project modifications executed."
       },
       "related": [
-        "tool-storybook",
-        "skill-fixing-accessibility"
+        "skill-fixing-accessibility",
+        "tool-storybook"
       ],
       "path": "library/entries/skill-shadcn-project-guidance.md",
-      "card_sha256": "7b694c8383bb795286587b1f0a795d61d17b8da1ac01cfc289d2a3837d560685",
+      "card_sha256": "3fa232f83585a26d1035904b8bcf4403cf8c7957611cb082c7b17eecc6c74272",
       "sources": [
         {
           "url": "https://github.com/shadcn-ui/ui/blob/42f3bb63b46a69e52a24bd005cdc9ec15ba7a7b9/skills/shadcn/SKILL.md",
@@ -2937,7 +2984,7 @@
         "tool-penpot"
       ],
       "path": "library/entries/skill-superpowers-brainstorming.md",
-      "card_sha256": "52ea9958cf1b4eb8eb650c8df63535480ba6100f769df4ae9ac6d9748c315664",
+      "card_sha256": "3321c16c9d9070f30a9407d4796e715b37f40447a064ba6e7930b637a3cfad90",
       "sources": [
         {
           "url": "https://github.com/obra/superpowers/blob/22f0b463e7a5e579904dd6211a520321035526f7/skills/brainstorming/SKILL.md",
@@ -2985,7 +3032,7 @@
         "system-apple-hig"
       ],
       "path": "library/entries/skill-swiftui-expert.md",
-      "card_sha256": "6182099d5476669018098bcee791212fca64271b5b0cfff4a537a743b146d87c",
+      "card_sha256": "6ac53ad88d4fc47154d5ad707246721f5c26132b04463788e98096dc51c197d7",
       "sources": [
         {
           "url": "https://github.com/AvdLee/SwiftUI-Agent-Skill/blob/62bd760f005093d1e2e4de5db156e456a5f96400/skills/swiftui-expert-skill/SKILL.md",
@@ -3031,7 +3078,7 @@
         "skill-taster"
       ],
       "path": "library/entries/skill-taste-frontend.md",
-      "card_sha256": "001bdd983bacc20e4ffcb049fbce64f760373f4daae89e0dce73ba809179a5a4",
+      "card_sha256": "c4141b50ad88b0f1c7b0b50f0703021e92b85e60ead80e54f44145e9acd0bf39",
       "sources": [
         {
           "url": "https://github.com/leonxlnx/taste-skill/blob/9b4bf937a1f69348126959c15d2f99a73e65699b/skills/taste-skill/SKILL.md",
@@ -3077,13 +3124,14 @@
         "scope": "Pinned public instruction plus locally inspected brand reference and root license. No detector, component or MCP execution."
       },
       "related": [
-        "skill-ui-sh-design",
         "skill-impeccable",
+        "skill-taste-frontend",
+        "skill-ui-sh-design",
         "skill-ui-ux-pro-max",
         "visual-finch-companion"
       ],
       "path": "library/entries/skill-taster.md",
-      "card_sha256": "b9b67c2e542c3fced6a89deb54147efb7162d4f577db87ec15956368a0008b9a",
+      "card_sha256": "e14800d6c6be169b36e5c2aca979ff2455daa9bac4acef9be401e7a70c428b94",
       "sources": [
         {
           "url": "https://github.com/makim-414/taster/blob/d29fb63275483fda52303b6c65ecd9428e5a2a05/skills/taster/SKILL.md",
@@ -3133,11 +3181,11 @@
       "related": [
         "skill-anthropic-frontend-design",
         "skill-baseline-ui",
-        "tool-ui-sh-picker",
-        "skill-taster"
+        "skill-taster",
+        "tool-ui-sh-picker"
       ],
       "path": "library/entries/skill-ui-sh-design.md",
-      "card_sha256": "36fe17db837ad9b4a3b06dc8176a14083f834040d0c2fa8168766d0d6045ccbf",
+      "card_sha256": "ba8dc0e46cf6b7dd5547e00a1b28fb0faead42e04aec9f912a25851c25d2f330",
       "sources": [
         {
           "url": "local:ui-sh/design/SKILL.md",
@@ -3184,12 +3232,12 @@
         "scope": "Pinned entrypoint Query Contract, domain/stack workflow and persistence boundaries inspected; search/data/scripts not executed."
       },
       "related": [
-        "tool-mobbin",
+        "skill-taster",
         "tool-awesome-design-md",
-        "skill-taster"
+        "tool-mobbin"
       ],
       "path": "library/entries/skill-ui-ux-pro-max.md",
-      "card_sha256": "e36f170471c54f5d4095af110fe6f0e7fa14c6e959a02879ce0524e415bf2b5c",
+      "card_sha256": "fcf46937d8e423c9e7fe220f34ef996de3d888d48f5fe10afcc29442dfad2cec",
       "sources": [
         {
           "url": "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill/blob/b7d5353e0130feb8c5574ef1251f8a1db1873ccb/.claude/skills/ui-ux-pro-max/SKILL.md",
@@ -3231,12 +3279,13 @@
         "scope": "Pinned instruction body and priority categories inspected; no React app or benchmark executed."
       },
       "related": [
-        "tool-playwright",
+        "skill-fixing-motion-performance",
+        "skill-swiftui-expert",
         "tool-lighthouse",
-        "skill-fixing-motion-performance"
+        "tool-playwright"
       ],
       "path": "library/entries/skill-vercel-react-performance.md",
-      "card_sha256": "42c19172d9fda3c56c4078b4cf918ce3ecc184f6b942d6872f3010f7712a4095",
+      "card_sha256": "5b02780f7e8fedee73e5171da9d5ad27655ab4420c24e48910dbf1ac159f445b",
       "sources": [
         {
           "url": "https://github.com/vercel-labs/agent-skills/blob/1a2c79d4e6c4a2283dc2c614b6538cbe1ed5ca62/skills/react-best-practices/SKILL.md",
@@ -3283,7 +3332,7 @@
         "tool-lighthouse"
       ],
       "path": "library/entries/skill-vercel-web-guidelines.md",
-      "card_sha256": "ba6501d0b64ddd37cca6cfa8fbff5debf1d2ab7259662d07e5cc23b87de94e94",
+      "card_sha256": "2df43b6554007f23908acee8519528acdf0dc29ff8357e52da34aac8ffc98a90",
       "sources": [
         {
           "url": "https://github.com/vercel-labs/agent-skills/blob/1a2c79d4e6c4a2283dc2c614b6538cbe1ed5ca62/skills/web-design-guidelines/SKILL.md",
@@ -3330,11 +3379,13 @@
         "scope": "Normative and informative clauses inspected. No keyboard, vestibular-accessibility or browser compatibility test performed."
       },
       "related": [
+        "pattern-radix-dialog",
+        "principle-native-semantics",
         "standard-wcag-conformance",
-        "principle-native-semantics"
+        "visual-monument-valley-world"
       ],
       "path": "library/entries/standard-focus-motion.md",
-      "card_sha256": "dea72479105a16460ec2a915fbc259abcf5f0a1cafb26f00c956605fa984bbf4",
+      "card_sha256": "1937c50fee6eeabd7de8421d20956d20ab310ef5992c610f900d97206d536819",
       "sources": [
         {
           "url": "https://www.w3.org/TR/2024/REC-WCAG22-20241212/",
@@ -3394,6 +3445,9 @@
         "scope": "Versioned normative criteria and live explanatory text inspected. No contrast measurements or rendered adaptation tests of a product."
       },
       "related": [
+        "principle-multilingual-layout",
+        "principle-perceptual-grouping",
+        "principle-reading-typography",
         "standard-wcag-conformance"
       ],
       "path": "library/entries/standard-text-adaptation.md",
@@ -3454,12 +3508,13 @@
         "scope": "Versioned normative standard and conformance sections inspected. No application audit or assistive-technology testing performed."
       },
       "related": [
-        "standard-text-adaptation",
+        "principle-native-semantics",
         "standard-focus-motion",
-        "principle-native-semantics"
+        "standard-text-adaptation",
+        "tool-axe-core"
       ],
       "path": "library/entries/standard-wcag-conformance.md",
-      "card_sha256": "7ac59f316892f7363a7365b914e501fab1e634deb547a48c4288d19a257e15fc",
+      "card_sha256": "e083617f03017681952ceb6e9638fe502e60e1e18c15bb72bdb75a43818cd3ae",
       "sources": [
         {
           "url": "https://www.w3.org/TR/2024/REC-WCAG22-20241212/",
@@ -3506,10 +3561,12 @@
       },
       "related": [
         "pattern-apple-onboarding",
-        "pattern-material-navigation-bar"
+        "pattern-material-navigation-bar",
+        "skill-swiftui-expert",
+        "system-spectrum"
       ],
       "path": "library/entries/system-apple-hig.md",
-      "card_sha256": "50c2384c292c9511b8fef84df3770fe8d03c2cddc594c0ae30043095f8d67939",
+      "card_sha256": "28022812141f106d303ef4e0bbed895d4801c61637e7cea06cc2dec89236a6c0",
       "sources": [
         {
           "url": "https://developer.apple.com/design/human-interface-guidelines/",
@@ -3557,11 +3614,11 @@
         "scope": "Source text inspected; no visual inspection or live component execution."
       },
       "related": [
-        "system-primer",
-        "system-carbon"
+        "system-carbon",
+        "system-primer"
       ],
       "path": "library/entries/system-atlassian.md",
-      "card_sha256": "662fdbe26585216533826e1667d12b905c67e5c263248b5391cb1cac1ac1576d",
+      "card_sha256": "ac3c8729430e7331f0e23195287b65711609a40ffa0e3b87df01ba4e5a077cde",
       "sources": [
         {
           "url": "https://atlassian.design/",
@@ -3610,10 +3667,14 @@
       },
       "related": [
         "pattern-carbon-data-table",
-        "pattern-carbon-empty-states"
+        "pattern-carbon-empty-states",
+        "system-atlassian",
+        "system-fluent2",
+        "system-polaris",
+        "system-spectrum"
       ],
       "path": "library/entries/system-carbon.md",
-      "card_sha256": "201f12164964416571bcdabb4514f76c1b10c258057c3fce074edd56c82fad64",
+      "card_sha256": "b77339992988f2ab8934041edd1fa2f8d2bdc77e2e6ef0ec12ccf8ae6f6eeb28",
       "sources": [
         {
           "url": "https://www.carbondesignsystem.com/",
@@ -3663,7 +3724,7 @@
         "system-carbon"
       ],
       "path": "library/entries/system-fluent2.md",
-      "card_sha256": "b2f6512d314c8ccfa03fa036f4ba12fe41748ea454690932db06de9a2af8ed9e",
+      "card_sha256": "520fb51d1b734cc2cdcb14049193f7267a05372826adede84d37d1dfe1a360c7",
       "sources": [
         {
           "url": "https://fluent2.microsoft.design/",
@@ -3704,11 +3765,11 @@
         "scope": "Public landing text inspected. Foundations and component overview routes exposed insufficient substantive content and later could not be reopened with the text tool. No visual or behavior evidence."
       },
       "related": [
-        "system-spectrum",
-        "pattern-material-navigation-bar"
+        "pattern-material-navigation-bar",
+        "system-spectrum"
       ],
       "path": "library/entries/system-gestalt.md",
-      "card_sha256": "62e6b502d242b4a4290eb6c3bd80b3d6705aa757f2b0139c7cb93a7456a583c1",
+      "card_sha256": "24a43ac81379f74e310c4a3f62c49c81d3cdccd88013cf95e38df1e85057be03",
       "sources": [
         {
           "url": "https://gestalt.pinterest.systems/",
@@ -3766,10 +3827,12 @@
       "related": [
         "pattern-govuk-check-answers",
         "pattern-govuk-error-summary",
-        "pattern-govuk-task-list"
+        "pattern-govuk-task-list",
+        "pattern-uswds-language",
+        "system-uswds"
       ],
       "path": "library/entries/system-govuk.md",
-      "card_sha256": "6c18a6c0e882a129b77c7ff0fa30e49ca53b4de3559768ca0fb7a755c9175f4d",
+      "card_sha256": "24791ac5f277d6f0b4af9246b61f7e450aa29f77a0257086742ade83ed6c6c0e",
       "sources": [
         {
           "url": "https://design-system.service.gov.uk/",
@@ -3808,12 +3871,12 @@
         "scope": "Source text inspected; no visual inspection or live component execution."
       },
       "related": [
-        "system-carbon",
+        "flow-shopify-checkout-layout",
         "pattern-carbon-data-table",
-        "flow-shopify-checkout-layout"
+        "system-carbon"
       ],
       "path": "library/entries/system-polaris.md",
-      "card_sha256": "8c447fd8182a18f920c0b4f32ff769d3a4cf770d4b72988a0858ecdc27eca5eb",
+      "card_sha256": "a7db72a74a7edb5e9606fe8f49d2b3a33b38b2c890d16875c2cdcc26d4b45465",
       "sources": [
         {
           "url": "https://shopify.dev/docs/api/polaris",
@@ -3871,7 +3934,7 @@
         "system-atlassian"
       ],
       "path": "library/entries/system-primer.md",
-      "card_sha256": "72dd49dcecb0124174ce78d359a7e033ef217879ee3b9e31dd25211fc6846807",
+      "card_sha256": "01ab21a6e9d95df1563707c5c8408d23687bf5efb0ec5d97aebc76f00fe1994b",
       "sources": [
         {
           "url": "https://primer.style/",
@@ -3918,12 +3981,12 @@
         "scope": "Source text inspected; no visual inspection or live component execution."
       },
       "related": [
-        "pattern-radix-dialog",
         "pattern-apg-combobox",
-        "pattern-fluent-dialog"
+        "pattern-fluent-dialog",
+        "pattern-radix-dialog"
       ],
       "path": "library/entries/system-radix.md",
-      "card_sha256": "9fa2593fadd49ae6d34bfe1b1335aa068a6a6968e2cd5f256704b29ebc4ceb26",
+      "card_sha256": "4294486067656b91f3c37d1d04ced5cb19a02eccb75c7bea78a79e08587fdbf7",
       "sources": [
         {
           "url": "https://www.radix-ui.com/primitives/docs/overview/introduction",
@@ -3964,11 +4027,12 @@
         "scope": "Landing-page ecosystem and status text inspected; current accordion wrapper navigation inspected, embedded guidance partial. No component behavior or visual appearance evaluated."
       },
       "related": [
+        "system-apple-hig",
         "system-carbon",
-        "system-apple-hig"
+        "system-gestalt"
       ],
       "path": "library/entries/system-spectrum.md",
-      "card_sha256": "12ac636053d542765449a49c81376021348216f30ace191aa9a6a931ca1ce9a9",
+      "card_sha256": "8e6192de9fd56fd926733ede84d14c5ba2a0cbfed1b8524b7656185b7e76593c",
       "sources": [
         {
           "url": "https://spectrum.adobe.com/",
@@ -4021,7 +4085,7 @@
         "system-govuk"
       ],
       "path": "library/entries/system-uswds.md",
-      "card_sha256": "946df51be33c631420e6147381b7def95348d4d472a4e6b949bb3240696ff7fa",
+      "card_sha256": "dd169283ba0707e02a8fd5d5e0ee4ba8fdbb0182d1e7535bdddbbe9ba125c2ea",
       "sources": [
         {
           "url": "https://designsystem.digital.gov/",
@@ -4071,10 +4135,11 @@
       },
       "related": [
         "skill-create-design-md",
+        "skill-ui-ux-pro-max",
         "tool-mobbin"
       ],
       "path": "library/entries/tool-awesome-design-md.md",
-      "card_sha256": "5c5d5b70324b23b7aa0b7577320e1952fe573c810ecdd3d21dfba3c4a6d371c1",
+      "card_sha256": "ac31fc11a2db344733fb79e8632784797a88dfb868e8620b98132242b48b24d1",
       "sources": [
         {
           "url": "https://github.com/VoltAgent/awesome-design-md/blob/fcc70284932276d085f01ef9f83edde90b1258cb/README.md",
@@ -4122,14 +4187,16 @@
         "scope": "API documentation and example test sequence inspected. The engine was not installed or executed."
       },
       "related": [
+        "pattern-radix-dialog",
+        "principle-native-semantics",
         "skill-fixing-accessibility",
-        "tool-playwright",
-        "tool-lighthouse",
+        "skill-vercel-web-guidelines",
         "standard-wcag-conformance",
-        "principle-native-semantics"
+        "tool-lighthouse",
+        "tool-playwright"
       ],
       "path": "library/entries/tool-axe-core.md",
-      "card_sha256": "36f087775a3df8298bf9c285f878bfe1ec44cce09cf8c32f8c39d961a769d313",
+      "card_sha256": "4da48b8136546264e3afba0a949f30989fe977b8701368ebc657e053f6812bf7",
       "sources": [
         {
           "url": "https://github.com/dequelabs/axe-core/blob/develop/doc/API.md",
@@ -4178,10 +4245,11 @@
       },
       "related": [
         "skill-create-design-md",
+        "tool-figma-mcp",
         "tool-lighthouse"
       ],
       "path": "library/entries/tool-chrome-devtools-css.md",
-      "card_sha256": "ac76e6d74e1c0d4f774af0d5f3415c532c7a5756f3e6f05a07cdc9ad6ecbf8fd",
+      "card_sha256": "92f08b7c5d32f9f8554cdc5b78295b3a50727136c3332fb1336ab522e5403f4f",
       "sources": [
         {
           "url": "https://developer.chrome.com/docs/devtools/css",
@@ -4224,11 +4292,11 @@
         "scope": "Official README and SDK FAQ inspected; no editor/collaboration session executed."
       },
       "related": [
-        "tool-penpot",
-        "skill-superpowers-brainstorming"
+        "skill-superpowers-brainstorming",
+        "tool-penpot"
       ],
       "path": "library/entries/tool-excalidraw.md",
-      "card_sha256": "18b9195cb15212e7e256987c75ec1408431c4ea0bc95125d43cd2797bafaa72e",
+      "card_sha256": "8ec001da29065cdb8e96ba900a73184540da9526739e829785d2c72e1cf32029",
       "sources": [
         {
           "url": "https://github.com/excalidraw/excalidraw/blob/master/README.md",
@@ -4281,7 +4349,7 @@
         "tool-chrome-devtools-css"
       ],
       "path": "library/entries/tool-figma-mcp.md",
-      "card_sha256": "e2f07a53ce066b3ad39af78dbaad001cccf84fa88b724558be83396ce55b5228",
+      "card_sha256": "8b0c0885571bb5385e9190f4999cad5c74b4a5be98cae7889ed377d717072887",
       "sources": [
         {
           "url": "https://developers.figma.com/docs/figma-mcp-server/tools-and-prompts/",
@@ -4329,11 +4397,14 @@
         "scope": "Official overview and audit/workflow scope inspected. Lighthouse was not executed."
       },
       "related": [
+        "skill-fixing-motion-performance",
+        "skill-vercel-react-performance",
+        "skill-vercel-web-guidelines",
         "tool-axe-core",
-        "skill-vercel-react-performance"
+        "tool-chrome-devtools-css"
       ],
       "path": "library/entries/tool-lighthouse.md",
-      "card_sha256": "9d76febf24b7e0adcb96eeee6c50074d3eb09e9e8f71396091a6f78be917b33b",
+      "card_sha256": "fe6d59adadf9f2d5e39f4d7b0375bec9b3896f07730cd9144cf14516865be33b",
       "sources": [
         {
           "url": "https://developer.chrome.com/docs/lighthouse/overview",
@@ -4378,12 +4449,13 @@
         "scope": "Public product description inspected only. Search/member content, screenshots and flows uninspected."
       },
       "related": [
+        "pattern-apple-onboarding",
+        "skill-ui-ux-pro-max",
         "tool-awesome-design-md",
-        "tool-penpot",
-        "pattern-apple-onboarding"
+        "tool-penpot"
       ],
       "path": "library/entries/tool-mobbin.md",
-      "card_sha256": "b79103ade7788873d2088d1c358f9d7e3abf136cd23bbcb188f1a8d53ba1a75e",
+      "card_sha256": "3e9efc7de357f49ff3d4712b77d86a34876782a1b438c5688c9d1136862e0379",
       "sources": [
         {
           "url": "https://mobbin.com/",
@@ -4426,11 +4498,13 @@
         "scope": "Official prototyping guide and feature documentation inspected; no prototype viewed or interacted with."
       },
       "related": [
+        "skill-superpowers-brainstorming",
         "tool-excalidraw",
+        "tool-mobbin",
         "tool-ui-sh-picker"
       ],
       "path": "library/entries/tool-penpot.md",
-      "card_sha256": "8cf68616f054f4553fee4b887de6e41f11b36b350180fee769a3564c5ea618ce",
+      "card_sha256": "39ca5ed7d86193ad10cfa0f9b9c9f6ebcc6811a506faa55bfd259d4a01a75dd2",
       "sources": [
         {
           "url": "https://help.penpot.app/user-guide/prototyping-testing/prototyping/",
@@ -4479,11 +4553,14 @@
         "scope": "Official accessibility and visual-comparison documentation inspected. No browser test or screenshot comparison executed."
       },
       "related": [
+        "skill-android-adaptive",
+        "skill-fixing-accessibility",
+        "skill-vercel-react-performance",
         "tool-axe-core",
         "tool-storybook"
       ],
       "path": "library/entries/tool-playwright.md",
-      "card_sha256": "23b0dcfb3d1ec81909246ef13580ce43e3ca8377277ef234f0f8149ab5672575",
+      "card_sha256": "847bb8c8fa9930abd803031f23b1ca11071cade46c0e0f8bfa58058fd71eb6eb",
       "sources": [
         {
           "url": "https://playwright.dev/docs/accessibility-testing",
@@ -4536,7 +4613,7 @@
         "tool-playwright"
       ],
       "path": "library/entries/tool-storybook.md",
-      "card_sha256": "048f41285bd9f80bba715d40c7d9510ec7a7172e0e946a613db726b257a749ea",
+      "card_sha256": "04bf227f43ea22810c7842f7df40a71c877e91d7568d29f30e18c4d2d47623f7",
       "sources": [
         {
           "url": "https://storybook.js.org/docs/writing-stories",
@@ -4588,7 +4665,7 @@
         "tool-penpot"
       ],
       "path": "library/entries/tool-ui-sh-picker.md",
-      "card_sha256": "a2f95cc787bbe663c646ff3de245a9a343a65363afe526dd1edf12067d308e61",
+      "card_sha256": "fcb01e34ef67c0b4b2c61576d9dffe5029b100d80a4adb3f970561e30ba69476",
       "sources": [
         {
           "url": "local:ui-sh/ideas/SKILL.md",
@@ -4635,11 +4712,11 @@
         "scope": "Own native Chrome public HTTPS tab; desktop screenshot viewed directly. Public composition only; no account/product workflow or efficacy tested."
       },
       "related": [
-        "visual-pudding-story-index",
-        "visual-kagi-search-character"
+        "visual-kagi-search-character",
+        "visual-pudding-story-index"
       ],
       "path": "library/entries/visual-arena-text-led-community.md",
-      "card_sha256": "8c4f7ae8e16d6ae130fdd01f55c478028bdfd53327e88614557f8a4dab577922",
+      "card_sha256": "51fc77f4d70cfca674bfe418f6824d4c9957d3373d7622974b1b8d0872ebca2e",
       "sources": [
         {
           "url": "https://www.are.na/",
@@ -4737,11 +4814,13 @@
         "scope": "Own native Chrome public HTTPS tab; actual desktop screenshot inspected. Marketing composition only; no product interaction or efficacy tested."
       },
       "related": [
+        "flow-duolingo-guided-path",
+        "visual-brilliant-visible-problems",
         "visual-finch-companion",
-        "flow-duolingo-guided-path"
+        "visual-kagi-search-character"
       ],
       "path": "library/entries/visual-duolingo-welcome.md",
-      "card_sha256": "d547e5acbb56413ca68fc550df3cfd9a42869c7dfcbc15956fde563353a821c3",
+      "card_sha256": "3c3c66987bc3a3c27a2c9d0d4ddb4aad02447926d8d604ec98db1910fff4e773",
       "sources": [
         {
           "url": "https://www.duolingo.com/",
@@ -4788,11 +4867,14 @@
         "scope": "Own native Chrome public HTTPS tab; actual desktop screenshot inspected. Marketing composition only; no product interaction or efficacy tested."
       },
       "related": [
+        "principle-informed-choice",
+        "skill-taster",
         "visual-duolingo-welcome",
-        "principle-informed-choice"
+        "visual-gentler-streak-data-companion",
+        "visual-headspace-service-branches"
       ],
       "path": "library/entries/visual-finch-companion.md",
-      "card_sha256": "189a87db61e85aeb1376cb6947140ac2d2a2e69c991ca610fccb9fbb1c096645",
+      "card_sha256": "11bfebab2c981e1c555f713f76195ece362615206d3dc4e53b074b4558462950",
       "sources": [
         {
           "url": "https://finchcare.com/",
@@ -4841,10 +4923,11 @@
       },
       "related": [
         "visual-finch-companion",
+        "visual-headspace-service-branches",
         "visual-things-task-hierarchy"
       ],
       "path": "library/entries/visual-gentler-streak-data-companion.md",
-      "card_sha256": "da9d81d74e9aa2587ecbcbcbeea78718771a844dbbe7e4377d47cd2f93170ca5",
+      "card_sha256": "8b2226232c5480ee0cd2841f4285aa1b0b286b13026aa78975bca7908c356a3c",
       "sources": [
         {
           "url": "https://gentlerstories.com/gentlerstreak",
@@ -4891,10 +4974,11 @@
       },
       "related": [
         "visual-finch-companion",
-        "visual-gentler-streak-data-companion"
+        "visual-gentler-streak-data-companion",
+        "visual-toss-language-composition"
       ],
       "path": "library/entries/visual-headspace-service-branches.md",
-      "card_sha256": "0d0d3150a4465ca7bff915f6620e110d443b635d1ab339e5d7598206360a7618",
+      "card_sha256": "0a8b0fbdadb03f24ae8fd38478286ad8180acaeeccfb674e4f4ea26c7cc60e59",
       "sources": [
         {
           "url": "https://www.headspace.com/",
@@ -4940,11 +5024,11 @@
         "scope": "Own native Chrome public HTTPS tab; desktop screenshot viewed directly. Public composition only; no account/product workflow or efficacy tested."
       },
       "related": [
-        "visual-duolingo-welcome",
-        "visual-arena-text-led-community"
+        "visual-arena-text-led-community",
+        "visual-duolingo-welcome"
       ],
       "path": "library/entries/visual-kagi-search-character.md",
-      "card_sha256": "3fc4d3d0253b6a7736a870a8bbe4be272be84a5f18d4abbe5c22f21ba8278799",
+      "card_sha256": "f37f0d6d1417bec74be2f96d5665ef985af44ba9f7a71d7eac57931fb8358fa7",
       "sources": [
         {
           "url": "https://kagi.com/",
@@ -4993,12 +5077,12 @@
         "scope": "Own native Chrome public HTTPS tab; desktop screenshot viewed directly. Public composition only; no account/product workflow or efficacy tested."
       },
       "related": [
+        "flow-linear-triage-decisions",
         "visual-raycast-list-detail",
-        "visual-things-task-hierarchy",
-        "flow-linear-triage-decisions"
+        "visual-things-task-hierarchy"
       ],
       "path": "library/entries/visual-linear-product-proof.md",
-      "card_sha256": "f32bef2b89d3993836fba9353cd86c1b82f71fca452d171f6c3f1c6a33245be0",
+      "card_sha256": "994ee089054e18a362b428d1470e3e2f53e8206bf5617b832ff94d43557b1380",
       "sources": [
         {
           "url": "https://linear.app/",
@@ -5044,12 +5128,12 @@
         "scope": "Own native Chrome navigation from public HTTPS root entry produced a viewed /mv3 game hero. Independent direct /mv3 navigation returned Page not found, so access is partial; no gameplay or installation tested."
       },
       "related": [
+        "standard-focus-motion",
         "visual-poolsuite-retro-player",
-        "visual-teenage-engineering-object",
-        "standard-focus-motion"
+        "visual-teenage-engineering-object"
       ],
       "path": "library/entries/visual-monument-valley-world.md",
-      "card_sha256": "85cf53cadab39390013f7ef3bd47924eccce36cb3ab3cdedfd2023babd3ec231",
+      "card_sha256": "e380a70aad41005c3c238627a48ba134d766d1d09b53e707c17b341fb8e44efa",
       "sources": [
         {
           "url": "https://www.monumentvalleygame.com/?lang=en",
@@ -5097,11 +5181,12 @@
         "scope": "Own native Chrome public HTTPS tab; desktop screenshot viewed directly. Public composition only; no account/product workflow or efficacy tested."
       },
       "related": [
-        "visual-raycast-list-detail",
-        "visual-monument-valley-world"
+        "skill-impeccable",
+        "visual-monument-valley-world",
+        "visual-raycast-list-detail"
       ],
       "path": "library/entries/visual-poolsuite-retro-player.md",
-      "card_sha256": "8bfcc98d9290f5ff3ba55c1ee6518ee1ef2f818f4c6672d3ad5908c3b4d325d7",
+      "card_sha256": "22272730b859dbc8ae34ef4842eb47cdb2e0ce52686a02e1567f677fba36551c",
       "sources": [
         {
           "url": "https://poolsuite.net/",
@@ -5148,10 +5233,11 @@
       },
       "related": [
         "visual-arena-text-led-community",
-        "visual-brilliant-visible-problems"
+        "visual-brilliant-visible-problems",
+        "visual-stripe-press-book-detail"
       ],
       "path": "library/entries/visual-pudding-story-index.md",
-      "card_sha256": "e82bc588ef8475f00284bdb8137a66d23de0ccf874948edb9339f7e58842254a",
+      "card_sha256": "6a14f746650f2679bea2f15cc287da0a9be10d4a4bae95ec8b15b3d5a482ef0a",
       "sources": [
         {
           "url": "https://pudding.cool/",
@@ -5201,12 +5287,13 @@
         "scope": "Own native Chrome public HTTPS tab; desktop screenshot viewed directly. Public composition only; no account/product workflow or efficacy tested."
       },
       "related": [
+        "flow-figma-ui3-state-visibility",
         "visual-linear-product-proof",
         "visual-poolsuite-retro-player",
-        "flow-figma-ui3-state-visibility"
+        "visual-things-task-hierarchy"
       ],
       "path": "library/entries/visual-raycast-list-detail.md",
-      "card_sha256": "54a70ca73c5f740c95da3b820a2559ec91a559d7f7c923d4c4447faed53b5041",
+      "card_sha256": "7c7318109babf3242c72a01d4f6aacb64098b8ce96ba954682560d7b178bfb6f",
       "sources": [
         {
           "url": "https://www.raycast.com/",
@@ -5254,11 +5341,11 @@
         "scope": "Own native Chrome public HTTPS tab; desktop screenshot viewed directly. Public composition only; no account/product workflow or efficacy tested."
       },
       "related": [
-        "visual-teenage-engineering-object",
-        "visual-pudding-story-index"
+        "visual-pudding-story-index",
+        "visual-teenage-engineering-object"
       ],
       "path": "library/entries/visual-stripe-press-book-detail.md",
-      "card_sha256": "823ebb45b860b6ff4d2ef03ac300752b77b3fd868ebb208fac7157c0e45c9ee9",
+      "card_sha256": "366541bd862b80517b7869556cafff3112ef000fec732f315f59da29645c44af",
       "sources": [
         {
           "url": "https://press.stripe.com/nomad-letters",
@@ -5305,11 +5392,11 @@
         "scope": "Own native Chrome public HTTPS tab; desktop screenshot viewed directly. Public composition only; no account/product workflow or efficacy tested."
       },
       "related": [
-        "visual-stripe-press-book-detail",
-        "visual-monument-valley-world"
+        "visual-monument-valley-world",
+        "visual-stripe-press-book-detail"
       ],
       "path": "library/entries/visual-teenage-engineering-object.md",
-      "card_sha256": "c02b59edb46b9db37497dbbf00f345b754a51279cd371f1e3cafe753aecce82d",
+      "card_sha256": "cf5a6683f0102bfee5816859f2a3bf204101c4d5f14c4c4fcdeb639e009fb30d",
       "sources": [
         {
           "url": "https://teenage.engineering/",
@@ -5357,11 +5444,13 @@
         "scope": "Public website composition and embedded Mac/iPhone task-list representations viewed. Native apps were not installed or interacted with."
       },
       "related": [
+        "visual-gentler-streak-data-companion",
         "visual-linear-product-proof",
-        "visual-raycast-list-detail"
+        "visual-raycast-list-detail",
+        "visual-toss-language-composition"
       ],
       "path": "library/entries/visual-things-task-hierarchy.md",
-      "card_sha256": "f8afab6e96b3418ffe627926d4141c21327e8ce0f9111cdd958d7f719f5648c7",
+      "card_sha256": "77f73d6e4cd3deecea8277f4377adb95b6d6a8b3a6aaaae81ccb5e258128dd83",
       "sources": [
         {
           "url": "https://culturedcode.com/things/",
@@ -5409,13 +5498,13 @@
         "scope": "English and Korean public hero screenshots viewed. Visible ENG menu opened and KOR selected; title and URL changed to Korean. No financial feature, download, account or transaction was used."
       },
       "related": [
-        "visual-headspace-service-branches",
-        "visual-things-task-hierarchy",
+        "pattern-uswds-language",
         "principle-multilingual-layout",
-        "pattern-uswds-language"
+        "visual-headspace-service-branches",
+        "visual-things-task-hierarchy"
       ],
       "path": "library/entries/visual-toss-language-composition.md",
-      "card_sha256": "f7713356c817dc9850a5f9096b21164a41cc84c0d065e3f182904a0080b3131c",
+      "card_sha256": "fbfab9c71aed5a4b2830945d156a87f2655b950f2fbcf9283580bdac4e9c1bc7",
       "sources": [
         {
           "url": "https://toss.im/",

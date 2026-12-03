@@ -50,7 +50,9 @@
   "reuse": "Original annotations and links only; no upstream prose, poems, datasets or study materials redistributed.",
   "related": [
     "evidence-entity-coherence",
-    "practice-ori-attribution"
+    "example-life-expectancy-definition-before-causes",
+    "practice-ori-attribution",
+    "practice-reuters-sourcing"
   ]
 }
 ---

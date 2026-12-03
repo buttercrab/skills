@@ -41,7 +41,9 @@
   },
   "reuse": "Original annotation and links only. No papers, figures, source packages or upstream assets redistributed; copying terms not adjudicated.",
   "related": [
+    "pattern-coarse-boundaries-before-distribution",
     "pattern-ports-and-adapters",
+    "system-bazel-dependency-evaluation",
     "system-rust-analyzer-derived-state"
   ]
 }

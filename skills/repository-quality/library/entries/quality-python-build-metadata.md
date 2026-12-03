@@ -47,8 +47,9 @@
   },
   "reuse": "Original annotations and source links only. Upstream source, standards text, binaries and assets are not redistributed; this is not a legal opinion.",
   "related": [
+    "quality-python-distribution-checks",
     "quality-python-import-layout",
-    "quality-python-distribution-checks"
+    "repo-small-requests"
   ]
 }
 ---

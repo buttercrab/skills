@@ -49,10 +49,7 @@
     "scope": "Fresh primary sections read as architectural guidance. No upstream implementation, diagram rendering/viewing, test, benchmark, failure injection or deployed service was exercised."
   },
   "reuse": "Original contextual annotations and primary links only. No upstream text, code, diagrams or assets redistributed; reuse rights for those artifacts are not inferred.",
-  "related": [
-    "foundation-information-hiding",
-    "pattern-bounded-context-and-state-ownership"
-  ]
+  "related": []
 }
 ---
 

@@ -69,8 +69,7 @@
   },
   "reuse": "Original annotations and source links only. No upstream files or media redistributed; project-specific license statements are evidence, not legal advice.",
   "related": [
-    "repo-small-p-limit",
-    "docs-google-change-review"
+    "repo-small-p-limit"
   ]
 }
 ---

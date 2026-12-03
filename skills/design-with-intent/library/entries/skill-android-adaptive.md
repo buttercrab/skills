@@ -41,8 +41,7 @@
   "reuse": "Root LICENSE.txt identifies Apache 2.0; original annotation/source links only. Inspect individual referenced material and dependencies before reuse.",
   "related": [
     "skill-swiftui-expert",
-    "tool-playwright",
-    "pattern-material-navigation-bar"
+    "tool-playwright"
   ]
 }
 ---

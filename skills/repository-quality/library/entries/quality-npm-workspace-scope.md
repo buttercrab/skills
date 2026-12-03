@@ -48,8 +48,8 @@
   },
   "reuse": "Original annotations and source links only. Upstream source, standards text, binaries and assets are not redistributed; this is not a legal opinion.",
   "related": [
-    "repo-large-vscode",
-    "quality-release-planning-workflows"
+    "quality-release-planning-workflows",
+    "repo-large-vscode"
   ]
 }
 ---

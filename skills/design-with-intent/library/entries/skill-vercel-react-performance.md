@@ -40,9 +40,8 @@
   },
   "reuse": "Skill frontmatter declares MIT. Original annotation/source link only; inspect individual dependencies and terms before copying code.",
   "related": [
-    "tool-playwright",
     "tool-lighthouse",
-    "skill-fixing-motion-performance"
+    "tool-playwright"
   ]
 }
 ---

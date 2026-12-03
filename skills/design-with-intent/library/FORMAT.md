@@ -17,7 +17,7 @@ Cards begin with `---`, a JSON object, and `---` on separate lines. JSON is a YA
 | `sources` | Nonempty list of objects with `url`, `title`, `locator`, `revision`; use `not-versioned`/`not-pinned` honestly rather than inventing a revision. Prefer identifiable primary HTTPS URLs. |
 | `evidence` | Object with `mode` (nonempty list), `inspected_at` (ISO date or null), `freshness`, and `scope`. |
 | `reuse` | Nonempty original-note on linking, observed license scope and any unknown copying rights. This catalog does not redistribute third-party packages/assets by default. |
-| `related` | List of existing resource IDs. |
+| `related` | List of existing resource IDs. Each relation is stored once, on the card whose ID sorts first in code-point order (`-` before digits before letters), so it lists only IDs that sort after its own; the generated views and `show` list each relation on both cards. A relation is undirected. |
 
 Evidence mode values: `source-inspected`, `documented-flow`, `visual-inspected`, `interaction-tested`, `empirical`, `conceptual`, `discovery-only`, `partial`. Multiple modes can apply, with `scope` specifying exactly what was inspected. A source-inspected README is not an executed skill. A screenshot is not a tested interaction.
 
@@ -48,6 +48,6 @@ Optional sections can add genuine depth: a short annotated case, related alterna
 
 ## Search and maintenance
 
-The compact index should expose identity, status/access, summary, facets, evidence scope/date and card path. The full card supplies detail. Search labels and text across relevant resource roles before deeply reading candidates; matching should explain both fit and mismatch rather than produce an unexplained universal score.
+The compact index should expose identity, status/access, summary, facets, evidence scope/date, relations and card path. The full card supplies detail. Search labels and text across relevant resource roles before deeply reading candidates; matching should explain both fit and mismatch rather than produce an unexplained universal score.
 
 Use `related` for complementary, alternative or same-family resources and explain the relationship in the body when it is consequential. Related IDs do not imply independent corroboration. Keep discovery notes and source search trails in the repository's research records; operational cards must remain usable after the package is relocated.

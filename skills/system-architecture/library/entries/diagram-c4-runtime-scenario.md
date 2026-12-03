@@ -48,7 +48,9 @@
   "reuse": "Original annotations and source links only. No upstream images, manuals, implementations or packages redistributed; source-specific asset reuse rights must be checked before copying.",
   "related": [
     "diagram-mermaid-sequence-outcomes",
-    "pattern-transactional-outbox"
+    "diagram-structurizr-model-views",
+    "pattern-transactional-outbox",
+    "system-duckdb-pipeline-dependencies"
   ]
 }
 ---

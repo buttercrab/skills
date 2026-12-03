@@ -43,7 +43,6 @@
   },
   "reuse": "Original annotation and links only. No papers, figures, source packages or upstream assets redistributed; copying terms not adjudicated.",
   "related": [
-    "foundation-overload-capacity",
     "system-valkey-persistence-policy"
   ]
 }

@@ -40,7 +40,7 @@
   },
   "reuse": "Original annotation and links only. No upstream software, screenshots, templates or proprietary assets redistributed.",
   "related": [
-    "skill-create-design-md",
+    "tool-figma-mcp",
     "tool-lighthouse"
   ]
 }

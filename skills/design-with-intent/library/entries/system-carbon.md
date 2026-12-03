@@ -40,8 +40,9 @@
   },
   "reuse": "Original annotation and source links only. No third-party code, fonts, brand assets or screenshots redistributed. License and asset-specific reuse terms were not verified; inspect the applicable upstream terms before copying.",
   "related": [
-    "pattern-carbon-data-table",
-    "pattern-carbon-empty-states"
+    "system-fluent2",
+    "system-polaris",
+    "system-spectrum"
   ]
 }
 ---

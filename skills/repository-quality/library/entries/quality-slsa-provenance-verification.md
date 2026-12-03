@@ -45,10 +45,7 @@
     "scope": "Primary documentation sections read. No build, package installation, test, generator, publishing command, authentication change or upstream script executed."
   },
   "reuse": "Original annotations and source links only. Upstream source, standards text, binaries and assets are not redistributed; this is not a legal opinion.",
-  "related": [
-    "quality-reproducible-build-evidence",
-    "quality-scorecard-diagnostic-limits"
-  ]
+  "related": []
 }
 ---
 

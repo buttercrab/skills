@@ -45,6 +45,7 @@
   "reuse": "Original annotations and links only; no upstream prose, poems, datasets or study materials redistributed.",
   "related": [
     "evidence-creativity-and-diversity",
+    "evidence-critical-thinking-self-report",
     "evidence-cultural-context"
   ]
 }

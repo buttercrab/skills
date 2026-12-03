@@ -53,8 +53,7 @@
   },
   "reuse": "Original contextual annotations and primary links only. No upstream text, code, diagrams or assets redistributed; reuse rights for those artifacts are not inferred.",
   "related": [
-    "pattern-event-sourcing-replay",
-    "foundation-transaction-isolation"
+    "pattern-event-sourcing-replay"
   ]
 }
 ---

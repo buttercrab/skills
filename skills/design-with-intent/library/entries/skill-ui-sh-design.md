@@ -40,10 +40,7 @@
   },
   "reuse": "Local provenance/license unresolved. Optional link identifier and original annotation only; no local skill text bundled.",
   "related": [
-    "skill-anthropic-frontend-design",
-    "skill-baseline-ui",
-    "tool-ui-sh-picker",
-    "skill-taster"
+    "tool-ui-sh-picker"
   ]
 }
 ---

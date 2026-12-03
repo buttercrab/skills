@@ -17,7 +17,7 @@ The four schemas intentionally differ: each catalog declares its kinds, facets a
 
 ## 2. Add or refresh the evidence
 
-Search for an existing source before creating an ID. Preserve stable IDs and `related` references when updating; do not delete a card while other cards or reading paths still point to it. A source mirror or changed title is not automatically a new independent resource.
+Search for an existing source before creating an ID. Preserve stable IDs and `related` references when updating; do not delete a card while other cards or reading paths still point to it. A relation is stored once, on the card whose ID sorts first in code-point order, so relating a new card to an existing card whose ID sorts earlier means adding the new ID to that older card's `related`. A source mirror or changed title is not automatically a new independent resource.
 
 Read the actual primary material needed for the claim. Record the source version or inspection date, precise locator, access limits, what transfers and what does not. Source/configuration inspection, visual inspection, tested interaction and empirical outcomes are distinct evidence. Keep original annotations and source links; do not bundle third-party article bodies or assets.
 
@@ -45,7 +45,7 @@ python3 skills/writing-with-intent/scripts/catalog.py show craft-wisconsin-rever
 python3 skills/writing-with-intent/scripts/catalog.py find "reverse outline" --status curated
 ```
 
-Use the ID and terms relevant to your change. Search is literal matching, not semantic ranking; exact facet filters accept only the labels declared in `FACETS`, and `facets` counts the ones current cards use. `show` reads a card directly and can inspect a candidate; a curated-only query deliberately omits other statuses.
+Use the ID and terms relevant to your change. Search is literal matching, not semantic ranking; exact facet filters accept only the labels declared in `FACETS`, and `facets` counts the ones current cards use. `show` prints the card file and a generated line naming the cards that list it as related, and can inspect a candidate. If other cards are invalid it still prints the card and names them, and it exits 2 whenever a card did not load, because that card could hold one of its relations; a curated-only query deliberately omits other statuses.
 
 Review `git status --short` and the affected card, generated views and reading paths. New untracked cards do not appear in ordinary `git diff`; open them too. Check meaningful output changes and related links, not just successful command exits. Building and validating establish structural consistency, not current source truth, reference fit or measured user benefit.
 

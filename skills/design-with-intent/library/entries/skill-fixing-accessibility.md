@@ -40,9 +40,10 @@
   },
   "reuse": "Repository LICENSE inspected as MIT at the recorded revision. Original annotation and source links; no upstream code or full instructions copied.",
   "related": [
+    "skill-shadcn-project-guidance",
+    "skill-vercel-web-guidelines",
     "tool-axe-core",
-    "tool-playwright",
-    "skill-vercel-web-guidelines"
+    "tool-playwright"
   ]
 }
 ---

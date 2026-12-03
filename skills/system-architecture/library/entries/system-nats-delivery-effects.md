@@ -56,10 +56,7 @@
     "scope": "Fresh first-party delivery/ack text and selected pinned consumer source inspected. Old route redirect recorded. No broker, external side effect, upstream program or rendered diagram executed."
   },
   "reuse": "Original contextual annotations and exact source links only. No upstream code, diagrams, assets or packages redistributed; no license or operational assurance inferred.",
-  "related": [
-    "pattern-transactional-outbox",
-    "foundation-end-to-end-guarantees"
-  ]
+  "related": []
 }
 ---
 

@@ -54,8 +54,7 @@
   ],
   "reuse": "Source links and original annotations only. No third-party images, fonts, logos, source packages or media redistributed; asset reuse rights not established.",
   "related": [
-    "visual-teenage-engineering-object",
-    "visual-pudding-story-index"
+    "visual-teenage-engineering-object"
   ]
 }
 ---

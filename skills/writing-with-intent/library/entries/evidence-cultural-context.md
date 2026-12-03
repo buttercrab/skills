@@ -44,8 +44,9 @@
   },
   "reuse": "Original annotations and links only; no upstream prose, poems, datasets or study materials redistributed.",
   "related": [
-    "practice-korean-public-language",
-    "evidence-creativity-and-diversity"
+    "evidence-poetry-readers-and-labels",
+    "example-serviceberry-situated-concept",
+    "practice-korean-public-language"
   ]
 }
 ---

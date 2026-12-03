@@ -43,8 +43,8 @@
   },
   "reuse": "Original craft analysis and links only. Do not redistribute the article or imitate the author’s distinctive voice.",
   "related": [
-    "practice-reuters-sourcing",
-    "practice-ap-corrections"
+    "practice-ap-corrections",
+    "practice-reuters-sourcing"
   ]
 }
 ---

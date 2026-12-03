@@ -44,7 +44,9 @@
   "reuse": "Original annotations and application contrasts with links; no source passages, examples, images or author-voice imitation redistributed.",
   "related": [
     "craft-wisconsin-reverse-outline",
-    "example-hyperbolic-surfaces-reported-explanation"
+    "example-crane-wife-braided-inquiry",
+    "example-hyperbolic-surfaces-reported-explanation",
+    "example-slow-ideas-opening-comparison"
   ]
 }
 ---

@@ -40,10 +40,7 @@
     "scope": "Original model/user-study paper and same-day methodological review; apartment-search setting, not open-ended art-direction validation."
   },
   "reuse": "Original annotation and source links only; no papers, figures or third-party assets redistributed. Check source-specific terms before substantial reproduction.",
-  "related": [
-    "principle-comparative-critique",
-    "principle-informed-choice"
-  ]
+  "related": []
 }
 ---
 

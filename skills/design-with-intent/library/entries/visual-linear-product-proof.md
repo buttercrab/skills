@@ -56,8 +56,7 @@
   "reuse": "Source links and original annotations only. No third-party images, fonts, logos, source packages or media redistributed; asset reuse rights not established.",
   "related": [
     "visual-raycast-list-detail",
-    "visual-things-task-hierarchy",
-    "flow-linear-triage-decisions"
+    "visual-things-task-hierarchy"
   ]
 }
 ---

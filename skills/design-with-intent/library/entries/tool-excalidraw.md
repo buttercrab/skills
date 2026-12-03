@@ -47,8 +47,7 @@
   },
   "reuse": "README declares MIT for the editor; only original annotation/source links provided. Hosted-service terms and third-party assets remain separate.",
   "related": [
-    "tool-penpot",
-    "skill-superpowers-brainstorming"
+    "tool-penpot"
   ]
 }
 ---

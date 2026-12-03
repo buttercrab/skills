@@ -54,8 +54,7 @@
   },
   "reuse": "Original contextual annotations and primary links only. No upstream text, code, diagrams or assets redistributed; reuse rights for those artifacts are not inferred.",
   "related": [
-    "system-temporal-replay-activities",
-    "pattern-cqrs-model-separation"
+    "system-temporal-replay-activities"
   ]
 }
 ---

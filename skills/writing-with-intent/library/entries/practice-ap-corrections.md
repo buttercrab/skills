@@ -43,8 +43,7 @@
   },
   "reuse": "Original annotations and links only; no copied passages, full-article paraphrase, or style-cloning instructions.",
   "related": [
-    "practice-reuters-sourcing",
-    "example-hyperbolic-surfaces-reported-explanation"
+    "practice-reuters-sourcing"
   ]
 }
 ---

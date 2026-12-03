@@ -53,10 +53,7 @@
     "scope": "Fresh version-2.0 primary overview and selected pinned executor/pipeline implementation inspected. No query execution, benchmark, pipeline graph capture or rendered diagram."
   },
   "reuse": "Original contextual annotations and exact source links only. No upstream code, diagrams, assets or packages redistributed; no license or operational assurance inferred.",
-  "related": [
-    "pattern-backpressure-and-bounded-work",
-    "diagram-c4-runtime-scenario"
-  ]
+  "related": []
 }
 ---
 

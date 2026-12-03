@@ -51,7 +51,6 @@
   "reuse": "Root LICENSE inspected as MIT at matching local commit. Original annotations and public reading links; no scripts/assets redistributed.",
   "related": [
     "skill-ui-sh-design",
-    "skill-impeccable",
     "skill-ui-ux-pro-max",
     "visual-finch-companion"
   ]

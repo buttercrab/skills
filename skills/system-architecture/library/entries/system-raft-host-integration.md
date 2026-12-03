@@ -55,10 +55,7 @@
     "scope": "Fresh pinned README, Ready and Storage contracts inspected. No algorithm execution, formal proof reproduction, transport/storage integration or runtime fault testing."
   },
   "reuse": "Original contextual annotations and exact source links only. No upstream code, diagrams, assets or packages redistributed; no license or operational assurance inferred.",
-  "related": [
-    "foundation-linearizability-histories",
-    "diagram-c4-deployment-mapping"
-  ]
+  "related": []
 }
 ---
 

@@ -56,7 +56,7 @@
   "reuse": "Original annotation and source links only. No upstream assets or instructions redistributed; page-specific reuse rights not established.",
   "related": [
     "flow-mediawiki-review-publish",
-    "flow-etsy-custom-request"
+    "flow-zotero-linked-annotations"
   ]
 }
 ---

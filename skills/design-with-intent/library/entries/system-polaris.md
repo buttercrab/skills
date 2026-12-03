@@ -48,11 +48,7 @@
     "scope": "Source text inspected; no visual inspection or live component execution."
   },
   "reuse": "Original annotation and source links only. No third-party code, fonts, brand assets or screenshots redistributed. License and asset-specific reuse terms were not verified; inspect the applicable upstream terms before copying.",
-  "related": [
-    "system-carbon",
-    "pattern-carbon-data-table",
-    "flow-shopify-checkout-layout"
-  ]
+  "related": []
 }
 ---
 

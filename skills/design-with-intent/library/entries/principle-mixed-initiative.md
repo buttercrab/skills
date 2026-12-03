@@ -40,11 +40,7 @@
     "scope": "Original principles/prototype paper inspected; relevant dialogue, control, refinement and memory sections refreshed. No new experiment or current agent trial."
   },
   "reuse": "Original selection annotation with a link to author-hosted paper; no paper text, diagrams or software redistributed. Recheck terms before substantial reuse.",
-  "related": [
-    "principle-contextual-elicitation",
-    "principle-grounding-feedback",
-    "principle-human-ai-control"
-  ]
+  "related": []
 }
 ---
 

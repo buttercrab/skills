@@ -57,7 +57,6 @@
   "reuse": "Original annotation and source links only. No upstream assets or instructions redistributed; page-specific reuse rights not established.",
   "related": [
     "flow-shopify-checkout-layout",
-    "flow-discord-community-onboarding",
     "pattern-govuk-error-summary"
   ]
 }

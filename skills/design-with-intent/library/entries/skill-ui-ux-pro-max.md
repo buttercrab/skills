@@ -45,9 +45,8 @@
   },
   "reuse": "Root LICENSE inspected as MIT. Original annotation/source link only; package contents not copied.",
   "related": [
-    "tool-mobbin",
     "tool-awesome-design-md",
-    "skill-taster"
+    "tool-mobbin"
   ]
 }
 ---

@@ -44,7 +44,6 @@
   },
   "reuse": "Original annotations and links only; no copied passages, full-article paraphrase, or style-cloning instructions.",
   "related": [
-    "evidence-detector-bias",
     "practice-reuters-sourcing"
   ]
 }

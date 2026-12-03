@@ -114,10 +114,12 @@
       },
       "related": [
         "docs-docs-as-code",
-        "docs-github-contribution-entry"
+        "docs-github-contribution-entry",
+        "docs-mdn-content-contracts",
+        "docs-rust-book-source-listings"
       ],
       "path": "library/entries/docs-diataxis-reader-needs.md",
-      "card_sha256": "55d60d28c9f9f7b0ea73bc7a8fac3ed697c60d4e736631cef473cd675dd72391",
+      "card_sha256": "65e05c62324111fdef228d289bb9f3c4fc0f864eb255c3fd3eb1bab5c3724a4d",
       "sources": [
         {
           "url": "https://diataxis.fr/how-to-use-diataxis/",
@@ -165,6 +167,7 @@
         "scope": "Two primary community guides freshly read; linked talks, books and toolchain not followed or treated as inspected evidence."
       },
       "related": [
+        "docs-diataxis-reader-needs",
         "docs-mdn-content-contracts",
         "docs-study-change-questions"
       ],
@@ -218,10 +221,12 @@
       },
       "related": [
         "docs-github-contribution-entry",
-        "quality-scorecard-diagnostic-limits"
+        "docs-study-google-review",
+        "quality-scorecard-diagnostic-limits",
+        "repo-large-godot"
       ],
       "path": "library/entries/docs-github-codeowners.md",
-      "card_sha256": "384cedb98b3d651aaca5009c8d4372ce300b7c95b4a66889006658dc6f7a89df",
+      "card_sha256": "35fd928b719adb1ef289127ff11809c6c872104de94bf6fd61bdefc1d0c7b5d2",
       "sources": [
         {
           "url": "https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-code-owners",
@@ -264,11 +269,14 @@
         "scope": "Official contributor and inherited-community-file guidance freshly read. No organization defaults or live contributor path tested."
       },
       "related": [
-        "repo-small-click",
-        "docs-mdn-content-contracts"
+        "docs-diataxis-reader-needs",
+        "docs-github-codeowners",
+        "docs-mdn-content-contracts",
+        "docs-study-change-questions",
+        "repo-small-click"
       ],
       "path": "library/entries/docs-github-contribution-entry.md",
-      "card_sha256": "95f4f397e555f17833ee48837d3fc0b8de09ebec7888b03210b5a0d595830c96",
+      "card_sha256": "f8c476ebf0981f243c96eefc19ff8117487dde2e3ec737d58b3868d94e6fb23f",
       "sources": [
         {
           "url": "https://docs.github.com/en/communities/setting-up-your-project-for-healthy-contributions/setting-guidelines-for-repository-contributors",
@@ -317,11 +325,13 @@
         "scope": "Two official review-guidance pages freshly read; no change review or organizational rollout executed."
       },
       "related": [
+        "docs-rust-api-contracts",
         "docs-study-google-review",
+        "repo-large-node",
         "repo-small-p-limit"
       ],
       "path": "library/entries/docs-google-change-review.md",
-      "card_sha256": "2f98ca1b773e8eb4cc77b3317fc105cce3eab5694fa80ea082a8e627a612a623",
+      "card_sha256": "a572886c76da2cc390804d9532b8f6010724f90470c7684a83cd596f8eb7b743",
       "sources": [
         {
           "url": "https://google.github.io/eng-practices/review/reviewer/looking-for.html",
@@ -373,10 +383,12 @@
       },
       "related": [
         "docs-astro-localized-contracts",
-        "docs-diataxis-reader-needs"
+        "docs-diataxis-reader-needs",
+        "docs-docs-as-code",
+        "docs-github-contribution-entry"
       ],
       "path": "library/entries/docs-mdn-content-contracts.md",
-      "card_sha256": "cf76180e78d4e0d5e95619bbc4a0d647410c712b0be32dbe28cce76483e822de",
+      "card_sha256": "993476ba477d52174d55908567d2f8f08e5e96f3c820e042a8f9902dd2a480ac",
       "sources": [
         {
           "url": "https://github.com/mdn/content/blob/288e644117c29285df2acf37a2ac97f57546a146/CONTRIBUTING.md",
@@ -450,11 +462,12 @@
         "scope": "Primary Rust API documentation guidance freshly read; no compilation, current Cargo-metadata audit or API completeness measurement."
       },
       "related": [
-        "repo-small-go-cmp",
-        "docs-google-change-review"
+        "docs-google-change-review",
+        "quality-versioning-and-human-release-notes",
+        "repo-small-go-cmp"
       ],
       "path": "library/entries/docs-rust-api-contracts.md",
-      "card_sha256": "8730723c2d17b4df793c69c55bf0f8ce58a09fa8a01879a05a9c6a2045fd4b51",
+      "card_sha256": "6daeb27d608502f70f95293ff106e2c7f1388ffbb9cb89bc0271e5c907bc0313",
       "sources": [
         {
           "url": "https://rust-lang.github.io/api-guidelines/documentation.html",
@@ -500,11 +513,11 @@
         "scope": "Eight pinned repository artifacts freshly read; source includes and CI path followed. No Rust/mdBook/tool download, executable example, package test or release run."
       },
       "related": [
-        "quality-generated-source-authority",
-        "docs-diataxis-reader-needs"
+        "docs-diataxis-reader-needs",
+        "quality-generated-source-authority"
       ],
       "path": "library/entries/docs-rust-book-source-listings.md",
-      "card_sha256": "6bf2930efa52c7376bb64eb7d69a6e47f5e68012cf315551871a99697417d738",
+      "card_sha256": "0864a9809a0c5b4a8beef5a9a670404b76ec23cc2c945b9580c0ddfe6b2962bd",
       "sources": [
         {
           "url": "https://github.com/rust-lang/book/blob/2771df165f092a4fbb9f46b5b2e7450f19010adb/README.md",
@@ -590,11 +603,12 @@
         "scope": "Primary PDF methods, results categories and limitations freshly read. Historical qualitative evidence; no participant data reanalysis or repository experiment."
       },
       "related": [
+        "docs-docs-as-code",
         "docs-github-contribution-entry",
         "repo-small-p-limit"
       ],
       "path": "library/entries/docs-study-change-questions.md",
-      "card_sha256": "3eb091ec155bf96d336e517a080111843f99a77430d372c11bd1f499af1bd0f9",
+      "card_sha256": "5e8ef173d84c23cde907f1f2de0ed7fb26c4d05768b01da4cf1020f3eaa3fccd",
       "sources": [
         {
           "url": "https://www.cs.ubc.ca/~murphy/papers/other/asking-answering-fse06.pdf",
@@ -638,10 +652,13 @@
       },
       "related": [
         "quality-python-distribution-checks",
-        "repo-large-django"
+        "repo-large-cpython",
+        "repo-large-django",
+        "repo-small-go-cmp",
+        "repo-small-pytest"
       ],
       "path": "library/entries/docs-study-coverage-limits.md",
-      "card_sha256": "3e4faf3aef47f159efd1f465a413893dae357f12ce4c461d811f221861d7aef3",
+      "card_sha256": "db52e91e7a6a5549dbdd063d41f78d49dee2e96befa0aea557df67f76935f1da",
       "sources": [
         {
           "url": "https://cs.uwaterloo.ca/~rtholmes/papers/icse_2014_inozemtseva.pdf",
@@ -684,11 +701,11 @@
         "scope": "Primary PDF methods, review mechanics, analyzer feedback and limitations freshly read; historical observational mixed-method evidence."
       },
       "related": [
-        "docs-google-change-review",
-        "docs-github-codeowners"
+        "docs-github-codeowners",
+        "docs-google-change-review"
       ],
       "path": "library/entries/docs-study-google-review.md",
-      "card_sha256": "500f205a831c6cb2daef382bf3c460c7277f9b83e778b3c07ec5120b4682bb4f",
+      "card_sha256": "edf120fdb0b2eaf60489362fc6625d29247fd9fca70350ec4c14bc1c54fa97c7",
       "sources": [
         {
           "url": "https://storage.googleapis.com/gweb-research2023-media/pubtools/4476.pdf",
@@ -733,10 +750,12 @@
       },
       "related": [
         "quality-cargo-workspace-selection",
+        "repo-small-bat",
+        "repo-small-fd",
         "repo-small-ripgrep"
       ],
       "path": "library/entries/quality-cargo-package-boundary.md",
-      "card_sha256": "5361868f1580f26fbd1c21ee993876fe6d0157e1a05c6c9ef2f315353c322822",
+      "card_sha256": "3103356aa8785a011c57e09f4506253fee44b384006628298ea3c60deb28cfac",
       "sources": [
         {
           "url": "https://doc.rust-lang.org/cargo/commands/cargo-package.html",
@@ -785,11 +804,13 @@
         "scope": "Primary documentation sections read. No build, package installation, test, generator, publishing command, authentication change or upstream script executed."
       },
       "related": [
-        "repo-small-uv",
-        "repo-large-rust"
+        "quality-cargo-package-boundary",
+        "repo-large-rust",
+        "repo-small-ripgrep",
+        "repo-small-uv"
       ],
       "path": "library/entries/quality-cargo-workspace-selection.md",
-      "card_sha256": "409b9689811a85e815332ab5e5d085cc3672823682a2eaaadeebcc6537361a19",
+      "card_sha256": "22dc670c946d6843c42490174f807348e24a812828188c0761bdef3845649755",
       "sources": [
         {
           "url": "https://doc.rust-lang.org/cargo/reference/workspaces.html",
@@ -839,12 +860,17 @@
         "scope": "Primary documentation sections read. No build, package installation, test, generator, publishing command, authentication change or upstream script executed."
       },
       "related": [
-        "repo-small-uv",
+        "docs-astro-localized-contracts",
+        "docs-rust-book-source-listings",
+        "repo-large-go",
+        "repo-large-kubernetes",
+        "repo-large-sqlite",
+        "repo-small-bat",
         "repo-small-testify",
-        "repo-large-sqlite"
+        "repo-small-uv"
       ],
       "path": "library/entries/quality-generated-source-authority.md",
-      "card_sha256": "c50b3aaebf26c51623c741f5b52f8a09a9df34aa214f09629230f10533da87b5",
+      "card_sha256": "268456e29c51d258fb6a113fb508979737aef84b9bd8894e75e24d415aa50c45",
       "sources": [
         {
           "url": "https://pkg.go.dev/cmd/go#hdr-Generate_Go_files_by_processing_source",
@@ -895,10 +921,12 @@
       },
       "related": [
         "repo-large-kubernetes",
-        "repo-small-go-cmp"
+        "repo-small-cobra",
+        "repo-small-go-cmp",
+        "repo-small-testify"
       ],
       "path": "library/entries/quality-go-module-workspace-boundaries.md",
-      "card_sha256": "b9fc7d92d928b4b6d0fa6d46e5d19d5fc04203576a1bca407f0a78c71a8db035",
+      "card_sha256": "18ca44b2ba26cafe296666019a122a708df1345bda3005c965e19fd0336e4e28",
       "sources": [
         {
           "url": "https://go.dev/doc/modules/managing-source",
@@ -955,11 +983,11 @@
         "scope": "Primary documentation sections read. No build, package installation, test, generator, publishing command, authentication change or upstream script executed."
       },
       "related": [
-        "repo-small-p-limit",
-        "quality-npm-workspace-scope"
+        "quality-npm-workspace-scope",
+        "repo-small-p-limit"
       ],
       "path": "library/entries/quality-npm-artifact-exports.md",
-      "card_sha256": "b38c2b01017d1014d9d0970f313fec2b32d27488090fb64b09433621bbd1aba4",
+      "card_sha256": "be4c82ee07c9452bab7d39990c3f92e0d702d5ed189f1c8a41caee87e09a1341",
       "sources": [
         {
           "url": "https://docs.npmjs.com/cli/v11/configuring-npm/package-json/",
@@ -1015,11 +1043,12 @@
         "scope": "Primary documentation sections read. No build, package installation, test, generator, publishing command, authentication change or upstream script executed."
       },
       "related": [
-        "repo-large-vscode",
-        "quality-release-planning-workflows"
+        "quality-npm-artifact-exports",
+        "quality-release-planning-workflows",
+        "repo-large-vscode"
       ],
       "path": "library/entries/quality-npm-workspace-scope.md",
-      "card_sha256": "a5bd11c99329214b806a4e37e2e9af1d0a081be2bb6896f41844531ae2bc5819",
+      "card_sha256": "820b5658bc7f1da14fb22eb9075eb59d6b04f1c3d971dc8f5cfee66d85213b00",
       "sources": [
         {
           "url": "https://docs.npmjs.com/cli/v11/using-npm/workspaces/",
@@ -1068,11 +1097,12 @@
         "scope": "Primary documentation sections read. No build, package installation, test, generator, publishing command, authentication change or upstream script executed."
       },
       "related": [
+        "quality-python-distribution-checks",
         "quality-python-import-layout",
-        "quality-python-distribution-checks"
+        "repo-small-requests"
       ],
       "path": "library/entries/quality-python-build-metadata.md",
-      "card_sha256": "3b6ec34319c7c1f413792cee3d6e7e17172ea1f213d3be0251eb774daadc3269",
+      "card_sha256": "ae337d2be41a2c926c17e2f749d5b064713fe0d6954474b402dccf372687cb0f",
       "sources": [
         {
           "url": "https://packaging.python.org/en/latest/guides/writing-pyproject-toml/",
@@ -1122,11 +1152,13 @@
         "scope": "Primary documentation sections read. No build, package installation, test, generator, publishing command, authentication change or upstream script executed."
       },
       "related": [
-        "repo-small-click",
-        "docs-study-coverage-limits"
+        "docs-study-coverage-limits",
+        "quality-python-build-metadata",
+        "repo-large-django",
+        "repo-small-click"
       ],
       "path": "library/entries/quality-python-distribution-checks.md",
-      "card_sha256": "c91270494f5af93bd0e54f13fd4038fda3b22916b1bc04ba846a61de5921701e",
+      "card_sha256": "7190e7cdd7c00062ff39fca753a44e9dcccca3f6f4d61b6341ecdc25b9cff0c4",
       "sources": [
         {
           "url": "https://peps.python.org/pep-0660/",
@@ -1182,11 +1214,11 @@
         "scope": "Primary documentation sections read. No build, package installation, test, generator, publishing command, authentication change or upstream script executed."
       },
       "related": [
-        "repo-small-flask",
-        "quality-python-build-metadata"
+        "quality-python-build-metadata",
+        "repo-small-flask"
       ],
       "path": "library/entries/quality-python-import-layout.md",
-      "card_sha256": "199167115b0517ad4b43096078b3d22cabdd040220647cd339b79fa702a5fd74",
+      "card_sha256": "fcfe697fb7b828a57a930d547672d027734d22375ab60bc4945536fe2f8b4b3b",
       "sources": [
         {
           "url": "https://packaging.python.org/en/latest/discussions/src-layout-vs-flat-layout/",
@@ -1237,11 +1269,11 @@
         "scope": "Pinned Release Please README/manifest guide and selected implementation methods read; pinned Changesets README/obsolete-doc notice and linked current guide/CLI pages read. Source/configuration and documented commands only; no release behavior executed."
       },
       "related": [
-        "quality-versioning-and-human-release-notes",
-        "quality-npm-workspace-scope"
+        "quality-npm-workspace-scope",
+        "quality-versioning-and-human-release-notes"
       ],
       "path": "library/entries/quality-release-planning-workflows.md",
-      "card_sha256": "bcc04f1efad03718b28eeae6490672ae83c33ccf37f9a09de13a9b34f5f0ec9d",
+      "card_sha256": "e80772a7f419cfc4ba2b41b0dbffc30870255736d5e90c80606225659efcfb5a",
       "sources": [
         {
           "url": "https://github.com/googleapis/release-please/blob/ea20bc261acd75149f0be90890bb9c90e681eea7/README.md",
@@ -1376,7 +1408,7 @@
         "quality-slsa-provenance-verification"
       ],
       "path": "library/entries/quality-scorecard-diagnostic-limits.md",
-      "card_sha256": "b3b691c1aaf86b1102e2afdf7897df7fddd68dfe9a4d71f084a7bf44d4f029bd",
+      "card_sha256": "fc80821e19d1f7396c15d6fda899a4f4277b5582cda8e4ad7d2a6fd5a19405a9",
       "sources": [
         {
           "url": "https://github.com/ossf/scorecard/blob/b753b11c3523c5db8b4880c138858e7e7b8c614a/README.md",
@@ -1428,7 +1460,7 @@
         "quality-scorecard-diagnostic-limits"
       ],
       "path": "library/entries/quality-slsa-provenance-verification.md",
-      "card_sha256": "d75e7a76cff58115189dd29dfb60b521a6b00adf7c4aa0d63ce46c2d19593f2b",
+      "card_sha256": "da325fbeca4d25c7e653157aaf2bcbd5c928a52bb0d54cbca69cadce6c4ecec4",
       "sources": [
         {
           "url": "https://slsa.dev/spec/v1.2/build-track-basics",
@@ -1477,11 +1509,11 @@
         "scope": "Primary documentation sections read. No build, package installation, test, generator, publishing command, authentication change or upstream script executed."
       },
       "related": [
-        "quality-release-planning-workflows",
-        "docs-rust-api-contracts"
+        "docs-rust-api-contracts",
+        "quality-release-planning-workflows"
       ],
       "path": "library/entries/quality-versioning-and-human-release-notes.md",
-      "card_sha256": "a25b5e07799f479996a2582e0e78bf573707ae93f292391bd9bc0cd481897d3b",
+      "card_sha256": "26ff1fdfc90516984236a7692d328aacd4195c9cb7d418d46296babcfbaa4396",
       "sources": [
         {
           "url": "https://semver.org/spec/v2.0.0.html",
@@ -1532,11 +1564,11 @@
         "scope": "Pinned primary source/configuration/documentation and specified diff portions read. No upstream code, generator, test, build, CI, publication or remote mutation executed."
       },
       "related": [
-        "repo-large-node",
-        "docs-study-coverage-limits"
+        "docs-study-coverage-limits",
+        "repo-large-node"
       ],
       "path": "library/entries/repo-large-cpython.md",
-      "card_sha256": "409e7aeff98f70dee425ee1a27eb52bb60c0481ad28d0ff1d1383549cbf9fdef",
+      "card_sha256": "872c6b0b04d2fbff006bffc8f859d6e59219a7e56ef3eadd82cb5d3e3db056b2",
       "sources": [
         {
           "url": "https://github.com/python/cpython/blob/6026791c977a1df2ff8a427aad294388992ae078/README.rst",
@@ -1599,11 +1631,12 @@
         "scope": "Pinned primary source/configuration/documentation and specified diff portions read. No upstream code, generator, test, build, CI, publication or remote mutation executed."
       },
       "related": [
-        "repo-small-flask",
-        "quality-python-distribution-checks"
+        "docs-study-coverage-limits",
+        "quality-python-distribution-checks",
+        "repo-small-flask"
       ],
       "path": "library/entries/repo-large-django.md",
-      "card_sha256": "89ee2a8bdb69d7618d446ac980644bcaa8712ac8d7a22997309df107d16b7767",
+      "card_sha256": "22cbb69c3948f7268c1c506cff5ee8e252e5d9374d59c102e21e9bfb97a50951",
       "sources": [
         {
           "url": "https://github.com/django/django/blob/a1f2b45ce5a327f42437bdb620a817839d0bd067/CONTRIBUTING.rst",
@@ -1668,10 +1701,11 @@
       },
       "related": [
         "quality-generated-source-authority",
+        "repo-large-llvm",
         "repo-small-cobra"
       ],
       "path": "library/entries/repo-large-go.md",
-      "card_sha256": "0402f81dfeefe2107fc6cfd0559b5ff93eee26486d55b6f4a8f599f97f17c1ba",
+      "card_sha256": "01b210a5c32083afea2d829d6677b01d3efb06aef5b3eda8894ac7caa69c03c5",
       "sources": [
         {
           "url": "https://github.com/golang/go/blob/3568f0bb1559a1d395f599af61ddb1c0e9b02201/CONTRIBUTING.md",
@@ -1740,11 +1774,11 @@
         "scope": "Pinned primary source/configuration/documentation and specified diff portions read. No upstream code, generator, test, build, CI, publication or remote mutation executed."
       },
       "related": [
-        "repo-large-llvm",
-        "docs-github-codeowners"
+        "docs-github-codeowners",
+        "repo-large-llvm"
       ],
       "path": "library/entries/repo-large-godot.md",
-      "card_sha256": "f9fa5181e4f0568e88619d6922fedad8b9ff03983d905cfb3e502b323c241e23",
+      "card_sha256": "85cd221126612794890e0fed6ca570e53c81bddfd9b99921ec6e0c3a092939d8",
       "sources": [
         {
           "url": "https://github.com/godotengine/godot/blob/c51ff06e8836a70ea905701c081bf94124dcd6ce/CONTRIBUTING.md",
@@ -1808,11 +1842,11 @@
         "scope": "Pinned primary source/configuration/documentation and specified diff portions read. No upstream code, generator, test, build, CI, publication or remote mutation executed."
       },
       "related": [
-        "quality-go-module-workspace-boundaries",
-        "quality-generated-source-authority"
+        "quality-generated-source-authority",
+        "quality-go-module-workspace-boundaries"
       ],
       "path": "library/entries/repo-large-kubernetes.md",
-      "card_sha256": "c0da76aa73a24961763f3f2b570ffdde9453b22cd42daa4b9e414b410cd716a8",
+      "card_sha256": "bff95721b6cc57b79dd0f7db729a10a7d889c85224692f9da901446a75132d9c",
       "sources": [
         {
           "url": "https://github.com/kubernetes/kubernetes/blob/ac8d3ed1cdf6c8bb11e9d3eda8acf2a9f03915b8/staging/README.md",
@@ -1879,10 +1913,11 @@
       },
       "related": [
         "repo-large-go",
+        "repo-large-godot",
         "repo-small-bat"
       ],
       "path": "library/entries/repo-large-llvm.md",
-      "card_sha256": "1a41d89fe1d63fa3a3495622452d200c8a9f0e072ded247e2c00f0b3f54741c0",
+      "card_sha256": "6c8de6c9084051aa4175deeae7353732d4926485866bcab928062ca960c3b4eb",
       "sources": [
         {
           "url": "https://github.com/llvm/llvm-project/blob/42c167cdcb873f16783bd8a2c68c527e1f82e2e9/llvm/docs/GettingStarted.md",
@@ -1947,11 +1982,12 @@
         "scope": "Pinned primary source/configuration/documentation and specified diff portions read. No upstream code, generator, test, build, CI, publication or remote mutation executed."
       },
       "related": [
-        "repo-small-p-limit",
-        "docs-google-change-review"
+        "docs-google-change-review",
+        "repo-large-cpython",
+        "repo-small-p-limit"
       ],
       "path": "library/entries/repo-large-node.md",
-      "card_sha256": "2fb882a0d6a040a4142dd2055c729cabfeebf2cf372f4b63d8d7c204e4c9362d",
+      "card_sha256": "9b0fc5f908bc874f646042e61b359d74c69620d26f944fa82995f0039457174a",
       "sources": [
         {
           "url": "https://github.com/nodejs/node/blob/d1a16216fda39bf65931e65d0a04cf9f3bb23e7d/CONTRIBUTING.md",
@@ -2026,7 +2062,7 @@
         "repo-small-ripgrep"
       ],
       "path": "library/entries/repo-large-rust.md",
-      "card_sha256": "78d695955a0e51ea123b5748688c73221e2bfc82dfca898e54cc5f76f43cd8e8",
+      "card_sha256": "70143bc87e0b6d904ad62746659c4500169b9b66fc50b660583221beb4307f54",
       "sources": [
         {
           "url": "https://github.com/rust-lang/rust/blob/e30d778f3029b78bb9c2e0dbe11a3b7389b652c4/CONTRIBUTING.md",
@@ -2106,7 +2142,7 @@
         "quality-reproducible-build-evidence"
       ],
       "path": "library/entries/repo-large-sqlite.md",
-      "card_sha256": "40dc0cea196f557b52ac32dcbadbd6454c05391376e2e2bd538e284373f49767",
+      "card_sha256": "7aff9693b68f30c903d92db8f08e57852e6bbe98bcbdd6b474ee7c668446f3db",
       "sources": [
         {
           "url": "https://github.com/sqlite/sqlite/blob/425bfb8aa82e2fd7829d055335f164eaf617eae0/README.md",
@@ -2174,7 +2210,7 @@
         "repo-small-p-limit"
       ],
       "path": "library/entries/repo-large-vscode.md",
-      "card_sha256": "18c83e2c3a22787e79daa2f88ebe5c37cfc43611d82e0b9547b7bb1e4175a674",
+      "card_sha256": "b1ca7ff41e594fa5b829552877033587b58f835e8ef325df7d38c2b1c3a952d9",
       "sources": [
         {
           "url": "https://github.com/microsoft/vscode/blob/f405fe233bbd3fd0647968e9356c2816362b2b3d/CONTRIBUTING.md",
@@ -2239,11 +2275,12 @@
         "scope": "Fresh primary repository metadata and selected substantive source/configuration/test/documentation sections inspected at the pinned commit. No upstream code, command, CI, build or release was executed."
       },
       "related": [
+        "quality-cargo-package-boundary",
         "quality-generated-source-authority",
-        "quality-cargo-package-boundary"
+        "repo-large-llvm"
       ],
       "path": "library/entries/repo-small-bat.md",
-      "card_sha256": "e9589f5de81599a3ee6b078100ab0007c32738bb016d6739944c02cb2d0b73de",
+      "card_sha256": "21835b4ba46ad70243805b2a11c4f537def52b0ed7a29211818b8c3f788cdab5",
       "sources": [
         {
           "url": "https://github.com/sharkdp/bat/blob/c231941daa363e67657216922135e3cc2d5a4f93/CONTRIBUTING.md",
@@ -2332,11 +2369,14 @@
         "scope": "Fresh primary repository metadata and selected substantive source/configuration/test/documentation sections inspected at the pinned commit. No upstream code, command, CI, build or release was executed."
       },
       "related": [
+        "docs-github-contribution-entry",
         "quality-python-distribution-checks",
+        "repo-small-cobra",
+        "repo-small-pytest",
         "repo-small-requests"
       ],
       "path": "library/entries/repo-small-click.md",
-      "card_sha256": "f044249722073209645ce1e26316733f85773f239e01d1d53f9caecd64349fd3",
+      "card_sha256": "0257516351e45da1a2959b6a82491016f7e0298c71447072f3509dfbb361d18a",
       "sources": [
         {
           "url": "https://github.com/pallets/click/blob/8abb77a8432e03ed14a95f972b44f905279415a7/README.md",
@@ -2408,10 +2448,11 @@
       },
       "related": [
         "quality-go-module-workspace-boundaries",
+        "repo-large-go",
         "repo-small-click"
       ],
       "path": "library/entries/repo-small-cobra.md",
-      "card_sha256": "6a50d7c047a33c16f4cd3ac36644868a2864b9cac617fa2e5c76861b92d3e8b3",
+      "card_sha256": "eb04c4cb6a36b60ec19811968b742d3bf7b65097e0a92ec1c617234cd45fc1d6",
       "sources": [
         {
           "url": "https://github.com/spf13/cobra/blob/adbc8813901bba65827259daa8e22ff94ec1f30e/CONTRIBUTING.md",
@@ -2486,11 +2527,11 @@
         "scope": "Fresh primary repository metadata and selected substantive source/configuration/test/documentation sections inspected at the pinned commit. No upstream code, command, CI, build or release was executed."
       },
       "related": [
-        "repo-small-ripgrep",
-        "quality-cargo-package-boundary"
+        "quality-cargo-package-boundary",
+        "repo-small-ripgrep"
       ],
       "path": "library/entries/repo-small-fd.md",
-      "card_sha256": "4d924ad06f13db761c5ec4b0498fb34e8673b00311a4816f84049083c7363256",
+      "card_sha256": "29c7ed08e3bdc82b2a67b7b3dd507e6bb226da95a5504a653d3661a540ad5709",
       "sources": [
         {
           "url": "https://github.com/sharkdp/fd/blob/39886c0cb34453cda21163df0c0c76fc9c011a21/CONTRIBUTING.md",
@@ -2557,7 +2598,7 @@
         "repo-large-django"
       ],
       "path": "library/entries/repo-small-flask.md",
-      "card_sha256": "4140c841d0f17a3b2e887f52def5ace33c85a3664948ff48e32d8b8d2fdd662f",
+      "card_sha256": "232a5877bc8b4f71debb5664b39076be8c6fea084573cab11965971a2d52a3c2",
       "sources": [
         {
           "url": "https://github.com/pallets/flask/blob/49943b5a94413a530761350f04e896f76e8d620e/README.md",
@@ -2621,11 +2662,12 @@
         "scope": "Fresh primary repository metadata and selected substantive source/configuration/test/documentation sections inspected at the pinned commit. No upstream code, command, CI, build or release was executed."
       },
       "related": [
-        "quality-go-module-workspace-boundaries",
-        "docs-study-coverage-limits"
+        "docs-rust-api-contracts",
+        "docs-study-coverage-limits",
+        "quality-go-module-workspace-boundaries"
       ],
       "path": "library/entries/repo-small-go-cmp.md",
-      "card_sha256": "f273083fade23da8e7bb0005e6456a62b3ec89dd996376eead6ae4af064813e3",
+      "card_sha256": "9ef7097fe0718b1cb02f87627e27ab41c0cd37f40342a6200b776bb224b5d1e1",
       "sources": [
         {
           "url": "https://github.com/google/go-cmp/blob/5deca1c7dab7d33c102d8d7a26794da148485563/CONTRIBUTING.md",
@@ -2695,11 +2737,14 @@
         "scope": "Fresh primary repository metadata and selected substantive source/configuration/test/documentation sections inspected at the pinned commit. No upstream code, command, CI, build or release was executed."
       },
       "related": [
+        "docs-google-change-review",
+        "docs-study-change-questions",
         "quality-npm-artifact-exports",
+        "repo-large-node",
         "repo-large-vscode"
       ],
       "path": "library/entries/repo-small-p-limit.md",
-      "card_sha256": "6dc60068f07c0a7023d80ff2d8e100dee06e8134e370d932ae83549580059207",
+      "card_sha256": "aa2771581064eafdb45c4477eaf24af009b3613fcc47c70e078402c3d2c47a36",
       "sources": [
         {
           "url": "https://github.com/sindresorhus/p-limit/blob/a8a6fbec4e0e866d6d779b10889bb4f5567e70eb/package.json",
@@ -2779,7 +2824,7 @@
         "repo-small-click"
       ],
       "path": "library/entries/repo-small-pytest.md",
-      "card_sha256": "dd4adf143b4f0a444809170c19fad62b4d59a4fa574c2c08e2baefab8655711d",
+      "card_sha256": "fc75cbc7f13375b4b91227f39ae5a52bae28d97518a9ba117187fdb370ae9d43",
       "sources": [
         {
           "url": "https://github.com/pytest-dev/pytest/blob/171c924acfd66d03ab51d08da2509461da6233a7/CONTRIBUTING.rst",
@@ -2854,7 +2899,7 @@
         "repo-small-click"
       ],
       "path": "library/entries/repo-small-requests.md",
-      "card_sha256": "d2955a2f01682bd6c8026eff135d0c0d390a98fd06fb972d43a0a9bb43aa274c",
+      "card_sha256": "14b9ed24193ee19058d089c2b44128a2928c2b096a2dadfdf58d93cdec7a6c2f",
       "sources": [
         {
           "url": "https://github.com/psf/requests/blob/3c7baaa05ab4aa49cc819ce3a819d260de19c157/README.md",
@@ -2925,11 +2970,13 @@
         "scope": "Fresh primary repository metadata and selected substantive source/configuration/test/documentation sections inspected at the pinned commit. No upstream code, command, CI, build or release was executed."
       },
       "related": [
+        "quality-cargo-package-boundary",
         "quality-cargo-workspace-selection",
-        "repo-large-rust"
+        "repo-large-rust",
+        "repo-small-fd"
       ],
       "path": "library/entries/repo-small-ripgrep.md",
-      "card_sha256": "e4320962979eecff7bae5bcd4be0af3855c8388d224b74e6c75b83cd346ce509",
+      "card_sha256": "56ff1a73effb97f42f5a8be39f70ffb2182061b3881d5316ba7c067addf992b8",
       "sources": [
         {
           "url": "https://github.com/BurntSushi/ripgrep/blob/91f5d22ef48bde459d90a8c7dbeab416e97d0f2b/Cargo.toml",
@@ -3004,7 +3051,7 @@
         "quality-go-module-workspace-boundaries"
       ],
       "path": "library/entries/repo-small-testify.md",
-      "card_sha256": "02bdd0a11b23e64bfd1a54e4a3234ddbbd252df6d778e87ef3bf387577889767",
+      "card_sha256": "0fd9a535a1f4feb48ef26f695ce27f39cdb85dccf85c108ace56abc718bcc951",
       "sources": [
         {
           "url": "https://github.com/stretchr/testify/blob/87a7b9d57689f6579db2da795ab8deeab29cb724/CONTRIBUTING.md",
@@ -3107,11 +3154,11 @@
         "scope": "Fresh primary repository metadata and selected substantive source/configuration/test/documentation sections inspected at the pinned commit. No upstream code, command, CI, build or release was executed."
       },
       "related": [
-        "quality-generated-source-authority",
-        "quality-cargo-workspace-selection"
+        "quality-cargo-workspace-selection",
+        "quality-generated-source-authority"
       ],
       "path": "library/entries/repo-small-uv.md",
-      "card_sha256": "558e4bc7be8b37b414e5f327470c91d353d20384ac1491b096a3db857dcfeabb",
+      "card_sha256": "5e4443138cb692ac2a68326d496f5cdc9b3b42bff84008ca927430400a79b408",
       "sources": [
         {
           "url": "https://github.com/astral-sh/uv/blob/5ce34500b8a3d16d24bc7576bd8ac64879091cea/CONTRIBUTING.md",

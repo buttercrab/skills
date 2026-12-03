@@ -44,8 +44,7 @@
   },
   "reuse": "Original annotations and application contrasts with links; no source passages, examples, images or author-voice imitation redistributed.",
   "related": [
-    "example-inside-git-inspectable-objects",
-    "craft-google-audience"
+    "example-inside-git-inspectable-objects"
   ]
 }
 ---

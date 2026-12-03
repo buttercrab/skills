@@ -64,8 +64,7 @@
   ],
   "reuse": "Original annotation and source links only. No upstream assets or instructions redistributed; page-specific reuse rights not established.",
   "related": [
-    "flow-etsy-custom-request",
-    "flow-meetup-waitlist"
+    "system-polaris"
   ]
 }
 ---

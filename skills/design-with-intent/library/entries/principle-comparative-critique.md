@@ -46,9 +46,9 @@
   },
   "reuse": "Original annotation and source links only; no papers, figures or third-party assets redistributed. Check source-specific terms before substantial reproduction.",
   "related": [
-    "principle-preference-critiquing",
-    "principle-choice-context",
-    "principle-grounding-feedback"
+    "principle-contextual-elicitation",
+    "principle-grounding-feedback",
+    "principle-preference-critiquing"
   ]
 }
 ---

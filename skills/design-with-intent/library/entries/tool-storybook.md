@@ -46,10 +46,7 @@
     "scope": "Official 10.6 story and interaction-test documentation inspected; no component rendered."
   },
   "reuse": "Original annotation and links only. No upstream software, screenshots, templates or proprietary assets redistributed.",
-  "related": [
-    "skill-shadcn-project-guidance",
-    "tool-playwright"
-  ]
+  "related": []
 }
 ---
 

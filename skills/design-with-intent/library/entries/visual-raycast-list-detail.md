@@ -56,9 +56,7 @@
   ],
   "reuse": "Source links and original annotations only. No third-party images, fonts, logos, source packages or media redistributed; asset reuse rights not established.",
   "related": [
-    "visual-linear-product-proof",
-    "visual-poolsuite-retro-player",
-    "flow-figma-ui3-state-visibility"
+    "visual-things-task-hierarchy"
   ]
 }
 ---

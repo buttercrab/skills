@@ -63,8 +63,7 @@
   },
   "reuse": "Original annotations and links only; no copied passages, full-article paraphrase, or style-cloning instructions.",
   "related": [
-    "practice-proselint",
-    "craft-google-passive-exceptions"
+    "practice-write-good"
   ]
 }
 ---

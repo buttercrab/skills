@@ -48,9 +48,12 @@
   },
   "reuse": "Original annotations and source links only. Upstream source, standards text, binaries and assets are not redistributed; this is not a legal opinion.",
   "related": [
-    "repo-small-uv",
+    "repo-large-go",
+    "repo-large-kubernetes",
+    "repo-large-sqlite",
+    "repo-small-bat",
     "repo-small-testify",
-    "repo-large-sqlite"
+    "repo-small-uv"
   ]
 }
 ---

@@ -55,10 +55,7 @@
     "scope": "Read README, manifest and selected CLI source; no dependency inspection, install, test, lint or remote-shell command executed."
   },
   "reuse": "Original annotations and links only; no copied passages, full-article paraphrase, or style-cloning instructions.",
-  "related": [
-    "practice-vale",
-    "craft-google-passive-exceptions"
-  ]
+  "related": []
 }
 ---
 

@@ -56,10 +56,7 @@
     "scope": "Fresh selected pinned workflow/activity documentation and ExecuteActivity wrapper contracts inspected. No SDK execution, replay, server, workflow history or external-effect testing."
   },
   "reuse": "Original contextual annotations and exact source links only. No upstream code, diagrams, assets or packages redistributed; no license or operational assurance inferred.",
-  "related": [
-    "pattern-event-sourcing-replay",
-    "pattern-retry-budget-and-breaker"
-  ]
+  "related": []
 }
 ---
 

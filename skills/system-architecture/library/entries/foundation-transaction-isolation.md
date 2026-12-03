@@ -43,8 +43,10 @@
   },
   "reuse": "Original annotation and links only. No papers, figures, source packages or upstream assets redistributed; copying terms not adjudicated.",
   "related": [
+    "pattern-cqrs-model-separation",
     "pattern-saga-compensation",
-    "system-sqlite-commit-boundaries"
+    "system-sqlite-commit-boundaries",
+    "system-valkey-persistence-policy"
   ]
 }
 ---

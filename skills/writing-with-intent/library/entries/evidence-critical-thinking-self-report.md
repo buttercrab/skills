@@ -44,10 +44,7 @@
     "scope": "Fresh reading of survey measures, retained-example counts, regression table, interpretation and limitations; no observed writing experiment or longitudinal assessment."
   },
   "reuse": "Original annotations and links only; no upstream prose, poems, datasets or study materials redistributed.",
-  "related": [
-    "evidence-collaboration-and-agency",
-    "evidence-bounded-productivity"
-  ]
+  "related": []
 }
 ---
 

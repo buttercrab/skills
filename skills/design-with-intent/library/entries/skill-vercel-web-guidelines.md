@@ -46,7 +46,6 @@
   },
   "reuse": "Link and original annotation only. License declaration for Vercel React is inspected separately; do not infer identical terms for every remote rubric.",
   "related": [
-    "skill-fixing-accessibility",
     "tool-axe-core",
     "tool-lighthouse"
   ]

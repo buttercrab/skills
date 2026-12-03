@@ -54,10 +54,7 @@
     "scope": "Fresh pinned supervisor/startup source and first-party version-18 tutorial text inspected. No operating-system process or deployed server observed; no rendered upstream diagram."
   },
   "reuse": "Original contextual annotations and exact source links only. No upstream code, diagrams, assets or packages redistributed; no license or operational assurance inferred.",
-  "related": [
-    "diagram-c4-context-container",
-    "diagram-c4-deployment-mapping"
-  ]
+  "related": []
 }
 ---
 
