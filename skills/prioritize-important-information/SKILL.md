@@ -11,7 +11,7 @@ Select and order information from the user's point of view. Optimize for correct
 
 1. Identify the latest explicit user instruction, the current goal, and the decision or next action the user faces.
 2. Treat a newer conflicting instruction as superseding the older one. Do not accumulate incompatible historical requests into one scope.
-3. Identify every exact acceptance gate, named evaluation instrument, and active constraint. A proxy, simpler check, partial run, or agent-preferred metric does not replace the specified gate.
+3. Identify every exact acceptance gate, named evaluation instrument, and active constraint. A proxy, simpler check, partial run, or agent-preferred metric does not replace the specified gate: label proxy results as supporting evidence and keep the gate `not done` or partial until its complete named contract—required cells or datasets, reference basis, metric, and coverage—is satisfied.
 4. Separate the requested outcome from work performed. Activity is not success.
 5. Keep explicit user priorities even when they score lower under a generic rubric.
 
@@ -41,13 +41,13 @@ Before writing, explicitly check for:
 - required evidence or gates that are missing;
 - failures hidden behind successful substeps;
 - current evidence that contradicts an earlier report;
-- unrequested work that displaced the critical path;
+- unrequested or out-of-scope work, especially work that displaced the critical path;
 - a requested evaluation or acceptance gate replaced by an easier proxy;
-- active constraints or prohibitions missing from the reported state;
+- active constraints or prohibitions missing from the reported state or at risk of being violated;
 - stale, partial, contaminated, or unverified information; and
 - decisions silently made on the user's behalf.
 
-Absence can be more important than activity. State `not done`, `not verified`, or `unknown` plainly.
+Absence can be more important than activity. State `not done`, `not verified`, or `unknown` plainly. When a superseded fact stays beside current ones, label it superseded.
 
 ## Produce a decision-first hierarchy
 
@@ -67,7 +67,6 @@ Read [references/importance-examples.md](references/importance-examples.md) when
 
 - Verify claims with current authoritative evidence or the relevant domain skill; this skill does not turn an assertion into proof.
 - Let `write-daily-report` own the daily format and `maintain-project-dashboard` own durable dashboard structure and state.
-- Treat the user-specified evaluation as the acceptance gate. Label proxy results as supporting evidence and keep the specified gate `not done` or partial until the complete named contract—required cells or datasets, reference basis, metric, and coverage—is satisfied.
 - Do not edit, publish, message, launch, cancel, or otherwise mutate an external system merely because information was prioritized.
 - Do not suppress supporting evidence; move it below the decision surface.
 - Do not manufacture urgency, certainty, failure, or conflict to make an output appear decisive.

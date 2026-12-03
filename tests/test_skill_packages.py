@@ -70,11 +70,12 @@ class SkillPackageTests(unittest.TestCase):
     def test_section_citations_name_a_declared_dependency_and_an_existing_heading(self):
         citations = 0
         for name in sorted(EXPECTED):
-            for cited, heading in SECTION_CITATION.findall((SKILLS / name / 'SKILL.md').read_text()):
-                citations += 1
-                with self.subTest(skill=name, cited=cited, heading=heading):
-                    self.assertIn(cited, CATALOG[name])
-                    self.assertRegex((SKILLS / cited / 'SKILL.md').read_text(), rf'(?m)^## {re.escape(heading)}$')
+            for document in sorted((SKILLS / name).rglob('*.md')):
+                for cited, heading in SECTION_CITATION.findall(document.read_text()):
+                    citations += 1
+                    with self.subTest(document=str(document.relative_to(SKILLS)), cited=cited, heading=heading):
+                        self.assertIn(cited, CATALOG[name])
+                        self.assertRegex((SKILLS / cited / 'SKILL.md').read_text(), rf'(?m)^## {re.escape(heading)}$')
         self.assertTrue(citations)
 
     def test_retired_tools_are_not_discoverable_skills(self):

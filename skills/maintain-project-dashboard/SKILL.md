@@ -11,10 +11,11 @@ Maintain a compact decision surface for operating a project. The dashboard shoul
 
 ## Establish target and authority
 
-1. Identify the dashboard, audience, project boundary, latest explicit user instruction, exact acceptance gates, and requested operation: create, refresh, restructure, or audit.
-2. Determine whether the user authorized an external write. If not, remain read-only and provide a proposed structure or patch.
-3. Declare project-specific source precedence before changing living state.
-4. Read the current dashboard before proposing replacement text. Preserve useful stable structure and user-authored intent.
+1. Identify the dashboard, audience, project boundary, and requested operation: create, refresh, restructure, or audit.
+2. Establish the governing intent as `prioritize-important-information` (its "Establish the governing intent" section) defines it.
+3. Determine whether the user authorized an external write. If not, remain read-only and provide a proposed structure or patch.
+4. Declare project-specific source precedence before changing living state.
+5. Read the current dashboard before proposing replacement text. Preserve useful stable structure and user-authored intent.
 
 Use installed provider capabilities for provider-specific reads and writes. Never infer private access or publication authority from the dashboard request alone.
 
@@ -39,26 +40,18 @@ Assign authority by fact type instead of applying one global source order:
 4. structured project databases own declared status, verdicts, and instrument state when the project assigns them that role; and
 5. hand-written prose, historical reports, and session memory provide context but do not override their canonical owners.
 
-When observed activity conflicts with governing intent, show both and label the mismatch as scope drift. Active unrequested evals are not progress toward a requested ASR sheet gate. Record an `as of` time for volatile state. Preserve high-impact unknowns with `unknown`, `not verified`, or `TBD`; do not omit them merely because evidence is missing.
+When observed activity conflicts with governing intent, show both and label the mismatch as scope drift. Active unrequested evals are not progress toward a requested ASR sheet gate. Record an `as of` time for volatile state. Show a high-impact fact that lacks evidence as `unknown`, `not verified`, or `TBD` in its field; `prioritize-important-information` (its "Apply the importance test" section) keeps it on the surface.
 
 ## Select what belongs on the dashboard
 
-Apply the importance test in `prioritize-important-information` (the paragraph and list that open its "Apply the importance test" section). Then ask:
-
-- Is it needed to operate the project rather than reconstruct its history?
-- Does it satisfy the exact named acceptance gate, or is it only proxy evidence?
-
-Use `prioritize-important-information` for deeper triage. Put bad news, missing work, contradictions, and decisions above routine activity. Preserve detailed evidence behind links or in an append-only log instead of crowding the decision surface.
+Apply the importance test in `prioritize-important-information` (its "Apply the importance test" section), run the checklist in `prioritize-important-information` (its "Search for negative space" section), and order the surface by `prioritize-important-information` (its "Produce a decision-first hierarchy" section). Then keep only what is needed to operate the project rather than reconstruct its history. Supporting evidence lives behind links or in an append-only log, not on the decision surface.
 
 ## Refresh without AI slop
 
 - Replace or explicitly supersede stale living state; never mix it silently with current state.
-- Show progress only when it changes a gate, ETA, decision, or next action.
 - Remove generic summaries, duplicated roadmap prose, speculative filler, and exhaustive agent-activity inventories.
 - Give each live status an owner or source, evidence locator, and verification time when practical.
 - Keep one visible critical path and one concrete next action with a done condition.
-- Preserve meaningful blocked and unknown states instead of making every section look healthy.
-- Keep the specified evaluation instrument `not done` or partial until its required cells, basis, metric, and coverage complete; never substitute an easier eval silently.
 
 ## Verify the resulting surface
 

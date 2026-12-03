@@ -22,7 +22,7 @@ Show a compact status table:
 
 Lead with achieved, not achieved, blocked, contradicted, or unknown. Avoid percentages that lack a measurable denominator.
 
-For an evaluation, name the instrument, required cells or datasets, reference basis, metric, and coverage. For example, `ASR sheet: 29/45 sets, 16 pending (as of 2026-07-19)` is precise and time-bounded; `evals passed` is not.
+For an evaluation, show the complete named contract that `prioritize-important-information` (its "Establish the governing intent" section) defines for a gate. For example, `ASR sheet: 29/45 sets, 16 pending (as of 2026-07-19)` is precise and time-bounded; `evals passed` is not.
 
 ### 3. Requirements and design
 
@@ -66,8 +66,7 @@ Use links to runs, reports, artifacts, commits, dashboards, or receipts needed t
 - Assign a project-specific staleness window to volatile fields.
 - Treat a living field without a verification time as unverified, not current.
 - Recheck a volatile fact before every material dashboard update.
-- For volatile runtime facts, display current live evidence and mark older runtime prose stale or superseded.
-- Do not let observed activity override governing intent: the latest user instruction or ratified decision remains authoritative for goals, priorities, acceptance gates, and constraints. Show conflicting activity as scope drift.
+- For volatile runtime facts, display current live evidence.
 - Never refresh only the visually prominent section when the same living fact appears elsewhere.
 
 ## Patterns grounded in Omni Model Base
@@ -85,12 +84,4 @@ The [July 19 Daily Report](https://app.notion.com/p/3a2e125e35558035afe0fcd750bf
 
 ## No-slop check
 
-Before publishing, remove any sentence that cannot answer at least one question:
-
-- What decision changes?
-- Is the goal achieved or at risk?
-- What must happen next?
-- What is blocked, missing, or uncertain?
-- What evidence makes this trustworthy?
-
-Move supporting detail to evidence links. Delete generic claims such as `good progress`, `work continues`, `several improvements`, or `the team is focused` unless they are replaced with a verified outcome.
+Before publishing, remove any sentence that fails the importance test in `prioritize-important-information` (its "Apply the importance test" section) and is not evidence a material claim needs. Move supporting detail to evidence links.

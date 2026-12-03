@@ -11,8 +11,8 @@ Turn current evidence into a short execution handoff for one day. Report outcome
 
 ## Establish today's frame
 
-1. Identify the report date, reporting window, current goal, and latest explicit user instruction.
-2. Record the exact acceptance gates, named evaluation instruments, and still-active constraints that govern today's work.
+1. Identify the report date and reporting window.
+2. Establish the governing intent for today's work as `prioritize-important-information` (its "Establish the governing intent" section) defines it.
 3. Read the previous report only to preserve continuity and detect changes. Do not copy stale status forward.
 4. Recheck volatile claims against current authoritative evidence before presenting them as current.
 5. Separate critical-path work, parallel support, and parked work.
@@ -23,12 +23,7 @@ Preparing a report is read-only project work. Do not launch evals, training, job
 
 ## Select material information
 
-Apply the importance test in `prioritize-important-information` (the paragraph and list that open its "Apply the importance test" section). Then ask:
-
-- Is it requested but not done, failed, contradictory, stale, uncertain, or outside scope?
-- Did an easier proxy, partial run, or different metric get presented in place of the exact requested gate?
-
-Use `prioritize-important-information` for deeper ranking when the source material is verbose or the user says important information has been hidden. Preserve the daily format here; the importance skill owns the detailed ranking rubric.
+Apply the importance test in `prioritize-important-information` (its "Apply the importance test" section), run the checklist in `prioritize-important-information` (its "Search for negative space" section), and order what survives by `prioritize-important-information` (its "Produce a decision-first hierarchy" section). The daily format below says where each material fact goes; the importance skill owns how it is ranked.
 
 ## Use the daily format
 
@@ -36,21 +31,21 @@ Write these sections in this order:
 
 ### Today
 
-State one current commitment, its done condition, and any still-active constraint whose omission could authorize the wrong work. Do not restate the whole roadmap.
+State one current commitment, its done condition, and the active constraints the governing intent named. Do not restate the whole roadmap.
 
 ### What materially changed
 
-Usually list no more than five verified deltas that affect the decision, milestone, critical path, risk, or ETA. Lead with the outcome, then give only the evidence needed to trust it. If more than five deltas independently change action, name every material delta inline and group only when every distinct consequence remains explicit. Links may hold supporting evidence, never unnamed material deltas.
+List the verified deltas since the previous report that are material facts, held to the five-item target and its exceptions in `prioritize-important-information` (its "Produce a decision-first hierarchy" section).
 
 ### Not done or blocked
 
-State requested work that remains incomplete, the exact blocker, contradictions, unverified claims, active constraints at risk, and scope drift. Say who or what can unblock it. Do not hide failure behind successful substeps.
+Put here what the negative-space check found, with the exact blocker and who or what can unblock it.
 
-Evaluation fidelity is literal. If the requested ASR sheet evaluation did not complete, write `ASR sheet evaluation: not done` or the exact partial coverage. Put simpler evaluations under supporting evidence; never promote them to completion of the named gate.
+Name the evaluation gate exactly. If the requested ASR sheet evaluation did not complete, write `ASR sheet evaluation: not done` or the exact partial coverage.
 
 ### In parallel
 
-Include only useful work that does not compete with the current commitment. Omit routine agent activity and passive monitoring unless it changes the outcome.
+Include only useful work that does not compete with the current commitment.
 
 ### Next
 
@@ -59,11 +54,7 @@ Give exactly one action, its owner, its done condition, and a concrete ETA when 
 ## Keep the report clean
 
 - Use plain language and explain necessary acronyms or symbols.
-- Prefer current outcomes over implementation detail.
 - Do not duplicate the project dashboard, roadmap, experiment inventory, or full evidence ledger.
-- Do not include generic progress such as `working on`, `making progress`, or `many tasks completed` without a material consequence.
-- Do not mix superseded and current facts without labeling the older fact.
-- Do not collapse different evaluation instruments, datasets, reference bases, metrics, or coverage into the generic claim `evals passed`.
 - Do not end with several choices or an open-ended offer.
 
 ## Respect publication authority
