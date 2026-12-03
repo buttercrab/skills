@@ -8,7 +8,7 @@ Cards begin with `---`, a JSON object, and `---` on separate lines. JSON is a YA
 
 | Field | Shape and meaning |
 | --- | --- |
-| `id` | Unique lowercase letters/digits/hyphens; matches filename stem. |
+| `id` | Unique lowercase letters/digits/hyphens; matches filename stem. Opaque: a prefix carries no classification. |
 | `kind` | `skill`, `example`, `system`, `foundation`, or `tool`. |
 | `title`, `summary` | Nonempty human-readable identity and short selection-oriented description. |
 | `status` | `curated`, `candidate`, `needs-review`, or `retired`; editorial readiness. |

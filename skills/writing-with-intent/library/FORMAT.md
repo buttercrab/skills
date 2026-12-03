@@ -4,7 +4,7 @@ Canonical cards are UTF-8 Markdown at `library/entries/<id>.md`, with a strict J
 
 Required metadata:
 
-- `id`: lowercase hyphenated filename stem; `kind`: `example`, `guide`, `foundation`, `study`, or `tool`.
+- `id`: lowercase hyphenated filename stem, opaque (a prefix carries no classification); `kind`: `example`, `guide`, `foundation`, `study`, or `tool`.
 - `title`, `summary`: concrete craft/decision mechanism, not a quality ranking or authorship detector.
 - `status`: `curated`, `candidate`, `needs-review`, `retired`.
 - `availability`: `public`, `partial`, `local-only`, `unavailable`.

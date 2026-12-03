@@ -4,7 +4,7 @@ Canonical cards are `library/entries/<id>.md`. Use UTF-8 Markdown with JSON fron
 
 Required fields:
 
-- `id`: lowercase hyphenated filename stem.
+- `id`: lowercase hyphenated filename stem. Opaque: a prefix carries no classification.
 - `kind`: `repository`, `guide`, `standard`, `study`, or `tool`.
 - `title`, `summary`: substantive strings; describe a transferable mechanism, not a quality ranking.
 - `status`: `curated`, `candidate`, `needs-review`, or `retired`.

@@ -4,7 +4,7 @@ Canonical entries are UTF-8 Markdown in `library/entries/<id>.md`, with a strict
 
 Required metadata:
 
-- `id`: lowercase hyphenated filename stem; `kind`: `system`, `pattern`, `foundation`, `notation`, or `tool`.
+- `id`: lowercase hyphenated filename stem, opaque (a prefix carries no classification); `kind`: `system`, `pattern`, `foundation`, `notation`, or `tool`.
 - `title`, `summary`: concrete transferable mechanism, not a quality ranking.
 - `status`: `curated`, `candidate`, `needs-review`, or `retired`.
 - `availability`: `public`, `partial`, `local-only`, or `unavailable`.

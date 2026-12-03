@@ -33,4 +33,4 @@ Before declaring a new label, check that no declared label already means the sam
 
 ## Preferred labels
 
-Cards use `document` for documentation, `navigate` for navigation and change navigation, `verify` for validation, `review` for code review, `contribute` for contribution and contribution routing, and `organize` for structure. These are canonical labels, not runtime fuzzy matching. More specific distinctions such as test selection, generated authority and publication remain explicit. Use context to distinguish documentation navigation from source navigation. The `repo-small-` and `repo-large-` ID prefixes identify curation lanes; actual scale applicability is in each card and need not match the prefix.
+Cards use `document` for documentation, `navigate` for navigation and change navigation, `verify` for validation, `review` for code review, `contribute` for contribution and contribution routing, and `organize` for structure. These are canonical labels, not runtime fuzzy matching. More specific distinctions such as test selection, generated authority and publication remain explicit. Use context to distinguish documentation navigation from source navigation.
