@@ -5,6 +5,7 @@ from __future__ import annotations
 import argparse
 from collections import Counter
 from datetime import date
+from enum import IntEnum
 import hashlib
 import json
 import os
@@ -36,8 +37,16 @@ SECTIONS = ('When to use', 'What to inspect', 'What to borrow and adapt', 'Misma
 DEFAULT_ROOT = Path(__file__).resolve().parents[1]
 
 
+class Outcome(IntEnum):
+    PASSED = 0
+    FAILED = 1
+    INCOMPLETE = 2
+
+
 class CatalogError(ValueError):
-    pass
+    def __init__(self, message, outcome=Outcome.FAILED):
+        super().__init__(message)
+        self.outcome = outcome
 
 
 def strict_object(pairs):
@@ -116,8 +125,14 @@ def parse_card(path, root):
     within(path, root, path.name)
     if path.is_symlink():
         raise CatalogError(f'{path.name}: resource cards must not be symlinks')
-    raw = path.read_bytes()
-    text = raw.decode('utf-8')
+    try:
+        raw = path.read_bytes()
+    except OSError as exc:
+        raise CatalogError(f'{path.name}: cannot read: {exc}', Outcome.INCOMPLETE) from exc
+    try:
+        text = raw.decode('utf-8')
+    except UnicodeError as exc:
+        raise CatalogError(f'{path.name}: {exc}') from exc
     lines = text.splitlines()
     if not lines or lines[0] != '---':
         raise CatalogError(f'{path.name}: expected JSON frontmatter between --- lines')
@@ -247,12 +262,13 @@ def entries(root):
 
 def load_cards(root):
     root = root.resolve()
-    cards, errors = [], []
-    for path in sorted(entries(root).glob('*.md')):
+    cards, errors, unread = [], [], False
+    for path in sorted(path for path in entries(root).iterdir() if path.name.endswith('.md')):
         try:
             cards.append(parse_card(path, root))
-        except (CatalogError, OSError, UnicodeError) as exc:
+        except CatalogError as exc:
             errors.append(str(exc))
+            unread = unread or exc.outcome is Outcome.INCOMPLETE
     if not cards and not errors:
         errors.append('catalog has no resource cards')
     by_id = {}
@@ -268,7 +284,7 @@ def load_cards(root):
             elif related not in by_id:
                 errors.append(f'{card["path"]}: unknown related ID {related}')
     if errors:
-        raise CatalogError('\n'.join(errors))
+        raise CatalogError('\n'.join(errors), Outcome.INCOMPLETE if unread else Outcome.FAILED)
     return cards
 
 
@@ -342,9 +358,15 @@ def views(root):
 
 def build(root):
     cards, outputs = views(root)
-    encoded = {destination: text.encode('utf-8') for destination, text in outputs.items()}
+    try:
+        encoded = {destination: text.encode('utf-8') for destination, text in outputs.items()}
+    except UnicodeError as exc:
+        raise CatalogError(f'generated views cannot be encoded: {exc}') from exc
     for destination, data in encoded.items():
-        replace_file(destination, data)
+        try:
+            replace_file(destination, data)
+        except OSError as exc:
+            raise CatalogError(f'cannot write {destination.name}: {exc}') from exc
     return cards
 
 
@@ -354,8 +376,13 @@ def verify(root):
                        for path in destination.parent.glob(temporary_path(destination, '*').name))
     if leftovers:
         raise CatalogError('an interrupted build left temporary files: ' + ', '.join(leftovers) + '; delete them')
-    stale = [destination.name for destination, text in outputs.items()
-             if not destination.is_file() or destination.read_text(encoding='utf-8') != text]
+    try:
+        stale = [destination.name for destination, text in outputs.items()
+                 if not destination.is_file() or destination.read_text(encoding='utf-8') != text]
+    except OSError as exc:
+        raise CatalogError(f'cannot read generated views: {exc}', Outcome.INCOMPLETE) from exc
+    except UnicodeError as exc:
+        raise CatalogError(f'generated views are not UTF-8: {exc}; run build') from exc
     if stale:
         raise CatalogError('generated views are missing or stale: ' + ', '.join(stale) + '; run build')
     return cards
@@ -513,10 +540,13 @@ def main(argv=None):
     root = args.root.resolve()
     try:
         args.run(root, args)
-        return 0
-    except (CatalogError, OSError, UnicodeError) as exc:
+        return Outcome.PASSED
+    except CatalogError as exc:
         print(f'catalog: {exc}', file=sys.stderr)
-        return 1
+        return exc.outcome
+    except OSError as exc:
+        print(f'catalog: {exc}', file=sys.stderr)
+        return Outcome.INCOMPLETE
 
 
 if __name__ == '__main__':

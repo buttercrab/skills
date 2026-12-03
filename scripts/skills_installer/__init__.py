@@ -1,6 +1,6 @@
 """The installer behind install.sh, one module per concern; cli's docstring says what it does.
 
-errors       InstallError, the one failure every module raises
+errors       InstallError, the one failure every module raises, carrying the Outcome install.sh exits with
 paths        canonical absolute paths, directory-chain checks, exact links and directory fsync
 catalog      installable skills in this checkout, their declared dependencies and the closure
 config       the install targets and InstallConfig, read once from the environment

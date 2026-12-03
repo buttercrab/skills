@@ -136,7 +136,8 @@ def recover(journal_path: Path, repo: Path, target_dirs: tuple[Path, ...]) -> Pa
     except ForeignJournal as exc:
         raise InstallError(
             f"the pending transaction journal {journal_path} belongs to the checkout at {exc.repository_root}; "
-            f"run install.sh from that repository to recover it."
+            f"run install.sh from that repository to recover it.",
+            exc.outcome,
         ) from exc
     except UnreadableJournal as exc:
         backups = (
@@ -145,7 +146,8 @@ def recover(journal_path: Path, repo: Path, target_dirs: tuple[Path, ...]) -> Pa
         )
         raise InstallError(
             f"cannot recover the pending transaction journal {journal_path}: {exc}. "
-            f"Restore the skill links from {backups}, then remove the journal."
+            f"Restore the skill links from {backups}, then remove the journal.",
+            exc.outcome,
         ) from exc
     rollback(pending, Hooks())
     return archive_journal(journal_path, "recovered", pending.transaction_id)

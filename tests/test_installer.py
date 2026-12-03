@@ -12,6 +12,7 @@ import tempfile
 import unittest
 import unittest.mock
 
+from exit_codes import FAILED, INCOMPLETE, PASSED
 from installer_hooks import Scripted, failure
 from installer_package import skills_installer
 
@@ -57,7 +58,7 @@ class InstallerTests(unittest.TestCase):
         )
         return environment, agent, codex, state
 
-    def run_installer(self, arguments=(), *, environment=None, hooks=None, transaction_id=None, expected=0):
+    def run_installer(self, arguments=(), *, environment=None, hooks=None, transaction_id=None, expected=PASSED):
         argv = ["--repo", str(ROOT), *arguments]
         stdout, stderr = io.StringIO(), io.StringIO()
         handlers = {number: signal.getsignal(number) for number in (signal.SIGINT, signal.SIGTERM, signal.SIGHUP)}
@@ -88,7 +89,7 @@ class InstallerTests(unittest.TestCase):
             stderr=subprocess.PIPE,
             check=False,
         )
-        self.assertEqual(0, result.returncode, result.stderr or result.stdout)
+        self.assertEqual(PASSED, result.returncode, result.stderr or result.stdout)
         return result
 
     def crash_at(self, boundary, arguments, environment: dict):
@@ -166,8 +167,25 @@ class InstallerTests(unittest.TestCase):
         self.assertFalse((agent / "write-task-handoff").exists())
 
         invalid, *_ = self.fixture("invalid")
-        result = self.run_installer(["--only", "unknown-skill"], environment=invalid, expected=1)
+        result = self.run_installer(["--only", "unknown-skill"], environment=invalid, expected=INCOMPLETE)
         self.assertIn("unknown skill", result.stderr)
+
+    def test_usage_errors_are_incomplete(self):
+        environment, *_ = self.fixture("usage")
+        for arguments in (["--only", "Not_A_Name"], ["--list", "--only", "audit-technical-work"]):
+            with self.subTest(arguments=arguments):
+                self.run_installer(arguments, environment=environment, expected=INCOMPLETE)
+
+    def test_unreadable_repository_is_incomplete(self):
+        environment, *_ = self.fixture("unreadable")
+        result = subprocess.run(
+            [sys.executable, "-B", str(HELPER), "--repo", str(self.root / "absent"), "--list"],
+            env=environment,
+            text=True,
+            capture_output=True,
+            check=False,
+        )
+        self.assertEqual(INCOMPLETE, result.returncode, result.stderr)
 
     def test_only_adds_the_dependency_closure(self):
         environment, agent, codex, state = self.fixture("closure")
@@ -183,7 +201,7 @@ class InstallerTests(unittest.TestCase):
                                             ["--only", "review-code-style", "--exclude", "code-style"])):
             with self.subTest(arguments=arguments):
                 environment, agent, codex, state = self.fixture(f"refused-exclude-{index}")
-                result = self.run_installer(arguments, environment=environment, expected=1)
+                result = self.run_installer(arguments, environment=environment, expected=INCOMPLETE)
                 self.assertIn("--exclude code-style is a dependency of review-code-style", result.stderr)
                 self.assertFalse(agent.exists())
                 self.assertFalse(codex.exists())
@@ -279,7 +297,7 @@ class InstallerTests(unittest.TestCase):
                     real.mkdir()
                     claude.symlink_to(real, target_is_directory=True)
                 self.run_installer(["--only", "audit-technical-work"],
-                                   environment=environment, expected=1)
+                                   environment=environment, expected=FAILED)
                 self.assertFalse(agent.exists())
                 self.assertFalse(codex.exists())
                 self.assertFalse((state / "journal.json").exists())
@@ -290,7 +308,7 @@ class InstallerTests(unittest.TestCase):
         environment, agent, codex, state = self.fixture("hostile")
         agent.mkdir()
         (agent / "audit-technical-work").write_text("user owned")
-        result = self.run_installer(["--only", "audit-technical-work"], environment=environment, expected=1)
+        result = self.run_installer(["--only", "audit-technical-work"], environment=environment, expected=FAILED)
         self.assertIn("non-link target", result.stderr)
         self.assertEqual("user owned", (agent / "audit-technical-work").read_text())
         self.assertFalse(codex.exists())
@@ -302,7 +320,7 @@ class InstallerTests(unittest.TestCase):
         parent = self.root / "symlink-parent" / "linked"
         parent.symlink_to(real, target_is_directory=True)
         linked_env["AGENT_SKILLS_DIR"] = str(parent / "skills")
-        result = self.run_installer(["--only", "audit-technical-work"], environment=linked_env, expected=1)
+        result = self.run_installer(["--only", "audit-technical-work"], environment=linked_env, expected=FAILED)
         self.assertIn("symlink component", result.stderr)
         self.assertFalse(linked_codex.exists())
         self.assertFalse(linked_agent.exists())
@@ -318,7 +336,7 @@ class InstallerTests(unittest.TestCase):
                 else:
                     os.mkfifo(target)
                 result = self.run_installer(
-                    ["--only", "audit-technical-work"], environment=environment, expected=1
+                    ["--only", "audit-technical-work"], environment=environment, expected=FAILED
                 )
                 self.assertIn("non-link target", result.stderr)
                 self.assertTrue(target.exists())
@@ -344,7 +362,7 @@ class InstallerTests(unittest.TestCase):
 
         try:
             result = self.run_installer(["--only", "audit-technical-work"], environment=environment,
-                                        hooks=Scripted({Boundary(Stage.AFTER_LINK, 1): interrupt_read_only}), expected=1)
+                                        hooks=Scripted({Boundary(Stage.AFTER_LINK, 1): interrupt_read_only}), expected=FAILED)
         finally:
             agent.chmod(0o755)
         self.assertIn("rollback failed; recovery journal preserved at", result.stderr)
@@ -362,7 +380,7 @@ class InstallerTests(unittest.TestCase):
         second = []
 
         def run_second():
-            second.append(self.run_installer(["--only", "audit-technical-work"], environment=environment, expected=1))
+            second.append(self.run_installer(["--only", "audit-technical-work"], environment=environment, expected=FAILED))
 
         self.run_installer(["--only", "audit-technical-work"], environment=environment,
                            hooks=Scripted({Boundary(Stage.AFTER_LOCK): run_second}))
@@ -375,7 +393,7 @@ class InstallerTests(unittest.TestCase):
         self.original_links(agent, codex)
         (agent / ".skills-install-backup-fixed").mkdir()
         result = self.run_installer(["--only", "audit-technical-work"], environment=environment,
-                                    transaction_id=FIXED, expected=1)
+                                    transaction_id=FIXED, expected=FAILED)
         self.assertIn("backup collision", result.stderr)
         self.assert_original_links(agent, codex)
         self.assertFalse((state / "journal.json").exists())
@@ -406,7 +424,7 @@ class InstallerTests(unittest.TestCase):
                     environment, state = self.scenario(f"failure-{kind}-{number}", kind)
                     before = self.tree(environment)
                     result = self.run_installer(AUDIT, environment=environment,
-                                                hooks=Scripted({boundary: failure(boundary)}), expected=1)
+                                                hooks=Scripted({boundary: failure(boundary)}), expected=FAILED)
                     self.assertIn(f"injected installer failure at {boundary}", result.stderr)
                     self.assertEqual(number >= journaled, "rollback completed" in result.stderr)
                     self.assertEqual(before, self.tree(environment))
@@ -441,7 +459,7 @@ class InstallerTests(unittest.TestCase):
         failed = Scripted({Boundary(Stage.AFTER_LINK, 1): failure(Boundary(Stage.AFTER_LINK, 1)),
                            Boundary(Stage.BEFORE_ROLLBACK, 1): failure(Boundary(Stage.BEFORE_ROLLBACK, 1))})
         result = self.run_installer(["--only", "audit-technical-work"], environment=environment,
-                                    hooks=failed, expected=1)
+                                    hooks=failed, expected=FAILED)
         self.assertIn("rollback failed", result.stderr)
         self.assertTrue((state / "journal.json").is_file())
 
@@ -456,7 +474,7 @@ class InstallerTests(unittest.TestCase):
         self.original_links(agent, codex)
         result = self.run_installer(
             ["--only", "audit-technical-work"], environment=environment,
-            hooks=Scripted({Boundary(Stage.AFTER_LINK, 1): lambda: signal.raise_signal(signal.SIGTERM)}), expected=1,
+            hooks=Scripted({Boundary(Stage.AFTER_LINK, 1): lambda: signal.raise_signal(signal.SIGTERM)}), expected=FAILED,
         )
         self.assertIn("installer interrupted by signal", result.stderr)
         self.assertIn("rollback completed", result.stderr)
@@ -469,14 +487,14 @@ class InstallerTests(unittest.TestCase):
         self.crash_at(Boundary(Stage.AFTER_BACKUP, 1), AUDIT, environment)
         # Even an identical newly created link must not be removed by rollback.
         (agent / "audit-technical-work").symlink_to("/original/audit-technical-work")
-        result = self.run_installer(["--only", "audit-technical-work"], environment=environment, expected=1)
+        result = self.run_installer(["--only", "audit-technical-work"], environment=environment, expected=FAILED)
         self.assertIn("both original and backup", result.stderr)
         self.assertEqual("/original/audit-technical-work", os.readlink(agent / "audit-technical-work"))
         self.assertTrue((state / "journal.json").is_file())
 
     def test_migration_flag_is_rejected(self):
         environment, agent, codex, state = self.fixture("migrate-flag")
-        result = self.run_installer(["--migrate"], environment=environment, expected=2)
+        result = self.run_installer(["--migrate"], environment=environment, expected=INCOMPLETE)
         self.assertIn("unrecognized arguments: --migrate", result.stderr)
         self.assertFalse(agent.exists())
         self.assertFalse(state.exists())
@@ -530,7 +548,7 @@ class InstallerTests(unittest.TestCase):
                 value = json.loads(journal.read_text())
                 edit(value)
                 journal.write_text(json.dumps(value))
-                result = self.run_installer(AUDIT, environment=environment, expected=1)
+                result = self.run_installer(AUDIT, environment=environment, expected=INCOMPLETE)
                 self.assertIn(f"cannot recover the pending transaction journal {journal}", result.stderr)
                 self.assertIn(f"Restore the skill links from {', '.join(value['backup_roots'])}, "
                               "then remove the journal.", result.stderr)
@@ -539,7 +557,7 @@ class InstallerTests(unittest.TestCase):
     def test_a_journal_that_does_not_parse_points_at_the_target_directories(self):
         environment, agent, codex, journal = self.pending_journal("unparsed-journal")
         journal.write_text("not json")
-        result = self.run_installer(AUDIT, environment=environment, expected=1)
+        result = self.run_installer(AUDIT, environment=environment, expected=INCOMPLETE)
         self.assertIn(f"cannot recover the pending transaction journal {journal}", result.stderr)
         self.assertIn(".skills-install-backup-* directories in", result.stderr)
         self.assertIn(str(agent), result.stderr)
@@ -551,7 +569,7 @@ class InstallerTests(unittest.TestCase):
         value = json.loads(journal.read_text())
         value["repository_root"] = other
         journal.write_text(json.dumps(value))
-        result = self.run_installer(AUDIT, environment=environment, expected=1)
+        result = self.run_installer(AUDIT, environment=environment, expected=FAILED)
         self.assertIn(f"the pending transaction journal {journal} belongs to the checkout at {other}; "
                       "run install.sh from that repository to recover it.", result.stderr)
         self.assertNotIn("remove the journal", result.stderr)

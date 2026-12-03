@@ -1,9 +1,10 @@
 #!/usr/bin/env bash
-set -euo pipefail
+set -Eeuo pipefail
+trap 'exit 2' ERR
 
 usage() {
   echo "usage: hermetic_run.sh --repo PATH --receipt PATH --watch-profile PATH [--run-root PATH] [--watch PATH] [--network deny|loopback] [--seed-go-mod-cache PATH] [--seed-go-build-cache PATH] -- COMMAND..." >&2
-  exit 64
+  exit 2
 }
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
@@ -96,11 +97,12 @@ RUN_ROOT="$(cd "$RUN_ROOT" && pwd -P)"
 
 cleanup() {
   local status=$?
-  trap - EXIT INT TERM
+  trap - EXIT INT TERM ERR
   rm -rf "$RUN_ROOT"
   exit "$status"
 }
-trap cleanup EXIT INT TERM
+trap cleanup EXIT
+trap 'exit 2' INT TERM
 
 
 python3 -B "$SCRIPT_DIR/state_manifest.py" watch-paths \
@@ -148,7 +150,6 @@ export GOTMPDIR="$RUN_ROOT/go-tmp"
 export GOTOOLCHAIN=local
 export GOPROXY=off
 export GOSUMDB=off
-export FRONT_AGENT_MAIL_BACKEND=memory
 
 SNAPSHOT_ARGS=(state --repo "$REPO")
 for item in "${WATCHES[@]}"; do
@@ -172,16 +173,15 @@ PROFILE="$RUN_ROOT/sandbox.sb"
 } >"$PROFILE"
 
 STARTED_AT="$(date -u +%Y-%m-%dT%H:%M:%SZ)"
-set +e
-sandbox-exec -f "$PROFILE" -- "$@" >"$RUN_ROOT/stdout.log" 2>"$RUN_ROOT/stderr.log"
-COMMAND_STATUS=$?
-set -e
+COMMAND_STATUS=0
+sandbox-exec -f "$PROFILE" -- "$@" >"$RUN_ROOT/stdout.log" 2>"$RUN_ROOT/stderr.log" || COMMAND_STATUS=$?
 ENDED_AT="$(date -u +%Y-%m-%dT%H:%M:%SZ)"
 
 python3 -B "$SCRIPT_DIR/state_manifest.py" "${SNAPSHOT_ARGS[@]}" >"$RUN_ROOT/post-state.json"
 
 mkdir -p "$(dirname "$RECEIPT")"
-python3 -B - \
+RUN_OUTCOME="$(python3 -B - \
+  "$SCRIPT_DIR/../../scripts" \
   "$RUN_ROOT/pre-state.json" \
   "$RUN_ROOT/post-state.json" \
   "$RUN_ROOT/stdout.log" \
@@ -203,7 +203,9 @@ import re
 import sys
 import uuid
 
-pre_path, post_path, stdout_path, stderr_path, receipt_path, run_root, repo, network, watch_profile_digest, status, started, ended, *command = sys.argv[1:]
+scripts, pre_path, post_path, stdout_path, stderr_path, receipt_path, run_root, repo, network, watch_profile_digest, status, started, ended, *command = sys.argv[1:]
+sys.path.insert(0, scripts)
+from outcome import Outcome
 pre = json.loads(Path(pre_path).read_text())
 post = json.loads(Path(post_path).read_text())
 stdout = Path(stdout_path).read_bytes()
@@ -219,6 +221,11 @@ def redact(value: str) -> str:
 
 state_unchanged = pre == post
 command_status = int(status)
+if not state_unchanged:
+    verdict, outcome = "unsafe", Outcome.FAILED
+else:
+    outcome = next((item for item in Outcome if item == command_status), Outcome.FAILED)
+    verdict = outcome.name.lower()
 receipt = {
     "schema_version": "hermetic-run/v1",
     "receipt_id": str(uuid.uuid4()),
@@ -236,15 +243,7 @@ receipt = {
     "stdout_sha256": digest(stdout),
     "stderr_sha256": digest(stderr),
     "failure_summary": redact((stderr + b"\n" + stdout).decode("utf-8", errors="replace")) if command_status else "",
-    "verdict": (
-        "passed"
-        if command_status == 0 and state_unchanged
-        else "unsafe"
-        if not state_unchanged
-        else "incomplete"
-        if command_status == 2
-        else "failed"
-    ),
+    "verdict": verdict,
 }
 target = Path(receipt_path)
 temp = target.parent / f".{target.name}.tmp.{os.getpid()}.{uuid.uuid4()}"
@@ -261,13 +260,14 @@ try:
     os.fsync(directory)
 finally:
     os.close(directory)
+print(int(outcome))
 PY
+)"
 
 cat "$RUN_ROOT/stdout.log"
 cat "$RUN_ROOT/stderr.log" >&2
 
 if ! cmp -s "$RUN_ROOT/pre-state.json" "$RUN_ROOT/post-state.json"; then
   echo "hermetic state drift detected; see $RECEIPT" >&2
-  exit 3
 fi
-exit "$COMMAND_STATUS"
+exit "$RUN_OUTCOME"

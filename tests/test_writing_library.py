@@ -5,6 +5,7 @@ import json
 import unittest
 
 from catalog_harness import CatalogContract, Library, load_catalog
+from exit_codes import PASSED
 
 
 class CatalogTests(CatalogContract, unittest.TestCase):
@@ -18,7 +19,7 @@ class CatalogTests(CatalogContract, unittest.TestCase):
         self.card(m, body=self.body() + '\n핵심 주장을 근거와 연결합니다.\n')
         self.card(self.metadata(self.LIBRARY.second, title='근거와 핵심 주장'))
         result = self.run_catalog('find', '핵심 주장', '--language', 'korean', '--json')
-        self.assertEqual(0, result.returncode, result.stderr)
+        self.assertEqual(PASSED, result.returncode, result.stderr)
         records = json.loads(result.stdout)
         self.assertEqual([self.LIBRARY.first], [r['id'] for r in records])
         self.assertIn('annotation', records[0]['matches']['핵심'])

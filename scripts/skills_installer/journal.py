@@ -9,6 +9,8 @@ import stat
 from typing import NamedTuple
 import uuid
 
+from outcome import Outcome
+
 from .catalog import NAME_RE, skill_source
 from .errors import InstallError
 from .paths import canonical_absolute, exact_link, fsync_directory
@@ -181,7 +183,7 @@ class UnreadableJournal(InstallError):
     """
 
     def __init__(self, reason: str, backup_roots: tuple[str, ...] | None):
-        super().__init__(reason)
+        super().__init__(reason, Outcome.INCOMPLETE)
         self.backup_roots = backup_roots
 
 
@@ -189,7 +191,7 @@ class ForeignJournal(InstallError):
     """A pending journal in this installer's format, written by the checkout at repository_root."""
 
     def __init__(self, repository_root: str):
-        super().__init__(f"pending transaction belongs to {repository_root}")
+        super().__init__(f"pending transaction belongs to {repository_root}", Outcome.FAILED)
         self.repository_root = repository_root
 
 

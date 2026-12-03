@@ -1,5 +1,8 @@
 #!/usr/bin/env python3
-"""Canonical source manifests and ambient state snapshots for isolated checks."""
+"""Canonical source manifests and ambient state snapshots for isolated checks.
+
+The program only reads, so an operating-system error is always input it could not read.
+"""
 from __future__ import annotations
 import argparse
 import hashlib
@@ -9,6 +12,9 @@ from pathlib import Path, PurePosixPath
 import stat
 import sys
 
+sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "scripts"))
+from outcome import Outcome
+
 # Retain wire versions for existing preservation-journal manifests.
 MANIFEST_VERSION = "portfolio-source-manifest/v1"
 AMBIENT_PROFILE_VERSION = "portfolio-ambient-watch-profile/v2"
@@ -16,7 +22,9 @@ REQUIRED_AMBIENT_CATEGORIES = {"python", "go", "installer", "shell-config", "net
 
 
 class ContractError(ValueError):
-    pass
+    def __init__(self, message: str, outcome: Outcome = Outcome.FAILED) -> None:
+        super().__init__(message)
+        self.outcome = outcome
 
 def _reject_constant(value: str) -> None:
     raise ContractError(f"non-finite JSON number is forbidden: {value}")
@@ -36,7 +44,9 @@ def strict_load(path: Path) -> dict:
             object_pairs_hook=_pairs,
             parse_constant=_reject_constant,
         )
-    except (OSError, UnicodeError, json.JSONDecodeError) as exc:
+    except OSError as exc:
+        raise ContractError(f"cannot read {path}: {exc}", Outcome.INCOMPLETE) from exc
+    except (UnicodeError, json.JSONDecodeError) as exc:
         raise ContractError(f"invalid JSON: {path}: {exc}") from exc
     if not isinstance(value, dict):
         raise ContractError("JSON root must be an object")
@@ -82,7 +92,7 @@ def _root(value: str | Path) -> Path:
     try:
         root = raw.resolve(strict=True)
     except OSError as exc:
-        raise ContractError(f"repository root is unavailable: {raw}") from exc
+        raise ContractError(f"repository root is unavailable: {raw}", Outcome.INCOMPLETE) from exc
     if not root.is_dir():
         raise ContractError(f"repository root is not a directory: {root}")
     return root
@@ -231,7 +241,7 @@ def resolve_ambient_watch_profile(
     profile = strict_load(profile_path)
     _exact_keys(profile, {"schema_version", "entries"})
     if profile["schema_version"] != AMBIENT_PROFILE_VERSION:
-        raise ContractError("unsupported ambient watch profile")
+        raise ContractError("unsupported ambient watch profile", Outcome.INCOMPLETE)
     entries = profile["entries"]
     if not isinstance(entries, list) or not entries:
         raise ContractError("ambient watch profile entries must be nonempty")
@@ -304,12 +314,15 @@ def main(argv=None):
         else:
             for path in resolve_ambient_watch_profile(Path(args.profile), repo=args.repo, host_home=args.host_home):
                 print(path)
-            return 0
+            return Outcome.PASSED
         print(json.dumps(result, ensure_ascii=False, sort_keys=True))
-        return 0
-    except (ContractError, OSError) as exc:
+        return Outcome.PASSED
+    except ContractError as exc:
         print(json.dumps({"error": str(exc)}), file=sys.stderr)
-        return 3
+        return exc.outcome
+    except OSError as exc:
+        print(json.dumps({"error": str(exc)}), file=sys.stderr)
+        return Outcome.INCOMPLETE
 
 if __name__ == "__main__":
     raise SystemExit(main())

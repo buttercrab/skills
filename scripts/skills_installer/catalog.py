@@ -5,6 +5,8 @@ import os
 from pathlib import Path
 import re
 
+from outcome import Outcome
+
 from .errors import InstallError
 
 
@@ -27,8 +29,12 @@ def skill_entries(repo: Path) -> dict[str, Path]:
     skills = repo / "skills"
     if skills.is_symlink() or not skills.is_dir():
         raise InstallError(f"unsafe repository skill directory: {skills}")
+    try:
+        children = sorted(skills.iterdir(), key=lambda item: os.fsencode(item.name))
+    except OSError as exc:
+        raise InstallError(f"cannot read repository skill directory: {exc}", Outcome.INCOMPLETE) from exc
     entries: dict[str, Path] = {}
-    for child in sorted(skills.iterdir(), key=lambda item: os.fsencode(item.name)):
+    for child in children:
         if NAME_RE.fullmatch(child.name) is None:
             continue
         if child.is_symlink() or not child.is_dir():
@@ -87,7 +93,11 @@ def discover_catalog(repo: Path) -> Catalog:
     catalog: Catalog = {}
     for name, entry in entries.items():
         try:
-            dependencies = declared_dependencies(entry.read_text(encoding="utf-8"))
+            text = entry.read_text(encoding="utf-8")
+        except OSError as exc:
+            raise InstallError(f"cannot read {entry}: {exc}", Outcome.INCOMPLETE) from exc
+        try:
+            dependencies = declared_dependencies(text)
         except InstallError as exc:
             raise InstallError(f"{entry}: {exc}") from exc
         for dependency in dependencies:
@@ -116,8 +126,8 @@ def parse_names(values: list[str], option: str, catalog: set[str]) -> set[str]:
     for value in values:
         for name in value.split(","):
             if not name or NAME_RE.fullmatch(name) is None:
-                raise InstallError(f"{option} contains an invalid skill name: {name!r}")
+                raise InstallError(f"{option} contains an invalid skill name: {name!r}", Outcome.INCOMPLETE)
             if name not in catalog:
-                raise InstallError(f"{option} names an unknown skill: {name}")
+                raise InstallError(f"{option} names an unknown skill: {name}", Outcome.INCOMPLETE)
             result.add(name)
     return result

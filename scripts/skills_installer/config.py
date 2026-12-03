@@ -9,15 +9,22 @@ from .paths import canonical_absolute, inspect_directory_chain
 
 
 class Target(NamedTuple):
+    name: str
     env_var: str
-    home_path: str
-    label: str
+
+    @property
+    def home_path(self) -> str:
+        return f".{self.name}/skills"
+
+    @property
+    def label(self) -> str:
+        return f"{self.name} skill directory"
 
 
 TARGETS = (
-    Target("AGENT_SKILLS_DIR", ".agents/skills", "Agent skill directory"),
-    Target("CODEX_SKILLS_DIR", ".codex/skills", "Codex skill directory"),
-    Target("CLAUDE_SKILLS_DIR", ".claude/skills", "Claude skill directory"),
+    Target("agents", "AGENT_SKILLS_DIR"),
+    Target("codex", "CODEX_SKILLS_DIR"),
+    Target("claude", "CLAUDE_SKILLS_DIR"),
 )
 
 

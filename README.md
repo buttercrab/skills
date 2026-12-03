@@ -109,7 +109,7 @@ Credentials and operational state remain in the ignored `.env/` and `.planning/`
 
 ## Validate
 
-Use an isolated dependency environment rather than modifying the system Python:
+Exit codes follow the [exit-code table](docs/exit-codes.md). Use an isolated dependency environment rather than modifying the system Python:
 
 ```bash
 uv run --with pyyaml --with jsonschema python -B -m unittest discover -s tests

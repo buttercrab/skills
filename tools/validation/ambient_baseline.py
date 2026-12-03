@@ -1,5 +1,8 @@
 #!/usr/bin/env python3
-"""Capture and validate the installed-link and source Python-cache baseline."""
+"""Capture and validate the installed-link and source Python-cache baseline.
+
+The program only reads, so an operating-system error is always input it could not read.
+"""
 
 from __future__ import annotations
 
@@ -11,12 +14,18 @@ from pathlib import Path
 import stat
 import sys
 
+sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "scripts"))
+from outcome import Outcome
+from skills_installer import TARGETS
 
-SCHEMA_VERSION = "portfolio-ambient-baseline/v1"
+
+SCHEMA_VERSION = "portfolio-ambient-baseline/v2"
 
 
 class AmbientError(ValueError):
-    pass
+    def __init__(self, message: str, outcome: Outcome = Outcome.FAILED) -> None:
+        super().__init__(message)
+        self.outcome = outcome
 
 
 def digest_file(path: Path) -> str:
@@ -46,7 +55,9 @@ def strict_load(path: Path) -> dict:
             object_pairs_hook=pairs,
             parse_constant=lambda value: (_ for _ in ()).throw(AmbientError(f"non-finite number: {value}")),
         )
-    except (OSError, UnicodeError, json.JSONDecodeError) as exc:
+    except OSError as exc:
+        raise AmbientError(f"cannot read {path}: {exc}", Outcome.INCOMPLETE) from exc
+    except (UnicodeError, json.JSONDecodeError) as exc:
         raise AmbientError(f"invalid JSON: {path}: {exc}") from exc
     if not isinstance(value, dict):
         raise AmbientError("JSON root must be an object")
@@ -66,7 +77,7 @@ def regular_state(path: Path, relative: str) -> dict:
     }
 
 
-def capture(repo_value: str, agent_root_value: str, codex_root_value: str) -> dict:
+def capture(repo_value: str, roots: dict[str, str]) -> dict:
     supplied_repo = Path(repo_value).expanduser().absolute()
     if supplied_repo.is_symlink() or not supplied_repo.is_dir():
         raise AmbientError("repository root must be a real directory")
@@ -77,15 +88,21 @@ def capture(repo_value: str, agent_root_value: str, codex_root_value: str) -> di
         raise AmbientError("no installable skills found")
 
     links: list[dict] = []
-    for label, root_value in (("agents", agent_root_value), ("codex", codex_root_value)):
+    for label, root_value in roots.items():
         installed_root = Path(root_value).expanduser().absolute()
         for skill in skills:
             path = installed_root / skill
-            info = path.lstat()
+            try:
+                info = path.lstat()
+            except FileNotFoundError as exc:
+                raise AmbientError(f"installed entry is missing: {label}/{skill}") from exc
             if not stat.S_ISLNK(info.st_mode):
                 raise AmbientError(f"installed entry is not a symlink: {label}/{skill}")
             target = os.readlink(path)
-            resolved = (path.parent / target).resolve(strict=True)
+            try:
+                resolved = (path.parent / target).resolve(strict=True)
+            except FileNotFoundError as exc:
+                raise AmbientError(f"installed target is missing: {label}/{skill}") from exc
             expected = (repo / "skills" / skill).resolve(strict=True)
             if resolved != expected:
                 raise AmbientError(f"installed target differs: {label}/{skill}")
@@ -144,27 +161,32 @@ def capture(repo_value: str, agent_root_value: str, codex_root_value: str) -> di
     return body
 
 
-def main(argv: list[str] | None = None) -> int:
+def main(argv: list[str] | None = None) -> Outcome:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("command", choices=("capture", "validate"))
     parser.add_argument("--repo", required=True)
-    parser.add_argument("--agent-root", required=True)
-    parser.add_argument("--codex-root", required=True)
+    for target in TARGETS:
+        parser.add_argument(f"--{target.name}-root", required=True, dest=target.name)
     parser.add_argument("--manifest")
     args = parser.parse_args(argv)
+    if args.command == "validate" and not args.manifest:
+        parser.error("validate requires --manifest")
     try:
-        observed = capture(args.repo, args.agent_root, args.codex_root)
+        observed = capture(args.repo, {target.name: getattr(args, target.name) for target in TARGETS})
         if args.command == "validate":
-            if not args.manifest:
-                raise AmbientError("validate requires --manifest")
             expected = strict_load(Path(args.manifest))
+            if expected.get("schema_version") != SCHEMA_VERSION:
+                raise AmbientError("unsupported ambient baseline manifest", Outcome.INCOMPLETE)
             if expected != observed:
                 raise AmbientError("ambient baseline differs")
         print(json.dumps(observed, ensure_ascii=False, indent=2, sort_keys=True))
-        return 0
-    except (AmbientError, OSError, ValueError) as exc:
+        return Outcome.PASSED
+    except AmbientError as exc:
         print(json.dumps({"error": str(exc), "valid": False}, sort_keys=True), file=sys.stderr)
-        return 3
+        return exc.outcome
+    except OSError as exc:
+        print(json.dumps({"error": str(exc), "valid": False}, sort_keys=True), file=sys.stderr)
+        return Outcome.INCOMPLETE
 
 
 if __name__ == "__main__":

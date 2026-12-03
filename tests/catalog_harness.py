@@ -20,6 +20,8 @@ import tempfile
 from types import ModuleType
 from unittest import mock
 
+from exit_codes import CODES, FAILED, INCOMPLETE, PASSED
+
 
 REPO = Path(__file__).resolve().parents[1]
 ANNOTATION = 'Compare repeated operations and preserve a usable correction route.'
@@ -301,7 +303,7 @@ class CatalogContract:
         views = self.library_files()
         self.card(self.metadata(self.LIBRARY.second, title='\ud800 cannot be encoded'))
         result = self.run_catalog('build')
-        self.assertEqual(1, result.returncode)
+        self.assertEqual(FAILED, result.returncode)
         self.assertIn('utf-8', result.stderr)
         self.assertEqual(views, self.library_files())
 
@@ -347,34 +349,71 @@ class CatalogContract:
         leftover = self.root / 'library/.index.json.0123456789abcdef.tmp'
         leftover.write_text('{}')
         result = self.run_catalog('validate')
-        self.assertEqual(1, result.returncode)
+        self.assertEqual(FAILED, result.returncode)
         self.assertIn(leftover.name, result.stderr)
 
     def test_show_reads_only_the_requested_card(self):
         shown_card = self.card()
         self.card(self.metadata(self.LIBRARY.second, status='unreviewed'))
         shown = self.run_catalog('show', self.LIBRARY.first)
-        self.assertEqual(0, shown.returncode, shown.stderr)
+        self.assertEqual(PASSED, shown.returncode, shown.stderr)
         self.assertEqual(shown_card.read_text(), shown.stdout)
         for command in (['show', self.LIBRARY.second], ['validate'], ['list']):
             with self.subTest(command=command):
                 result = self.run_catalog(*command)
-                self.assertEqual(1, result.returncode)
+                self.assertEqual(FAILED, result.returncode)
                 self.assertIn(f'{self.LIBRARY.second}.md:\n  - status must be one of', result.stderr)
+
+    def test_outcomes_are_the_exit_code_table(self):
+        self.assertEqual(CODES, {outcome.name.lower(): outcome.value for outcome in self.catalog.Outcome})
+
+    def test_failed_view_write_is_failed(self):
+        if os.geteuid() == 0:
+            self.skipTest('root ignores directory permissions')
+        self.card()
+        library = self.root / 'library'
+        library.chmod(0o555)
+        try:
+            result = self.run_catalog('build')
+        finally:
+            library.chmod(0o755)
+        self.assertEqual(FAILED, result.returncode, result.stderr)
+        self.assertIn('cannot write', result.stderr)
+
+    def test_unreadable_library_is_incomplete(self):
+        if os.geteuid() == 0:
+            self.skipTest('root ignores directory permissions')
+        self.card()
+        for directory, command in (('library/entries', 'validate'), ('library', 'list')):
+            with self.subTest(directory=directory):
+                path = self.root / directory
+                path.chmod(0)
+                try:
+                    result = self.run_catalog(command)
+                finally:
+                    path.chmod(0o755)
+                self.assertEqual(INCOMPLETE, result.returncode, result.stderr)
+                self.assertNotIn('Traceback', result.stderr)
+
+    def test_unreadable_card_is_incomplete(self):
+        self.card()
+        (self.root / 'library/entries' / f'{self.LIBRARY.second}.md').mkdir()
+        result = self.run_catalog('show', self.LIBRARY.second)
+        self.assertEqual(INCOMPLETE, result.returncode, result.stderr)
 
     def test_show_checks_the_card_alone_and_validate_checks_its_related_ids(self):
         shown_card = self.card(self.metadata(related=['missing-resource']))
         shown = self.run_catalog('show', self.LIBRARY.first)
-        self.assertEqual(0, shown.returncode, shown.stderr)
+        self.assertEqual(PASSED, shown.returncode, shown.stderr)
         self.assertEqual(shown_card.read_text(), shown.stdout)
         result = self.run_catalog('validate')
-        self.assertEqual(1, result.returncode)
+        self.assertEqual(FAILED, result.returncode)
         self.assertIn('unknown related ID missing-resource', result.stderr)
 
     def test_search_runs_without_external_executables(self):
         self.card()
         result = self.run_catalog('find', 'example.org', '--kind', self.LIBRARY.kind, '--json', env={'PATH': ''})
-        self.assertEqual(0, result.returncode, result.stderr)
+        self.assertEqual(PASSED, result.returncode, result.stderr)
         records = json.loads(result.stdout)
         self.assertEqual([self.LIBRARY.first], [r['id'] for r in records])
         self.assertIn('sources', records[0]['matches']['example.org'])
@@ -456,7 +495,7 @@ class CatalogContract:
                 self.card(other)
                 def listed(*labels):
                     result = self.run_catalog('list', *[a for label in labels for a in ('--' + flag, label)], '--json')
-                    self.assertEqual(0, result.returncode, result.stderr)
+                    self.assertEqual(PASSED, result.returncode, result.stderr)
                     return [r['id'] for r in json.loads(result.stdout)]
                 self.assertEqual([self.LIBRARY.first], listed(*values))
                 self.assertEqual([self.LIBRARY.second], listed('other-label'))
@@ -469,17 +508,17 @@ class CatalogContract:
         shutil.copytree(self.root, relocated)
         shutil.rmtree(self.root)
         result = self.run_catalog('find', 'correction', '--json', script=relocated / 'scripts/catalog.py', cwd=self.root.parent)
-        self.assertEqual(0, result.returncode, result.stderr)
+        self.assertEqual(PASSED, result.returncode, result.stderr)
         self.assertEqual(self.LIBRARY.first, json.loads(result.stdout)[0]['id'])
         shown = self.run_catalog('show', '../private', script=relocated / 'scripts/catalog.py')
-        self.assertEqual(1, shown.returncode)
+        self.assertEqual(FAILED, shown.returncode)
         self.assertIn('not a path', shown.stderr)
 
     def test_facet_summary_discovers_exact_filter_vocabulary(self):
         self.card()
         self.card(self.metadata(self.LIBRARY.second, status='candidate'))
         result = self.run_catalog('facets', '--status', 'curated', '--json')
-        self.assertEqual(0, result.returncode, result.stderr)
+        self.assertEqual(PASSED, result.returncode, result.stderr)
         summary = json.loads(result.stdout)
         self.assertEqual(1, summary['resource_count'])
         self.assertEqual({field: {value: 1 for value in values} for field, values in self.LIBRARY.facets.items()},
@@ -492,7 +531,7 @@ class CatalogContract:
         self.assertIn('근거와 핵심 주장', (self.root / 'library/index.json').read_text())
         self.assertIn('근거와 핵심 주장', (self.root / 'library/index.md').read_text())
         result = self.run_catalog('find', '핵심 주장', '--' + flag, self.LIBRARY.facets[field][0], '--json')
-        self.assertEqual(0, result.returncode, result.stderr)
+        self.assertEqual(PASSED, result.returncode, result.stderr)
         records = json.loads(result.stdout)
         self.assertEqual([self.LIBRARY.first], [r['id'] for r in records])
         self.assertIn('annotation', records[0]['matches']['핵심'])
@@ -502,6 +541,6 @@ class CatalogContract:
         m['evidence']['freshness'] = ['historical']
         self.card(m)
         result = self.run_catalog('validate')
-        self.assertEqual(1, result.returncode)
+        self.assertEqual(FAILED, result.returncode)
         self.assertIn('freshness', result.stderr)
         self.assertNotIn('Traceback', result.stderr)
