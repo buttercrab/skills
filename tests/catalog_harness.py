@@ -343,6 +343,20 @@ class CatalogContract:
         self.assertEqual(0o640, stat.S_IMODE((library / 'index.json').stat().st_mode))
         self.assertEqual(0o644, stat.S_IMODE((library / 'index.md').stat().st_mode))
 
+    def test_views_that_differ_only_in_bytes_are_stale(self):
+        self.card()
+        self.catalog.build(self.root)
+        for name in ('index.md', 'index.json'):
+            with self.subTest(view=name):
+                view = self.root / 'library' / name
+                built = view.read_bytes()
+                view.write_bytes(built.replace(b'\n', b'\r\n'))
+                result = self.run_catalog('validate')
+                self.assertEqual(FAILED, result.returncode)
+                self.assertIn(f'missing or stale: {name};', result.stderr)
+                view.write_bytes(built)
+                self.assertEqual(PASSED, self.run_catalog('validate').returncode)
+
     def test_leftover_temporary_view_fails_validation(self):
         self.card()
         self.catalog.build(self.root)

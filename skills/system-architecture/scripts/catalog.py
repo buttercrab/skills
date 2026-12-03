@@ -347,7 +347,10 @@ def generated(cards):
 def views(root):
     cards = load_cards(root)
     json_view, md_view = generated(cards)
-    outputs = {root / 'library' / 'index.json': json_view, root / 'library' / 'index.md': md_view}
+    try:
+        outputs = {root / 'library' / 'index.json': json_view.encode('utf-8'), root / 'library' / 'index.md': md_view.encode('utf-8')}
+    except UnicodeError as exc:
+        raise CatalogError(f'generated views cannot be encoded: {exc}') from exc
     # Validate every destination before reading or writing either view.
     for destination in outputs:
         within(destination, root, destination.name)
@@ -358,11 +361,7 @@ def views(root):
 
 def build(root):
     cards, outputs = views(root)
-    try:
-        encoded = {destination: text.encode('utf-8') for destination, text in outputs.items()}
-    except UnicodeError as exc:
-        raise CatalogError(f'generated views cannot be encoded: {exc}') from exc
-    for destination, data in encoded.items():
+    for destination, data in outputs.items():
         try:
             replace_file(destination, data)
         except OSError as exc:
@@ -377,12 +376,10 @@ def verify(root):
     if leftovers:
         raise CatalogError('an interrupted build left temporary files: ' + ', '.join(leftovers) + '; delete them')
     try:
-        stale = [destination.name for destination, text in outputs.items()
-                 if not destination.is_file() or destination.read_text(encoding='utf-8') != text]
+        stale = [destination.name for destination, data in outputs.items()
+                 if not destination.is_file() or destination.read_bytes() != data]
     except OSError as exc:
         raise CatalogError(f'cannot read generated views: {exc}', Outcome.INCOMPLETE) from exc
-    except UnicodeError as exc:
-        raise CatalogError(f'generated views are not UTF-8: {exc}; run build') from exc
     if stale:
         raise CatalogError('generated views are missing or stale: ' + ', '.join(stale) + '; run build')
     return cards
