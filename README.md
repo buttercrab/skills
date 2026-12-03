@@ -82,7 +82,7 @@ The conversation handles intent, authority, briefs, steering, verification and p
 
 To add or refresh a resource, follow the [library maintenance path](docs/library-maintenance.md): canonical cards, source evidence, regenerated indexes, focused checks and installed-package behavior.
 
-## Install and migrate
+## Install
 
 ```bash
 ./install.sh --list
@@ -91,15 +91,11 @@ To add or refresh a resource, follow the [library maintenance path](docs/library
 ./install.sh --exclude coordinate-work
 ```
 
-Python 3 is the only installer prerequisite. Full installation links every skill under `skills/` into `~/.agents/skills`, `~/.codex/skills` and `~/.claude/skills` and retires known links owned by this repository for removed skill names. Selective `--only` or `--exclude` installations do not retire old links unless `--migrate` is supplied:
-
-```bash
-./install.sh --only research-with-evidence --migrate
-```
+Python 3 is the only installer prerequisite. Full installation links every skill under `skills/` into `~/.agents/skills`, `~/.codex/skills` and `~/.claude/skills`.
 
 Claude Code discovers personal skills in `~/.claude/skills` and supports symlinked skill folders ([official documentation](https://code.claude.com/docs/en/skills#choose-where-skills-load)). The installer links each complete skill directory, including its reference library. Override target paths with `AGENT_SKILLS_DIR`, `CODEX_SKILLS_DIR` or `CLAUDE_SKILLS_DIR` when needed.
 
-Retirement recognizes absolute and relative links, including dangling links, only when their lexical target is this checkout's exact former skill path. Foreign retired links and real directories are preserved and reported. Selected active non-link targets are rejected. Replaced active links and retired links remain in same-filesystem backup directories. All three install targets share one lock, durable journal, rollback, and crash recovery; legacy install-only journals remain recoverable. Inspect the printed backup paths before any manual removal.
+Selected non-link targets are rejected. Replaced links remain in same-filesystem backup directories. All three install targets share one lock, durable journal, rollback, and crash recovery. Inspect the printed backup paths before any manual removal.
 
 ## Preserved software
 

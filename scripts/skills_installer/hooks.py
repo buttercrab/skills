@@ -1,50 +1,51 @@
 from __future__ import annotations
 
-from collections.abc import Mapping
-import os
-import sys
-import time
-from typing import NamedTuple
-
-from .errors import InstallError
+from dataclasses import dataclass
+from enum import Enum
 
 
-class FaultHooks(NamedTuple):
-    crash_at: str | None
-    fail_at: str | None
-    hold_at: str | None
-    hold_seconds: float
-    hold_lock_seconds: str | None
-    fail_rollback_at: str | None
+class Stage(Enum):
+    AFTER_LOCK = "after-lock"
+    AFTER_JOURNAL = "after-journal"
+    AFTER_TARGET_DIR = "after-target-dir"
+    AFTER_BACKUP_DIR = "after-backup-dir"
+    AFTER_BACKUP = "after-backup"
+    AFTER_LINK = "after-link"
+    BEFORE_CLEANUP = "before-cleanup"
+    BEFORE_ROLLBACK = "before-rollback"
 
-    @classmethod
-    def from_env(cls, environ: Mapping[str, str]) -> FaultHooks:
-        return cls(
-            crash_at=environ.get("SKILLS_INSTALL_CRASH_AT"),
-            fail_at=environ.get("SKILLS_INSTALL_FAIL_AT"),
-            hold_at=environ.get("SKILLS_INSTALL_HOLD_AT"),
-            hold_seconds=float(environ.get("SKILLS_INSTALL_HOLD_SECONDS", "10")),
-            hold_lock_seconds=environ.get("SKILLS_INSTALL_HOLD_LOCK_SECONDS"),
-            fail_rollback_at=environ.get("SKILLS_INSTALL_FAIL_ROLLBACK_AT"),
-        )
+    @property
+    def indexed(self) -> bool:
+        """Whether a run reaches this stage once per directory or operation rather than once."""
+        return self in INDEXED_STAGES
 
-    @classmethod
-    def none(cls) -> FaultHooks:
-        return cls(None, None, None, 0.0, None, None)
 
-    def at(self, boundary: str) -> None:
-        if self.crash_at == boundary:
-            os._exit(97)
-        if self.fail_at == boundary:
-            raise InstallError(f"injected installer failure at {boundary}")
-        if self.hold_at == boundary:
-            time.sleep(self.hold_seconds)
+INDEXED_STAGES = frozenset({
+    Stage.AFTER_TARGET_DIR, Stage.AFTER_BACKUP_DIR, Stage.AFTER_BACKUP, Stage.AFTER_LINK, Stage.BEFORE_ROLLBACK,
+})
 
-    def hold_lock(self) -> None:
-        if self.hold_lock_seconds:
-            print("installer lock held", file=sys.stderr, flush=True)
-            time.sleep(float(self.hold_lock_seconds))
 
-    def before_rollback_step(self, index: int) -> None:
-        if self.fail_rollback_at == str(index):
-            raise InstallError(f"injected rollback failure at operation {index}")
+@dataclass(frozen=True)
+class Boundary:
+    """A point a run reaches: its stage and, for an indexed stage, which directory or operation, from 1."""
+
+    stage: Stage
+    index: int | None = None
+
+    def __post_init__(self) -> None:
+        if self.stage.indexed != (self.index is not None) or (self.index is not None and self.index < 1):
+            raise ValueError(f"{self.stage.value} takes {'an index from 1' if self.stage.indexed else 'no index'}")
+
+    def __str__(self) -> str:
+        return self.stage.value if self.index is None else f"{self.stage.value}:{self.index}"
+
+
+class Hooks:
+    """The boundaries of a run, as tests see them.
+
+    The installer runs with this base class, which does nothing at a boundary. Tests pass a subclass
+    to main() to fail, crash, interrupt or record the run at a boundary.
+    """
+
+    def at(self, boundary: Boundary) -> None:
+        pass

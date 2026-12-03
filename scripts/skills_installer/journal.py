@@ -1,6 +1,6 @@
 from __future__ import annotations
 
-from enum import Enum
+from dataclasses import dataclass
 import json
 import os
 from pathlib import Path
@@ -9,23 +9,41 @@ import stat
 from typing import NamedTuple
 import uuid
 
-from .catalog import NAME_RE, RETIRED_NAMES, skill_source
+from .catalog import NAME_RE, skill_source
 from .errors import InstallError
 from .paths import canonical_absolute, exact_link, fsync_directory
 
 
-JOURNAL_VERSION = "skills-install-transaction/v2"
-LEGACY_JOURNAL_VERSION = "skills-install-transaction/v1"
+JOURNAL_VERSION = "skills-install-transaction/v3"
+BACKUP_PREFIX = ".skills-install-backup-"
 TX_RE = re.compile(r"^[A-Za-z0-9][A-Za-z0-9-]{0,79}$")
 
 
-def backup_root(target_dir: Path, txid: str) -> Path:
-    return target_dir / f".skills-install-backup-{txid}"
+@dataclass(frozen=True)
+class TransactionId:
+    """One installer transaction: 1 to 80 ASCII letters, digits and hyphens, not starting with a hyphen.
+
+    Construction validates, so every TransactionId names a valid backup directory and journal archive.
+    """
+
+    value: str
+
+    def __post_init__(self) -> None:
+        if not isinstance(self.value, str) or TX_RE.fullmatch(self.value) is None:
+            raise InstallError(f"invalid transaction ID: {self.value!r}")
+
+    @classmethod
+    def new(cls) -> TransactionId:
+        return cls(str(uuid.uuid4()))
+
+    @classmethod
+    def parse(cls, value: object) -> TransactionId:
+        """Decode an untyped value, such as a journal field."""
+        return cls(value)
 
 
-class Action(Enum):
-    INSTALL = "install"
-    RETIRE = "retire"
+def backup_root(target_dir: Path, txid: TransactionId) -> Path:
+    return target_dir / f"{BACKUP_PREFIX}{txid.value}"
 
 
 class Original(NamedTuple):
@@ -43,7 +61,6 @@ class Original(NamedTuple):
 
 
 class Operation(NamedTuple):
-    action: Action
     target: Path
     original: Original
 
@@ -53,7 +70,7 @@ class Operation(NamedTuple):
 
 
 class Journal(NamedTuple):
-    transaction_id: str
+    transaction_id: TransactionId
     repo: Path
     created_directories: tuple[Path, ...]
     operations: tuple[Operation, ...]
@@ -72,14 +89,13 @@ class Journal(NamedTuple):
     def to_json(self) -> dict:
         return {
             "schema_version": JOURNAL_VERSION,
-            "transaction_id": self.transaction_id,
+            "transaction_id": self.transaction_id.value,
             "repository_root": str(self.repo),
             "created_directories": [str(path) for path in self.created_directories],
             "backup_roots": [str(path) for path in self.backup_roots()],
             "operations": [
                 {
                     "name": operation.name,
-                    "action": operation.action.value,
                     "source": self.source(operation),
                     "target": str(operation.target),
                     "backup": str(self.backup(operation)),
@@ -95,14 +111,14 @@ class Journal(NamedTuple):
             "schema_version", "transaction_id", "repository_root",
             "created_directories", "backup_roots", "operations",
         }
-        version = value.get("schema_version")
-        if set(value) != expected or not isinstance(version, str) or version not in {JOURNAL_VERSION, LEGACY_JOURNAL_VERSION}:
+        if set(value) != expected or value.get("schema_version") != JOURNAL_VERSION:
             raise InstallError("closed transaction journal fields differ")
-        if value.get("repository_root") != str(repo):
-            raise InstallError("pending transaction belongs to another repository")
-        txid = value.get("transaction_id")
-        if not isinstance(txid, str) or TX_RE.fullmatch(txid) is None:
-            raise InstallError("invalid journal transaction ID")
+        repository_root = value.get("repository_root")
+        if not isinstance(repository_root, str):
+            raise InstallError("invalid journal repository root")
+        if repository_root != str(repo):
+            raise ForeignJournal(repository_root)
+        txid = TransactionId.parse(value.get("transaction_id"))
         for field in ("created_directories", "backup_roots", "operations"):
             if not isinstance(value.get(field), list):
                 raise InstallError(f"journal {field} must be a list")
@@ -111,17 +127,11 @@ class Journal(NamedTuple):
         roots = set()
         parents = set()
         for item in value["operations"]:
-            fields = {"name", "source", "target", "backup", "original"}
-            if version == JOURNAL_VERSION:
-                fields.add("action")
-            if not isinstance(item, dict) or set(item) != fields:
+            if not isinstance(item, dict) or set(item) != {"name", "source", "target", "backup", "original"}:
                 raise InstallError("invalid journal operation")
             name = item.get("name")
             if not isinstance(name, str) or NAME_RE.fullmatch(name) is None:
                 raise InstallError("invalid journal skill name")
-            action = item.get("action", Action.INSTALL.value)
-            if not isinstance(action, str) or action not in {member.value for member in Action}:
-                raise InstallError("invalid journal operation action")
             original = item.get("original")
             if (not isinstance(original, dict) or not isinstance(original.get("kind"), str)
                     or original.get("kind") not in {"absent", "symlink"}):
@@ -139,18 +149,12 @@ class Journal(NamedTuple):
                 path = canonical_absolute(item[field], f"journal {field}")
                 if str(path) != item[field]:
                     raise InstallError(f"journal {field} is not normalized")
-            operation = Operation(Action(action), Path(item["target"]), Original(original.get("target")))
+            operation = Operation(Path(item["target"]), Original(original.get("target")))
             root = backup_root(operation.target.parent, txid)
             if operation.name != name or item["source"] != skill_source(repo, name):
                 raise InstallError("journal skill paths differ")
             if item["backup"] != str(root / name) or operation.target in targets:
                 raise InstallError("journal backup path or duplicate target differs")
-            if operation.action is Action.RETIRE and (
-                name not in RETIRED_NAMES or operation.original.link is None
-                or canonical_absolute(operation.target.parent / operation.original.link, "retired original")
-                != Path(item["source"])
-            ):
-                raise InstallError("journal retirement is not an owned retired link")
             operations.append(operation)
             targets.add(operation.target)
             roots.add(str(root))
@@ -168,6 +172,41 @@ class Journal(NamedTuple):
                for item in value["created_directories"]):
             raise InstallError("journal created directory is outside target ancestors")
         return cls(txid, repo, tuple(Path(item) for item in value["created_directories"]), tuple(operations))
+
+
+class UnreadableJournal(InstallError):
+    """A pending journal this installer cannot decode: another installer version's format, or damage.
+
+    backup_roots holds the journal's own backup directories when its JSON parses, and None otherwise.
+    """
+
+    def __init__(self, reason: str, backup_roots: tuple[str, ...] | None):
+        super().__init__(reason)
+        self.backup_roots = backup_roots
+
+
+class ForeignJournal(InstallError):
+    """A pending journal in this installer's format, written by the checkout at repository_root."""
+
+    def __init__(self, repository_root: str):
+        super().__init__(f"pending transaction belongs to {repository_root}")
+        self.repository_root = repository_root
+
+
+def read_journal(path: Path, repo: Path) -> Journal:
+    """Decode the pending journal at path; every decode failure is an UnreadableJournal or a ForeignJournal."""
+    try:
+        value = strict_json(path)
+    except InstallError as exc:
+        raise UnreadableJournal(str(exc), None) from exc
+    try:
+        return Journal.from_json(value, repo)
+    except ForeignJournal:
+        raise
+    except InstallError as exc:
+        roots = value.get("backup_roots")
+        recorded = tuple(roots) if isinstance(roots, list) and all(isinstance(root, str) for root in roots) else None
+        raise UnreadableJournal(str(exc), recorded) from exc
 
 
 def strict_json(path: Path) -> dict:
@@ -208,8 +247,8 @@ def write_journal(path: Path, journal: Journal) -> None:
     fsync_directory(path.parent)
 
 
-def archive_journal(path: Path, prefix: str, txid: str) -> Path:
-    destination = path.parent / f"{prefix}-{txid}.json"
+def archive_journal(path: Path, prefix: str, txid: TransactionId) -> Path:
+    destination = path.parent / f"{prefix}-{txid.value}.json"
     if os.path.lexists(destination):
         raise InstallError(f"journal archive collision: {destination}")
     os.replace(path, destination)

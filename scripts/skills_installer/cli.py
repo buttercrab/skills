@@ -1,8 +1,9 @@
-"""Selective, recoverable skill installer and owned-link migration."""
+"""Selective, recoverable skill installer."""
 
 from __future__ import annotations
 
 import argparse
+from collections.abc import Callable
 import os
 from pathlib import Path
 import signal
@@ -11,18 +12,18 @@ import sys
 from .catalog import discover_catalog, parse_names
 from .config import InstallConfig
 from .errors import InstallError
-from .hooks import FaultHooks
-from .journal import TX_RE, Action
+from .hooks import Boundary, Hooks, Stage
+from .journal import TransactionId
 from .state import ensure_private_state_directory, installer_lock
 from .transaction import build_transaction, commit, recover
 
 
-def install(args) -> int:
+def install(args, hooks: Hooks, new_transaction_id: Callable[[], TransactionId]) -> int:
     repo = Path(args.repo).resolve(strict=True)
     names = set(discover_catalog(repo))
     if args.list_mode:
-        if args.only or args.exclude or args.migrate:
-            raise InstallError("--list cannot be combined with --only, --exclude, or --migrate")
+        if args.only or args.exclude:
+            raise InstallError("--list cannot be combined with --only or --exclude")
         for name in sorted(names):
             print(name)
         return 0
@@ -30,53 +31,43 @@ def install(args) -> int:
     only = parse_names(args.only, "--only", names)
     excluded = parse_names(args.exclude, "--exclude", names)
     selected = sorted((only if args.only else names) - excluded)
-    migrate = args.migrate or not (args.only or args.exclude)
-    if not selected and not migrate:
+    if not selected:
         print("No skills selected; no target directories changed.")
         return 0
 
     config = InstallConfig.from_env(os.environ)
     ensure_private_state_directory(config.state_dir)
     with installer_lock(config.state_dir):
-        hooks = FaultHooks.from_env(os.environ)
         journal_path = config.state_dir / "journal.json"
-        hooks.at("after-lock")
-        hooks.hold_lock()
+        hooks.at(Boundary(Stage.AFTER_LOCK))
 
-        archived = recover(journal_path, repo)
+        archived = recover(journal_path, repo, config.target_dirs)
         if archived is not None:
             print(f"Recovered interrupted installer transaction; journal: {archived}")
 
-        if TX_RE.fullmatch(config.transaction_id) is None:
-            raise InstallError("SKILLS_INSTALL_TXID is invalid")
-        transaction = build_transaction(repo, selected, config.target_dirs, config.transaction_id, migrate=migrate)
+        transaction = build_transaction(repo, selected, config.target_dirs, new_transaction_id())
         if not transaction.operations:
-            print("Selected skills are already installed; no migration operations requested or needed.")
+            print("Selected skills are already installed.")
             return 0
 
         commit(transaction, journal_path, hooks)
-        print(
-            f"Installed {len(selected)} selected skills into {', '.join(map(str, config.target_dirs))}. "
-            f"Retired {sum(op.action is Action.RETIRE for op in transaction.operations)} owned links."
-        )
+        print(f"Installed {len(selected)} selected skills into {', '.join(map(str, config.target_dirs))}.")
         for path in transaction.backup_roots():
             if path.is_dir():
                 print(f"Retained same-filesystem backup: {path}")
         return 0
 
 
-def main(argv: list[str] | None = None) -> int:
+def main(
+    argv: list[str] | None = None,
+    hooks: Hooks = Hooks(),
+    new_transaction_id: Callable[[], TransactionId] = TransactionId.new,
+) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--repo", required=True, help=argparse.SUPPRESS)
     parser.add_argument("--list", dest="list_mode", action="store_true", help="list installable skill names")
     parser.add_argument("--only", action="append", default=[], metavar="NAME[,NAME]", help="install only named skills")
     parser.add_argument("--exclude", action="append", default=[], metavar="NAME[,NAME]", help="exclude named skills")
-    parser.add_argument(
-        "--migrate", action="store_true",
-        help="also retire links owned by this repository for retired skills; "
-             "enabled by default only when neither --only nor --exclude is given; "
-             "foreign links and real directories are preserved",
-    )
     args = parser.parse_args(argv)
 
     def interrupted(signum, _frame):
@@ -86,7 +77,7 @@ def main(argv: list[str] | None = None) -> int:
         if hasattr(signal, name):
             signal.signal(getattr(signal, name), interrupted)
     try:
-        return install(args)
+        return install(args, hooks, new_transaction_id)
     except (InstallError, OSError, ValueError) as exc:
         print(f"install.sh: {exc}", file=sys.stderr)
         return 1

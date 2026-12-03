@@ -3,30 +3,18 @@ from __future__ import annotations
 import os
 from pathlib import Path
 import stat
-import sys
 
-from .catalog import RETIRED_NAMES, skill_source
+from .catalog import skill_source
 from .errors import InstallError
-from .hooks import FaultHooks
-from .journal import Action, Journal, Operation, Original, archive_journal, backup_root, strict_json, write_journal
-from .paths import canonical_absolute, exact_link, fsync_directory, inspect_directory_chain
+from .hooks import Boundary, Hooks, Stage
+from .journal import (
+    BACKUP_PREFIX, ForeignJournal, Journal, Operation, Original, TransactionId, UnreadableJournal,
+    archive_journal, backup_root, read_journal, write_journal,
+)
+from .paths import exact_link, fsync_directory, inspect_directory_chain
 
 
-def owned_retired_link(path: Path, source: str) -> bool:
-    """Compare lexically: retired sources may be absent and links may be relative."""
-    if not path.is_symlink():
-        return False
-    return canonical_absolute(path.parent / os.readlink(path), "retired link") == Path(source)
-
-
-def build_transaction(
-    repo: Path,
-    selected: list[str],
-    target_dirs: list[Path],
-    txid: str,
-    *,
-    migrate: bool = False,
-) -> Journal:
+def build_transaction(repo: Path, selected: list[str], target_dirs: list[Path], txid: TransactionId) -> Journal:
     created: list[Path] = []
     operations: list[Operation] = []
     for target_dir in target_dirs:
@@ -42,16 +30,7 @@ def build_transaction(
             if os.path.lexists(target) and not target.is_symlink():
                 raise InstallError(f"refusing to replace user-owned non-link target: {target}")
             original = Original(os.readlink(target) if target.is_symlink() else None)
-            target_operations.append(Operation(Action.INSTALL, target, original))
-        if migrate:
-            for name in sorted(RETIRED_NAMES):
-                target = target_dir / name
-                if not os.path.lexists(target):
-                    continue
-                if not owned_retired_link(target, skill_source(repo, name)):
-                    print(f"Skipping retirement of user-owned target: {target}", file=sys.stderr)
-                    continue
-                target_operations.append(Operation(Action.RETIRE, target, Original(os.readlink(target))))
+            target_operations.append(Operation(target, original))
         if target_operations:
             for path in missing:
                 if path not in created:
@@ -60,7 +39,7 @@ def build_transaction(
     return Journal(txid, repo, tuple(created), tuple(operations))
 
 
-def apply_transaction(journal: Journal, hooks: FaultHooks) -> None:
+def apply_transaction(journal: Journal, hooks: Hooks) -> None:
     for index, path in enumerate(journal.created_directories, 1):
         if os.path.lexists(path):
             info = path.lstat()
@@ -69,7 +48,7 @@ def apply_transaction(journal: Journal, hooks: FaultHooks) -> None:
             continue
         path.mkdir(mode=0o755)
         fsync_directory(path.parent)
-        hooks.at(f"after-target-dir:{index}")
+        hooks.at(Boundary(Stage.AFTER_TARGET_DIR, index))
     for index, root in enumerate(journal.backup_roots(), 1):
         if os.path.lexists(root):
             raise InstallError(f"backup root appeared during transaction: {root}")
@@ -77,7 +56,7 @@ def apply_transaction(journal: Journal, hooks: FaultHooks) -> None:
         if root.stat().st_dev != root.parent.stat().st_dev:
             raise InstallError(f"backup is not on the target filesystem: {root}")
         fsync_directory(root.parent)
-        hooks.at(f"after-backup-dir:{index}")
+        hooks.at(Boundary(Stage.AFTER_BACKUP_DIR, index))
 
     for index, operation in enumerate(journal.operations, 1):
         target = operation.target
@@ -88,21 +67,18 @@ def apply_transaction(journal: Journal, hooks: FaultHooks) -> None:
             os.replace(target, backup)
             fsync_directory(backup.parent)
             fsync_directory(target.parent)
-        hooks.at(f"after-backup:{index}")
+        hooks.at(Boundary(Stage.AFTER_BACKUP, index))
         if os.path.lexists(target):
             raise InstallError(f"target unexpectedly exists before linking: {target}")
-        if operation.action is Action.RETIRE:
-            hooks.at(f"after-retire:{index}")
-            continue
         os.symlink(journal.source(operation), target)
         fsync_directory(target.parent)
-        hooks.at(f"after-link:{index}")
-    hooks.at("before-cleanup")
+        hooks.at(Boundary(Stage.AFTER_LINK, index))
+    hooks.at(Boundary(Stage.BEFORE_CLEANUP))
 
 
-def rollback(journal: Journal, hooks: FaultHooks) -> None:
+def rollback(journal: Journal, hooks: Hooks) -> None:
     for index, operation in enumerate(reversed(journal.operations), 1):
-        hooks.before_rollback_step(index)
+        hooks.at(Boundary(Stage.BEFORE_ROLLBACK, index))
         target = operation.target
         source = journal.source(operation)
         backup = journal.backup(operation)
@@ -120,7 +96,7 @@ def rollback(journal: Journal, hooks: FaultHooks) -> None:
         if os.path.lexists(backup):
             if not backup.is_symlink() or os.readlink(backup) != original_target:
                 raise InstallError(f"rollback backup changed: {backup}")
-            if operation.action is Action.INSTALL and exact_link(target, source):
+            if exact_link(target, source):
                 target.unlink()
             elif os.path.lexists(target):
                 if exact_link(target, original_target):
@@ -152,18 +128,33 @@ def rollback(journal: Journal, hooks: FaultHooks) -> None:
             raise InstallError(f"unsafe rollback directory: {path}")
 
 
-def recover(journal_path: Path, repo: Path) -> Path | None:
+def recover(journal_path: Path, repo: Path, target_dirs: tuple[Path, ...]) -> Path | None:
     if not os.path.lexists(journal_path):
         return None
-    pending = Journal.from_json(strict_json(journal_path), repo)
-    rollback(pending, FaultHooks.none())
+    try:
+        pending = read_journal(journal_path, repo)
+    except ForeignJournal as exc:
+        raise InstallError(
+            f"the pending transaction journal {journal_path} belongs to the checkout at {exc.repository_root}; "
+            f"run install.sh from that repository to recover it."
+        ) from exc
+    except UnreadableJournal as exc:
+        backups = (
+            ", ".join(exc.backup_roots) if exc.backup_roots
+            else f"the {BACKUP_PREFIX}* directories in {', '.join(map(str, target_dirs))}"
+        )
+        raise InstallError(
+            f"cannot recover the pending transaction journal {journal_path}: {exc}. "
+            f"Restore the skill links from {backups}, then remove the journal."
+        ) from exc
+    rollback(pending, Hooks())
     return archive_journal(journal_path, "recovered", pending.transaction_id)
 
 
-def commit(journal: Journal, journal_path: Path, hooks: FaultHooks) -> None:
+def commit(journal: Journal, journal_path: Path, hooks: Hooks) -> None:
     write_journal(journal_path, journal)
     try:
-        hooks.at("after-journal")
+        hooks.at(Boundary(Stage.AFTER_JOURNAL))
         apply_transaction(journal, hooks)
     except BaseException as original_error:
         try:

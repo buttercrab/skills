@@ -7,11 +7,6 @@ import re
 from .errors import InstallError
 
 
-RETIRED_NAMES = frozenset({
-    "align-work", "execute-goal-loop", "mine-history-tool-landscapes", "agent-mail",
-    "brief-linked-evidence", "map-technical-landscapes", "front-agent-orchestration",
-    "responsive-coordinator",
-})
 NAME_RE = re.compile(r"^[a-z0-9][a-z0-9-]{0,63}$")
 
 

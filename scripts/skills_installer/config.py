@@ -3,7 +3,6 @@ from __future__ import annotations
 from collections.abc import Mapping
 from pathlib import Path
 from typing import NamedTuple
-import uuid
 
 from .errors import InstallError
 from .paths import canonical_absolute, inspect_directory_chain
@@ -25,7 +24,6 @@ TARGETS = (
 class InstallConfig(NamedTuple):
     target_dirs: tuple[Path, ...]
     state_dir: Path
-    transaction_id: str
 
     @classmethod
     def from_env(cls, environ: Mapping[str, str]) -> InstallConfig:
@@ -45,4 +43,4 @@ class InstallConfig(NamedTuple):
             environ.get("SKILLS_INSTALL_STATE_DIR", str(home / ".skills-install-state")),
             "installer state directory",
         )
-        return cls(target_dirs, state_dir, environ.get("SKILLS_INSTALL_TXID", str(uuid.uuid4())))
+        return cls(target_dirs, state_dir)
