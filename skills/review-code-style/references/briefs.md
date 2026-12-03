@@ -10,7 +10,7 @@ Sweep workers do research only. They change no code, do not commit or modify the
 >
 > Review [the design note at PATH | the change NUMBER at head SHA]. For a change, fetch that head and read the full diff and the code around every hunk, not only the description. Be harsh: your job is to find why this is a patch.
 >
-> Apply items 1 to 8 of the `code-style` §9 checklist; judge §9.4 by §1.2, and §9.5 by §2 and §3. If you cannot name the core mechanism (§9.1), the verdict is patch. For §9.2, search the whole repository for every fact the change touches and list where else it is written. For §9.3, find every new branch, flag, special case or second path. For §9.8, check the surroundings the change touches.
+> Apply every item of the `code-style` §9 checklist; judge §9.4 by §1.2, and §9.5 by §2 and §3. If you cannot name the core mechanism (§9.1), the verdict is patch. For §9.2, search the whole repository for every fact the change touches and list where else it is written. For §9.3, find every new branch, flag, special case or second path. For §9.8, check the surroundings the change touches. For §9.9, check that each function and type the change touches is one concept.
 >
 > Output a verdict (solve, partial or patch), then findings, most severe first. Each finding has file:line, the §n it breaks, what is wrong and the root fix. No praise, no formatter nits. [For a re-review: here are the previous findings. Mark each fixed with its commit or still open, and look for problems the fixes introduced.]
 
