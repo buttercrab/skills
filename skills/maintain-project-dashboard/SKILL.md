@@ -1,6 +1,8 @@
 ---
 name: maintain-project-dashboard
 description: Create or refresh a durable project operating dashboard or base that separates stable knowledge from timestamped living state and shows current, important information with evidence or an explicit unknown or unverified label. Use for project control towers, operating bases, Notion-style dashboards, exact acceptance-gate status, or removal of stale status, AI-generated filler, duplicated prose, and useless progress. This skill owns dashboard information architecture and current-state maintenance, not frontend UI implementation, daily reports, technical verification, task authority, or unapproved external writes.
+metadata:
+  dependencies: prioritize-important-information
 ---
 
 # Maintain Project Dashboard
@@ -41,17 +43,7 @@ When observed activity conflicts with governing intent, show both and label the 
 
 ## Select what belongs on the dashboard
 
-Apply this importance test, copied from `prioritize-important-information`, even when that skill is unavailable:
-
-A fact is important when omitting it could cause a wrong decision or action. Surface a fact when it materially changes at least one of:
-
-- the decision the user should make;
-- whether the goal or milestone is achieved, on track, or late;
-- the next action, owner, dependency, or stopping condition;
-- risk, cost, safety, irreversibility, or ETA; or
-- trust in a prior claim, result, source, or agent action.
-
-Then ask:
+Apply the importance test in `prioritize-important-information` (the paragraph and list that open its "Apply the importance test" section). Then ask:
 
 - Is it needed to operate the project rather than reconstruct its history?
 - Does it satisfy the exact named acceptance gate, or is it only proxy evidence?

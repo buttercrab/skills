@@ -10,9 +10,9 @@ Task-focused skills, including catalog-backed design, repository-quality, system
 | `write-task-handoff` | Prepare a restartable continuation with current state, decisions, and evidence. | Normal discovery | — |
 | `research-with-evidence` | Synthesize supplied sources or discover and compare options. | Normal discovery | — |
 | `coordinate-work` | Keep the conversation with the user while workers, or a lead session running parallel lanes, execute. | Explicit opt-in only | — |
-| `maintain-project-dashboard` | Maintain a durable project dashboard with current evidence. | Normal discovery | — |
+| `maintain-project-dashboard` | Maintain a durable project dashboard with current evidence. | Normal discovery | `prioritize-important-information` |
 | `prioritize-important-information` | Surface decision-changing information before activity detail. | Normal discovery | — |
-| `write-daily-report` | Summarize a day with material outcomes and one next action. | Normal discovery | — |
+| `write-daily-report` | Summarize a day with material outcomes and one next action. | Normal discovery | `prioritize-important-information` |
 | `design-with-intent` | Discover and compare design resources, elicit human direction, and apply selected ideas through flows, craft and verification. | Normal discovery | — |
 | `repository-quality` | Assess repository maintenance paths, select contextual examples, and make bounded structure/docs/validation improvements. | Normal discovery | — |
 | `system-architecture` | Compare system boundaries, state and failure tradeoffs, then explain the decision with purpose-specific diagrams. | Normal discovery | — |
@@ -93,7 +93,7 @@ To add or refresh a resource, follow the [library maintenance path](docs/library
 
 In Capy, add `https://github.com/buttercrab/skills` under Settings → MCP & plugins → From GitHub repository, and click **Sync** on the plugin page after each update. `plugin.json` and `mcp.json` make the repository an [Agent Plugins](https://agent-plugins.org/specification) 1.1.0 plugin with no MCP servers.
 
-Python 3 is the only installer prerequisite. Full installation links every skill under `skills/` into `~/.agents/skills`, `~/.codex/skills` and `~/.claude/skills`. A skill declares the skills it needs as `metadata.dependencies` in its `SKILL.md` frontmatter. `--only` also installs the dependencies of the named skills and reports what it added, and `--exclude` refuses to remove a dependency of a skill that stays included.
+Python 3 is the only installer prerequisite. Full installation links every skill under `skills/` into `~/.agents/skills`, `~/.codex/skills` and `~/.claude/skills`. A skill declares the skills it needs as `metadata.dependencies` in its `SKILL.md` frontmatter, and cites a section of one as `` `skill-name` (its "Heading" section) ``, which the package test resolves. `--only` also installs the dependencies of the named skills and reports what it added, and `--exclude` refuses to remove a dependency of a skill that stays included.
 
 Claude Code discovers personal skills in `~/.claude/skills` and supports symlinked skill folders ([official documentation](https://code.claude.com/docs/en/skills#choose-where-skills-load)). The installer links each complete skill directory, including its reference library. Override target paths with `AGENT_SKILLS_DIR`, `CODEX_SKILLS_DIR` or `CLAUDE_SKILLS_DIR` when needed.
 

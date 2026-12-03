@@ -13,9 +13,7 @@ EXPECTED = set(CATALOG)
 README_ROW = re.compile(
     r'^\| `([a-z0-9-]+)` \| .+ \| (Normal discovery|Explicit opt-in only) \| (.+) \|$', re.MULTILINE
 )
-IMPORTANCE_TEST_OPENING = 'A fact is important when'
-IMPORTANCE_TEST = re.compile(rf'^{IMPORTANCE_TEST_OPENING} .*\n\n(?:- .*\n)+', re.MULTILINE)
-IMPORTANCE_TEST_OWNER = SKILLS / 'prioritize-important-information' / 'SKILL.md'
+SECTION_CITATION = re.compile(r'`([a-z0-9-]+)` \([^)]*\bits "([^"]+)" section\)')
 
 
 def frontmatter(name):
@@ -69,25 +67,15 @@ class SkillPackageTests(unittest.TestCase):
                         self.assertTrue(resource.is_file())
                         self.assertTrue(resource.is_relative_to(directory.resolve()))
 
-    def test_importance_test_copies_match_their_owner(self):
-        """The importance test is the owner's opening paragraph and the list that follows it.
-
-        Every skill file that opens a paragraph the same way must carry that excerpt verbatim.
-        """
-        owner_text = IMPORTANCE_TEST_OWNER.read_text()
-        owner = IMPORTANCE_TEST.findall(owner_text)
-        self.assertEqual(1, len(owner))
-        self.assertEqual(1, len(re.findall(rf'^{IMPORTANCE_TEST_OPENING} ', owner_text, re.MULTILINE)))
-        copies = 0
-        for path in sorted(SKILLS.rglob('*.md')):
-            text = path.read_text()
-            openings = len(re.findall(rf'^{IMPORTANCE_TEST_OPENING} ', text, re.MULTILINE))
-            if not openings or path == IMPORTANCE_TEST_OWNER:
-                continue
-            copies += openings
-            with self.subTest(file=str(path.relative_to(ROOT))):
-                self.assertEqual(owner * openings, IMPORTANCE_TEST.findall(text))
-        self.assertTrue(copies)
+    def test_section_citations_name_a_declared_dependency_and_an_existing_heading(self):
+        citations = 0
+        for name in sorted(EXPECTED):
+            for cited, heading in SECTION_CITATION.findall((SKILLS / name / 'SKILL.md').read_text()):
+                citations += 1
+                with self.subTest(skill=name, cited=cited, heading=heading):
+                    self.assertIn(cited, CATALOG[name])
+                    self.assertRegex((SKILLS / cited / 'SKILL.md').read_text(), rf'(?m)^## {re.escape(heading)}$')
+        self.assertTrue(citations)
 
     def test_retired_tools_are_not_discoverable_skills(self):
         self.assertFalse(list((ROOT / 'tools').rglob('SKILL.md')))
