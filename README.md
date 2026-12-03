@@ -108,8 +108,6 @@ The installable catalog is only `skills/*/SKILL.md`. Retiring instructions did n
 - `integrations/agent-mail/`: Rust/PostgreSQL service and operational documentation.
 - `integrations/front-agent/`: legacy gateway/main protocol runtime; separate from the new coordinator.
 - `legacy/align-work/`: existing packet validation, recovery, transfer, and preservation helpers.
-- `tools/agent-history/`: private normalized-history index and validators.
-- `tools/evidence-brief/` and `tools/technical-landscape/`: optional validators for the former structured formats.
 - `tools/validation/`: isolated local runner, state manifests, and baseline checks.
 
 Credentials and operational state remain in the ignored `.env/`, `.agent-mail/`, and `.planning/` locations. Preserved software is not installed as a skill.
@@ -121,9 +119,6 @@ Use an isolated dependency environment rather than modifying the system Python:
 ```bash
 uv run --with pyyaml --with jsonschema python -B -m unittest discover -s tests
 uv run --with pyyaml --with jsonschema python -B -m unittest discover -s legacy/align-work/tests
-uv run --with pyyaml --with jsonschema python -B -m unittest discover -s tools/agent-history/tests
-uv run --with pyyaml --with jsonschema python -B -m unittest discover -s tools/evidence-brief/tests
-uv run --with pyyaml --with jsonschema python -B -m unittest discover -s tools/technical-landscape/tests
 (cd integrations/front-agent && GOPROXY=off go test ./... -count=1 -timeout=60s)
 cargo test --locked --manifest-path integrations/agent-mail/Cargo.toml
 ```
