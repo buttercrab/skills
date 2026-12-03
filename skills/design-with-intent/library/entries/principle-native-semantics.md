@@ -8,15 +8,13 @@
   "availability": "public",
   "facets": {
     "tasks": [
-      "components",
-      "accessibility",
       "implement",
       "evaluate"
     ],
     "contexts": [
       "keyboard",
-      "custom-widgets",
-      "assistive-technology"
+      "components",
+      "accessibility"
     ],
     "platforms": [
       "web",

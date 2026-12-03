@@ -14,10 +14,9 @@
       "diagram"
     ],
     "contexts": [
-      "remote-calls",
+      "external-effects",
       "overload",
-      "retries",
-      "idempotency"
+      "retries"
     ],
     "qualities": [
       "availability",

@@ -15,7 +15,7 @@
     ],
     "contexts": [
       "community",
-      "editorial",
+      "publishing",
       "contributions"
     ],
     "platforms": [

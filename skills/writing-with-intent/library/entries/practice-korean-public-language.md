@@ -21,9 +21,8 @@
       "korean"
     ],
     "contexts": [
-      "public-information",
-      "multilingual",
-      "non-specialist-readers"
+      "non-specialist-readers",
+      "multilingual"
     ]
   },
   "sources": [

@@ -11,12 +11,12 @@
       "test",
       "document",
       "maintain-api",
-      "package"
+      "package",
+      "check-compatibility"
     ],
     "contexts": [
       "library",
       "cli",
-      "compatibility",
       "test-isolation"
     ],
     "languages": [

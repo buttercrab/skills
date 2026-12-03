@@ -21,8 +21,7 @@
       "english"
     ],
     "contexts": [
-      "narrative-focus",
-      "editor-writer-conversation"
+      "narrative-focus"
     ]
   },
   "sources": [

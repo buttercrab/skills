@@ -20,7 +20,7 @@
       "english"
     ],
     "contexts": [
-      "rival-explanations",
+      "evidence-interpretation",
       "general-readers"
     ]
   },

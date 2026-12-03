@@ -22,7 +22,7 @@
     ],
     "contexts": [
       "academic-writing",
-      "claim-support"
+      "evidence-interpretation"
     ]
   },
   "sources": [

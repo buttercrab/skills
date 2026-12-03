@@ -9,7 +9,7 @@ Required fields:
 - `title`, `summary`: substantive strings; describe a transferable mechanism, not a quality ranking.
 - `status`: `curated`, `candidate`, `needs-review`, or `retired`.
 - `availability`: `public`, `partial`, `local-only`, or `unavailable`.
-- `facets`: lists for `tasks`, `contexts`, `languages`, `scale`. Labels are lowercase hyphenated slugs. Use `language-agnostic` for appropriate general guidance. Scale describes applicability, not prestige; useful labels include `small-project`, `single-package`, `multi-package`, `large-project`, `cross-scale`.
+- `facets`: lists for `tasks`, `contexts`, `languages`, `scale`. Labels come from each facet's closed set; [VOCABULARY.md](VOCABULARY.md) states the label rules.
 - `sources`: nonempty list of objects with `url`, `title`, `locator`, `revision`. Prefer exact commit URLs for repository claims and precise paths/sections. A default-branch link is mutable; state its access date rather than implying a frozen version.
 - `evidence`: `mode` (list), `inspected_at` (ISO date), `freshness`, `scope`. Modes: `source-inspected`, `documented-flow`, `visual-inspected`, `interaction-tested`, `empirical`, `conceptual`, `discovery-only`, `partial`. Freshness: `versioned`, `live-at-inspection`, `historical`, `unknown`. Use only modes actually supported. Read source/configuration establishes intended mechanics, not an executed command, passing CI, repository protections, release or installed package.
 - `reuse`: original annotation/link scope; do not redistribute upstream files or give a legal opinion.

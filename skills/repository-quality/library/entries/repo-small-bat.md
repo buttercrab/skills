@@ -15,7 +15,6 @@
     ],
     "contexts": [
       "cli",
-      "embedded-assets",
       "code-generation",
       "platform-support"
     ],

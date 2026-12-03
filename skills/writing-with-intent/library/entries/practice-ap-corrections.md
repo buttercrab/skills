@@ -22,8 +22,7 @@
     ],
     "contexts": [
       "newsroom",
-      "corrections",
-      "illustration"
+      "factual-verification"
     ]
   },
   "sources": [

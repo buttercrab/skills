@@ -23,8 +23,7 @@
     "character": [
       "character-led",
       "playful",
-      "illustrated",
-      "bright"
+      "illustrated"
     ]
   },
   "sources": [

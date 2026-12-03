@@ -9,13 +9,12 @@
   "facets": {
     "tasks": [
       "plan",
-      "scan",
+      "read",
       "organize"
     ],
     "contexts": [
-      "personal-productivity",
-      "repeated-use",
-      "task-management"
+      "productivity",
+      "repeated-use"
     ],
     "platforms": [
       "web",
@@ -25,8 +24,7 @@
     "character": [
       "restrained",
       "light",
-      "product-led",
-      "list-based"
+      "product-led"
     ]
   },
   "sources": [

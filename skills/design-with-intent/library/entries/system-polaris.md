@@ -9,13 +9,10 @@
   "facets": {
     "tasks": [
       "operate",
-      "configure",
-      "manage"
+      "configure"
     ],
     "contexts": [
-      "commerce",
-      "embedded-app",
-      "merchant-tools"
+      "commerce"
     ],
     "platforms": [
       "web"

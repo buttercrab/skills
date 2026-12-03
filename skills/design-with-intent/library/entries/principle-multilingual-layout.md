@@ -8,15 +8,12 @@
   "availability": "public",
   "facets": {
     "tasks": [
-      "localize",
-      "typography",
-      "responsive-design"
+      "localize"
     ],
     "contexts": [
-      "rtl",
-      "hangul",
-      "mixed-script",
-      "internationalization"
+      "internationalization",
+      "typography",
+      "adaptive-layout"
     ],
     "platforms": [
       "web",

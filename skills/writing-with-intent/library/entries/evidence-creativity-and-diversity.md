@@ -21,8 +21,7 @@
     ],
     "contexts": [
       "creative-writing",
-      "short-task",
-      "collective-diversity"
+      "short-task"
     ]
   },
   "sources": [

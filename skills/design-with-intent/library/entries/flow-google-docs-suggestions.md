@@ -14,9 +14,7 @@
       "reject"
     ],
     "contexts": [
-      "collaboration",
-      "writing",
-      "human-review"
+      "collaboration"
     ],
     "platforms": [
       "desktop-web",

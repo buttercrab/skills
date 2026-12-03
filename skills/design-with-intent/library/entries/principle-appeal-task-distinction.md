@@ -8,15 +8,14 @@
   "availability": "public",
   "facets": {
     "tasks": [
-      "visual-direction",
       "evaluate",
-      "information-hierarchy"
+      "search"
     ],
     "contexts": [
-      "first-impressions",
+      "first-use",
       "individual-differences",
-      "search",
-      "expert-work"
+      "expert-work",
+      "information-hierarchy"
     ],
     "platforms": [
       "web",

@@ -21,7 +21,7 @@
     ],
     "contexts": [
       "revision-artifacts",
-      "code-examples"
+      "technical-documentation"
     ]
   },
   "sources": [

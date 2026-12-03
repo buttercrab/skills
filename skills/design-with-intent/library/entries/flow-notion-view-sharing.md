@@ -16,7 +16,7 @@
     "contexts": [
       "collaboration",
       "operations",
-      "expert-repeated"
+      "expert-work"
     ],
     "platforms": [
       "desktop-web",

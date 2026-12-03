@@ -1,6 +1,6 @@
 # Architecture facets and local discovery
 
-Use the labels actually present in the current cards. Editorial suggestions below are not a closed taxonomy, automatic matching rule or architecture quality score.
+Each facet has a closed label set declared in `FACETS` in `scripts/catalog.py`; validation rejects any other label, and filters accept only declared labels. The editorial suggestions below are not an automatic matching rule or architecture quality score.
 
 ```sh
 python3 scripts/catalog.py facets --status curated
@@ -29,8 +29,8 @@ Run from the skill root, use an absolute script path, or put `--root /path/to/re
 | `qualities` | Constraints and tradeoffs discussed | Consistency, durability, availability, latency, operability, evolvability and security. A quality label does not prove a guarantee, metric value or universal priority. |
 | `scale` | Applicable operational/process setting | Single process, one deployment, several deployments, distributed systems and cross-scale reasoning. These are overlapping contexts, not workload thresholds or maturity rankings. |
 
-Cards of kind `system` include an Architecture trace and Diagram implications. `notation` cards include Diagram implications; the presence of either section records an annotation, not successful rendering or operational validation. Source reads, documented sequences, diagram viewing/rendering and runtime observations retain distinct evidence boundaries.
+[FORMAT.md](FORMAT.md) lists the sections each kind requires. The presence of a section records an annotation, not successful rendering or operational validation. Source reads, documented sequences, diagram viewing/rendering and runtime observations retain distinct evidence boundaries.
 
 Related-card IDs are suggested reading paths, not corroboration or automatic activation of upstream instructions. Regenerate and validate indexes after canonical cards change; do not hand-edit a generated view.
 
-The first edition editorially normalizes `comprehensibility` to `understandability`; this is a canonical annotation change, not runtime fuzzy matching. Other quality distinctions (including consistency, durability, availability, reliability, maintainability and evolvability) remain explicit. A related candidate such as the partial FLP lead is still a candidate, not ready evidence merely because a curated card links to it.
+Cards use `understandability` for comprehensibility; it is the canonical label, not runtime fuzzy matching. Other quality distinctions (including consistency, durability, availability, reliability, maintainability and evolvability) remain explicit. A related candidate such as the partial FLP lead is still a candidate, not ready evidence merely because a curated card links to it.

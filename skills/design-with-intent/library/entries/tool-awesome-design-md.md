@@ -8,7 +8,7 @@
   "availability": "public",
   "facets": {
     "tasks": [
-      "discover",
+      "explore",
       "research",
       "compare",
       "document"

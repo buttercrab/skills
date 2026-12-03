@@ -15,7 +15,6 @@
     ],
     "contexts": [
       "framework",
-      "plugins",
       "test-isolation",
       "generated-reference"
     ],

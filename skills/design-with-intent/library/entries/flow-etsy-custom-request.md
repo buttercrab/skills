@@ -15,7 +15,7 @@
     ],
     "contexts": [
       "commerce",
-      "creative-services",
+      "creative-direction",
       "consumer"
     ],
     "platforms": [

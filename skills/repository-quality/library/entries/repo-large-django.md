@@ -15,7 +15,6 @@
     ],
     "contexts": [
       "framework",
-      "multiple-renderers",
       "public-api"
     ],
     "languages": [

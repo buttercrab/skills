@@ -19,7 +19,21 @@ from urllib.parse import urlsplit
 DESCRIPTION = 'Build, validate and search the local annotated system-architecture library (stdlib only).'
 KINDS = ('system', 'pattern', 'foundation', 'notation', 'tool')
 KIND_SECTIONS = {'system': ('Architecture trace', 'Diagram implications'), 'notation': ('Diagram implications',)}
-FACETS = {'tasks': 'task', 'contexts': 'context', 'qualities': 'quality', 'scale': 'scale'}
+FACETS = {
+    'tasks': ('task', ('compare', 'decompose', 'diagram', 'document', 'migrate', 'model-failure', 'trace', 'verify')),
+    'contexts': ('context', ('consensus', 'decision-history', 'dependency-graphs', 'derived-state', 'domain-models',
+                             'durable-workflows', 'external-effects', 'legacy-modernization', 'messaging',
+                             'module-boundaries', 'multiview-documentation', 'ordering', 'overload', 'persistence',
+                             'process-isolation', 'projections', 'quality-scenarios', 'queues', 'recovery', 'replay',
+                             'replicated-state', 'retries', 'runtime-scenarios', 'source-controlled-diagrams',
+                             'state-ownership', 'structural-view', 'team-boundaries', 'transactions')),
+    'qualities': ('quality', ('atomicity', 'auditability', 'availability', 'backpressure', 'consistency',
+                              'convergence', 'correctness', 'delivery-independence', 'durability', 'evolvability',
+                              'fault-isolation', 'incrementality', 'latency', 'maintainability', 'observability',
+                              'operability', 'parallelism', 'recoverability', 'reliability', 'resource-bounds',
+                              'responsiveness', 'testability', 'understandability')),
+    'scale': ('scale', ('cross-scale', 'distributed', 'multi-deployment', 'single-deployment', 'single-process')),
+}
 SUMMARY_FACETS = ('tasks', 'qualities', 'scale')
 INDEX_TITLE = 'System-architecture resource library'
 INDEX_CAVEAT = 'Inspected source, diagram text and configured checks are not an executed test, rendered diagram or observed deployment.'
@@ -159,8 +173,11 @@ def parse_card(path, root):
         errors.append('facets must be an object')
     else:
         for field in FACETS:
-            if not strings(facets.get(field), labels=True):
+            labels = facets.get(field)
+            if not strings(labels, labels=True):
                 errors.append(f'facets.{field} must be a unique list of lowercase hyphenated labels')
+            elif undeclared := [label for label in labels if label not in FACETS[field][1]]:
+                errors.append(f'facets.{field} labels are not declared in FACETS: {", ".join(undeclared)}')
     if not strings(meta.get('related'), labels=True):
         errors.append('related must be a unique list of resource IDs')
     sources = meta.get('sources')
@@ -305,7 +322,7 @@ def md_text(value):
 def generated(cards):
     records = [compact(c) for c in cards]
     counts = Counter(r['status'] for r in records)
-    filters = [*CLOSED_FIELDS, *FACETS.values()]
+    filters = [*CLOSED_FIELDS, *(flag for flag, _ in FACETS.values())]
     filter_flags = ', '.join(f'`--{flag}`' for flag in filters[:-1]) + f' or `--{filters[-1]}`'
     data = {'schema_version': 1, 'generated_from': 'library/entries/*.md',
             'record_count': len(records), 'status_counts': dict(sorted(counts.items())), 'resources': records}
@@ -435,9 +452,12 @@ class Query(NamedTuple):
         undeclared = sorted(set(closed) - set(CLOSED_FIELDS)) + sorted(set(facets) - set(FACETS))
         if undeclared:
             raise CatalogError('undeclared query filters: ' + ', '.join(undeclared))
-        for field, values in closed.items():
-            if not set(values) <= set(CLOSED_FIELDS[field]):
-                raise CatalogError(f'{field} filter must be one of {", ".join(CLOSED_FIELDS[field])}')
+        declared = ({field: (field, values) for field, values in CLOSED_FIELDS.items()}
+                    | {field: (flag, labels) for field, (flag, labels) in FACETS.items()})
+        for field, values in (closed | facets).items():
+            flag, allowed = declared[field]
+            if undeclared := sorted(set(values) - set(allowed)):
+                raise CatalogError(f'--{flag} values are not declared: {", ".join(undeclared)}')
         return cls(tuple(re.findall(r'[^\s]+', text.casefold())),
                    tuple(frozenset(closed.get(field, ())) for field in CLOSED_FIELDS),
                    tuple(frozenset(facets.get(field, ())) for field in FACETS))
@@ -445,7 +465,7 @@ class Query(NamedTuple):
     @classmethod
     def from_args(cls, args):
         return cls.parse(args.query, {field: getattr(args, field) for field in CLOSED_FIELDS},
-                         {field: getattr(args, flag) for field, flag in FACETS.items()})
+                         {field: getattr(args, flag) for field, (flag, _) in FACETS.items()})
 
 
 def select(cards, query):
@@ -521,10 +541,10 @@ def parser():
         s.set_defaults(run=run, query='')
         if command == 'find':
             s.add_argument('query', help='whitespace-separated, case-insensitive literal substrings; all must match')
-        for name, choices in CLOSED_FIELDS.items():
-            s.add_argument('--' + name, action='append', choices=choices, default=[])
-        for name in FACETS.values():
-            s.add_argument('--' + name, action='append', default=[])
+        for name, values in CLOSED_FIELDS.items():
+            s.add_argument('--' + name, action='append', default=[], metavar='{' + ','.join(values) + '}')
+        for flag, _ in FACETS.values():
+            s.add_argument('--' + flag, action='append', default=[])
         s.add_argument('--json', action='store_true', help='output structured records and query-match fields')
     s = sub.add_parser('show', help='print one canonical resource card')
     s.set_defaults(run=run_show)

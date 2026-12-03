@@ -22,8 +22,8 @@
     ],
     "contexts": [
       "self-report",
-      "human-review",
-      "knowledge-work"
+      "generated-material",
+      "professional-writing"
     ]
   },
   "sources": [

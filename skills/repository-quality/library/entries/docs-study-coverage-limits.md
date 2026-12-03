@@ -13,8 +13,7 @@
       "quality"
     ],
     "contexts": [
-      "coverage",
-      "regression-confidence"
+      "test-design"
     ],
     "languages": [
       "java"

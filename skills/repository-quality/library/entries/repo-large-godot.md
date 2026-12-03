@@ -14,9 +14,8 @@
       "contribute"
     ],
     "contexts": [
-      "game-engine",
-      "native-build",
-      "linker-registration"
+      "application",
+      "native-boundaries"
     ],
     "languages": [
       "cpp",

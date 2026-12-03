@@ -9,13 +9,11 @@
   "facets": {
     "tasks": [
       "research",
-      "evaluate",
-      "usability-testing"
+      "evaluate"
     ],
     "contexts": [
-      "formative-testing",
-      "participant-diversity",
-      "risk"
+      "ux-evaluation",
+      "individual-differences"
     ],
     "platforms": [
       "cross-platform"

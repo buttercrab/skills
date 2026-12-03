@@ -14,9 +14,8 @@
       "verify"
     ],
     "contexts": [
-      "transactional-messaging",
-      "dual-write",
-      "message-relay"
+      "messaging",
+      "transactions"
     ],
     "qualities": [
       "consistency",

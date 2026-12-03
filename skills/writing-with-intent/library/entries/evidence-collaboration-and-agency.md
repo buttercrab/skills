@@ -22,9 +22,7 @@
       "english"
     ],
     "contexts": [
-      "human-agency",
-      "collaborative-writing",
-      "interaction-traces"
+      "generated-material"
     ]
   },
   "sources": [

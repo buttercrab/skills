@@ -15,8 +15,7 @@
     ],
     "contexts": [
       "library",
-      "public-api",
-      "flat-layout"
+      "public-api"
     ],
     "languages": [
       "javascript",

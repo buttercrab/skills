@@ -14,8 +14,7 @@
     ],
     "contexts": [
       "consumer",
-      "companion",
-      "self-care"
+      "wellbeing"
     ],
     "platforms": [
       "web"
@@ -24,7 +23,7 @@
       "character-led",
       "pastel",
       "illustrated",
-      "welcoming"
+      "warm"
     ]
   },
   "sources": [

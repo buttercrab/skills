@@ -21,8 +21,8 @@
       "english"
     ],
     "contexts": [
-      "technical-learning",
-      "knowledge-gaps"
+      "technical-documentation",
+      "prerequisite-knowledge"
     ]
   },
   "sources": [

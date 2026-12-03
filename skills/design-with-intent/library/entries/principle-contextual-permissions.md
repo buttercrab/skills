@@ -8,14 +8,12 @@
   "availability": "public",
   "facets": {
     "tasks": [
-      "permissions",
       "onboard",
       "recover"
     ],
     "contexts": [
       "privacy",
       "consent",
-      "mobile",
       "graceful-degradation"
     ],
     "platforms": [

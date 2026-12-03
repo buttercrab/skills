@@ -16,8 +16,7 @@
     "contexts": [
       "design-system",
       "product-interface",
-      "native-mobile",
-      "data-display"
+      "data-heavy"
     ],
     "platforms": [
       "web",

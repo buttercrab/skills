@@ -13,7 +13,7 @@
       "configure"
     ],
     "contexts": [
-      "consumer-app",
+      "consumer",
       "first-use",
       "creative-tools"
     ],

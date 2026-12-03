@@ -20,8 +20,8 @@
       "english"
     ],
     "contexts": [
-      "braided-narrative",
-      "lived-experience"
+      "narrative-focus",
+      "first-person"
     ]
   },
   "sources": [

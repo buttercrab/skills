@@ -16,8 +16,7 @@
     "contexts": [
       "library",
       "cli",
-      "co-located-tests",
-      "developer-commands"
+      "test-design"
     ],
     "languages": [
       "go",

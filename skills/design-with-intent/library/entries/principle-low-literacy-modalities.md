@@ -8,15 +8,13 @@
   "availability": "public",
   "facets": {
     "tasks": [
-      "interaction-design",
       "research",
       "onboard"
     ],
     "contexts": [
-      "low-literacy",
+      "accessibility",
       "novice-users",
-      "localization",
-      "assisted-use"
+      "internationalization"
     ],
     "platforms": [
       "native-mobile",

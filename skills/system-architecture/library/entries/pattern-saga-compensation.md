@@ -14,9 +14,8 @@
       "diagram"
     ],
     "contexts": [
-      "cross-service-transactions",
-      "compensation",
-      "workflow-coordination"
+      "transactions",
+      "durable-workflows"
     ],
     "qualities": [
       "consistency",

@@ -13,7 +13,6 @@
       "verify"
     ],
     "contexts": [
-      "partitions",
       "replicated-state"
     ],
     "qualities": [

@@ -9,12 +9,12 @@
   "facets": {
     "tasks": [
       "trace",
-      "generate",
-      "verify"
+      "generated-files",
+      "verify",
+      "source-authority"
     ],
     "contexts": [
-      "generated-files",
-      "source-authority"
+      "code-generation"
     ],
     "languages": [
       "go",

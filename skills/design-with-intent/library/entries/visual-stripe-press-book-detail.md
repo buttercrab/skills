@@ -13,9 +13,8 @@
       "choose"
     ],
     "contexts": [
-      "editorial",
-      "commerce",
-      "publishing"
+      "publishing",
+      "commerce"
     ],
     "platforms": [
       "web",
@@ -24,7 +23,7 @@
     "character": [
       "object-led",
       "editorial",
-      "serif",
+      "text-led",
       "pastel"
     ]
   },

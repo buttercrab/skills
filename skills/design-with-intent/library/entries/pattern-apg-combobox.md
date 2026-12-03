@@ -9,13 +9,11 @@
   "facets": {
     "tasks": [
       "search",
-      "select",
+      "choose",
       "enter"
     ],
     "contexts": [
-      "forms",
-      "typeahead",
-      "constrained-input"
+      "forms"
     ],
     "platforms": [
       "web"

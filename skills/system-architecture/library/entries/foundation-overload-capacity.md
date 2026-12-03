@@ -14,8 +14,7 @@
     ],
     "contexts": [
       "overload",
-      "queues",
-      "resource-limits"
+      "queues"
     ],
     "qualities": [
       "latency",

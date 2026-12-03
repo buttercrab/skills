@@ -13,7 +13,6 @@
       "document"
     ],
     "contexts": [
-      "build-metadata",
       "dependency-boundaries"
     ],
     "languages": [

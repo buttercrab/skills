@@ -13,9 +13,7 @@
       "migrate"
     ],
     "contexts": [
-      "greenfield",
-      "independent-delivery",
-      "domain-uncertainty"
+      "domain-models"
     ],
     "qualities": [
       "evolvability",

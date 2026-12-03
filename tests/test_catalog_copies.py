@@ -71,7 +71,13 @@ class CatalogCopyTests(unittest.TestCase):
                 catalog = load(path)
                 self.assertLessEqual(set(catalog.KIND_SECTIONS), set(catalog.KINDS))
                 self.assertLessEqual(set(catalog.SUMMARY_FACETS), set(catalog.FACETS))
-                self.assertEqual(len(catalog.FACETS), len(set(catalog.FACETS.values())))
+                flags = [flag for flag, _ in catalog.FACETS.values()]
+                self.assertEqual(len(flags), len(set(flags)))
+                labels = [label for _, labels in catalog.FACETS.values() for label in labels]
+                self.assertEqual(len(labels), len(set(labels)), 'each label belongs to exactly one facet')
+                for field, (_, labels) in catalog.FACETS.items():
+                    self.assertEqual(sorted(set(labels)), list(labels), field)
+                    self.assertTrue(all(catalog.ID_RE.fullmatch(label) for label in labels), field)
 
 
 if __name__ == '__main__':

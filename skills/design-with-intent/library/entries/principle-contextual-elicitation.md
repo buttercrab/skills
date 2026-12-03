@@ -13,9 +13,7 @@
       "research"
     ],
     "contexts": [
-      "creative-direction",
-      "stakeholders",
-      "tacit-knowledge"
+      "creative-direction"
     ],
     "platforms": [
       "cross-platform"

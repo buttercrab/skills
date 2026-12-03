@@ -8,13 +8,13 @@
   "availability": "public",
   "facets": {
     "tasks": [
-      "find",
+      "search",
       "inspect",
       "choose"
     ],
     "contexts": [
       "expert-work",
-      "desktop-tools",
+      "productivity",
       "repeated-use"
     ],
     "platforms": [
@@ -23,7 +23,7 @@
       "macos"
     ],
     "character": [
-      "compact",
+      "dense",
       "dark",
       "product-led",
       "desktop-metaphor"

@@ -23,7 +23,7 @@
     "contexts": [
       "newsroom",
       "source-integrity",
-      "translation"
+      "multilingual"
     ]
   },
   "sources": [

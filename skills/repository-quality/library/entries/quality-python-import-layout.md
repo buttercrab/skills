@@ -13,7 +13,7 @@
       "package"
     ],
     "contexts": [
-      "import-boundaries",
+      "module-boundaries",
       "developer-setup"
     ],
     "languages": [

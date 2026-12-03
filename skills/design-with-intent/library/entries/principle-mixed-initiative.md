@@ -15,7 +15,7 @@
     "contexts": [
       "human-ai",
       "creative-direction",
-      "uncertain-intent"
+      "uncertain-preferences"
     ],
     "platforms": [
       "cross-platform"

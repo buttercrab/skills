@@ -13,8 +13,7 @@
       "model-failure"
     ],
     "contexts": [
-      "transactions",
-      "database-boundaries"
+      "transactions"
     ],
     "qualities": [
       "consistency",

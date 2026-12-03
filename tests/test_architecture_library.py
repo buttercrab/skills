@@ -8,7 +8,7 @@ from catalog_harness import CatalogContract, Library, load_catalog
 
 class CatalogTests(CatalogContract, unittest.TestCase):
     LIBRARY = Library(load_catalog('system-architecture'), 'system',
-                      {'tasks': ['compare', 'recover'], 'contexts': ['operations'],
+                      {'tasks': ['compare', 'trace'], 'contexts': ['recovery'],
                        'qualities': ['consistency', 'availability'], 'scale': ['single-process']})
 
 

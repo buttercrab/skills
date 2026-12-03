@@ -1,6 +1,6 @@
 # Catalog vocabulary
 
-The catalog uses descriptive facets, not a universal design taxonomy. Inspect current labels/counts with `python3 scripts/catalog.py facets --status curated`. Filter values are exact; ordinary text search is case-insensitive literal substring matching. The helper does not secretly expand synonyms or rank aesthetic quality.
+The catalog uses descriptive facets, not a universal design taxonomy. Each facet has a closed label set declared in `FACETS` in `scripts/catalog.py`; validation rejects any other label, and filters accept only declared labels. Inspect current labels/counts with `python3 scripts/catalog.py facets --status curated`. Filter values are exact; ordinary text search is case-insensitive literal substring matching. The helper does not secretly expand synonyms or rank aesthetic quality.
 
 ## Editorial task aliases
 
@@ -26,7 +26,7 @@ Obvious noun/verb duplicates are stored under a common action label. The table i
 | recovery | `recover` |
 | retrieval | `retrieve` |
 
-Do not collapse meaningful distinctions such as evaluation versus verification, first-use versus repeated expert work, visual character versus interaction structure, or privacy visibility versus discoverability. New useful labels can be added as curation reveals a genuine need.
+Do not collapse meaningful distinctions such as evaluation versus verification, first-use versus repeated expert work, visual character versus interaction structure, or privacy visibility versus discoverability. When curation reveals a genuine need, declare the new label in `FACETS` before a card uses it, after checking that no declared label already means the same thing.
 
 ## Platform scope
 

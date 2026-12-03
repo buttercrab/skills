@@ -21,7 +21,7 @@
       "english"
     ],
     "contexts": [
-      "data-literacy",
+      "mathematical-reporting",
       "general-readers"
     ]
   },

@@ -9,12 +9,12 @@
   "facets": {
     "tasks": [
       "inspect",
-      "adjust",
+      "configure",
       "compare"
     ],
     "contexts": [
       "creative-tools",
-      "expert-repeated"
+      "expert-work"
     ],
     "platforms": [
       "desktop-web",

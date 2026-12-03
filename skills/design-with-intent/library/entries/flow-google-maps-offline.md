@@ -8,7 +8,7 @@
   "availability": "public",
   "facets": {
     "tasks": [
-      "prepare",
+      "plan",
       "download",
       "navigate",
       "recover"
@@ -16,7 +16,8 @@
     "contexts": [
       "consumer",
       "travel",
-      "offline"
+      "offline",
+      "graceful-degradation"
     ],
     "platforms": [
       "native-mobile"

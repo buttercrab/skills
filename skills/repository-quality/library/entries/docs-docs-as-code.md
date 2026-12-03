@@ -13,8 +13,7 @@
       "verify"
     ],
     "contexts": [
-      "docs-as-code",
-      "writer-developer-collaboration"
+      "documentation-site"
     ],
     "languages": [
       "language-agnostic"

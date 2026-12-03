@@ -14,8 +14,7 @@
       "diagram"
     ],
     "contexts": [
-      "replicated-state-machine",
-      "host-integration",
+      "replicated-state",
       "consensus"
     ],
     "qualities": [

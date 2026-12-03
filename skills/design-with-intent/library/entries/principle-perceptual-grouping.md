@@ -8,14 +8,13 @@
   "availability": "public",
   "facets": {
     "tasks": [
-      "information-hierarchy",
       "compose",
       "group"
     ],
     "contexts": [
       "forms",
-      "dashboards",
-      "content-relationships"
+      "data-heavy",
+      "information-hierarchy"
     ],
     "platforms": [
       "cross-platform"

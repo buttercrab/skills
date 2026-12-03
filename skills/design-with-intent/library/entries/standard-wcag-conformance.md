@@ -8,14 +8,10 @@
   "availability": "public",
   "facets": {
     "tasks": [
-      "evaluate",
-      "accessibility",
-      "requirements"
+      "evaluate"
     ],
     "contexts": [
-      "web-accessibility",
-      "complete-process",
-      "conformance"
+      "accessibility"
     ],
     "platforms": [
       "web",

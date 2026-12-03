@@ -15,7 +15,6 @@
     ],
     "contexts": [
       "cli",
-      "filesystem",
       "platform-support"
     ],
     "languages": [

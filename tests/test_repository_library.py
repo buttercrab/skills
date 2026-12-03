@@ -8,7 +8,7 @@ from catalog_harness import CatalogContract, Library, load_catalog
 
 class CatalogTests(CatalogContract, unittest.TestCase):
     LIBRARY = Library(load_catalog('repository-quality'), 'repository',
-                      {'tasks': ['compare', 'recover'], 'contexts': ['operations'],
+                      {'tasks': ['review', 'verify'], 'contexts': ['cli'],
                        'languages': ['python', 'rust'], 'scale': ['single-package']})
 
 

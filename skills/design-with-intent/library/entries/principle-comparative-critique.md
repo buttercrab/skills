@@ -10,11 +10,10 @@
     "tasks": [
       "compare",
       "critique",
-      "visual-direction"
+      "prototype"
     ],
     "contexts": [
       "creative-direction",
-      "prototyping",
       "uncertain-preferences"
     ],
     "platforms": [

@@ -15,7 +15,6 @@
     ],
     "contexts": [
       "library",
-      "testing-tools",
       "code-generation",
       "public-api"
     ],

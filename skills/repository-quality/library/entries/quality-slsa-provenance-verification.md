@@ -13,8 +13,7 @@
       "trace"
     ],
     "contexts": [
-      "provenance",
-      "distribution-trust"
+      "provenance"
     ],
     "languages": [
       "language-agnostic"

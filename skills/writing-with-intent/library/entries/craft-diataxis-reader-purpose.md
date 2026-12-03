@@ -21,8 +21,7 @@
       "english"
     ],
     "contexts": [
-      "technical-documentation",
-      "reader-purpose"
+      "technical-documentation"
     ]
   },
   "sources": [

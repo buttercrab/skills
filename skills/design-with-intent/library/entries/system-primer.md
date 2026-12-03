@@ -14,8 +14,8 @@
     ],
     "contexts": [
       "developer-tools",
-      "product-ui",
-      "brand-ui"
+      "product-interface",
+      "marketing"
     ],
     "platforms": [
       "web"

@@ -15,8 +15,7 @@
     ],
     "contexts": [
       "documentation-site",
-      "community-contributions",
-      "localized-content"
+      "community-contributions"
     ],
     "languages": [
       "typescript",

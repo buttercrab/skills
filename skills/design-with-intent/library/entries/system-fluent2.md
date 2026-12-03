@@ -14,15 +14,15 @@
     ],
     "contexts": [
       "enterprise",
-      "productivity",
-      "cross-platform"
+      "productivity"
     ],
     "platforms": [
       "web",
       "ios",
       "android",
       "windows",
-      "native-mobile"
+      "native-mobile",
+      "cross-platform"
     ],
     "character": []
   },

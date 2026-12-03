@@ -15,7 +15,7 @@
     ],
     "contexts": [
       "compiler",
-      "cross-compilation",
+      "platform-support",
       "language-runtime"
     ],
     "languages": [

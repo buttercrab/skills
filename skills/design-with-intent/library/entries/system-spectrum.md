@@ -14,7 +14,6 @@
     ],
     "contexts": [
       "creative-tools",
-      "professional-product",
       "design-system"
     ],
     "platforms": [

@@ -13,8 +13,8 @@
       "compose"
     ],
     "contexts": [
-      "custom-design-system",
-      "modal-form"
+      "design-system",
+      "forms"
     ],
     "platforms": [
       "web"

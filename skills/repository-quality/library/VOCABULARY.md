@@ -1,6 +1,6 @@
 # Facets and local discovery
 
-The catalog accepts explicit lowercase hyphenated labels; it does not normalize words, infer similarity or rank repository quality. Treat the vocabulary below as editorial guidance, not a closed set or a framework-selection rule. Use the labels present in the current cards:
+Each facet has a closed label set declared in `FACETS` in `scripts/catalog.py`; validation rejects any other label, and filters accept only declared labels. The catalog does not normalize words, infer similarity or rank repository quality, and the hints below are editorial guidance, not a framework-selection rule. List the labels in use:
 
 ```sh
 python3 scripts/catalog.py facets --status curated
@@ -29,8 +29,8 @@ Run these from the skill root, or use the script's absolute path. `--root /path/
 | `languages` | Language relevance | Common labels include `python`, `javascript`, `typescript`, `rust`, `go`, `c`, `cpp`, `shell`, and `language-agnostic`. Read the actual card before assuming portability between ecosystems. |
 | `scale` | Applicability of maintenance overhead | `small-project`, `single-package`, `multi-package`, `large-project`, `cross-scale`. These are overlapping contexts, not numerical maturity ratings or prescribed team-size thresholds. |
 
-When normalizing labels, preserve a meaningful distinction rather than merging merely similar strings. Regenerate and validate the views after a canonical card changes. Keep repository/guide/study evidence and configured/executed/published states separate even when their discovery labels overlap.
+Before declaring a new label, check that no declared label already means the same thing, and preserve a meaningful distinction rather than merging merely similar strings. Regenerate and validate the views after a canonical card changes. Keep repository/guide/study evidence and configured/executed/published states separate even when their discovery labels overlap.
 
-## Editorial aliases in the first edition
+## Preferred labels
 
-The cards normalize `documentation` → `document`, `navigation`/`change-navigation` → `navigate`, `validation` → `verify`, `code-review` → `review`, `contribution`/`contribution-routing` → `contribute`, and `structure` → `organize`. These are canonical metadata edits, not runtime fuzzy matching. More specific distinctions such as test selection, generated authority and publication remain explicit. Use context to distinguish documentation navigation from source navigation. The `repo-small-` and `repo-large-` ID prefixes identify curation lanes; actual scale applicability is in each card and need not match the prefix.
+Cards use `document` for documentation, `navigate` for navigation and change navigation, `verify` for validation, `review` for code review, `contribute` for contribution and contribution routing, and `organize` for structure. These are canonical labels, not runtime fuzzy matching. More specific distinctions such as test selection, generated authority and publication remain explicit. Use context to distinguish documentation navigation from source navigation. The `repo-small-` and `repo-large-` ID prefixes identify curation lanes; actual scale applicability is in each card and need not match the prefix.

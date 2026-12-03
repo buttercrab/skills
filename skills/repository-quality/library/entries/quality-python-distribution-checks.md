@@ -13,7 +13,7 @@
       "verify"
     ],
     "contexts": [
-      "editable-installs",
+      "developer-setup",
       "artifact-boundaries"
     ],
     "languages": [

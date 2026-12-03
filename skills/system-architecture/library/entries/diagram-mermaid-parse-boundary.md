@@ -12,7 +12,6 @@
       "verify"
     ],
     "contexts": [
-      "diagram-validation",
       "source-controlled-diagrams"
     ],
     "qualities": [

@@ -13,8 +13,6 @@
       "diagram"
     ],
     "contexts": [
-      "query-processing",
-      "pipeline-execution",
       "dependency-graphs"
     ],
     "qualities": [

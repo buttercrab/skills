@@ -8,13 +8,13 @@
   "availability": "public",
   "facets": {
     "tasks": [
-      "act",
-      "select",
+      "operate",
+      "choose",
       "configure"
     ],
     "contexts": [
       "developer-tools",
-      "command-menu"
+      "components"
     ],
     "platforms": [
       "web"

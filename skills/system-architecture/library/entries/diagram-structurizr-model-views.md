@@ -13,7 +13,6 @@
       "verify"
     ],
     "contexts": [
-      "model-based-diagrams",
       "multiview-documentation"
     ],
     "qualities": [

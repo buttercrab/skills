@@ -9,14 +9,13 @@
   "facets": {
     "tasks": [
       "source-authority",
-      "module-boundaries",
       "generated-files",
       "distribution"
     ],
     "contexts": [
       "monorepo",
-      "multi-module",
-      "published-libraries"
+      "published-artifacts",
+      "module-boundaries"
     ],
     "languages": [
       "go",

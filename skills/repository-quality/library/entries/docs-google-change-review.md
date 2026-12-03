@@ -13,7 +13,7 @@
       "quality"
     ],
     "contexts": [
-      "maintainer-review",
+      "review-process",
       "incremental-improvement"
     ],
     "languages": [

@@ -14,7 +14,7 @@
     ],
     "contexts": [
       "public-service",
-      "multilingual",
+      "internationalization",
       "transactional"
     ],
     "platforms": [

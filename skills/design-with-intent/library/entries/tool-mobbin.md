@@ -10,10 +10,9 @@
     "tasks": [
       "research",
       "compare",
-      "discover"
+      "explore"
     ],
     "contexts": [
-      "native-mobile",
       "consumer",
       "product-interface",
       "flows"

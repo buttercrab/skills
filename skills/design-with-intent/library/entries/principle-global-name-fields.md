@@ -8,15 +8,13 @@
   "availability": "public",
   "facets": {
     "tasks": [
-      "forms",
-      "data-modeling",
-      "localize",
-      "content-design"
+      "localize"
     ],
     "contexts": [
       "personal-names",
       "internationalization",
-      "identity"
+      "forms",
+      "content-design"
     ],
     "platforms": [
       "web",

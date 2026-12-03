@@ -13,8 +13,7 @@
       "document"
     ],
     "contexts": [
-      "system-context",
-      "logical-structure"
+      "structural-view"
     ],
     "qualities": [
       "understandability",

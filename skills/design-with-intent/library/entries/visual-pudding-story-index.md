@@ -9,19 +9,17 @@
   "facets": {
     "tasks": [
       "explore",
-      "find",
+      "search",
       "compare"
     ],
     "contexts": [
-      "editorial",
-      "culture",
-      "visual-explanation"
+      "publishing",
+      "storytelling"
     ],
     "platforms": [
       "web"
     ],
     "character": [
-      "expressive",
       "editorial",
       "illustrated",
       "dark"

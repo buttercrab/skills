@@ -14,7 +14,7 @@
     ],
     "contexts": [
       "workspace-scope",
-      "local-linking"
+      "dependency-boundaries"
     ],
     "languages": [
       "javascript",

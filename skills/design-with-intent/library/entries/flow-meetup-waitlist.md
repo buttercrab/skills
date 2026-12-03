@@ -15,7 +15,6 @@
     ],
     "contexts": [
       "community",
-      "events",
       "consumer"
     ],
     "platforms": [

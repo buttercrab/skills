@@ -13,7 +13,7 @@
       "document"
     ],
     "contexts": [
-      "state-machines",
+      "state-ownership",
       "source-controlled-diagrams"
     ],
     "qualities": [

@@ -14,15 +14,12 @@
     ],
     "contexts": [
       "games",
-      "creative-world",
       "storytelling"
     ],
     "platforms": [
-      "web",
-      "game-reference"
+      "web"
     ],
     "character": [
-      "immersive",
       "geometric",
       "pastel",
       "illustrated"

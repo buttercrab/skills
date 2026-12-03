@@ -10,7 +10,7 @@
     "tasks": [
       "onboard",
       "choose",
-      "personalize",
+      "customize",
       "return"
     ],
     "contexts": [

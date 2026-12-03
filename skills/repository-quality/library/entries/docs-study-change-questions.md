@@ -13,8 +13,7 @@
       "quality"
     ],
     "contexts": [
-      "program-comprehension",
-      "maintenance-tasks"
+      "community-contributions"
     ],
     "languages": [
       "language-agnostic",

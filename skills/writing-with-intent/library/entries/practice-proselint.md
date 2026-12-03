@@ -22,7 +22,6 @@
     ],
     "contexts": [
       "optional-tool",
-      "usage",
       "house-style"
     ]
   },

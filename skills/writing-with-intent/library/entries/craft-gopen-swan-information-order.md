@@ -21,8 +21,8 @@
       "english"
     ],
     "contexts": [
-      "scientific-prose",
-      "information-order"
+      "academic-writing",
+      "paragraph-development"
     ]
   },
   "sources": [

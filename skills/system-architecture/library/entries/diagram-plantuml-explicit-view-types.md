@@ -14,7 +14,7 @@
     ],
     "contexts": [
       "source-controlled-diagrams",
-      "uml-style-views"
+      "multiview-documentation"
     ],
     "qualities": [
       "understandability",

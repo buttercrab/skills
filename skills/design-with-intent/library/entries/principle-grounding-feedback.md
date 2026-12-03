@@ -13,9 +13,7 @@
       "critique"
     ],
     "contexts": [
-      "creative-direction",
-      "feedback",
-      "shared-understanding"
+      "creative-direction"
     ],
     "platforms": [
       "cross-platform"

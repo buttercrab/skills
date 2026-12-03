@@ -13,9 +13,7 @@
       "diagram"
     ],
     "contexts": [
-      "application-boundary",
-      "external-dependencies",
-      "test-isolation"
+      "module-boundaries"
     ],
     "qualities": [
       "testability",

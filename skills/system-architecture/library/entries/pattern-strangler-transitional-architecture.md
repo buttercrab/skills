@@ -14,9 +14,7 @@
       "diagram"
     ],
     "contexts": [
-      "legacy-modernization",
-      "transitional-architecture",
-      "routing-seams"
+      "legacy-modernization"
     ],
     "qualities": [
       "evolvability",

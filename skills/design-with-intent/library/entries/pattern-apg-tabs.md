@@ -13,8 +13,7 @@
       "navigate"
     ],
     "contexts": [
-      "layered-content",
-      "component-behavior"
+      "components"
     ],
     "platforms": [
       "web"

@@ -13,8 +13,7 @@
       "document"
     ],
     "contexts": [
-      "deployment-topology",
-      "environment-boundaries"
+      "structural-view"
     ],
     "qualities": [
       "availability",

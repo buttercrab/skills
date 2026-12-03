@@ -13,7 +13,6 @@
       "verify"
     ],
     "contexts": [
-      "native-app",
       "adaptive-layout",
       "components"
     ],

@@ -15,7 +15,7 @@
     ],
     "contexts": [
       "cli",
-      "workspace",
+      "workspace-scope",
       "generated-reference",
       "documentation-site"
     ],

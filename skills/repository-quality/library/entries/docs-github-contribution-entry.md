@@ -14,7 +14,7 @@
     ],
     "contexts": [
       "github-hosting",
-      "newcomer-onboarding"
+      "community-contributions"
     ],
     "languages": [
       "language-agnostic"

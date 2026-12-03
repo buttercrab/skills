@@ -8,11 +8,11 @@
   "availability": "partial",
   "facets": {
     "tasks": [
-      "discover",
+      "explore",
       "compose"
     ],
     "contexts": [
-      "consumer-product",
+      "consumer",
       "design-system"
     ],
     "platforms": [

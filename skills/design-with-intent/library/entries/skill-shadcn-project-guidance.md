@@ -15,7 +15,7 @@
     "contexts": [
       "components",
       "design-system",
-      "chat",
+      "messaging",
       "forms"
     ],
     "platforms": [

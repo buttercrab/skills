@@ -13,8 +13,7 @@
       "document"
     ],
     "contexts": [
-      "service-objectives",
-      "measurement-boundaries"
+      "quality-scenarios"
     ],
     "qualities": [
       "reliability",

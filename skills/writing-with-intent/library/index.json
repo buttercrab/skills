@@ -28,8 +28,7 @@
           "english"
         ],
         "contexts": [
-          "technical-documentation",
-          "reader-purpose"
+          "technical-documentation"
         ]
       },
       "evidence": {
@@ -46,7 +45,7 @@
         "example-word-frequencies-revision-consistency"
       ],
       "path": "library/entries/craft-diataxis-reader-purpose.md",
-      "card_sha256": "dbd5ce5fb06ad293efe320d810f25e9b3fb9d301c49d4edc5c3eda7861aa14ea",
+      "card_sha256": "3b5a57888014e4f449c8a7c029ec81210c56e04f5a8037832380a7eb5445a3f6",
       "sources": [
         {
           "url": "https://diataxis.fr/compass/",
@@ -78,7 +77,7 @@
           "english"
         ],
         "contexts": [
-          "technical-readers",
+          "technical-documentation",
           "prerequisite-knowledge"
         ]
       },
@@ -96,7 +95,7 @@
         "example-inside-git-inspectable-objects"
       ],
       "path": "library/entries/craft-google-audience.md",
-      "card_sha256": "9453cbda284d9d0a5c393bfc75fa3ef6dfba0aedac1d9a16586397d9a8cd7943",
+      "card_sha256": "adcc0144c15135dc32cb77f29471b072e3427ba7ede5f807c2bf27046cda1364",
       "sources": [
         {
           "url": "https://developers.google.com/tech-writing/one/audience",
@@ -134,8 +133,7 @@
           "english"
         ],
         "contexts": [
-          "technical-prose",
-          "agency-and-emphasis"
+          "technical-documentation"
         ]
       },
       "evidence": {
@@ -152,7 +150,7 @@
         "craft-mailchimp-voice-tone"
       ],
       "path": "library/entries/craft-google-passive-exceptions.md",
-      "card_sha256": "463406e1aa116592d1293520a580b694e823551bfd4a6647870e01f0c05d4c50",
+      "card_sha256": "be76f5c77a86334b3ff802cdd2555050b580003cdce042a73c7a17125914ea1a",
       "sources": [
         {
           "url": "https://developers.google.com/style/voice",
@@ -184,8 +182,8 @@
           "english"
         ],
         "contexts": [
-          "scientific-prose",
-          "information-order"
+          "academic-writing",
+          "paragraph-development"
         ]
       },
       "evidence": {
@@ -202,7 +200,7 @@
         "example-momentum-revision-reader-questions"
       ],
       "path": "library/entries/craft-gopen-swan-information-order.md",
-      "card_sha256": "53ea0934db5cd280711f06aee6b122fa2b3be779cbe194128000e78a13f567d7",
+      "card_sha256": "45bb0ea75bbeebb6841c4239681740a1534065b0a3ce9fbd5dd58916e1905ff6",
       "sources": [
         {
           "url": "https://www.cs.tufts.edu/comp/105-2015s/readings/sci.html",
@@ -234,8 +232,7 @@
           "english"
         ],
         "contexts": [
-          "narrative-focus",
-          "editor-writer-conversation"
+          "narrative-focus"
         ]
       },
       "evidence": {
@@ -252,7 +249,7 @@
         "example-hyperbolic-surfaces-reported-explanation"
       ],
       "path": "library/entries/craft-jack-hart-theme.md",
-      "card_sha256": "e49bb649d340f7e67ccea4402496d1a4a50852a1fd08c2e7f9120dfdce69431b",
+      "card_sha256": "e445504ccd747b0f7aba514b7f111ba8c6af2aa7e61f6f30d4f0f83ffdee18e9",
       "sources": [
         {
           "url": "https://niemanstoryboard.org/2021/10/19/nut-grafs-getting-to-the-heart-of-the-story/",
@@ -284,8 +281,8 @@
           "english"
         ],
         "contexts": [
-          "technical-learning",
-          "knowledge-gaps"
+          "technical-documentation",
+          "prerequisite-knowledge"
         ]
       },
       "evidence": {
@@ -302,7 +299,7 @@
         "craft-google-audience"
       ],
       "path": "library/entries/craft-julia-evans-explanation-gaps.md",
-      "card_sha256": "8b65c722b7a5baa8578341a824fcdd53c1ea1044487df86bf7b46f4b849a5343",
+      "card_sha256": "101d07981d96c3690dd9498c0bc9dda84f4ed39f0635800cd2b6676d42755ee1",
       "sources": [
         {
           "url": "https://jvns.ca/blog/confusing-explanations/",
@@ -334,8 +331,7 @@
           "english"
         ],
         "contexts": [
-          "editorial-voice",
-          "reader-emotion"
+          "editorial-voice"
         ]
       },
       "evidence": {
@@ -352,7 +348,7 @@
         "example-crane-wife-braided-inquiry"
       ],
       "path": "library/entries/craft-mailchimp-voice-tone.md",
-      "card_sha256": "07c694d54c67b46c6bb5ac9b5e425767e0fba64ca90e769dc066d04102be973c",
+      "card_sha256": "0c640562ce55bc0a82d9f79284b9aced27202e94c5870cc2c654d13129a29992",
       "sources": [
         {
           "url": "https://styleguide.mailchimp.com/voice-and-tone/",
@@ -384,8 +380,7 @@
           "english"
         ],
         "contexts": [
-          "political-language",
-          "rhetorical-precision"
+          "house-style"
         ]
       },
       "evidence": {
@@ -402,7 +397,7 @@
         "craft-google-passive-exceptions"
       ],
       "path": "library/entries/craft-orwell-language-agency.md",
-      "card_sha256": "f1b2daf7bbef20bb45ee04bafb67d5bf5f7bccf795663e3bb2b5b859ead54077",
+      "card_sha256": "47a8a23ec4f264d3e0d63bd4ef53a532968e503199ec5571cbe2d1cb41521af7",
       "sources": [
         {
           "url": "https://www.orwellfoundation.com/the-orwell-foundation/orwell/essays-and-other-works/politics-and-the-english-language/",
@@ -435,7 +430,7 @@
         ],
         "contexts": [
           "academic-writing",
-          "claim-support"
+          "evidence-interpretation"
         ]
       },
       "evidence": {
@@ -452,7 +447,7 @@
         "evidence-capability-boundary"
       ],
       "path": "library/entries/craft-unc-argument.md",
-      "card_sha256": "b84c1b8e49ebb28ce79fef6d28d2f22613b404f8c991661c4bbc3cca651806fb",
+      "card_sha256": "ef4e3eda02f876657e3dec09173ef3e9af719eefb8ed996fcf5fdbca86f49728",
       "sources": [
         {
           "url": "https://writingcenter.unc.edu/tips-and-tools/argument/",
@@ -536,7 +531,7 @@
         ],
         "contexts": [
           "draft-revision",
-          "paragraph-function"
+          "paragraph-development"
         ]
       },
       "evidence": {
@@ -553,7 +548,7 @@
         "example-momentum-revision-reader-questions"
       ],
       "path": "library/entries/craft-wisconsin-reverse-outline.md",
-      "card_sha256": "80e83a4f020a121d7d6437f128920284c0c44cd81769f9d41963db8c3011ecab",
+      "card_sha256": "b2a828636589d5b0d06595ad080dbc9d570f2555fc30754572574acbb094508a",
       "sources": [
         {
           "url": "https://writing.wisc.edu/handbook/processandstructure/reverseoutlines/",
@@ -586,8 +581,7 @@
         ],
         "contexts": [
           "professional-writing",
-          "short-task",
-          "productivity"
+          "short-task"
         ]
       },
       "evidence": {
@@ -604,7 +598,7 @@
         "evidence-critical-thinking-self-report"
       ],
       "path": "library/entries/evidence-bounded-productivity.md",
-      "card_sha256": "0ec06e14e4aa439198e43b1dc64480c5e7a5560966e68ee65e8cdb2ba580b374",
+      "card_sha256": "9969c92c74f6e06374d941566ff51d91da0ced1bca3e327950e4ad66a15112a2",
       "sources": [
         {
           "url": "https://shakkednoy.com/Noy%20Zhang%20NBER%20SI.pdf",
@@ -637,8 +631,7 @@
         ],
         "contexts": [
           "professional-writing",
-          "decision-support",
-          "capability-boundary"
+          "generated-material"
         ]
       },
       "evidence": {
@@ -655,7 +648,7 @@
         "practice-reuters-sourcing"
       ],
       "path": "library/entries/evidence-capability-boundary.md",
-      "card_sha256": "547e635ed5bde1a155712e487e2226c40e1e38623b9fe52a7412481e93193c5c",
+      "card_sha256": "6859eb95382b9388dd487ae92b958da308b9ac9d5ee10ba49a65df2a7630ba89",
       "sources": [
         {
           "url": "https://mitsloan.mit.edu/sites/default/files/2023-10/SSRN-id4573321.pdf",
@@ -687,9 +680,7 @@
           "english"
         ],
         "contexts": [
-          "factual-verification",
-          "source-coverage",
-          "metric-limitations"
+          "factual-verification"
         ]
       },
       "evidence": {
@@ -706,7 +697,7 @@
         "practice-ori-attribution"
       ],
       "path": "library/entries/evidence-claim-verification.md",
-      "card_sha256": "edac9d467fed09b271dcdb698b8526ef8aa8fac12550201ba7586def37d11035",
+      "card_sha256": "22d60db523aaa61d39b0814a47837d3caa25c51f4bf3a20c329576b1fdf7408e",
       "sources": [
         {
           "url": "https://aclanthology.org/2023.emnlp-main.741.pdf",
@@ -745,9 +736,7 @@
           "english"
         ],
         "contexts": [
-          "human-agency",
-          "collaborative-writing",
-          "interaction-traces"
+          "generated-material"
         ]
       },
       "evidence": {
@@ -764,7 +753,7 @@
         "evidence-cultural-context"
       ],
       "path": "library/entries/evidence-collaboration-and-agency.md",
-      "card_sha256": "f38ee096fcfe5b9050d578ce207c44522db582d285ec5bc9fde911939cbdbb51",
+      "card_sha256": "1797a6af59f36923a3dfa82c4a56077d64ec0cd914b1f7f4b370b1e0628b0f41",
       "sources": [
         {
           "url": "https://cs.stanford.edu/~minalee/pdf/chi2022-coauthor.pdf",
@@ -796,8 +785,7 @@
         ],
         "contexts": [
           "creative-writing",
-          "short-task",
-          "collective-diversity"
+          "short-task"
         ]
       },
       "evidence": {
@@ -814,7 +802,7 @@
         "evidence-collaboration-and-agency"
       ],
       "path": "library/entries/evidence-creativity-and-diversity.md",
-      "card_sha256": "0eac88b9aa8f30bc7dd1edce1d277d814811d9a6dad978c145426b1abfdc0cf8",
+      "card_sha256": "6571bb9164595768c6718c561053db947462541061b412dc6738af1230cf3c59",
       "sources": [
         {
           "url": "https://arxiv.org/pdf/2312.00506v3",
@@ -847,8 +835,8 @@
         ],
         "contexts": [
           "self-report",
-          "human-review",
-          "knowledge-work"
+          "generated-material",
+          "professional-writing"
         ]
       },
       "evidence": {
@@ -865,7 +853,7 @@
         "evidence-bounded-productivity"
       ],
       "path": "library/entries/evidence-critical-thinking-self-report.md",
-      "card_sha256": "8ead19b1c161c6352386ef1ff0923e225cc44315c9af96a6c473ec39bf51012d",
+      "card_sha256": "29c63ddb6f08ecb949156bca3edba407b1fe6516c3e814cdf22a9992f891b02b",
       "sources": [
         {
           "url": "https://advait.org/files/lee_2025_ai_critical_thinking_survey.pdf",
@@ -897,9 +885,8 @@
           "english"
         ],
         "contexts": [
-          "cross-cultural-writing",
           "english-as-additional-language",
-          "autocomplete"
+          "generated-material"
         ]
       },
       "evidence": {
@@ -916,7 +903,7 @@
         "evidence-creativity-and-diversity"
       ],
       "path": "library/entries/evidence-cultural-context.md",
-      "card_sha256": "64404fdd86cf973e2f6a9d0cbdf8db8b375dbb41b18d1074e5f4f879c58a458d",
+      "card_sha256": "ab2703fb6ae86e4b0607cb24099bf2eb0e44b8cf6f23844c70ce9e0efdf4632b",
       "sources": [
         {
           "url": "https://arxiv.org/html/2409.11360v3",
@@ -948,8 +935,7 @@
         ],
         "contexts": [
           "authorship-claims",
-          "english-as-additional-language",
-          "evaluation-bias"
+          "english-as-additional-language"
         ]
       },
       "evidence": {
@@ -966,7 +952,7 @@
         "practice-ap-ai-source-accountability"
       ],
       "path": "library/entries/evidence-detector-bias.md",
-      "card_sha256": "7412532f646b4640a05cbde15de0d2be1f0b3a43f0c8a850624860443abd8d3c",
+      "card_sha256": "6222ac1d673b98fcf232d9a1af24259822e6b99bcd57e32d3ee1029d39feb0c5",
       "sources": [
         {
           "url": "https://arxiv.org/html/2304.02819v3",
@@ -998,9 +984,8 @@
           "english"
         ],
         "contexts": [
-          "entity-ambiguity",
           "factual-verification",
-          "paragraph-coherence"
+          "paragraph-development"
         ]
       },
       "evidence": {
@@ -1017,7 +1002,7 @@
         "craft-unc-paragraph-development"
       ],
       "path": "library/entries/evidence-entity-coherence.md",
-      "card_sha256": "22853e1d7ee4d0a69de6b17cc317bba482f44160b116d968d29811b56af32845",
+      "card_sha256": "6880c59bec5dba3eeaeb1b68f37ea7212a3c701dd693ac06a0749a974e8e353f",
       "sources": [
         {
           "url": "https://aclanthology.org/2024.findings-acl.160.pdf",
@@ -1047,9 +1032,8 @@
           "english"
         ],
         "contexts": [
-          "reader-preference",
-          "source-framing",
-          "poetry-comparison"
+          "authorship-claims",
+          "creative-writing"
         ]
       },
       "evidence": {
@@ -1066,7 +1050,7 @@
         "evidence-cultural-context"
       ],
       "path": "library/entries/evidence-poetry-readers-and-labels.md",
-      "card_sha256": "c51b94e5b94ed6d799ca885e2a6c09b8cc408f743dee207a5bfeddd50d0889f8",
+      "card_sha256": "53fa724eef2ca68833acfd99c9e555ce7216e11e66cb36e153996aea00634874",
       "sources": [
         {
           "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11564748/",
@@ -1097,8 +1081,8 @@
           "english"
         ],
         "contexts": [
-          "braided-narrative",
-          "lived-experience"
+          "narrative-focus",
+          "first-person"
         ]
       },
       "evidence": {
@@ -1114,7 +1098,7 @@
         "example-self-respect-definition-by-contrast"
       ],
       "path": "library/entries/example-crane-wife-braided-inquiry.md",
-      "card_sha256": "4f80408b65138ea945df02eb45bb76ae9e9f4f4733d13fbd64511dfde950e6bd",
+      "card_sha256": "0548f75e7879ad76e0cced0fe89029888d83a093756a6cca4f258b5b6731ee23",
       "sources": [
         {
           "url": "https://www.theparisreview.org/blog/2019/07/16/the-crane-wife/",
@@ -1146,7 +1130,7 @@
         ],
         "contexts": [
           "historical-text",
-          "compromised-narrator"
+          "narrative-focus"
         ]
       },
       "evidence": {
@@ -1162,7 +1146,7 @@
         "practice-reuters-sourcing"
       ],
       "path": "library/entries/example-elephant-compromised-narrator.md",
-      "card_sha256": "0cddf1b8b2e35d475ead816fe5e6198911d0cca254a68abe983f4843364971c5",
+      "card_sha256": "22858a153f05447108aafa65a3ee84f6d930aab9dc1a782f2c3a40ea402d54d3",
       "sources": [
         {
           "url": "https://www.orwellfoundation.com/the-orwell-foundation/orwell/essays-and-other-works/shooting-an-elephant/",
@@ -1243,7 +1227,7 @@
         ],
         "contexts": [
           "beginner-readers",
-          "inspectable-systems"
+          "technical-documentation"
         ]
       },
       "evidence": {
@@ -1259,7 +1243,7 @@
         "example-word-frequencies-revision-consistency"
       ],
       "path": "library/entries/example-inside-git-inspectable-objects.md",
-      "card_sha256": "cbb40128dce9e5d0237de2bf4bcf85681f25edd40acf7c781deaa084a22c1072",
+      "card_sha256": "138ad22a5e1efe4833d2f518e4d84c1d58ee5f59e43032f1114f0e74f926e5b1",
       "sources": [
         {
           "url": "https://jvns.ca/blog/2024/01/26/inside-git/",
@@ -1291,7 +1275,7 @@
           "english"
         ],
         "contexts": [
-          "data-literacy",
+          "mathematical-reporting",
           "general-readers"
         ]
       },
@@ -1308,7 +1292,7 @@
         "craft-google-audience"
       ],
       "path": "library/entries/example-life-expectancy-definition-before-causes.md",
-      "card_sha256": "ad5c1c0b0b80b38fa461d0af42fb7d71937308a74405680758d62eaecd25acfd",
+      "card_sha256": "817e7711941dcffc72c388e23dd96cde97d8d92ff9f84b5ec0869ad3f8216e70",
       "sources": [
         {
           "url": "https://ourworldindata.org/why-do-women-live-longer-than-men",
@@ -1339,7 +1323,7 @@
           "english"
         ],
         "contexts": [
-          "mathematical-models",
+          "mathematical-reporting",
           "revision-artifacts"
         ]
       },
@@ -1356,7 +1340,7 @@
         "craft-wisconsin-reverse-outline"
       ],
       "path": "library/entries/example-momentum-revision-reader-questions.md",
-      "card_sha256": "965fd60fcda293ccb9e15fd38ff3603d7c3a226ba804f1c99b59fa2a6171dd9e",
+      "card_sha256": "1014c3f54e885a79604519a148f4bf483e13c3ca89d5a0c1a17c80df4490c80e",
       "sources": [
         {
           "url": "https://github.com/distillpub/post--momentum/commit/c4077ce909583530b9066cd136ba70bad17592cf",
@@ -1441,8 +1425,7 @@
           "english"
         ],
         "contexts": [
-          "situated-knowledge",
-          "ecological-analogy"
+          "conceptual-distinction"
         ]
       },
       "evidence": {
@@ -1458,7 +1441,7 @@
         "evidence-cultural-context"
       ],
       "path": "library/entries/example-serviceberry-situated-concept.md",
-      "card_sha256": "3cb8f74bd929b84d1ffa46483781c40c7293be20437df30d4c49d5860a93b3c8",
+      "card_sha256": "329828a2a0db4f91e89456ecfb7bd3b3e870136900d2e2c7bdd233549019a26a",
       "sources": [
         {
           "url": "https://emergencemagazine.org/essay/the-serviceberry/",
@@ -1489,7 +1472,7 @@
           "english"
         ],
         "contexts": [
-          "rival-explanations",
+          "evidence-interpretation",
           "general-readers"
         ]
       },
@@ -1506,7 +1489,7 @@
         "practice-reuters-sourcing"
       ],
       "path": "library/entries/example-slow-ideas-opening-comparison.md",
-      "card_sha256": "975ea0562e5e9fe50e77e87f5ec06cf47f17ebbab823de7f5c3b022ccde76a65",
+      "card_sha256": "288cf12ea7ecfead8cc88f744e042af5c46ccddcc3b232b3c0f70ec2317cbaa7",
       "sources": [
         {
           "url": "https://www.newyorker.com/magazine/2013/07/29/slow-ideas",
@@ -1537,7 +1520,7 @@
           "english"
         ],
         "contexts": [
-          "expectation-setting",
+          "conceptual-distinction",
           "beginner-readers"
         ]
       },
@@ -1554,7 +1537,7 @@
         "craft-mailchimp-voice-tone"
       ],
       "path": "library/entries/example-ten-years-reframe-promise.md",
-      "card_sha256": "594f08e251fb767669e6d70ccba8b8ecdddefaed8b45b49414b035e55583a0d1",
+      "card_sha256": "9ff04cfc6b686778f7be14109a20ffa51b0d9576c109d5c9ffc61fb265cbbaae",
       "sources": [
         {
           "url": "https://www.norvig.com/21-days.html",
@@ -1586,7 +1569,7 @@
         ],
         "contexts": [
           "revision-artifacts",
-          "code-examples"
+          "technical-documentation"
         ]
       },
       "evidence": {
@@ -1602,7 +1585,7 @@
         "practice-ori-technical-paraphrase"
       ],
       "path": "library/entries/example-word-frequencies-revision-consistency.md",
-      "card_sha256": "90f5840a02212a4fa7ce27fbd069bd70c89a4aa8e7fda71ca7929fd309833b9b",
+      "card_sha256": "eece154f74d7b93638f49cd28c8a86936646c246742dfc557d7774c1e24b028e",
       "sources": [
         {
           "url": "https://github.com/programminghistorian/jekyll/commit/3aef10a619b0a20f4b9ee5ab8110c371c710b8f2",
@@ -1639,8 +1622,8 @@
           "english"
         ],
         "contexts": [
-          "reasoning-gaps",
-          "unfamiliar-readers"
+          "prerequisite-knowledge",
+          "non-specialist-readers"
         ]
       },
       "evidence": {
@@ -1656,7 +1639,7 @@
         "craft-wisconsin-reverse-outline"
       ],
       "path": "library/entries/example-words-reader-test.md",
-      "card_sha256": "a6866dceb431b54389a17b1dbd2b900bac00d58cd7195afe557566f991543005",
+      "card_sha256": "7705c318ab77f3fd97dc45b0188a5c086d570c5c9a416f588fb0011cc58932a3",
       "sources": [
         {
           "url": "https://www.paulgraham.com/words.html",
@@ -1739,8 +1722,7 @@
         ],
         "contexts": [
           "newsroom",
-          "corrections",
-          "illustration"
+          "factual-verification"
         ]
       },
       "evidence": {
@@ -1756,7 +1738,7 @@
         "example-hyperbolic-surfaces-reported-explanation"
       ],
       "path": "library/entries/practice-ap-corrections.md",
-      "card_sha256": "8a57eda4eb98b92618483838203c38988031c9ef16689e13169138e0f4cb2a4e",
+      "card_sha256": "4c9cf8d884a8ff5ec00bb844b55e164fb808ebf0b9090256da9b9b67fcf7c4c6",
       "sources": [
         {
           "url": "https://www.ap.org/about/news-values-and-principles/telling-the-story/",
@@ -1788,9 +1770,8 @@
           "korean"
         ],
         "contexts": [
-          "public-information",
-          "multilingual",
-          "non-specialist-readers"
+          "non-specialist-readers",
+          "multilingual"
         ]
       },
       "evidence": {
@@ -1806,7 +1787,7 @@
         "evidence-cultural-context"
       ],
       "path": "library/entries/practice-korean-public-language.md",
-      "card_sha256": "e72f2af3a17ab2ce0e5c02905ac3eec2933886865c6e43b774e4ad75bfc24e35",
+      "card_sha256": "641dc30108c1f93224ac65f2d6613eb4329bedfafbe2a6cf0e19cc1846a1eca8",
       "sources": [
         {
           "url": "https://korean.go.kr/common/download.do%3Bfront%3D4DC3D24A016834DD1A7392F51B61BC16?c_file_name=901b4032-ae19-4457-87b7-e0f61c04378e.pdf&file_path=etcData&o_file_name=%E2%98%85%EC%89%AC%EC%9A%B4_%EA%B3%B5%EA%B3%B5%EC%96%B8%EC%96%B4_%EC%93%B0%EA%B8%B0_%EA%B8%B0%EB%B3%B8_%EA%B8%B8%EC%9E%A1%EC%9D%B4%28%EC%B5%9C%EC%A2%85_%EB%B0%B0%ED%8F%AC%29%EB%8B%A8%EB%A9%B4.pdf",
@@ -1844,9 +1825,8 @@
           "english"
         ],
         "contexts": [
-          "scholarly-writing",
-          "source-integrity",
-          "literature-review"
+          "academic-writing",
+          "source-integrity"
         ]
       },
       "evidence": {
@@ -1862,7 +1842,7 @@
         "evidence-claim-verification"
       ],
       "path": "library/entries/practice-ori-attribution.md",
-      "card_sha256": "b01aa83754a68917fb711f98fdefbfd6b990276ba9d5f7964a917925ec421919",
+      "card_sha256": "fd029a33890edb1642af58c448d5e633952e164f80140c13ac90b80781066dde",
       "sources": [
         {
           "url": "https://ori.hhs.gov/28-guidelines-glance-avoiding-plagiarism",
@@ -1894,8 +1874,8 @@
           "english"
         ],
         "contexts": [
-          "technical-terminology",
-          "revision",
+          "technical-documentation",
+          "draft-revision",
           "multilingual"
         ]
       },
@@ -1912,7 +1892,7 @@
         "practice-ori-attribution"
       ],
       "path": "library/entries/practice-ori-technical-paraphrase.md",
-      "card_sha256": "127845931fa1ac44de26efd34fa433e89cfadfb6f064df9ed577b5812f982e70",
+      "card_sha256": "9a099be0dfb61846e60ebd0028374aacf2b5ecf1b110a7ef41c29a9cd07c01e3",
       "sources": [
         {
           "url": "https://ori.hhs.gov/paraphrasing-highly-technical-language",
@@ -1945,7 +1925,6 @@
         ],
         "contexts": [
           "optional-tool",
-          "usage",
           "house-style"
         ]
       },
@@ -1962,7 +1941,7 @@
         "practice-write-good"
       ],
       "path": "library/entries/practice-proselint.md",
-      "card_sha256": "8b4ba29e55c6726e9d266063570e47615333fa1bc1cfa2af7bb945e3d40f8c19",
+      "card_sha256": "a24b236387cf566b6e44460ba1ae1a660a7a8566a81d08e3e74d1d14ac5dc170",
       "sources": [
         {
           "url": "https://github.com/amperser/proselint/blob/dbed789caae662d06c7c8a5a13dd31f1acd36f5c/README.md",
@@ -2008,7 +1987,7 @@
         "contexts": [
           "newsroom",
           "source-integrity",
-          "translation"
+          "multilingual"
         ]
       },
       "evidence": {
@@ -2024,7 +2003,7 @@
         "evidence-claim-verification"
       ],
       "path": "library/entries/practice-reuters-sourcing.md",
-      "card_sha256": "b804e8e319227a14336c8b4e42baaa3ebcbecb1cfc4f90a8289c227b3852e340",
+      "card_sha256": "2ab9ac16ff460aa6857982ad56b5a53e63254994fed0be9cba113bed3c32b9d1",
       "sources": [
         {
           "url": "https://reutersagency.com/about/standards-values/",
@@ -2058,7 +2037,7 @@
           "english"
         ],
         "contexts": [
-          "engineering-retrospective",
+          "technical-documentation",
           "multilingual",
           "first-person"
         ]
@@ -2076,7 +2055,7 @@
         "practice-korean-public-language"
       ],
       "path": "library/entries/practice-toss-bilingual-technical-story.md",
-      "card_sha256": "bb9e1fd6834c5a4b1f602e83d9991a55f5b6cf6eaa65675a389a69d61602a341",
+      "card_sha256": "b90d2ea46054848714294087165686c6a60276fcaad43bf53b094cdae910635d",
       "sources": [
         {
           "url": "https://toss.tech/article/50761",
@@ -2184,8 +2163,8 @@
         ],
         "contexts": [
           "optional-tool",
-          "heuristics",
-          "voice"
+          "house-style",
+          "editorial-voice"
         ]
       },
       "evidence": {
@@ -2201,7 +2180,7 @@
         "craft-google-passive-exceptions"
       ],
       "path": "library/entries/practice-write-good.md",
-      "card_sha256": "8f529726b832dbdac110c30d57a3394115af0e90a9e910f3932a0c1363d8a92d",
+      "card_sha256": "62e2b64b22a66377d5be7aa87697c3b41fea06a4cb816710cac2d4e0bc467d18",
       "sources": [
         {
           "url": "https://github.com/btford/write-good/blob/6940b034c6f5a7e101c01a24d651a778fc3fe435/README.md",

@@ -20,8 +20,7 @@
       "english"
     ],
     "contexts": [
-      "situated-knowledge",
-      "ecological-analogy"
+      "conceptual-distinction"
     ]
   },
   "sources": [

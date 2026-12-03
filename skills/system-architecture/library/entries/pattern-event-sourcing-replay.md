@@ -14,7 +14,6 @@
       "diagram"
     ],
     "contexts": [
-      "event-history",
       "replay",
       "projections",
       "external-effects"

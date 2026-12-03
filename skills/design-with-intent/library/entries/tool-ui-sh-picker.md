@@ -10,12 +10,12 @@
     "tasks": [
       "compare",
       "prototype",
-      "select"
+      "choose"
     ],
     "contexts": [
       "components",
       "collaboration",
-      "visual-variants"
+      "creative-direction"
     ],
     "platforms": [
       "web"

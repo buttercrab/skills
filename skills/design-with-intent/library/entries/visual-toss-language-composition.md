@@ -14,15 +14,15 @@
     ],
     "contexts": [
       "consumer",
-      "localization",
-      "financial-product-marketing"
+      "internationalization",
+      "marketing"
     ],
     "platforms": [
       "web"
     ],
     "character": [
       "photographic",
-      "large-type",
+      "text-led",
       "restrained"
     ]
   },

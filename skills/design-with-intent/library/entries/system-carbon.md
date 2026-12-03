@@ -15,7 +15,7 @@
     "contexts": [
       "enterprise",
       "data-heavy",
-      "expert-use"
+      "expert-work"
     ],
     "platforms": [
       "web"

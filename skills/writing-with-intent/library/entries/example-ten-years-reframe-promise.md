@@ -20,7 +20,7 @@
       "english"
     ],
     "contexts": [
-      "expectation-setting",
+      "conceptual-distinction",
       "beginner-readers"
     ]
   },

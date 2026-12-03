@@ -1,6 +1,6 @@
 # Writing facets and local discovery
 
-Use labels actually present in the cards. These editorial hints are not a closed writing taxonomy, hidden similarity system, quality score or human/AI authorship test.
+Each facet has a closed label set declared in `FACETS` in `scripts/catalog.py`; validation rejects any other label, and filters accept only declared labels. These editorial hints are not a hidden similarity system, quality score or human/AI authorship test.
 
 ```sh
 python3 scripts/catalog.py facets --status curated
@@ -29,8 +29,8 @@ Run from this skill's directory or use the helper's absolute path. An explicit `
 | `languages` | Language applicability actually supported | English, Korean or an explicit language-agnostic label where appropriate. A translation or English-only example does not establish equivalent effects in every language. |
 | `contexts` | Readers, conditions or evidence needs | Newcomers/expert readers, author voice, source synthesis, multilingual work, uncertainty or technical explanation. These are context labels, not evidence of authorship or reader outcomes. |
 
-Example cards require Craft trace and Revision implications. Those sections explain inspected craft and a proposed transfer; they do not prove the author's revision history or improved readership. Keep article analysis, conceptual advice, study results, local checker flags and human editorial decisions distinct.
+[FORMAT.md](FORMAT.md) lists the sections each kind requires. The Craft trace and Revision implications sections explain inspected craft and a proposed transfer; they do not prove the author's revision history or improved readership. Keep article analysis, conceptual advice, study results, local checker flags and human editorial decisions distinct.
 
 Related-card IDs are reading paths, not independent corroboration or automatically governing instructions. Normalize only obvious aliases editorially, preserve stable IDs, and regenerate/check the views when canonical cards change.
 
-First-edition metadata normalizes `en`/`ko` to `english`/`korean`, `novice-readers` to `beginner-readers`, and `nonexpert-readers` to `non-specialist-readers`. This is editorial metadata reconciliation, not runtime fuzzy matching or evidence that study populations are equivalent. Source-specific participants/readers and genre limits stay in each annotation. General readers and beginners are not automatically the same audience.
+Cards use `english` and `korean` rather than en and ko, `beginner-readers` for novice readers, and `non-specialist-readers` for nonexpert readers. These are canonical labels, not runtime fuzzy matching or evidence that study populations are equivalent. Source-specific participants/readers and genre limits stay in each annotation. General readers and beginners are not automatically the same audience.

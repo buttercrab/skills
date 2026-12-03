@@ -13,8 +13,7 @@
       "document"
     ],
     "contexts": [
-      "release-orchestration",
-      "monorepo-publication"
+      "monorepo"
     ],
     "languages": [
       "javascript",

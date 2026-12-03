@@ -8,15 +8,14 @@
   "availability": "public",
   "facets": {
     "tasks": [
-      "workspace-boundaries",
       "test-selection",
       "dependency-management",
       "navigate"
     ],
     "contexts": [
-      "desktop-app",
+      "application",
       "monorepo",
-      "tooling-workspaces"
+      "workspace-scope"
     ],
     "languages": [
       "typescript",

@@ -21,8 +21,7 @@
       "english"
     ],
     "contexts": [
-      "political-language",
-      "rhetorical-precision"
+      "house-style"
     ]
   },
   "sources": [

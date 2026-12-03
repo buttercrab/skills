@@ -21,8 +21,7 @@
       "english"
     ],
     "contexts": [
-      "editorial-voice",
-      "reader-emotion"
+      "editorial-voice"
     ]
   },
   "sources": [

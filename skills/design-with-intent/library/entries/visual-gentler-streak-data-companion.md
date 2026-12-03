@@ -9,12 +9,11 @@
   "facets": {
     "tasks": [
       "monitor",
-      "interpret",
+      "understand",
       "welcome"
     ],
     "contexts": [
       "consumer",
-      "personal-data",
       "wellbeing"
     ],
     "platforms": [
@@ -23,9 +22,9 @@
     ],
     "character": [
       "character-led",
-      "data-rich",
+      "diagram-led",
       "photographic",
-      "reassuring"
+      "warm"
     ]
   },
   "sources": [

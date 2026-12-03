@@ -13,8 +13,7 @@
       "ownership"
     ],
     "contexts": [
-      "review-process",
-      "automated-feedback"
+      "review-process"
     ],
     "languages": [
       "language-agnostic"

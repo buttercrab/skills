@@ -15,8 +15,7 @@
     ],
     "contexts": [
       "games",
-      "household",
-      "role-based"
+      "group-decisions"
     ],
     "platforms": [
       "desktop-web",

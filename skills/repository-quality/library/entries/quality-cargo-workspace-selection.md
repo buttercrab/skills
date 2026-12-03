@@ -13,8 +13,7 @@
       "test"
     ],
     "contexts": [
-      "workspace-scope",
-      "shared-configuration"
+      "workspace-scope"
     ],
     "languages": [
       "rust"

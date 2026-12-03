@@ -22,8 +22,7 @@
     ],
     "contexts": [
       "professional-writing",
-      "decision-support",
-      "capability-boundary"
+      "generated-material"
     ]
   },
   "sources": [

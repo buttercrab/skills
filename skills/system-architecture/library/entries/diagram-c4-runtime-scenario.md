@@ -13,8 +13,7 @@
       "model-failure"
     ],
     "contexts": [
-      "runtime-scenarios",
-      "interaction-order"
+      "runtime-scenarios"
     ],
     "qualities": [
       "reliability",

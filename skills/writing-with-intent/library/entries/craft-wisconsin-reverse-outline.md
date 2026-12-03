@@ -22,7 +22,7 @@
     ],
     "contexts": [
       "draft-revision",
-      "paragraph-function"
+      "paragraph-development"
     ]
   },
   "sources": [

@@ -13,9 +13,7 @@
       "frame"
     ],
     "contexts": [
-      "product-metrics",
-      "experiments",
-      "user-outcomes"
+      "ux-evaluation"
     ],
     "platforms": [
       "web",

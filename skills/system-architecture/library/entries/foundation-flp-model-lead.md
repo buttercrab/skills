@@ -12,8 +12,7 @@
       "model-failure"
     ],
     "contexts": [
-      "consensus",
-      "asynchrony"
+      "consensus"
     ],
     "qualities": [
       "availability",

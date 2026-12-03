@@ -13,8 +13,8 @@
       "diagram"
     ],
     "contexts": [
-      "embedded-storage",
-      "transaction-boundaries",
+      "persistence",
+      "transactions",
       "recovery"
     ],
     "qualities": [

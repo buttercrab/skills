@@ -23,7 +23,7 @@
       "english"
     ],
     "contexts": [
-      "engineering-retrospective",
+      "technical-documentation",
       "multilingual",
       "first-person"
     ]

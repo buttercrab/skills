@@ -14,8 +14,7 @@
     ],
     "contexts": [
       "commerce",
-      "creative-tools",
-      "physical-products"
+      "creative-tools"
     ],
     "platforms": [
       "web",
@@ -24,8 +23,7 @@
     "character": [
       "object-led",
       "industrial",
-      "dark",
-      "technical"
+      "dark"
     ]
   },
   "sources": [

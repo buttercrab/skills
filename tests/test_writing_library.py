@@ -10,8 +10,8 @@ from exit_codes import PASSED
 
 class CatalogTests(CatalogContract, unittest.TestCase):
     LIBRARY = Library(load_catalog('writing-with-intent'), 'example',
-                      {'tasks': ['compare', 'revise'], 'genres': ['article', 'explanation'],
-                       'languages': ['english'], 'contexts': ['new-readers']})
+                      {'tasks': ['revise', 'verify'], 'genres': ['article', 'explanation'],
+                       'languages': ['english'], 'contexts': ['general-readers']})
 
     def test_korean_card_is_found_by_its_language_and_a_korean_query(self):
         m = self.metadata(title='근거와 핵심 주장')

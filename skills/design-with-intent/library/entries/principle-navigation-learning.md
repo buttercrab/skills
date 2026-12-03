@@ -9,13 +9,13 @@
   "facets": {
     "tasks": [
       "navigate",
-      "information-architecture",
       "retrieve"
     ],
     "contexts": [
       "catalogs",
       "expert-work",
-      "novice-users"
+      "novice-users",
+      "information-architecture"
     ],
     "platforms": [
       "web",

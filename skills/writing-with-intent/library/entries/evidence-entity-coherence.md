@@ -21,9 +21,8 @@
       "english"
     ],
     "contexts": [
-      "entity-ambiguity",
       "factual-verification",
-      "paragraph-coherence"
+      "paragraph-development"
     ]
   },
   "sources": [

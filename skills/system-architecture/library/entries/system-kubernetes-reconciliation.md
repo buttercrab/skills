@@ -13,9 +13,8 @@
       "diagram"
     ],
     "contexts": [
-      "control-loops",
-      "eventual-observation",
-      "resource-ownership"
+      "external-effects",
+      "state-ownership"
     ],
     "qualities": [
       "availability",

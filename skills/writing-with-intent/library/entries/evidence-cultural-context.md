@@ -21,9 +21,8 @@
       "english"
     ],
     "contexts": [
-      "cross-cultural-writing",
       "english-as-additional-language",
-      "autocomplete"
+      "generated-material"
     ]
   },
   "sources": [

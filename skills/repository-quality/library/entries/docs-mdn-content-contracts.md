@@ -10,12 +10,12 @@
     "tasks": [
       "document",
       "verify",
-      "navigate"
+      "navigate",
+      "check-compatibility"
     ],
     "contexts": [
       "documentation-site",
-      "community-contributions",
-      "url-compatibility"
+      "community-contributions"
     ],
     "languages": [
       "markdown",

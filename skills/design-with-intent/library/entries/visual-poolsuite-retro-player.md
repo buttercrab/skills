@@ -13,7 +13,6 @@
       "choose-direction"
     ],
     "contexts": [
-      "leisure",
       "music",
       "creative-tools"
     ],

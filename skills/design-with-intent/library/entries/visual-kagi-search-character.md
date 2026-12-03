@@ -8,14 +8,12 @@
   "availability": "public",
   "facets": {
     "tasks": [
-      "find",
       "search",
       "welcome"
     ],
     "contexts": [
       "consumer",
-      "knowledge-work",
-      "search-tools"
+      "knowledge-work"
     ],
     "platforms": [
       "web"
@@ -24,7 +22,7 @@
       "character-led",
       "restrained",
       "dark",
-      "search-led"
+      "product-led"
     ]
   },
   "sources": [

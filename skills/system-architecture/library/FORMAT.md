@@ -8,7 +8,7 @@ Required metadata:
 - `title`, `summary`: concrete transferable mechanism, not a quality ranking.
 - `status`: `curated`, `candidate`, `needs-review`, or `retired`.
 - `availability`: `public`, `partial`, `local-only`, or `unavailable`.
-- `facets`: unique slug lists for `tasks`, `contexts`, `qualities`, `scale`. Useful tasks: `decompose`, `trace`, `compare`, `document`, `diagram`, `migrate`, `verify`, `model-failure`. Qualities describe relevant constraints (e.g. consistency, availability, durability, latency, operability, evolvability), not quality scores. Scale is applicability such as `single-process`, `single-deployment`, `multi-deployment`, `distributed`, `cross-scale`; no arbitrary workload threshold.
+- `facets`: unique slug lists for `tasks`, `contexts`, `qualities`, `scale`. Labels come from each facet's closed set; [VOCABULARY.md](VOCABULARY.md) states the label rules.
 - `sources`: nonempty objects with `url`, `title`, `locator`, `revision`. Prefer immutable commit URLs for inspected code and version/section IDs for standards/papers. Mutable documentation needs an explicit access/version boundary.
 - `evidence`: mode list, `inspected_at` ISO date, `freshness` (`versioned`, `live-at-inspection`, `historical`, `unknown`), and `scope`. Modes: `source-inspected`, `documented-flow`, `visual-inspected`, `interaction-tested`, `empirical`, `conceptual`, `discovery-only`, `partial`. Reading implementation/config/tests is not execution, deployed topology or current operational guarantees.
 - `reuse`: original annotations and links, copying/asset limits; `related`: existing card IDs.

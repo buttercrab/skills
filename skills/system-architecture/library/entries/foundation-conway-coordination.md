@@ -14,7 +14,7 @@
     ],
     "contexts": [
       "team-boundaries",
-      "coordination"
+      "module-boundaries"
     ],
     "qualities": [
       "evolvability",

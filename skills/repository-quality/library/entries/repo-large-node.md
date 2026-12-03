@@ -16,7 +16,7 @@
     "contexts": [
       "language-runtime",
       "native-boundaries",
-      "multi-platform"
+      "platform-support"
     ],
     "languages": [
       "javascript",

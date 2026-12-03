@@ -15,7 +15,6 @@
     "contexts": [
       "marketing",
       "commerce",
-      "local-business",
       "games"
     ],
     "platforms": [

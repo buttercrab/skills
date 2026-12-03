@@ -109,6 +109,9 @@ class CatalogContract:
         return subprocess.run([sys.executable, '-B', str(script or self.root / 'scripts/catalog.py'), *arguments],
                               capture_output=True, text=True, **options)
 
+    def other_label(self, field):
+        return next(label for label in self.catalog.FACETS[field][1] if label not in self.LIBRARY.facets[field])
+
     def test_committed_views_match_the_cards(self):
         self.catalog.verify(self.LIBRARY.script.parents[1])
 
@@ -146,12 +149,52 @@ class CatalogContract:
         catalog = self.catalog
         lists = [flags for flags in backticked_lists((self.LIBRARY.script.parents[1] / 'library/VOCABULARY.md').read_text())
                  if len(flags) > 1 and all(flag.startswith('--') for flag in flags)]
-        declared = {tuple('--' + flag for flag in catalog.FACETS.values()), tuple('--' + field for field in catalog.CLOSED_FIELDS)}
+        declared = {tuple('--' + flag for flag, _ in catalog.FACETS.values()), tuple('--' + field for field in catalog.CLOSED_FIELDS)}
         for flags in lists:
             with self.subTest(flags=flags):
                 self.assertIn(flags, declared)
         if lists:
             self.assertEqual(self.find_options(), {flag for flags in lists for flag in flags})
+
+    def test_documents_name_only_declared_labels(self):
+        catalog = self.catalog
+        names = ({label for _, labels in catalog.FACETS.values() for label in labels} | set(catalog.FACETS)
+                 | set(catalog.CLOSED_FIELDS) | {value for values in catalog.CLOSED_FIELDS.values() for value in values})
+        library = self.LIBRARY.script.parents[1] / 'library'
+        vocabulary = re.sub(r'```.*?```', '', (library / 'VOCABULARY.md').read_text(), flags=re.DOTALL)
+        named = {token for token in re.findall(r'`([^`]+)`', vocabulary) if catalog.ID_RE.fullmatch(token)}
+        self.assertEqual(set(), named - names)
+        self.assertIn('`FACETS`', (library / 'VOCABULARY.md').read_text())
+        layout = (library / 'FORMAT.md').read_text()
+        self.assertNotIn('`FACETS`', layout)
+        self.assertIn('(VOCABULARY.md)', layout)
+
+    def test_facet_labels_outside_the_declaration_are_rejected(self):
+        catalog = self.catalog
+        for field in catalog.FACETS:
+            with self.subTest(field=field):
+                m = self.metadata()
+                m['facets'][field] = [*self.LIBRARY.facets[field], 'undeclared-label']
+                self.card(m)
+                with self.assertRaisesRegex(catalog.CatalogError, rf'facets\.{field} .*undeclared-label'):
+                    catalog.load_cards(self.root)
+                self.card()
+                with self.assertRaisesRegex(catalog.CatalogError, 'undeclared-label'):
+                    catalog.Query.parse('', {}, {field: ['undeclared-label']})
+
+    def test_find_help_lists_the_closed_values(self):
+        usage = self.run_catalog('find', '--help').stdout
+        for field, values in self.catalog.CLOSED_FIELDS.items():
+            with self.subTest(field=field):
+                self.assertIn(f'--{field} {{{",".join(values)}}}', usage)
+
+    def test_undeclared_filter_values_fail_alike_and_name_their_flag(self):
+        self.card()
+        for flag in self.find_options():
+            with self.subTest(flag=flag):
+                result = self.run_catalog('list', flag, 'undeclared-value')
+                self.assertEqual(FAILED, result.returncode)
+                self.assertIn(f'{flag} values are not declared: undeclared-value', result.stderr)
 
     def test_deterministic_views_and_detected_annotation_or_metadata_drift(self):
         catalog = self.catalog
@@ -458,10 +501,11 @@ class CatalogContract:
     def test_query_accepts_only_declared_filters_and_casefolds_terms(self):
         catalog = self.catalog
         field = next(iter(catalog.FACETS))
-        query = catalog.Query.parse('Compare  CORRECTION', {'kind': [self.LIBRARY.kind]}, {field: ['explore']})
+        label = self.other_label(field)
+        query = catalog.Query.parse('Compare  CORRECTION', {'kind': [self.LIBRARY.kind]}, {field: [label]})
         self.assertEqual(('compare', 'correction'), query.terms)
-        self.assertEqual(query, catalog.Query.parse('compare correction', {'kind': (self.LIBRARY.kind,)}, {field: {'explore'}}))
-        self.assertEqual(1, len({query, catalog.Query.parse('compare correction', {'kind': [self.LIBRARY.kind]}, {field: ['explore']})}))
+        self.assertEqual(query, catalog.Query.parse('compare correction', {'kind': (self.LIBRARY.kind,)}, {field: {label}}))
+        self.assertEqual(1, len({query, catalog.Query.parse('compare correction', {'kind': [self.LIBRARY.kind]}, {field: [label]})}))
         for closed, facets in (({'kinds': []}, {}), ({}, {'undeclared-facet': []}), ({'kind': ['unknown-kind']}, {})):
             with self.subTest(closed=closed, facets=facets), self.assertRaises(catalog.CatalogError):
                 catalog.Query.parse('', closed, facets)
@@ -483,37 +527,38 @@ class CatalogContract:
 
     def test_filters_use_all_query_terms_and_all_repeated_facet_values(self):
         catalog = self.catalog
-        field, flag = next(iter(catalog.FACETS.items()))
+        field, (flag, _) = next(iter(catalog.FACETS.items()))
         self.card()
         other = self.metadata(self.LIBRARY.second, summary='Explore quiet illustration.')
-        other['facets'][field] = ['explore']
+        other['facets'][field] = [self.other_label(field)]
         self.card(other, body=self.body().replace('Compare repeated operations', 'Explore unfamiliar material'))
         cards = catalog.load_cards(self.root)
-        found = catalog.select(cards, self.query('compare correction', **{flag: self.LIBRARY.facets[f] for f, flag in catalog.FACETS.items()}))
+        found = catalog.select(cards, self.query('compare correction', **{flag: self.LIBRARY.facets[f] for f, (flag, _) in catalog.FACETS.items()}))
         self.assertEqual([self.LIBRARY.first], [c['meta']['id'] for c, _ in found])
         self.assertIn('annotation', found[0][1]['correction'])
         self.assertFalse(catalog.select(cards, self.query('compare illustration')))
-        self.assertFalse(catalog.select(cards, self.query(**{flag: [self.LIBRARY.facets[field][0], 'explore']})))
+        self.assertFalse(catalog.select(cards, self.query(**{flag: [self.LIBRARY.facets[field][0], self.other_label(field)]})))
         other_kind = next(kind for kind in catalog.KINDS if kind != self.LIBRARY.kind)
         self.assertEqual(2, len(catalog.select(cards, self.query(kind=[self.LIBRARY.kind, other_kind]))))
 
     def test_repeated_facet_flags_require_every_value_through_the_cli(self):
         self.card()
-        for field, flag in self.catalog.FACETS.items():
+        for field, (flag, _) in self.catalog.FACETS.items():
             values = self.LIBRARY.facets[field]
             if not values:
                 continue
             with self.subTest(flag=flag):
                 other = self.metadata(self.LIBRARY.second)
-                other['facets'][field] = ['other-label', *values[:-1]]
+                label = self.other_label(field)
+                other['facets'][field] = [label, *values[:-1]]
                 self.card(other)
                 def listed(*labels):
                     result = self.run_catalog('list', *[a for label in labels for a in ('--' + flag, label)], '--json')
                     self.assertEqual(PASSED, result.returncode, result.stderr)
                     return [r['id'] for r in json.loads(result.stdout)]
                 self.assertEqual([self.LIBRARY.first], listed(*values))
-                self.assertEqual([self.LIBRARY.second], listed('other-label'))
-                self.assertEqual([], listed(values[-1], 'other-label'))
+                self.assertEqual([self.LIBRARY.second], listed(label))
+                self.assertEqual([], listed(values[-1], label))
 
     def test_relocated_copy_runs_without_original_repository_or_dependencies(self):
         self.card()
@@ -539,7 +584,7 @@ class CatalogContract:
                          summary['facets'])
 
     def test_unicode_annotations_survive_generation_and_search(self):
-        field, flag = next(iter(self.catalog.FACETS.items()))
+        field, (flag, _) = next(iter(self.catalog.FACETS.items()))
         self.card(self.metadata(title='근거와 핵심 주장'), body=self.body() + '\n핵심 주장을 근거와 연결합니다.\n')
         self.catalog.build(self.root)
         self.assertIn('근거와 핵심 주장', (self.root / 'library/index.json').read_text())

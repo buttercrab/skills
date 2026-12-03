@@ -12,8 +12,7 @@
       "compare"
     ],
     "contexts": [
-      "module-boundaries",
-      "change-scenarios"
+      "module-boundaries"
     ],
     "qualities": [
       "evolvability",

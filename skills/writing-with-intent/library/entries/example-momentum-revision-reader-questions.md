@@ -20,7 +20,7 @@
       "english"
     ],
     "contexts": [
-      "mathematical-models",
+      "mathematical-reporting",
       "revision-artifacts"
     ]
   },

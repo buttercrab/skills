@@ -14,9 +14,8 @@
       "diagram"
     ],
     "contexts": [
-      "caching",
-      "state-ownership",
-      "read-heavy"
+      "derived-state",
+      "state-ownership"
     ],
     "qualities": [
       "latency",

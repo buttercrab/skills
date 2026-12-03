@@ -10,12 +10,12 @@
     "tasks": [
       "document",
       "generated-authority",
-      "verify"
+      "verify",
+      "release"
     ],
     "contexts": [
       "documentation-site",
-      "executable-examples",
-      "release-trains"
+      "executable-examples"
     ],
     "languages": [
       "rust",

@@ -15,7 +15,7 @@
     ],
     "contexts": [
       "cli",
-      "workspace",
+      "workspace-scope",
       "public-api",
       "integration-tests"
     ],

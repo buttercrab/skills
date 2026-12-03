@@ -13,8 +13,7 @@
       "diagram"
     ],
     "contexts": [
-      "concurrent-objects",
-      "operation-histories"
+      "ordering"
     ],
     "qualities": [
       "correctness",

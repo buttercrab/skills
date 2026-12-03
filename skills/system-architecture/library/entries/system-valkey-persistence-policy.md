@@ -14,7 +14,6 @@
       "diagram"
     ],
     "contexts": [
-      "in-memory-state",
       "persistence",
       "recovery"
     ],

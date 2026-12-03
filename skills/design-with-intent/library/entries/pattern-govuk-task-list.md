@@ -8,14 +8,14 @@
   "availability": "public",
   "facets": {
     "tasks": [
-      "resume",
+      "return",
       "navigate",
       "complete"
     ],
     "contexts": [
       "public-service",
-      "multi-session",
-      "complex-forms"
+      "transactional",
+      "forms"
     ],
     "platforms": [
       "web",

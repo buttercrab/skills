@@ -14,8 +14,7 @@
     ],
     "contexts": [
       "domain-models",
-      "state-ownership",
-      "cross-service-invariants"
+      "state-ownership"
     ],
     "qualities": [
       "evolvability",

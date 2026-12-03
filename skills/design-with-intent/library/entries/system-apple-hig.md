@@ -13,9 +13,7 @@
       "learn"
     ],
     "contexts": [
-      "native-app",
-      "consumer-app",
-      "platform-conventions"
+      "consumer"
     ],
     "platforms": [
       "ios",

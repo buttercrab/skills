@@ -18,7 +18,7 @@
       "product-interface",
       "design-system",
       "marketing",
-      "editorial",
+      "publishing",
       "commerce"
     ],
     "platforms": [

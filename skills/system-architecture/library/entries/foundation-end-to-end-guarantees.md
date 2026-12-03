@@ -13,8 +13,7 @@
       "model-failure"
     ],
     "contexts": [
-      "function-placement",
-      "remote-effects"
+      "external-effects"
     ],
     "qualities": [
       "correctness",

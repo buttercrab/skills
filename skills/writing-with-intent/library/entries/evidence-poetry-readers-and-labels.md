@@ -19,9 +19,8 @@
       "english"
     ],
     "contexts": [
-      "reader-preference",
-      "source-framing",
-      "poetry-comparison"
+      "authorship-claims",
+      "creative-writing"
     ]
   },
   "sources": [

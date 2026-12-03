@@ -15,8 +15,7 @@
     ],
     "contexts": [
       "enterprise",
-      "productivity",
-      "consequential-action"
+      "productivity"
     ],
     "platforms": [
       "web"

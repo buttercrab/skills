@@ -14,8 +14,7 @@
     ],
     "contexts": [
       "enterprise",
-      "first-use",
-      "no-results"
+      "first-use"
     ],
     "platforms": [
       "web"

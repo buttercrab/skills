@@ -17,8 +17,7 @@
     "contexts": [
       "product-interface",
       "marketing",
-      "editorial",
-      "native-mobile"
+      "publishing"
     ],
     "platforms": [
       "web",

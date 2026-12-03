@@ -13,7 +13,7 @@
     ],
     "contexts": [
       "github-hosting",
-      "review-routing"
+      "review-process"
     ],
     "languages": [
       "language-agnostic"

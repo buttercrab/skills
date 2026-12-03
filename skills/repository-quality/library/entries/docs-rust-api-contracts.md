@@ -13,7 +13,7 @@
       "verify"
     ],
     "contexts": [
-      "public-library",
+      "public-api",
       "executable-examples"
     ],
     "languages": [

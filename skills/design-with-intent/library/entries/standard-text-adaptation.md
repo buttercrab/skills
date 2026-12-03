@@ -8,15 +8,13 @@
   "availability": "public",
   "facets": {
     "tasks": [
-      "typography",
-      "accessibility",
-      "responsive-design"
+      "evaluate"
     ],
     "contexts": [
-      "zoom",
-      "user-overrides",
-      "readability",
-      "dense-information"
+      "accessibility",
+      "data-heavy",
+      "typography",
+      "adaptive-layout"
     ],
     "platforms": [
       "web",

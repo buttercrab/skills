@@ -14,7 +14,7 @@
     ],
     "contexts": [
       "published-artifacts",
-      "path-dependencies"
+      "dependency-boundaries"
     ],
     "languages": [
       "rust"

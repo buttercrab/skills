@@ -9,13 +9,12 @@
   "facets": {
     "tasks": [
       "navigate",
-      "compare",
-      "decision-support"
+      "compare"
     ],
     "contexts": [
-      "choice-overload",
+      "decision-support",
       "catalogs",
-      "onboarding"
+      "first-use"
     ],
     "platforms": [
       "web",

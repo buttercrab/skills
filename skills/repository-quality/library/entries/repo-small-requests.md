@@ -16,7 +16,7 @@
     "contexts": [
       "library",
       "http",
-      "security-boundary",
+      "security",
       "integration-tests"
     ],
     "languages": [

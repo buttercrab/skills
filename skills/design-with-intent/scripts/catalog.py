@@ -19,7 +19,37 @@ from urllib.parse import urlsplit
 DESCRIPTION = 'Build, validate and search the local annotated design library (stdlib only).'
 KINDS = ('skill', 'example', 'system', 'foundation', 'tool')
 KIND_SECTIONS = {}
-FACETS = {'tasks': 'task', 'contexts': 'context', 'platforms': 'platform', 'character': 'character'}
+FACETS = {
+    'tasks': ('task', ('accept', 'adapt', 'annotate', 'approve', 'audit', 'batch-edit', 'cancel', 'catch-up',
+                       'choose', 'choose-direction', 'clarify', 'classify', 'collaborate', 'collect',
+                       'collect-context', 'compare', 'complete', 'compose', 'configure', 'confirm', 'connect',
+                       'control', 'correct', 'critique', 'customize', 'defer', 'design', 'discover', 'discuss',
+                       'dismiss', 'document', 'download', 'edit', 'enter', 'evaluate', 'explain', 'explore', 'filter',
+                       'frame', 'group', 'implement', 'inspect', 'interrupt', 'invite', 'join', 'learn', 'listen',
+                       'localize', 'maintain', 'manage-access', 'measure', 'monitor', 'navigate', 'onboard',
+                       'operate', 'optimize', 'organize', 'plan', 'polish', 'preview', 'prioritize', 'progress',
+                       'propose', 'prototype', 'publish', 'purchase', 'queue', 'read', 'rebuild', 'recover', 'reject',
+                       'repair', 'report', 'request', 'research', 'resolve', 'retrieve', 'return', 'return-to-source',
+                       'review', 'save', 'search', 'share-identity', 'sketch', 'start', 'submit', 'switch',
+                       'synthesize', 'track-status', 'understand', 'verify', 'wait', 'welcome')),
+    'contexts': ('context', ('accessibility', 'adaptive-layout', 'catalogs', 'collaboration', 'commerce', 'community',
+                             'components', 'consent', 'consumer', 'content-design', 'contributions',
+                             'creative-direction', 'creative-tools', 'data-heavy', 'decision-support',
+                             'design-system', 'developer-tools', 'enterprise', 'existing-product', 'expert-work',
+                             'first-use', 'flows', 'forms', 'games', 'graceful-degradation', 'group-decisions',
+                             'handoff', 'human-ai', 'individual-differences', 'information-architecture',
+                             'information-hierarchy', 'internationalization', 'keyboard', 'knowledge-work',
+                             'learning', 'marketing', 'messaging', 'motion', 'music', 'novice-users',
+                             'occasional-use', 'offline', 'operations', 'performance', 'personal-names', 'privacy',
+                             'product-interface', 'productivity', 'public-service', 'publishing',
+                             'regression-testing', 'repeated-use', 'storytelling', 'transactional', 'travel',
+                             'typography', 'uncertain-preferences', 'ux-evaluation', 'wellbeing')),
+    'platforms': ('platform', ('android', 'cross-platform', 'desktop', 'desktop-web', 'ios', 'ipados', 'macos',
+                               'mobile-web', 'native-mobile', 'tv', 'tvos', 'visionos', 'watchos', 'web', 'windows')),
+    'character': ('character', ('character-led', 'dark', 'dense', 'desktop-metaphor', 'diagram-led', 'editorial',
+                                'geometric', 'illustrated', 'industrial', 'light', 'object-led', 'pastel',
+                                'photographic', 'playful', 'product-led', 'restrained', 'retro', 'text-led', 'warm')),
+}
 SUMMARY_FACETS = ('tasks', 'platforms')
 INDEX_TITLE = 'Design resource library'
 INDEX_CAVEAT = 'A curated historical example is not a tested current product.'
@@ -159,8 +189,11 @@ def parse_card(path, root):
         errors.append('facets must be an object')
     else:
         for field in FACETS:
-            if not strings(facets.get(field), labels=True):
+            labels = facets.get(field)
+            if not strings(labels, labels=True):
                 errors.append(f'facets.{field} must be a unique list of lowercase hyphenated labels')
+            elif undeclared := [label for label in labels if label not in FACETS[field][1]]:
+                errors.append(f'facets.{field} labels are not declared in FACETS: {", ".join(undeclared)}')
     if not strings(meta.get('related'), labels=True):
         errors.append('related must be a unique list of resource IDs')
     sources = meta.get('sources')
@@ -305,7 +338,7 @@ def md_text(value):
 def generated(cards):
     records = [compact(c) for c in cards]
     counts = Counter(r['status'] for r in records)
-    filters = [*CLOSED_FIELDS, *FACETS.values()]
+    filters = [*CLOSED_FIELDS, *(flag for flag, _ in FACETS.values())]
     filter_flags = ', '.join(f'`--{flag}`' for flag in filters[:-1]) + f' or `--{filters[-1]}`'
     data = {'schema_version': 1, 'generated_from': 'library/entries/*.md',
             'record_count': len(records), 'status_counts': dict(sorted(counts.items())), 'resources': records}
@@ -435,9 +468,12 @@ class Query(NamedTuple):
         undeclared = sorted(set(closed) - set(CLOSED_FIELDS)) + sorted(set(facets) - set(FACETS))
         if undeclared:
             raise CatalogError('undeclared query filters: ' + ', '.join(undeclared))
-        for field, values in closed.items():
-            if not set(values) <= set(CLOSED_FIELDS[field]):
-                raise CatalogError(f'{field} filter must be one of {", ".join(CLOSED_FIELDS[field])}')
+        declared = ({field: (field, values) for field, values in CLOSED_FIELDS.items()}
+                    | {field: (flag, labels) for field, (flag, labels) in FACETS.items()})
+        for field, values in (closed | facets).items():
+            flag, allowed = declared[field]
+            if undeclared := sorted(set(values) - set(allowed)):
+                raise CatalogError(f'--{flag} values are not declared: {", ".join(undeclared)}')
         return cls(tuple(re.findall(r'[^\s]+', text.casefold())),
                    tuple(frozenset(closed.get(field, ())) for field in CLOSED_FIELDS),
                    tuple(frozenset(facets.get(field, ())) for field in FACETS))
@@ -445,7 +481,7 @@ class Query(NamedTuple):
     @classmethod
     def from_args(cls, args):
         return cls.parse(args.query, {field: getattr(args, field) for field in CLOSED_FIELDS},
-                         {field: getattr(args, flag) for field, flag in FACETS.items()})
+                         {field: getattr(args, flag) for field, (flag, _) in FACETS.items()})
 
 
 def select(cards, query):
@@ -521,10 +557,10 @@ def parser():
         s.set_defaults(run=run, query='')
         if command == 'find':
             s.add_argument('query', help='whitespace-separated, case-insensitive literal substrings; all must match')
-        for name, choices in CLOSED_FIELDS.items():
-            s.add_argument('--' + name, action='append', choices=choices, default=[])
-        for name in FACETS.values():
-            s.add_argument('--' + name, action='append', default=[])
+        for name, values in CLOSED_FIELDS.items():
+            s.add_argument('--' + name, action='append', default=[], metavar='{' + ','.join(values) + '}')
+        for flag, _ in FACETS.values():
+            s.add_argument('--' + flag, action='append', default=[])
         s.add_argument('--json', action='store_true', help='output structured records and query-match fields')
     s = sub.add_parser('show', help='print one canonical resource card')
     s.set_defaults(run=run_show)

@@ -13,8 +13,7 @@
       "verify"
     ],
     "contexts": [
-      "quality-attributes",
-      "stakeholder-priorities"
+      "quality-scenarios"
     ],
     "qualities": [
       "evolvability",

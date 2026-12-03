@@ -13,7 +13,7 @@ Cards begin with `---`, a JSON object, and `---` on separate lines. JSON is a YA
 | `title`, `summary` | Nonempty human-readable identity and short selection-oriented description. |
 | `status` | `curated`, `candidate`, `needs-review`, or `retired`; editorial readiness. |
 | `availability` | `public`, `partial`, `local-only`, or `unavailable`; access, distinct from quality. |
-| `facets` | Object with lists `tasks`, `contexts`, `platforms`, `character`; use lowercase hyphenated labels. Empty character is appropriate when appearance was not inspected or irrelevant. |
+| `facets` | Object with lists `tasks`, `contexts`, `platforms`, `character`. Labels come from each facet's closed set; [VOCABULARY.md](VOCABULARY.md) states the label rules. Empty character is appropriate when appearance was not inspected or irrelevant. |
 | `sources` | Nonempty list of objects with `url`, `title`, `locator`, `revision`; use `not-versioned`/`not-pinned` honestly rather than inventing a revision. Prefer identifiable primary HTTPS URLs. |
 | `evidence` | Object with `mode` (nonempty list), `inspected_at` (ISO date or null), `freshness`, and `scope`. |
 | `reuse` | Nonempty original-note on linking, observed license scope and any unknown copying rights. This catalog does not redistribute third-party packages/assets by default. |

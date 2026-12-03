@@ -13,8 +13,7 @@
       "migrate"
     ],
     "contexts": [
-      "decision-history",
-      "tradeoffs"
+      "decision-history"
     ],
     "qualities": [
       "evolvability",

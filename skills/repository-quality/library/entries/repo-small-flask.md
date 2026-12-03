@@ -11,12 +11,11 @@
       "organize",
       "test",
       "package",
-      "document"
+      "document",
+      "check-compatibility"
     ],
     "contexts": [
-      "framework",
-      "application-boundary",
-      "dependency-compatibility"
+      "framework"
     ],
     "languages": [
       "python"

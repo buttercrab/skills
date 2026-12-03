@@ -13,9 +13,9 @@
       "generated-files"
     ],
     "contexts": [
-      "native-extension",
+      "native-boundaries",
       "language-runtime",
-      "multi-platform"
+      "platform-support"
     ],
     "languages": [
       "c",

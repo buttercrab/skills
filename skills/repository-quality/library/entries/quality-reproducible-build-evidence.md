@@ -13,7 +13,7 @@
       "release"
     ],
     "contexts": [
-      "reproducibility",
+      "provenance",
       "artifact-boundaries"
     ],
     "languages": [

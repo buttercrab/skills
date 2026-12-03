@@ -13,9 +13,9 @@
       "diagram"
     ],
     "contexts": [
-      "message-processing",
-      "redelivery",
-      "worker-pools"
+      "messaging",
+      "retries",
+      "queues"
     ],
     "qualities": [
       "reliability",

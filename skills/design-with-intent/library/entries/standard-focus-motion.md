@@ -8,15 +8,12 @@
   "availability": "public",
   "facets": {
     "tasks": [
-      "accessibility",
-      "interaction-design",
-      "motion",
       "evaluate"
     ],
     "contexts": [
       "keyboard",
-      "reduced-motion",
-      "state-changes"
+      "accessibility",
+      "motion"
     ],
     "platforms": [
       "web",

@@ -14,9 +14,8 @@
       "verify"
     ],
     "contexts": [
-      "incremental-analysis",
-      "developer-tools",
-      "api-boundaries"
+      "derived-state",
+      "module-boundaries"
     ],
     "qualities": [
       "evolvability",

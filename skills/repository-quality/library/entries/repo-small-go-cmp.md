@@ -15,8 +15,7 @@
     ],
     "contexts": [
       "library",
-      "diagnostics",
-      "golden-tests",
+      "test-design",
       "public-api"
     ],
     "languages": [

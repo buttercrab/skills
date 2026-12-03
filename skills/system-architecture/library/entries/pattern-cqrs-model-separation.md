@@ -14,9 +14,8 @@
       "diagram"
     ],
     "contexts": [
-      "read-write-asymmetry",
-      "domain-models",
-      "projections"
+      "projections",
+      "domain-models"
     ],
     "qualities": [
       "evolvability",

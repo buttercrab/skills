@@ -14,10 +14,8 @@
       "compare"
     ],
     "contexts": [
-      "stream-processing",
       "queues",
-      "overload",
-      "admission-control"
+      "overload"
     ],
     "qualities": [
       "availability",

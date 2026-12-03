@@ -14,7 +14,6 @@
     ],
     "contexts": [
       "consumer",
-      "multiple-offers",
       "wellbeing"
     ],
     "platforms": [

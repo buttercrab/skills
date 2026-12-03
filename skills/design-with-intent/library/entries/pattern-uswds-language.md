@@ -8,14 +8,13 @@
   "availability": "public",
   "facets": {
     "tasks": [
-      "choose-language",
+      "localize",
       "navigate",
       "understand"
     ],
     "contexts": [
-      "multilingual",
-      "public-service",
-      "partial-translation"
+      "internationalization",
+      "public-service"
     ],
     "platforms": [
       "web",

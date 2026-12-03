@@ -13,8 +13,7 @@
       "prioritize"
     ],
     "contexts": [
-      "repository-security-signals",
-      "evidence-limits"
+      "security"
     ],
     "languages": [
       "language-agnostic"

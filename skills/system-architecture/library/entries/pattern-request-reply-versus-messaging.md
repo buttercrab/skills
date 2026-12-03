@@ -14,9 +14,7 @@
       "diagram"
     ],
     "contexts": [
-      "service-collaboration",
-      "messaging",
-      "request-reply"
+      "messaging"
     ],
     "qualities": [
       "availability",

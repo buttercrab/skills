@@ -14,9 +14,7 @@
       "diagram"
     ],
     "contexts": [
-      "client-server",
-      "process-isolation",
-      "native-runtime"
+      "process-isolation"
     ],
     "qualities": [
       "availability",

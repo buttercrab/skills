@@ -20,8 +20,8 @@
       "english"
     ],
     "contexts": [
-      "reasoning-gaps",
-      "unfamiliar-readers"
+      "prerequisite-knowledge",
+      "non-specialist-readers"
     ]
   },
   "sources": [

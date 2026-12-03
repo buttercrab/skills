@@ -21,7 +21,7 @@
     ],
     "contexts": [
       "historical-text",
-      "compromised-narrator"
+      "narrative-focus"
     ]
   },
   "sources": [

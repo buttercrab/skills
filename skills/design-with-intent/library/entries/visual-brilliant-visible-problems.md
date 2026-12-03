@@ -14,7 +14,6 @@
     ],
     "contexts": [
       "learning",
-      "stem",
       "consumer"
     ],
     "platforms": [

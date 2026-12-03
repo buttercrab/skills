@@ -15,8 +15,7 @@
     ],
     "contexts": [
       "learning",
-      "research",
-      "editorial"
+      "knowledge-work"
     ],
     "platforms": [
       "desktop"

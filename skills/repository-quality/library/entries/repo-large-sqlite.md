@@ -14,9 +14,8 @@
       "test-selection"
     ],
     "contexts": [
-      "native-library",
-      "source-distribution",
-      "repository-mirror"
+      "native-boundaries",
+      "published-artifacts"
     ],
     "languages": [
       "c",

@@ -8,14 +8,11 @@
   "availability": "public",
   "facets": {
     "tasks": [
-      "interaction-design",
       "evaluate",
       "correct"
     ],
     "contexts": [
-      "human-ai",
-      "uncertainty",
-      "automation"
+      "human-ai"
     ],
     "platforms": [
       "cross-platform"

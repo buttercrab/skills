@@ -14,7 +14,6 @@
     ],
     "contexts": [
       "uncertain-preferences",
-      "reference-selection",
       "creative-direction"
     ],
     "platforms": [

@@ -21,9 +21,8 @@
       "english"
     ],
     "contexts": [
-      "scholarly-writing",
-      "source-integrity",
-      "literature-review"
+      "academic-writing",
+      "source-integrity"
     ]
   },
   "sources": [

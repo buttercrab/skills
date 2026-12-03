@@ -10,11 +10,11 @@
     "tasks": [
       "release",
       "document",
-      "review"
+      "review",
+      "release-notes"
     ],
     "contexts": [
-      "public-api",
-      "change-communication"
+      "public-api"
     ],
     "languages": [
       "language-agnostic"

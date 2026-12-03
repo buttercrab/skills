@@ -21,7 +21,7 @@
       "english"
     ],
     "contexts": [
-      "technical-readers",
+      "technical-documentation",
       "prerequisite-knowledge"
     ]
   },

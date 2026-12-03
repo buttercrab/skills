@@ -22,8 +22,8 @@
     ],
     "contexts": [
       "optional-tool",
-      "heuristics",
-      "voice"
+      "house-style",
+      "editorial-voice"
     ]
   },
   "sources": [

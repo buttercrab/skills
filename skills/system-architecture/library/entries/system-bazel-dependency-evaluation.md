@@ -14,9 +14,8 @@
       "verify"
     ],
     "contexts": [
-      "incremental-builds",
-      "dependency-tracking",
-      "derived-state"
+      "derived-state",
+      "dependency-graphs"
     ],
     "qualities": [
       "correctness",

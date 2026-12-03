@@ -11,12 +11,12 @@
       "bootstrap",
       "test-selection",
       "navigate",
-      "ownership"
+      "ownership",
+      "generated-files"
     ],
     "contexts": [
       "compiler",
-      "generated-expectations",
-      "submodules"
+      "dependency-boundaries"
     ],
     "languages": [
       "rust",

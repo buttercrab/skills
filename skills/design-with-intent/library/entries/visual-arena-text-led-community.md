@@ -14,8 +14,7 @@
     ],
     "contexts": [
       "community",
-      "knowledge-work",
-      "editorial"
+      "knowledge-work"
     ],
     "platforms": [
       "web"

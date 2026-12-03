@@ -13,8 +13,8 @@
       "customize"
     ],
     "contexts": [
-      "custom-design-system",
-      "component-engineering"
+      "design-system",
+      "components"
     ],
     "platforms": [
       "web"

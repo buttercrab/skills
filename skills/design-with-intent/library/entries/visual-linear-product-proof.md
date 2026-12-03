@@ -13,7 +13,7 @@
       "review"
     ],
     "contexts": [
-      "product-development",
+      "developer-tools",
       "expert-work",
       "collaboration"
     ],

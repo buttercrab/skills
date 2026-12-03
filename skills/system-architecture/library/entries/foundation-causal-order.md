@@ -13,8 +13,7 @@
       "verify"
     ],
     "contexts": [
-      "distributed-events",
-      "logical-clocks"
+      "ordering"
     ],
     "qualities": [
       "correctness",

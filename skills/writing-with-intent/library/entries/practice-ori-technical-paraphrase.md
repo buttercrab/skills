@@ -21,8 +21,8 @@
       "english"
     ],
     "contexts": [
-      "technical-terminology",
-      "revision",
+      "technical-documentation",
+      "draft-revision",
       "multilingual"
     ]
   },

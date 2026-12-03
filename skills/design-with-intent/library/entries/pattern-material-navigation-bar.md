@@ -12,12 +12,12 @@
       "switch"
     ],
     "contexts": [
-      "consumer-app",
-      "primary-navigation"
+      "consumer",
+      "information-architecture"
     ],
     "platforms": [
       "android",
-      "flutter",
+      "cross-platform",
       "mobile-web",
       "web",
       "native-mobile"

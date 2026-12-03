@@ -22,8 +22,7 @@
     ],
     "contexts": [
       "professional-writing",
-      "short-task",
-      "productivity"
+      "short-task"
     ]
   },
   "sources": [

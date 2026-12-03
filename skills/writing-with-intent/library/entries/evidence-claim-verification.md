@@ -21,9 +21,7 @@
       "english"
     ],
     "contexts": [
-      "factual-verification",
-      "source-coverage",
-      "metric-limitations"
+      "factual-verification"
     ]
   },
   "sources": [

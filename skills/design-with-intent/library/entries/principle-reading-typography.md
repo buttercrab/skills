@@ -8,14 +8,13 @@
   "availability": "partial",
   "facets": {
     "tasks": [
-      "typography",
       "read",
       "evaluate"
     ],
     "contexts": [
-      "long-form-reading",
+      "typography",
       "individual-differences",
-      "low-vision"
+      "accessibility"
     ],
     "platforms": [
       "web",

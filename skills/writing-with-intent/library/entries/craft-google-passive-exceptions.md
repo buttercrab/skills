@@ -21,8 +21,7 @@
       "english"
     ],
     "contexts": [
-      "technical-prose",
-      "agency-and-emphasis"
+      "technical-documentation"
     ]
   },
   "sources": [

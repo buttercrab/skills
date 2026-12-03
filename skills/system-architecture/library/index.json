@@ -94,8 +94,7 @@
           "document"
         ],
         "contexts": [
-          "system-context",
-          "logical-structure"
+          "structural-view"
         ],
         "qualities": [
           "understandability",
@@ -118,7 +117,7 @@
         "system-postgresql-process-isolation"
       ],
       "path": "library/entries/diagram-c4-context-container.md",
-      "card_sha256": "9ddda5aa395e7917eeaf0d023f4d2d9ff1b9c3457b2153b5cdb1f741bba88aa4",
+      "card_sha256": "ed3aee2715a6def3c9b1a60b986cddc6b8dc648bc6e70fd4d1b08a2bb581040e",
       "sources": [
         {
           "url": "https://c4model.com/diagrams/system-context",
@@ -160,8 +159,7 @@
           "document"
         ],
         "contexts": [
-          "deployment-topology",
-          "environment-boundaries"
+          "structural-view"
         ],
         "qualities": [
           "availability",
@@ -184,7 +182,7 @@
         "diagram-c4-context-container"
       ],
       "path": "library/entries/diagram-c4-deployment-mapping.md",
-      "card_sha256": "a9aa91a90b929b33e79a7cada3dccfabd1744452a7e5fecd09c70ae4f09b764f",
+      "card_sha256": "fbf16230ac28072515cc1da2fc0e6f096279d3b6a0ef2f2a0a3dba431b892efd",
       "sources": [
         {
           "url": "https://c4model.com/diagrams/deployment",
@@ -214,8 +212,7 @@
           "model-failure"
         ],
         "contexts": [
-          "runtime-scenarios",
-          "interaction-order"
+          "runtime-scenarios"
         ],
         "qualities": [
           "reliability",
@@ -238,7 +235,7 @@
         "pattern-transactional-outbox"
       ],
       "path": "library/entries/diagram-c4-runtime-scenario.md",
-      "card_sha256": "31e54a760c4bc4096b5b435e6c777a376ea8309503b86e5a03a98bf2fbee5327",
+      "card_sha256": "909418d5f53455f3d1961402fd3731ebac561d8085525b9d947162138ad43ffa",
       "sources": [
         {
           "url": "https://c4model.com/diagrams/dynamic",
@@ -321,7 +318,6 @@
           "verify"
         ],
         "contexts": [
-          "diagram-validation",
           "source-controlled-diagrams"
         ],
         "qualities": [
@@ -345,7 +341,7 @@
         "diagram-mermaid-state-ownership"
       ],
       "path": "library/entries/diagram-mermaid-parse-boundary.md",
-      "card_sha256": "88fcca70473c0ec991ba0254771a59a69b032694cb83bf169abc00461e6d684e",
+      "card_sha256": "12f1b0d2c313e2be76f6a337e6618bf373ea0b7d0dced6b1a5243129039bd05e",
       "sources": [
         {
           "url": "https://mermaid.js.org/config/usage.html",
@@ -429,7 +425,7 @@
           "document"
         ],
         "contexts": [
-          "state-machines",
+          "state-ownership",
           "source-controlled-diagrams"
         ],
         "qualities": [
@@ -453,7 +449,7 @@
         "system-sqlite-commit-boundaries"
       ],
       "path": "library/entries/diagram-mermaid-state-ownership.md",
-      "card_sha256": "4b85d5d5df9286ff1b6372a0d9beb77e6dd9d7764f17c1b0d76f99bda8467fd3",
+      "card_sha256": "d2ae7ff0509ee6c2a1770cf4b018e013f965e6d1274cfbf3a5231e6e7f6fafc5",
       "sources": [
         {
           "url": "https://mermaid.js.org/syntax/stateDiagram.html",
@@ -484,7 +480,7 @@
         ],
         "contexts": [
           "source-controlled-diagrams",
-          "uml-style-views"
+          "multiview-documentation"
         ],
         "qualities": [
           "understandability",
@@ -507,7 +503,7 @@
         "diagram-structurizr-model-views"
       ],
       "path": "library/entries/diagram-plantuml-explicit-view-types.md",
-      "card_sha256": "7a70f3c30cee4a85f25a011227ed615a06880d0e7b3fe3256c83e427d9ac19bf",
+      "card_sha256": "c2b2cf395a278de69628ebb583b1265922e5c40745770081f184fa6ff0250ce2",
       "sources": [
         {
           "url": "https://plantuml.com/component-diagram",
@@ -543,7 +539,6 @@
           "verify"
         ],
         "contexts": [
-          "model-based-diagrams",
           "multiview-documentation"
         ],
         "qualities": [
@@ -567,7 +562,7 @@
         "diagram-arc42-consistent-views"
       ],
       "path": "library/entries/diagram-structurizr-model-views.md",
-      "card_sha256": "13680485eb5dd62c387d1723b36caf365a4b80d5376a3e174fe3435da62733ca",
+      "card_sha256": "79b99fe2d15a236e550ad0916ee77eaa5e12c96cf8c18afb98605566a1a0c1b9",
       "sources": [
         {
           "url": "https://docs.structurizr.com/dsl/language",
@@ -621,7 +616,6 @@
           "verify"
         ],
         "contexts": [
-          "partitions",
           "replicated-state"
         ],
         "qualities": [
@@ -646,7 +640,7 @@
         "foundation-flp-model-lead"
       ],
       "path": "library/entries/foundation-cap-model.md",
-      "card_sha256": "1562b074a4eec2fea0e439079975e8409c6fd1b8f17cd60ab4ef6feca8178171",
+      "card_sha256": "62945dd481752e6d11fe8bf11fbe13346307cc021bf0172d7d06fa4da4b287b8",
       "sources": [
         {
           "url": "https://sites.cs.ucsb.edu/~rich/class/cs293b-cloud/papers/cap-proof.pdf",
@@ -670,8 +664,7 @@
           "verify"
         ],
         "contexts": [
-          "distributed-events",
-          "logical-clocks"
+          "ordering"
         ],
         "qualities": [
           "correctness",
@@ -695,7 +688,7 @@
         "pattern-request-reply-versus-messaging"
       ],
       "path": "library/entries/foundation-causal-order.md",
-      "card_sha256": "541ab012c62f1f1beec3f34d270ecdd6237cf46e3ef9ad2ea4d661e6ecf347bd",
+      "card_sha256": "98699b43f15c2dc332aa11b80412cce5a53020b9da008e32fea0107913893b5c",
       "sources": [
         {
           "url": "https://www.microsoft.com/en-us/research/wp-content/uploads/2016/12/Time-Clocks-and-the-Ordering-of-Events-in-a-Distributed-System.pdf",
@@ -720,7 +713,7 @@
         ],
         "contexts": [
           "team-boundaries",
-          "coordination"
+          "module-boundaries"
         ],
         "qualities": [
           "evolvability",
@@ -744,7 +737,7 @@
         "pattern-coarse-boundaries-before-distribution"
       ],
       "path": "library/entries/foundation-conway-coordination.md",
-      "card_sha256": "3900b9a2234bf6771667e989719a6ca59710d94c575b60db7080d9a8ff1eb7eb",
+      "card_sha256": "ca88855f27d3061537e96f17aa8d5cb612a296109eb8897bfb7b009899314b83",
       "sources": [
         {
           "url": "https://www.melconway.com/Home/pdf/committees.pdf",
@@ -768,8 +761,7 @@
           "migrate"
         ],
         "contexts": [
-          "decision-history",
-          "tradeoffs"
+          "decision-history"
         ],
         "qualities": [
           "evolvability",
@@ -793,7 +785,7 @@
         "pattern-strangler-transitional-architecture"
       ],
       "path": "library/entries/foundation-decision-records.md",
-      "card_sha256": "b8bbf40162b3b771750f1c972c42a074e0e5614c97d0ff32396423aa3cfcc5f3",
+      "card_sha256": "4e4e5e8354c0fabc4dcbaa0ed34890390857a12fdc05d98a166531f3e768f0fa",
       "sources": [
         {
           "url": "https://cognitect.com/blog/2011/11/15/documenting-architecture-decisions",
@@ -817,8 +809,7 @@
           "model-failure"
         ],
         "contexts": [
-          "function-placement",
-          "remote-effects"
+          "external-effects"
         ],
         "qualities": [
           "correctness",
@@ -843,7 +834,7 @@
         "system-nats-delivery-effects"
       ],
       "path": "library/entries/foundation-end-to-end-guarantees.md",
-      "card_sha256": "cc9c9f8c72751293386badf4fbc0fd7d4a1f263cc2d8d1fe04d2a6a044b9dfbb",
+      "card_sha256": "c0d6bb1118288ed8b16ede93994f85a9451491ba8c3c97483671fe1626753052",
       "sources": [
         {
           "url": "https://web.mit.edu/saltzer/www/publications/endtoend/endtoend.pdf",
@@ -866,8 +857,7 @@
           "model-failure"
         ],
         "contexts": [
-          "consensus",
-          "asynchrony"
+          "consensus"
         ],
         "qualities": [
           "availability",
@@ -891,7 +881,7 @@
         "system-raft-host-integration"
       ],
       "path": "library/entries/foundation-flp-model-lead.md",
-      "card_sha256": "260356ede58c770dc3d4b596e584b2b03571ff2082f6f92a9996f65d41ae71cf",
+      "card_sha256": "10e9bc776136d1e62578b6200dc04f1a6639aa365c7ede8c67663e6a85fadb35",
       "sources": [
         {
           "url": "https://groups.csail.mit.edu/tds/papers/Lynch/jacm85.pdf",
@@ -914,8 +904,7 @@
           "compare"
         ],
         "contexts": [
-          "module-boundaries",
-          "change-scenarios"
+          "module-boundaries"
         ],
         "qualities": [
           "evolvability",
@@ -939,7 +928,7 @@
         "system-rust-analyzer-derived-state"
       ],
       "path": "library/entries/foundation-information-hiding.md",
-      "card_sha256": "780d11514d033556a73b69af082dc19428a5dc6a7c4beab92b2aa390d6d9d5e7",
+      "card_sha256": "fd07cd98e181bf5ed4a41de20ee070b40cbd0fa64165b48a1e3e5c1c12c658af",
       "sources": [
         {
           "url": "https://john.cs.olemiss.edu/~hcc/csci555/notes/localcopy/Parnas_Criteria_Decomposing.pdf",
@@ -963,8 +952,7 @@
           "diagram"
         ],
         "contexts": [
-          "concurrent-objects",
-          "operation-histories"
+          "ordering"
         ],
         "qualities": [
           "correctness",
@@ -989,7 +977,7 @@
         "foundation-transaction-isolation"
       ],
       "path": "library/entries/foundation-linearizability-histories.md",
-      "card_sha256": "f75fc2ab9108a4c0a0aac7f89ef2c5f27fccadb8f02e49ad50a109712b297242",
+      "card_sha256": "604d297668f88ffca3b292d5ebe6e218ffab2b358d602707bc255d46041ec224",
       "sources": [
         {
           "url": "https://cs.brown.edu/~mph/HerlihyW90/p463-herlihy.pdf",
@@ -1014,8 +1002,7 @@
         ],
         "contexts": [
           "overload",
-          "queues",
-          "resource-limits"
+          "queues"
         ],
         "qualities": [
           "latency",
@@ -1042,7 +1029,7 @@
         "pattern-retry-budget-and-breaker"
       ],
       "path": "library/entries/foundation-overload-capacity.md",
-      "card_sha256": "7e00217cc4970565740f017ef904810501a70e37f8e14f76018a604dbd7c1ef8",
+      "card_sha256": "8491556df77dcd0a42d43ca88a2fa462642815cf78a62ac6fb62e7c4e483af2e",
       "sources": [
         {
           "url": "https://sre.google/sre-book/handling-overload/",
@@ -1072,8 +1059,7 @@
           "verify"
         ],
         "contexts": [
-          "quality-attributes",
-          "stakeholder-priorities"
+          "quality-scenarios"
         ],
         "qualities": [
           "evolvability",
@@ -1098,7 +1084,7 @@
         "diagram-arc42-consistent-views"
       ],
       "path": "library/entries/foundation-quality-scenarios.md",
-      "card_sha256": "c323728a70119b9156686b431909b2a9157264067c8eb9357d72bb45933dc0a0",
+      "card_sha256": "112838030dfda6d072df59129857e24ba31c1ad45f83af21a15850019b9cd619",
       "sources": [
         {
           "url": "https://docs.arc42.org/section-10/",
@@ -1122,8 +1108,7 @@
           "document"
         ],
         "contexts": [
-          "service-objectives",
-          "measurement-boundaries"
+          "quality-scenarios"
         ],
         "qualities": [
           "reliability",
@@ -1148,7 +1133,7 @@
         "system-valkey-persistence-policy"
       ],
       "path": "library/entries/foundation-slo-measurement.md",
-      "card_sha256": "a3fa1d49ba6ee11d92c48ea6062efba6f6547de6fb7965519f947616bf115913",
+      "card_sha256": "b028363beb1ea862b51995b4de4c2ec0f6590951f512281ac6128f89337bfb9a",
       "sources": [
         {
           "url": "https://sre.google/workbook/implementing-slos/",
@@ -1172,8 +1157,7 @@
           "model-failure"
         ],
         "contexts": [
-          "transactions",
-          "database-boundaries"
+          "transactions"
         ],
         "qualities": [
           "consistency",
@@ -1198,7 +1182,7 @@
         "system-sqlite-commit-boundaries"
       ],
       "path": "library/entries/foundation-transaction-isolation.md",
-      "card_sha256": "f9798b940fbba38bbab95e5fa5dcaa53ade5a1b232ab491e142ee62f5d6c410e",
+      "card_sha256": "56d1d83a2e8be6410064ea9dba9f91e7507b7aa60545a11ad1c4e7ee1e9f1c92",
       "sources": [
         {
           "url": "https://www.postgresql.org/docs/18/transaction-iso.html",
@@ -1223,10 +1207,8 @@
           "compare"
         ],
         "contexts": [
-          "stream-processing",
           "queues",
-          "overload",
-          "admission-control"
+          "overload"
         ],
         "qualities": [
           "availability",
@@ -1252,7 +1234,7 @@
         "system-duckdb-pipeline-dependencies"
       ],
       "path": "library/entries/pattern-backpressure-and-bounded-work.md",
-      "card_sha256": "2fa06fdd37b0aee2b13300a44b812f91e4462b41131f13e6f150dab1c1a46248",
+      "card_sha256": "484d2cb1329c3c160c0d53657665100af3f0095a8ebbce084958750de20ae15d",
       "sources": [
         {
           "url": "https://github.com/reactive-streams/reactive-streams-jvm/blob/a625d3aba756e9842ad1291a5b73f5db280b6168/README.md",
@@ -1289,8 +1271,7 @@
         ],
         "contexts": [
           "domain-models",
-          "state-ownership",
-          "cross-service-invariants"
+          "state-ownership"
         ],
         "qualities": [
           "evolvability",
@@ -1317,7 +1298,7 @@
         "pattern-coarse-boundaries-before-distribution"
       ],
       "path": "library/entries/pattern-bounded-context-and-state-ownership.md",
-      "card_sha256": "356158155756077aa2101481d2ede5f72099071dbf8520db129c579508546efe",
+      "card_sha256": "b0738aa5431b42b9e45b4dc29ddcbd9019d4fb9bfa32d44b46632fe9e2649b57",
       "sources": [
         {
           "url": "https://martinfowler.com/bliki/BoundedContext.html",
@@ -1348,9 +1329,8 @@
           "diagram"
         ],
         "contexts": [
-          "caching",
-          "state-ownership",
-          "read-heavy"
+          "derived-state",
+          "state-ownership"
         ],
         "qualities": [
           "latency",
@@ -1377,7 +1357,7 @@
         "pattern-cqrs-model-separation"
       ],
       "path": "library/entries/pattern-cache-aside-authority.md",
-      "card_sha256": "9084bdfaaca434c8d11dae7a901cf2ce0c67d4c309effc4ce9fc28b385def1c0",
+      "card_sha256": "750736d22c686696de6657d1ffb46f292df99ae1a79e2678b357421dfea537e9",
       "sources": [
         {
           "url": "https://learn.microsoft.com/en-us/azure/architecture/patterns/cache-aside",
@@ -1407,9 +1387,7 @@
           "migrate"
         ],
         "contexts": [
-          "greenfield",
-          "independent-delivery",
-          "domain-uncertainty"
+          "domain-models"
         ],
         "qualities": [
           "evolvability",
@@ -1435,7 +1413,7 @@
         "pattern-bounded-context-and-state-ownership"
       ],
       "path": "library/entries/pattern-coarse-boundaries-before-distribution.md",
-      "card_sha256": "b2b6b667603f477ca0e057f091ace324fe43f7433e0fe05e4d0a481a2948eede",
+      "card_sha256": "c57a3072ae65cf8fd4793747db45d60ce9c580cdad9f53b06be246d3638745e5",
       "sources": [
         {
           "url": "https://martinfowler.com/bliki/MonolithFirst.html",
@@ -1466,9 +1444,8 @@
           "diagram"
         ],
         "contexts": [
-          "read-write-asymmetry",
-          "domain-models",
-          "projections"
+          "projections",
+          "domain-models"
         ],
         "qualities": [
           "evolvability",
@@ -1495,7 +1472,7 @@
         "foundation-transaction-isolation"
       ],
       "path": "library/entries/pattern-cqrs-model-separation.md",
-      "card_sha256": "cfa81e6d2af6fd8448ee4b27a9dad217460bdea527b63dd77c7aa566527366a7",
+      "card_sha256": "63c54ae5a817ad2fad98d23b029b4452b63c4b03ea32e60eff4a7c6aaa8a69f9",
       "sources": [
         {
           "url": "https://martinfowler.com/bliki/CQRS.html",
@@ -1526,7 +1503,6 @@
           "diagram"
         ],
         "contexts": [
-          "event-history",
           "replay",
           "projections",
           "external-effects"
@@ -1556,7 +1532,7 @@
         "pattern-cqrs-model-separation"
       ],
       "path": "library/entries/pattern-event-sourcing-replay.md",
-      "card_sha256": "d9ac2f77b0bf3ffa2b1281ffce97bcbbe2f4d0f525d708e456b99807331e2d27",
+      "card_sha256": "251d210da52140d294c0b7e018467a8e812cf0eb7c9a698eaf6e73e7ee5bb108",
       "sources": [
         {
           "url": "https://martinfowler.com/eaaDev/EventSourcing.html",
@@ -1586,9 +1562,7 @@
           "diagram"
         ],
         "contexts": [
-          "application-boundary",
-          "external-dependencies",
-          "test-isolation"
+          "module-boundaries"
         ],
         "qualities": [
           "testability",
@@ -1614,7 +1588,7 @@
         "pattern-strangler-transitional-architecture"
       ],
       "path": "library/entries/pattern-ports-and-adapters.md",
-      "card_sha256": "79ce91c3ff85531713c3603f6b1b316fd4cbff39b039987cebf50f754bd52297",
+      "card_sha256": "ada9aaeae943d744b12f15ef92dd29ff452ae3141977929d74a8070e43a2f414",
       "sources": [
         {
           "url": "https://alistair.cockburn.us/hexagonal-architecture",
@@ -1639,9 +1613,7 @@
           "diagram"
         ],
         "contexts": [
-          "service-collaboration",
-          "messaging",
-          "request-reply"
+          "messaging"
         ],
         "qualities": [
           "availability",
@@ -1667,7 +1639,7 @@
         "diagram-mermaid-sequence-outcomes"
       ],
       "path": "library/entries/pattern-request-reply-versus-messaging.md",
-      "card_sha256": "e612854617274d8a8e81ceb638168ccde8af180bfbe883708ec8b17e63061349",
+      "card_sha256": "da4da7d8e29b9c01a825f0698523d95834d544334c954a5e59f5d7a41af0c424",
       "sources": [
         {
           "url": "https://microservices.io/patterns/communication-style/rpi.html",
@@ -1704,10 +1676,9 @@
           "diagram"
         ],
         "contexts": [
-          "remote-calls",
+          "external-effects",
           "overload",
-          "retries",
-          "idempotency"
+          "retries"
         ],
         "qualities": [
           "availability",
@@ -1734,7 +1705,7 @@
         "foundation-end-to-end-guarantees"
       ],
       "path": "library/entries/pattern-retry-budget-and-breaker.md",
-      "card_sha256": "88f7262f1f995f4cbb98709eb94cc80dc6e5d801ffbe95adbabbe2cd98ff27ed",
+      "card_sha256": "5f74960bc72e591aec46dbab3909d64304c9177a30df9e49c82ab7d42370b32e",
       "sources": [
         {
           "url": "https://d1.awsstatic.com/builderslibrary/pdfs/timeouts-retries-and-backoff-with-jitter.pdf",
@@ -1771,9 +1742,8 @@
           "diagram"
         ],
         "contexts": [
-          "cross-service-transactions",
-          "compensation",
-          "workflow-coordination"
+          "transactions",
+          "durable-workflows"
         ],
         "qualities": [
           "consistency",
@@ -1799,7 +1769,7 @@
         "foundation-transaction-isolation"
       ],
       "path": "library/entries/pattern-saga-compensation.md",
-      "card_sha256": "8eeb4c19b70de26d344d05f9f519c78a53da6b1cff38d99924cecff61ea2c253",
+      "card_sha256": "74c6d5ea701c0959d0f7eb18d4e0c26908acba262c5f3e2f4ed3b4bc721148e4",
       "sources": [
         {
           "url": "https://microservices.io/patterns/data/saga.html",
@@ -1830,9 +1800,7 @@
           "diagram"
         ],
         "contexts": [
-          "legacy-modernization",
-          "transitional-architecture",
-          "routing-seams"
+          "legacy-modernization"
         ],
         "qualities": [
           "evolvability",
@@ -1859,7 +1827,7 @@
         "pattern-ports-and-adapters"
       ],
       "path": "library/entries/pattern-strangler-transitional-architecture.md",
-      "card_sha256": "1b7a872ca6529875800e09347fcec5114f434bc2e18dcb4595093f0763c87abf",
+      "card_sha256": "e757a5bedd1c44cebbc8dd1831314f5cc8ec91c4af03d8f721095f52060cb791",
       "sources": [
         {
           "url": "https://martinfowler.com/bliki/StranglerFigApplication.html",
@@ -1896,9 +1864,8 @@
           "verify"
         ],
         "contexts": [
-          "transactional-messaging",
-          "dual-write",
-          "message-relay"
+          "messaging",
+          "transactions"
         ],
         "qualities": [
           "consistency",
@@ -1924,7 +1891,7 @@
         "pattern-saga-compensation"
       ],
       "path": "library/entries/pattern-transactional-outbox.md",
-      "card_sha256": "77e3d7c3742ec8f59972f84c62961fa9d4a060a4e54221c4f6911502003080fc",
+      "card_sha256": "817d748286599c8dde7d17050a4c94142639669a4020023db1a29e900511a524",
       "sources": [
         {
           "url": "https://microservices.io/patterns/data/transactional-outbox.html",
@@ -1955,9 +1922,8 @@
           "verify"
         ],
         "contexts": [
-          "incremental-builds",
-          "dependency-tracking",
-          "derived-state"
+          "derived-state",
+          "dependency-graphs"
         ],
         "qualities": [
           "correctness",
@@ -1982,7 +1948,7 @@
         "foundation-information-hiding"
       ],
       "path": "library/entries/system-bazel-dependency-evaluation.md",
-      "card_sha256": "8f2ec343f2f5a3aa3bd6c24bb71f709800494cf26ce7ef06e86b8c21eda1a037",
+      "card_sha256": "b69fb27683e7f6226463520774bddb2f797e90d1531ea53501c9bc20dc3879d2",
       "sources": [
         {
           "url": "https://bazel.build/reference/skyframe",
@@ -2018,8 +1984,6 @@
           "diagram"
         ],
         "contexts": [
-          "query-processing",
-          "pipeline-execution",
           "dependency-graphs"
         ],
         "qualities": [
@@ -2044,7 +2008,7 @@
         "diagram-c4-runtime-scenario"
       ],
       "path": "library/entries/system-duckdb-pipeline-dependencies.md",
-      "card_sha256": "c0384c5c559e3d7235b01a9fa75b7ddcb5d8200f5690f947d141a2508cf10d77",
+      "card_sha256": "1a9567089e4959b8db1f289f250185e3ef38133dcf36db9314a911dd78a04b2b",
       "sources": [
         {
           "url": "https://duckdb.org/docs/2.0/internals/overview",
@@ -2080,9 +2044,8 @@
           "diagram"
         ],
         "contexts": [
-          "control-loops",
-          "eventual-observation",
-          "resource-ownership"
+          "external-effects",
+          "state-ownership"
         ],
         "qualities": [
           "availability",
@@ -2106,7 +2069,7 @@
         "diagram-mermaid-state-ownership"
       ],
       "path": "library/entries/system-kubernetes-reconciliation.md",
-      "card_sha256": "ae745430bf01928c2bec4b352f3c7780d16b4aa142b56dc020699e5476ce65a5",
+      "card_sha256": "6a65cff958771193ed5cdec734e45b57910d91c292486f62dc747d297a293e16",
       "sources": [
         {
           "url": "https://kubernetes.io/docs/concepts/architecture/controller/",
@@ -2142,9 +2105,9 @@
           "diagram"
         ],
         "contexts": [
-          "message-processing",
-          "redelivery",
-          "worker-pools"
+          "messaging",
+          "retries",
+          "queues"
         ],
         "qualities": [
           "reliability",
@@ -2169,7 +2132,7 @@
         "foundation-end-to-end-guarantees"
       ],
       "path": "library/entries/system-nats-delivery-effects.md",
-      "card_sha256": "02f5b1e3d70a6c59847d81eaa9886eba987737f89277033e6beedd22824d20d0",
+      "card_sha256": "89b37403306292ea101ebc94f7924a1193f557ba775cdf1d64d6950ab612432f",
       "sources": [
         {
           "url": "https://docs.nats.io/learn/jetstream/delivery-and-acknowledgment",
@@ -2206,9 +2169,7 @@
           "diagram"
         ],
         "contexts": [
-          "client-server",
-          "process-isolation",
-          "native-runtime"
+          "process-isolation"
         ],
         "qualities": [
           "availability",
@@ -2232,7 +2193,7 @@
         "diagram-c4-deployment-mapping"
       ],
       "path": "library/entries/system-postgresql-process-isolation.md",
-      "card_sha256": "352eb4236b2f485054c6ced07524c4dbb021ad1378c55644e29dfb846a409882",
+      "card_sha256": "d7954d911c8eca3ee69edb2b4476ba4754791b2ebec6aac7b5d6c1cd314e47c1",
       "sources": [
         {
           "url": "https://www.postgresql.org/docs/current/tutorial-arch.html",
@@ -2269,8 +2230,7 @@
           "diagram"
         ],
         "contexts": [
-          "replicated-state-machine",
-          "host-integration",
+          "replicated-state",
           "consensus"
         ],
         "qualities": [
@@ -2295,7 +2255,7 @@
         "diagram-c4-deployment-mapping"
       ],
       "path": "library/entries/system-raft-host-integration.md",
-      "card_sha256": "2207c5acb7e0518a72f5e870a6fc12a260a31376b3cd7084ca7589c2fea4a5fc",
+      "card_sha256": "0215f9b38f6b3368f9afcd9fbbc680fa969a4f1fb4bc02384bd51b1dcbf68afb",
       "sources": [
         {
           "url": "https://github.com/etcd-io/raft/blob/c51f010c851edd0dada5af41bafbf68e54617767/README.md",
@@ -2332,9 +2292,8 @@
           "verify"
         ],
         "contexts": [
-          "incremental-analysis",
-          "developer-tools",
-          "api-boundaries"
+          "derived-state",
+          "module-boundaries"
         ],
         "qualities": [
           "evolvability",
@@ -2359,7 +2318,7 @@
         "pattern-cache-aside-authority"
       ],
       "path": "library/entries/system-rust-analyzer-derived-state.md",
-      "card_sha256": "2db13de7b80ab8cf13aadec45c4137e6320b115653ec9d5fff86af1f27447110",
+      "card_sha256": "57cde03f38ec92e6ec730e079cfc7cd6725898f7d73d64308af081dc2339aa04",
       "sources": [
         {
           "url": "https://github.com/rust-lang/rust-analyzer/blob/55effabb762bbd0a21c5af530ea447bd6772881d/docs/book/src/contributing/architecture.md",
@@ -2395,8 +2354,8 @@
           "diagram"
         ],
         "contexts": [
-          "embedded-storage",
-          "transaction-boundaries",
+          "persistence",
+          "transactions",
           "recovery"
         ],
         "qualities": [
@@ -2422,7 +2381,7 @@
         "diagram-mermaid-state-ownership"
       ],
       "path": "library/entries/system-sqlite-commit-boundaries.md",
-      "card_sha256": "ae93b2bb5e26dce7914638f298d156533adde6721b044369dcd399eee14be3ba",
+      "card_sha256": "80d2d7678cec58389a13a06c2ff69e3295eb9b443d3e0ac9f5bfbe7d1623eab4",
       "sources": [
         {
           "url": "https://sqlite.org/atomiccommit.html",
@@ -2522,7 +2481,6 @@
           "diagram"
         ],
         "contexts": [
-          "in-memory-state",
           "persistence",
           "recovery"
         ],
@@ -2548,7 +2506,7 @@
         "foundation-transaction-isolation"
       ],
       "path": "library/entries/system-valkey-persistence-policy.md",
-      "card_sha256": "3f77bb4c7a929f3ae08fac44c11aa8ef1623d044868dbb002d75f7bdcd1fc079",
+      "card_sha256": "f30483d3746deb5402eb62ee5ad8ac61b73f785a43fbdfefd3e949fadbed31fa",
       "sources": [
         {
           "url": "https://valkey.io/topics/persistence/",

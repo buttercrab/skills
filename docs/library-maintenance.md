@@ -13,7 +13,7 @@ Use this path to add a reference, correct an annotation or refresh a changed sou
 
 Edit `library/entries/<id>.md`, whose frontmatter is strict JSON between `---` lines. `library/index.md` and `library/index.json` are generated views; changing either directly will be lost on the next build. `SKILL.md` owns operating guidance; `references/` holds conditional detail. Change these only when the finding affects how an agent should work, rather than for every new resource.
 
-The four schemas intentionally differ. Read the selected FORMAT rather than copying another library's facets or required trace sections. Use an existing card from the same library and resource kind as a structural example, not as evidence for the new source.
+The four schemas intentionally differ: each catalog declares its kinds, facets and facet labels in the block at the top of its `scripts/catalog.py`, and validation and filters reject any label that block does not declare. Adding a label means adding it to that facet's tuple in `FACETS` after checking that no declared label already means the same thing; a card cannot introduce one. Read the selected FORMAT rather than copying another library's facets or required trace sections. Use an existing card from the same library and resource kind as a structural example, not as evidence for the new source.
 
 ## 2. Add or refresh the evidence
 
@@ -45,7 +45,7 @@ python3 skills/writing-with-intent/scripts/catalog.py show craft-wisconsin-rever
 python3 skills/writing-with-intent/scripts/catalog.py find "reverse outline" --status curated
 ```
 
-Use the ID and terms relevant to your change. Search is literal matching, not semantic ranking; exact facet filters use the labels exposed by `facets`. `show` reads a card directly and can inspect a candidate; a curated-only query deliberately omits other statuses.
+Use the ID and terms relevant to your change. Search is literal matching, not semantic ranking; exact facet filters accept only the labels declared in `FACETS`, and `facets` counts the ones current cards use. `show` reads a card directly and can inspect a candidate; a curated-only query deliberately omits other statuses.
 
 Review `git status --short` and the affected card, generated views and reading paths. New untracked cards do not appear in ordinary `git diff`; open them too. Check meaningful output changes and related links, not just successful command exits. Building and validating establish structural consistency, not current source truth, reference fit or measured user benefit.
 

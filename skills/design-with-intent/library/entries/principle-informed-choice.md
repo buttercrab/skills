@@ -8,15 +8,13 @@
   "availability": "public",
   "facets": {
     "tasks": [
-      "evaluate",
-      "decision-support",
-      "content-design"
+      "evaluate"
     ],
     "contexts": [
       "commerce",
       "consent",
-      "subscription",
-      "user-agency"
+      "decision-support",
+      "content-design"
     ],
     "platforms": [
       "web",
