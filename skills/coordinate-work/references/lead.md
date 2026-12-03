@@ -23,7 +23,7 @@ Never check out the base branch where someone else has it checked out. Do not le
 ## Dispatch
 
 - Each lane gets its own worktree from an **explicit base** (the base or integration branch). Use the repository's or user's worktree convention when one exists. Where the host's worktree isolation starts from your current commit, be on the intended base tip before dispatching.
-- A lane brief carries: goal and acceptance check; owned and do-not-touch paths; worktree and base; docs and rules to read; focused checks and the heavy-command limit; authority, including whether it commits, pushes or opens a PR; "never print secret values; no env/printenv"; how it lands; report format — first line DONE / BLOCKED / NEEDS DECISION, then revision, check result, changed paths. Add provider, model and effort when specified.
+- A lane brief carries: goal and acceptance check; owned and do-not-touch paths; worktree and base; docs and rules to read; focused checks and the heavy-command limit; authority, including whether it commits, pushes or opens a PR; "never print secret values; no env/printenv"; how it lands; the report format from the Report channel in [coordinator.md](coordinator.md). Add provider, model and effort when specified.
 - Confirm each dispatch returned a task or thread id. An announced lane that never started is a stall.
 - Size lanes by the Capacity rule, reducing them only when load stays saturated, never down to one by reflex. Serialize heavy commands behind a shared lock and cap workers per command.
 

@@ -27,7 +27,7 @@ A brief stands alone; the receiver has none of this conversation. Include, omitt
 - **Execution:** provider, model and effort if the user set them; parallelism; heavy-command limit.
 - **Authority and hard limits;** decisions not to make.
 - **Rules:** coordination folder path; never print secrets; check budget (focused checks per change, full suite once per batch or in CI).
-- **Report channel:** your address and the tool to use (see hosts.md), and the format: first line DONE / BLOCKED / NEEDS DECISION, then revision, check result, blockers, decisions needed with a recommendation.
+- **Report channel:** your address and the tool to use (see hosts.md), and the format: first line DONE / BLOCKED / NEEDS DECISION, then revision, check result, changed paths, blockers, decisions needed with a recommendation. Lane briefs use the same format.
 - **Lead only:** "You are the lead under coordinate-work. Read `<absolute path to this skill>/references/lead.md` and `hosts.md` first."
 
 Direct: dispatch workers, give them disjoint scopes, and tell editing workers that others work in the same repository. With lead: create the lead session in its worktree (hosts.md), give the user its link or name, and say what will come back to them.
