@@ -51,7 +51,7 @@ The rules are language-neutral. Where an example helps, it names the construct i
 - Concurrency has one owner: one runtime creates, names, catches failures for, and joins at shutdown every task. Nothing spawns outside it, no spawn discards its handle, and no thread goes unjoined.
 - On shutdown, close every input channel first, then join.
 - Invariants that must hold on every exit path are kept by the language's scope-exit mechanism (Rust `Drop`, Python `with`, Go `defer`, C++ destructors), not by cleanup called by hand on each return.
-- Confine unsafe code (Rust `unsafe`, or the language's equivalent such as raw memory access through `ctypes`) to one small type that keeps their invariant; by default they are forbidden.
+- Confine unsafe code (Rust `unsafe`, or the language's equivalent such as raw memory access through `ctypes`) to one small type that keeps its invariant; by default it is forbidden.
 - Do not cover a race with a lock. Look first for a design in which the race is structurally impossible.
 
 ## Layout and dependencies
