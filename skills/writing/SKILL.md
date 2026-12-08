@@ -1,6 +1,6 @@
 ---
 name: writing
-description: "Use when writing or revising anything a person or agent will read: reports, daily updates, status or dashboard pages, handoffs, articles, docs prose, or edits to someone's draft. Puts the big picture first, answers the reader's questions before they ask, keeps reasoning connected, and checks the result with a cold reader."
+description: "Use when writing or revising anything a person or agent will read: reports, daily updates, status or dashboard pages, handoffs, articles, docs prose, or edits to someone's draft. Writes substantial deliverables as a Doop canvas, puts the big picture first, answers the reader's questions before they ask, keeps reasoning connected, and checks the result with a cold reader."
 ---
 
 # Writing
@@ -23,11 +23,17 @@ Keep claims at the strength of their evidence. Tightening a sentence must not tu
 
 Use a picture when it explains structure, flow, ownership, a before and after, or a comparison better than prose does: a mermaid diagram, an SVG, a chart, or a table. A picture carries part of the top-down map, so place it where that part of the map is introduced and tell the reader, in the surrounding prose, what to take from it. A figure the text never interprets is decoration; leave it out.
 
-Pictures serve human readers; a handoff to an agent rarely needs one. When a Doop MCP server or the doop CLI is available, build substantial report figures in a Doop canvas and link the canvas URL from the written report, so the reader gets a designed figure. Read Doop's guide first (`get_guide`, or `doop guide`), check each frame with a screenshot before linking it, and set the canvas share link so the reader can open it, since a canvas starts private. Keep a text or mermaid copy of each key figure in the report as well, so it still stands alone for a reader who cannot open the link; when Doop is not available, use mermaid or SVG.
+Pictures serve human readers; a handoff to an agent rarely needs one.
+
+## Where the document lives
+
+A substantial written deliverable for a person (a report, a plan, a spec, a design doc, a daily update, a long answer) is a Doop canvas, not an artifact, a standalone HTML page, or a markdown file. Create a canvas and write the document into frames: the top-down summary first, then the sections, with diagrams and figures drawn on the same canvas next to the text that interprets them. Return the canvas URL; the chat or pull request message carries only the short verdict and the link. Short conversational replies stay in chat, and handoffs to agents stay as text.
+
+The frames are documents to be read, not slides: everything above applies unchanged, set in a readable column with type that separates heading, body, and caption at a glance. Read Doop's guide first (`get_guide`, or `doop guide`), stream each frame section by section with `append_frame_html`, size it with `fit_to_content` instead of guessing a height, and check every frame with `get_frame_screenshot` and `inspect_frame` for clipped, overlapping, or cramped text before handing it over. A canvas starts private, so set its share link so the reader can open it. When no Doop MCP server or doop CLI is available, write markdown with mermaid figures and say that Doop was unavailable.
 
 ## The cold-read test
 
-Checklists do not catch the gaps a writer cannot see in their own text, so verify with a reader who lacks your context. When the text is done, give it, and only it (with any figures included or described), to a fresh reader (a subagent or new session with no access to your conversation), tell it who the intended reader is, and ask it to list every question it still has after reading, plus the first place it got lost. Revise until the questions that remain would not change the reader's decision or action, and fold any answer that requires new information into the text rather than an appendix; when you cannot know the answer, say so and name who can. Stop when a fresh round raises nothing that would change what the reader does, which usually takes one or two rounds. When no fresh reader is available, reread the text as the intended reader would, from the top, stopping at each sentence to ask why, so what, and what next. For short messages, the self-read is enough.
+Checklists do not catch the gaps a writer cannot see in their own text, so verify with a reader who lacks your context. When the text is done, give it, and only it (the canvas content, with its figures included or described), to a fresh reader (a subagent or new session with no access to your conversation), tell it who the intended reader is, and ask it to list every question it still has after reading, plus the first place it got lost. Revise until the questions that remain would not change the reader's decision or action, and fold any answer that requires new information into the text rather than an appendix; when you cannot know the answer, say so and name who can. Stop when a fresh round raises nothing that would change what the reader does, which usually takes one or two rounds. When no fresh reader is available, reread the text as the intended reader would, from the top, stopping at each sentence to ask why, so what, and what next. For short messages, the self-read is enough.
 
 ## Reading for the owner
 
