@@ -15,9 +15,9 @@ The rules are language-neutral. Where an example helps, it names the construct i
 
 **Build algorithms and data structures with a database's rigor.** State the invariants a structure guarantees and actually guarantee its complexity bound, rather than a linear scan, full re-read, or full rebuild that merely works at today's size. Protect properties that matter, such as fairness, ordering, and lookup time, with a structure that cannot violate them rather than a policy check: per-user queues plus a ready queue make fairness structural, while one queue with a scan that skips users already served does not. In a shared layout, name every slot, choose sizes that make the arithmetic exact, and write down the invariants that arithmetic relies on. Compute fallible steps into locals and commit to state once at the end, instead of mutating as you go and rolling back on failure. Results are deterministic: the same input gives the same output, ties break by an explicit rule, and nothing depends on hash-map iteration order. Tie a cache to a property of the structure (append-only data, immutable segments, content identity), not to an indirect signal such as timestamps or file metadata.
 
-**One source of truth.** Every fact, rule, list, name, constant, and format lives in one place, and everything else derives from it. The same list in two places is a defect: generate it, reference it, or bind the copies with a test. Declare a data format as one type and derive its encoder and decoder from it, instead of assembling serialized data by hand, writing a decoder twice, or passing through a dynamic intermediate value (a JSON `Value`, a `dict[str, Any]`). Compute values derived from configuration once, store them, and expose them read-only. The first review question is not "is this clean?" but "where else is this fact written?".
+**One source of truth.** Every fact, rule, list, name, constant, and format lives in one place, and everything else derives from it. The same list in two places is a defect: generate it, reference it, or bind the copies with a test. Declare a data format as one type and derive its encoder and decoder from it, instead of assembling serialized data by hand, writing a decoder twice, or passing through a dynamic intermediate value (a JSON `Value`, a `dict[str, Any]`). Compute values derived from configuration once, store them, and expose them read-only. The same holds for documents: one document owns each rule, and the others link to it. The first review question is not "is this clean?" but "where else is this fact written?".
 
-**Minimal units of logic.** Reduce the number of concepts, not lines. Each function and type holds one concept, and long obvious code beats short clever code. Split a large module by concern rather than size: one noun per file, the type that owns the area at the module root, and no `util`, `helpers`, or `part2` files.
+**Minimal units of logic.** Reduce the number of concepts, not lines. Each function and type holds one concept, and long obvious code beats short clever code; do not mix concepts to save lines. Split a large module by concern rather than size: one noun per file, the type that owns the area at the module root, and no `util`, `helpers`, or `part2` files.
 
 **Surrounding files meet the same bar.** Examples, scripts, docs, tests, and CI accumulate one need at a time; design them like code (see Surrounding files).
 
@@ -36,7 +36,7 @@ The rules are language-neutral. Where an example helps, it names the construct i
 - A constructor is one fallible conversion from configuration, so half-built values never exist; no `init()` or setters after construction.
 - Configuration is a tree of types mirroring the configuration file. Express defaults and overlays declaratively, validate once at the boundary, do not repeat that validation below it, and do not read environment variables throughout the code.
 - Use a builder only when there are optional settings, and never one that can produce an invalid value; if every field is required, use a plain constructor.
-- Locate artifacts and paths from one anchor fixed at build time (Rust `env!("CARGO_MANIFEST_DIR")`, a path relative to the module's own file), never by guessing relative paths at runtime.
+- Locate artifacts and paths from one compile-time anchor (Rust `env!("CARGO_MANIFEST_DIR")`, or the closest thing the language fixes before the program runs), never by guessing relative paths at runtime.
 
 ## State, effects, and decisions
 
@@ -51,7 +51,7 @@ The rules are language-neutral. Where an example helps, it names the construct i
 - Concurrency has one owner: one runtime creates, names, catches failures for, and joins at shutdown every task. Nothing spawns outside it, no spawn discards its handle, and no thread goes unjoined.
 - On shutdown, close every input channel first, then join.
 - Invariants that must hold on every exit path are kept by the language's scope-exit mechanism (Rust `Drop`, Python `with`, Go `defer`, C++ destructors), not by cleanup called by hand on each return.
-- Confine unchecked or unsafe operations (Rust `unsafe`, raw pointers, `ctypes`, type-checker escapes) to one small type that keeps their invariant; by default they are forbidden.
+- Confine unsafe code (Rust `unsafe`, or the language's equivalent such as raw memory access through `ctypes`) to one small type that keeps their invariant; by default they are forbidden.
 - Do not cover a race with a lock. Look first for a design in which the race is structurally impossible.
 
 ## Layout and dependencies
@@ -73,7 +73,7 @@ The rules are language-neutral. Where an example helps, it names the construct i
 
 ## What not to do
 
-Dynamic values inside the program (keep them at real boundaries). String dispatch (convert strings to variants once, at the boundary). Shared mutable object graphs (Rust `Rc<RefCell<_>>`, objects mutated through many aliases) and habitual shared-ownership locking (`Arc<Mutex<_>>` reached for by default). Splitting logic with feature flags; conditional compilation only distinguishes target platforms. Compatibility devices: aliases, dual decoders, version shims, old paths kept "just in case". Policy written separately at each call site. Escape hatches: a catch-all arm over a closed set (`_ => unreachable!()`, a bare `default:`), attributes or comments that silence lints or the type checker, discarding errors (`let _ =`, `except: pass`), and panicking shortcuts in library code (`unwrap()`, unchecked casts).
+Dynamic values inside the program (keep them at real boundaries). String dispatch (convert strings to variants once, at the boundary). Shared mutable object graphs (Rust `Rc<RefCell<_>>`), habitual shared ownership (Rust `Arc`), and habitual locks (`Mutex`). Splitting logic with feature flags; conditional compilation only distinguishes target platforms. Compatibility devices: aliases, dual decoders, version shims, old paths kept "just in case". Policy written separately at each call site. Escape hatches: a catch-all arm that asserts the rest of a closed set is unreachable (`_ => unreachable!()`), attributes or comments that silence lints, discarding errors (`let _ =`, `except: pass`), and crashing on an absent value in library code (`unwrap()`).
 
 ## Refactoring
 

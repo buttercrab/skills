@@ -75,6 +75,21 @@ class SkillPackageTests(unittest.TestCase):
                         self.assertTrue(resource.is_file())
                         self.assertTrue(resource.is_relative_to(directory.resolve()))
 
+    def test_every_reference_is_reachable_from_its_skill(self):
+        for name in EXPECTED:
+            directory = SKILLS / name
+            reached, pending = set(), [directory / 'SKILL.md']
+            while pending:
+                document = pending.pop()
+                for target in re.findall(r'\]\(([^)]+)\)', document.read_text()):
+                    resource = (document.parent / target.split('#', 1)[0]).resolve()
+                    if '://' not in target and resource.suffix == '.md' and resource.is_file() and resource not in reached:
+                        reached.add(resource)
+                        pending.append(resource)
+            for reference in (directory / 'references').glob('**/*.md'):
+                with self.subTest(reference=str(reference.relative_to(SKILLS))):
+                    self.assertIn(reference.resolve(), reached)
+
     def test_section_citations_name_a_declared_dependency_and_an_existing_heading(self):
         for name in sorted(EXPECTED):
             for document in sorted((SKILLS / name).rglob('*.md')):

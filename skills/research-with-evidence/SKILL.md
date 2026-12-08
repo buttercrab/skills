@@ -1,6 +1,6 @@
 ---
 name: research-with-evidence
-description: "Use when a question needs reading and reconciling several sources, or finding and comparing options: synthesizing supplied documents or links, surveying tools, papers, or approaches, or writing a decision brief. A single lookup or one-source summary does not need it."
+description: "Use when a question needs reading and reconciling several sources, or finding and comparing options: synthesizing supplied documents or links, surveying tools, papers, or approaches, or weighing evidence for a decision. A single lookup or one-source summary does not need it."
 ---
 
 # Research with Evidence
@@ -19,7 +19,7 @@ Many requests mix the two: treat the supplied material as the starting set and m
 
 Prefer primary sources for technical claims: papers, official documentation, source code, release notes, and reported data. Then match the evidence to the exact claim. A README establishes that a feature is documented, not that it works, is popular, or beats alternatives. Distinguish what you inspected in code, what a source documents, what someone measured, and what you infer, and say when an experiment or code path went uninspected. A search snippet, an unopened link, or something remembered is not a reading of the source.
 
-Cite each material claim next to it with the narrowest useful locator (section, page, table, line at a commit), and include dates, versions, and measurement conditions when they affect interpretation. Refresh anything mutable when currentness matters. Mirrors and repeated reports of one result are one source, not corroboration.
+Cite each material claim next to it with the narrowest useful locator (section, page, table, line at a commit), and include dates, versions, and measurement conditions when they affect interpretation. Refresh anything mutable when currentness matters, and say in the result when you checked it. Mirrors and repeated reports of one result are one source, not corroboration.
 
 Before calling sources contradictory, check whether they describe different dates, versions, definitions, or conditions. A later document can supersede an earlier specification without proving the implementation changed. When a conflict remains, present both accounts and what it does to the conclusion. Label inferences with their basis, and state uncertainty precisely instead of filling gaps with assumptions.
 

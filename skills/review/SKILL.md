@@ -11,13 +11,13 @@ A review judges work against evidence, not against the author's description of i
 
 The author of the work never reviews it. Run the critic as a separate worker that sees only the work and the brief, because an author's context makes its own gaps invisible. When no separate worker is available, use a fresh session; if that is impossible too, say in the result that the review was not independent.
 
-Pick the mode from what was asked. A design or a diff to judge before it lands is a gate review. A claim, a status report, a diagnosis, or "is this done?" is an audit. A whole repository or large area reviewed end to end is a sweep, and because a sweep costs many workers and hours, run it only when the person explicitly asks for one; otherwise offer it and do a gate or audit of the part in question.
+Pick the mode from what was asked. A design or a diff whose quality is in question is a gate review, including a change that already landed when the question is whether to keep it as it is. A claim, a status report, a diagnosis, or "is this done?" is an audit. A whole repository or large area reviewed end to end is a sweep, and because a sweep costs many workers and hours, run it only when the person explicitly asks for one; otherwise offer it and do a gate or audit of the part in question.
 
 ## Gate review
 
 Open the code-style skill and read it in full first; it is the standard. Also read the repository's own rules (agent guides, contributor docs), because breaking those is a finding of its own, and learn which surfaces are owner surfaces: public or semantic contracts such as protocols, storage formats, CLI flags, config keys, and public APIs, whose change needs the owner's word.
 
-For a design gate, the note should state the core mechanism, what it deletes with file:line, the complexity bound, the surfaces it touches, and the test that fails before the change; a note missing these is itself the first finding. For a diff gate, fetch the exact head commit and read the full diff and the surrounding code it touches. The description is a claim, not evidence.
+Give the critic any examples the repository has of its standard applied to its own code. For a design gate, the note should state the core mechanism, what it deletes with file:line, the complexity bound, the surfaces it touches, and the test that fails before the change; a note missing these is itself the first finding. For a diff gate, fetch the exact head commit and read the full diff and the surrounding code it touches. The description is a claim, not evidence.
 
 The verdict is one of three, because the question a gate answers is whether the change fixes the root:
 
@@ -25,7 +25,7 @@ The verdict is one of three, because the question a gate answers is whether the 
 - **partial**: a real mechanism with leftovers. Each leftover gets file:line and its fix, and is fixed in the same change unless it is bigger than the change, in which case it becomes a named, filed follow-up.
 - **patch**: the change treats symptoms; back to design.
 
-List findings most severe first. Each names the location, the code-style rule it breaks in plain words, what is wrong in the code's actual shape, and the root fix: the mechanism that makes the problem impossible, not a local edit. Send the findings to the author verbatim. The gate passes on solve, or on partial with every leftover fixed or filed. A re-review at the new head takes the previous findings as input, marks each fixed (with the commit) or still open, looks for problems the fix introduced, and gives a fresh verdict.
+List findings most severe first. Each names the location, the code-style rule it breaks in plain words, what is wrong in the code's actual shape, and the root fix: the mechanism that makes the problem impossible, not a local edit. A finding that is really a choice for the owner, such as changing a public contract, is stated as a decision with options and a recommendation rather than forced into a rule. Send the findings to the author verbatim. The gate passes on solve, or on partial with every leftover fixed or filed. A re-review at the new head takes the previous findings as input, marks each fixed (with the commit) or still open, looks for problems the fix introduced, and gives a fresh verdict.
 
 ## Audit
 
@@ -33,7 +33,7 @@ An audit answers a specific question, such as "does this work?", "is this finish
 
 Pin what you are judging (a revision, a runtime, an artifact) and refresh volatile state when the answer depends on it. For a completion audit, list each requirement the person set, in their exact terms, and mark it met, violated, or unverified with the evidence; an easier proxy check does not satisfy a named gate. For a diagnosis, follow the causal path rather than building a ledger. For each candidate defect, find the concrete trigger, the reachable path, and the wrong result; then try the strongest innocent explanation (intended compatibility, a guard elsewhere, stale state) before keeping it. Reproduce when it is useful and permitted, and keep the command, revision, and output so someone can repeat it. Security findings need a reachable trigger and an unsafe result, checked with negative cases; otherwise call them unverified risks.
 
-An audit inspects; it does not fix. Run ordinary tests and reproductions in an isolated copy when they could change the reviewed checkout, and do not migrate data, deploy, or edit the product under review unless fixing was also asked. Lead the result with the answer, then findings in impact order, each with condition, consequence, location, evidence, and the fix or check that settles it. Say what you could not inspect.
+An audit inspects; it does not fix. Check what an unfamiliar test or setup command does before running it, run ordinary tests and reproductions in an isolated copy when they could change the reviewed checkout, and do not migrate data, deploy, or edit the product under review unless fixing was also asked. Lead the result with the answer, then findings in impact order, each with condition, consequence, location, evidence, and the fix or check that settles it. Severity describes impact and confidence describes the strength of the evidence; report both rather than letting one stand in for the other. Say what you could not inspect.
 
 ## Repository sweep
 

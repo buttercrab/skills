@@ -1,6 +1,6 @@
 ---
 name: system-architecture
-description: "Use when deciding, assessing, or explaining how a system or repository is organized: component boundaries, state ownership, data and control flow, failure behavior, migrations, architecture diagrams, or a repository's layout, docs, contribution path, checks, and packaging. Line-level code quality belongs to code-style."
+description: "Use when designing or explaining how a system or repository should be organized: component boundaries, state ownership, data and control flow, failure behavior, migrations, architecture diagrams, or a repository's layout, docs, contribution path, checks, and packaging. Judging work already produced, including a repository review, belongs to review."
 ---
 
 # System Architecture
@@ -9,7 +9,7 @@ Architecture is the set of decisions that are expensive to change: what owns eac
 
 ## Start from the decision
 
-Find out what decision is actually being made and what would change it. Inspect what you can discover yourself (code, contracts, configuration, decision records, operational evidence) before asking anything, and keep documented intent, inspected implementation, observed operation, proposals, and unknowns visibly separate: an intended topology is not a deployed fact. Ask the person only about what they own and the evidence cannot tell you, such as which outcome must never happen, which degraded result is acceptable, workload and growth assumptions, who will operate a new component, cost, and compatibility promises. Tie each question to the decision it changes. Never invent traffic, latency, or availability targets to justify a design; when they are missing, make the recommendation conditional on them. Once direction is sufficient, produce the artifact instead of asking for another preference.
+Find out what decision is being made and what would change it. Discover what you can yourself (code, contracts, configuration, decision records, operational evidence), and keep documented intent, inspected implementation, observed operation, proposals, and unknowns visibly separate: an intended topology is not a deployed fact. Ask the person only what they own and the evidence cannot tell you, such as which outcome must never happen, acceptable degradation, workload assumptions, who operates a new component, cost, and compatibility promises. Never invent traffic or availability targets to justify a design; make the recommendation conditional on them instead.
 
 Turn vague qualities into scenarios. "Reliable" or "scalable" selects nothing; "a duplicate delivery during a broker failover must not charge a card twice" does.
 
@@ -23,7 +23,7 @@ Implementation claims rest on inspected code, contracts, and tests; deployment c
 
 ## Compare, decide, and plan the transition
 
-Compare serious options under the same constraints: the invariant each can enforce, who owns state and coordination, the normal and failure paths, operational burden, and migration cost. Keep the existing structure and a smaller change as real candidates. State the choice, the alternatives rejected and why, the assumptions it rests on, and what would reopen it; a few paragraphs make a good decision record. For a migration, map current, intermediate, and target states, which data is authoritative during the move, compatibility between old and new producers and consumers, cutover conditions, and what can be rolled back. Dual writes, backfills, and shadow reads each carry their own reconciliation problems. A design discussion does not authorize building new services or changing infrastructure.
+Compare serious options under the same constraints (the invariant each enforces, state ownership, failure paths, operational burden, migration cost), keeping the existing structure and a smaller change as real candidates. State the choice, the alternatives rejected and why, the assumptions it rests on, and what would reopen it; a few paragraphs make a good decision record. For a migration, map current, intermediate, and target states, which data is authoritative during the move, compatibility between old and new producers and consumers, cutover conditions, and what can be rolled back. Dual writes, backfills, and shadow reads each carry their own reconciliation problems. A design discussion does not authorize building new services or changing infrastructure.
 
 ## Draw the view that answers the question
 

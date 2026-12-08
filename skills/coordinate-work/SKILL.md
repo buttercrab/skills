@@ -32,13 +32,13 @@ Establish the outcome, what must be preserved, what done looks like, the authori
 
 For work with a lead or work that will outlive this conversation, keep a coordination folder outside every checkout (for example `~/.coord/<repo>/<task>/`) holding `plan.md`, which only the coordinator writes: goal, scope, the person's standing rules and decisions one line each (replace superseded lines in place), and the deferred list. The lead may keep `lanes.md` there. Keep no logs or receipts.
 
-A brief stands alone, since the receiver has none of this conversation: the goal and its observable done condition, items in priority order with acceptance checks, the repository, base, and revision, the worktree and who commits and pushes, the model or provider if the person chose one, authority and hard limits, the coordination folder, the secrets rule, the check budget (focused checks per change, the full suite once per batch or in CI), and the report channel and format: a first line of DONE, BLOCKED, or NEEDS DECISION, then revision, check result, changed paths, blockers, and decisions with a recommendation.
+A brief stands alone, since the receiver has none of this conversation: the goal and done condition, prioritized items with acceptance checks, repository, base, and worktree, who commits and pushes, authority and hard limits, the secrets rule, the check budget, and where and how to report (first line DONE, BLOCKED, or NEEDS DECISION, then revision, checks, changed paths, blockers, and decisions with a recommendation).
 
 ## Steer and watch
 
 Dispatch asynchronously and come back to the person; let completions and messages wake you rather than blocking on waits. When the person writes, answer from current evidence first; a status question cancels nothing. Relay new instructions immediately in a standalone message that says what changed, what it supersedes, and whether running lanes need it, and mark superseded assignments so a late report cannot restore an old requirement. Answer a lead's questions yourself when they fall within granted authority.
 
-React to events (messages, completions, PR and CI updates), and with a lead add one heartbeat every 30 to 60 minutes; stay silent when nothing changed. On each event check, from existing evidence rather than by doing the work: is anyone waiting on you or the person, are enough lanes running, is CI green or blocked, has any rule been broken, and when a milestone lands, do two or three changed files meet the quality bar and does the real entry point boot with the new work.
+React to events, and with a lead add a heartbeat every 30 to 60 minutes; stay silent when nothing changed. On each one, check from existing evidence whether anyone waits on you or the person, enough lanes are running, CI is green, and any rule was broken; when a milestone lands, read two or three changed files and confirm the real entry point boots with the new work.
 
 ## Verify, report, and close
 
@@ -46,4 +46,4 @@ Treat reports as claims and check the ones that matter with read-only evidence: 
 
 Answer the person's literal question first, then lead with the outcome and anything they must decide, with your recommendation, then status by area and what comes next, in plain terms rather than worker jargon.
 
-Restart the lead when its context keeps returning to abandoned framing: it commits its work and writes a handoff, and a fresh lead starts from that. To pause, have lanes commit work in progress and record it before cancelling them. Stopping a task is not leaving the mode: stop the workers, keep their partial work, and report what stopped and what remains. Close only when evidence supports the acceptance criteria, not because workers went idle; then stop the lead, cancel watches, and remove finished worktrees after checking ownership.
+Restart the lead from a handoff when its context keeps returning to abandoned framing, and to pause, have lanes commit work in progress before cancelling them. Stopping a task is not leaving the mode: stop the workers, keep their partial work, and report what stopped and what remains. Close only when evidence supports the acceptance criteria, not because workers went idle; then stop the lead, cancel watches, and remove finished worktrees after checking ownership.
