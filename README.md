@@ -1,76 +1,33 @@
 # Personal agent skills
 
-Task-focused skills, including catalog-backed design, repository-quality, system-architecture and writing libraries. Each works independently except for the dependencies it declares, which the installer adds; there is no portfolio router or required planning framework.
+Seven skills, each a short principles document that owns one kind of request. A skill works on its own except for the dependencies it declares, which the installer adds.
 
 | Skill | Purpose | Invocation | Depends on |
 | --- | --- | --- | --- |
-| `audit-technical-work` | Check technical claims against current evidence and report defects or missing proof. | Normal discovery | — |
-| `refactor-by-invariant` | Plan and prove a behavior-preserving refactor toward the code-style target. | Normal discovery | `code-style` |
-| `propagate-contract-changes` | Carry a changed contract across definitions, producers, boundaries, and consumers. | Normal discovery | — |
-| `write-task-handoff` | Prepare a restartable continuation with current state, decisions, and evidence. | Normal discovery | — |
-| `research-with-evidence` | Synthesize supplied sources or discover and compare options. | Normal discovery | — |
+| `code-style` | Write, change and refactor code so each fact lives in one place, one mechanism covers every case and types carry the design; carry contract changes through every boundary. | Normal discovery | — |
+| `review` | Judge finished work against evidence: gate a design or diff against code-style, audit claims and completion, or sweep a whole repository when asked. | Normal discovery | `code-style`, `writing` |
+| `writing` | Write reports, updates, handoffs and articles top-down, with the reader's questions answered in place, checked by a cold reader. | Normal discovery | — |
+| `research-with-evidence` | Synthesize supplied sources or find and compare options with claim-level evidence and stated limits. | Normal discovery | — |
+| `system-architecture` | Decide and explain system boundaries, state, failure and migration, and how a repository is structured, with diagrams. | Normal discovery | — |
+| `design-with-intent` | Draw out the person's direction, compare design references and carry the chosen ideas into verified work. | Normal discovery | — |
 | `coordinate-work` | Keep the conversation with the user while workers, or a lead session running parallel lanes, execute. | Explicit opt-in only | — |
-| `maintain-project-dashboard` | Maintain a durable project dashboard with current evidence. | Normal discovery | `prioritize-important-information` |
-| `prioritize-important-information` | Surface decision-changing information before activity detail. | Normal discovery | — |
-| `write-daily-report` | Summarize a day with material outcomes and one next action. | Normal discovery | `prioritize-important-information` |
-| `design-with-intent` | Discover and compare design resources, elicit human direction, and apply selected ideas through flows, craft and verification. | Normal discovery | — |
-| `repository-quality` | Assess repository maintenance paths, select contextual examples, and make bounded structure/docs/validation improvements. | Normal discovery | — |
-| `system-architecture` | Compare system boundaries, state and failure tradeoffs, then explain the decision with purpose-specific diagrams. | Normal discovery | — |
-| `writing-with-intent` | Shape and revise articles around human purpose, reader needs, evidence and author voice using contextual craft references. | Normal discovery | — |
-| `code-style` | Keep each fact in one place, cover every case with one mechanism, and carry the design in types when writing, reviewing, or refactoring code. | Normal discovery | — |
-| `review-code-style` | Critic-review a design or diff against the code style with a verdict, or sweep a whole repository into a decision-first full report. | Normal discovery | `code-style` |
 
-## Design resource library
+## Resource libraries
 
-Browse the [annotated library](skills/design-with-intent/library/index.md) for design skills, product/screen/flow examples, systems/patterns, foundations and tools. Cards explain applicability, what to inspect, what to borrow/adapt, mismatches, source versions and actual evidence scope. The generated index is a view of canonical Markdown cards; the package and optional search commands use no runtime service.
-
-`design-with-intent` asks about consequential missing direction, preserves detailed briefs, and accepts creative delegation. It surveys relevant resources, investigates promising matches, helps the person refine the choice, and carries selected ideas into the requested work. Visual inspection, documented flows and tested interactions remain distinct claims. See the [curation and coverage record](docs/research/design-library/index.md) and [matching evaluation](docs/evaluations/design-library/results.md) for scope and limits. The [earlier execution pilot](docs/evaluations/design-pilot/results.md), including its invalidated browser comparisons, is retained separately.
-
-From the repository root:
+Three skills carry an annotated library of cards that say what a resource is good for, what to inspect, what to borrow and where it does not fit. Each library is canonical Markdown cards with a generated index, searchable with a stdlib-only helper from the repository root:
 
 ```bash
-python3 skills/design-with-intent/scripts/catalog.py facets --status curated
 python3 skills/design-with-intent/scripts/catalog.py find "onboarding" --status curated
-python3 skills/design-with-intent/scripts/catalog.py show flow-discord-community-onboarding
-```
-
-## Repository-quality resource library
-
-Browse the [repository library](skills/repository-quality/library/index.md) for annotated repository cases, guides, standards, studies and tools. Entries connect concrete change paths to source authority, contributor documentation, validation and distribution, with explicit context mismatches. The skill asks about consequential maintenance goals and release promises rather than imposing one folder tree, document list or quality score.
-
-See [research coverage](docs/research/repository-library/index.md) and [assessment results](docs/evaluations/repository-library/results.md) for inspected sources and limits. Read/search works without a server or dependency installation:
-
-```bash
-python3 skills/repository-quality/scripts/catalog.py facets --status curated
-python3 skills/repository-quality/scripts/catalog.py find "generated" --status curated
-python3 skills/repository-quality/scripts/catalog.py list --language python --status curated
-```
-
-## System architecture and diagrams
-
-The [architecture library](skills/system-architecture/library/index.md) connects system cases, patterns, foundations, notation and tools to explicit architectural questions. The skill starts from behavior, invariants and operating constraints, compares mechanisms with their limits, and keeps current, proposed and unknown system facts distinct. Diagrams expose relevant ownership, relationships and failure behavior; no mandatory microservices or diagram suite is prescribed.
-
-See [research coverage](docs/research/architecture-library/index.md), [assessment results](docs/evaluations/architecture-library/results.md) and [original diagram examples](skills/system-architecture/references/diagram-contract.md). Optional local discovery uses Python's standard library:
-
-```bash
-python3 skills/system-architecture/scripts/catalog.py facets --status curated
 python3 skills/system-architecture/scripts/catalog.py find "retry" --status curated
-python3 skills/system-architecture/scripts/catalog.py list --quality durability --status curated
+python3 skills/system-architecture/scripts/catalog.py list --kind repository --language python --status curated
+python3 skills/writing/scripts/catalog.py find "revision" --status curated
 ```
 
-## Writing and editorial references
+- [Design library](skills/design-with-intent/library/index.md): design skills, product, screen and flow examples, systems, patterns, foundations and tools.
+- [Architecture library](skills/system-architecture/library/index.md): system cases, patterns, foundations, diagram notations and tools, plus repository cases, guides, standards and studies on layout, docs, validation and distribution.
+- [Writing library](skills/writing/library/index.md): article and revision examples, craft guidance and editorial practice.
 
-The [writing library](skills/writing-with-intent/library/index.md) combines annotated article/revision examples, craft guidance, source/editorial practices, AI-writing studies and optional tool limits. The skill asks consequential author/reader questions, preserves complete briefs and narrow edits, produces the requested piece, and revises substance without inventing anecdotes or treating detector scores as quality evidence.
-
-See [research coverage](docs/research/writing-library/index.md) and [writing trials](docs/evaluations/writing-library/results.md). Browse directly or use the local stdlib helper:
-
-```bash
-python3 skills/writing-with-intent/scripts/catalog.py facets --status curated
-python3 skills/writing-with-intent/scripts/catalog.py find "revision" --status curated
-python3 skills/writing-with-intent/scripts/catalog.py list --language korean --status curated
-```
-
-The [cross-library integration review](docs/research/fundamentals-library-consistency.md) checks resource routes, human questions, evidence boundaries and example-task scope across these four packages. It is a static review, separate from their behavioral trials.
+Research and evaluation records for each library live under `docs/research/` and `docs/evaluations/`. They are frozen history and keep the skill names that were current when they were written.
 
 ## Coordinator mode
 
@@ -87,13 +44,13 @@ To add or refresh a resource, follow the [library maintenance path](docs/library
 ```bash
 ./install.sh --list
 ./install.sh
-./install.sh --only research-with-evidence,coordinate-work
+./install.sh --only review,coordinate-work
 ./install.sh --exclude coordinate-work
 ```
 
 In Capy, add `https://github.com/buttercrab/skills` under Settings → MCP & plugins → From GitHub repository, and click **Sync** on the plugin page after each update. `plugin.json` and `mcp.json` make the repository an [Agent Plugins](https://agent-plugins.org/specification) 1.1.0 plugin with no MCP servers.
 
-Python 3 is the only installer prerequisite. Full installation links every skill under `skills/` into `~/.agents/skills`, `~/.codex/skills` and `~/.claude/skills`. A skill declares the skills it needs as `metadata.dependencies` in its `SKILL.md` frontmatter, and cites a section of one as `` `skill-name` (its "Heading" section) ``, which the package test resolves. `--only` also installs the dependencies of the named skills and reports what it added, and `--exclude` refuses to remove a dependency of a skill that stays included.
+Python 3 is the only installer prerequisite. Full installation links every skill under `skills/` into `~/.agents/skills`, `~/.codex/skills` and `~/.claude/skills`. A skill declares the skills it needs as `metadata.dependencies` in its `SKILL.md` frontmatter. `--only` also installs the dependencies of the named skills and reports what it added, and `--exclude` refuses to remove a dependency of a skill that stays included.
 
 Claude Code discovers personal skills in `~/.claude/skills` and supports symlinked skill folders ([official documentation](https://code.claude.com/docs/en/skills#choose-where-skills-load)). The installer links each complete skill directory, including its reference library. Override target paths with `AGENT_SKILLS_DIR`, `CODEX_SKILLS_DIR` or `CLAUDE_SKILLS_DIR` when needed.
 

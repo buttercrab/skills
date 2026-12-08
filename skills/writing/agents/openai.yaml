@@ -1,0 +1,4 @@
+interface:
+  display_name: "Writing"
+  short_description: "Top-down writing that leaves the reader no questions"
+  default_prompt: "Use $writing to write or revise this so the reader gets the big picture first and has no questions left."

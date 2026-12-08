@@ -1,4 +1,0 @@
-interface:
-  display_name: "Write Task Handoff"
-  short_description: "Capture current state for reliable continuation"
-  default_prompt: "Use $write-task-handoff to create a restartable continuation artifact for this task."

@@ -21,6 +21,7 @@
       "consistency",
       "delivery-independence"
     ],
+    "languages": [],
     "scale": [
       "single-process",
       "single-deployment",

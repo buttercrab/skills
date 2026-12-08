@@ -7,13 +7,12 @@ Use this path to add a reference, correct an annotation or refresh a changed sou
 | Library | Canonical cards | Schema and labels | Helper tests |
 | --- | --- | --- | --- |
 | Design | [entries](../skills/design-with-intent/library/entries/) | [FORMAT](../skills/design-with-intent/library/FORMAT.md), [VOCABULARY](../skills/design-with-intent/library/VOCABULARY.md) | `test_design_library.py` |
-| Repository quality | [entries](../skills/repository-quality/library/entries/) | [FORMAT](../skills/repository-quality/library/FORMAT.md), [VOCABULARY](../skills/repository-quality/library/VOCABULARY.md) | `test_repository_library.py` |
-| System architecture | [entries](../skills/system-architecture/library/entries/) | [FORMAT](../skills/system-architecture/library/FORMAT.md), [VOCABULARY](../skills/system-architecture/library/VOCABULARY.md) | `test_architecture_library.py` |
-| Writing | [entries](../skills/writing-with-intent/library/entries/) | [FORMAT](../skills/writing-with-intent/library/FORMAT.md), [VOCABULARY](../skills/writing-with-intent/library/VOCABULARY.md) | `test_writing_library.py` |
+| System architecture and repository structure | [entries](../skills/system-architecture/library/entries/) | [FORMAT](../skills/system-architecture/library/FORMAT.md), [VOCABULARY](../skills/system-architecture/library/VOCABULARY.md) | `test_architecture_library.py` |
+| Writing | [entries](../skills/writing/library/entries/) | [FORMAT](../skills/writing/library/FORMAT.md), [VOCABULARY](../skills/writing/library/VOCABULARY.md) | `test_writing_library.py` |
 
 Edit `library/entries/<id>.md`, whose frontmatter is strict JSON between `---` lines. `library/index.md` and `library/index.json` are generated views; changing either directly will be lost on the next build. `SKILL.md` owns operating guidance; `references/` holds conditional detail. Change these only when the finding affects how an agent should work, rather than for every new resource.
 
-The four schemas intentionally differ: each catalog declares its kinds, facets and facet labels in the block at the top of its `scripts/catalog.py`, and validation and filters reject any label that block does not declare. Adding a label means adding it to that facet's tuple in `FACETS` after checking that no declared label already means the same thing; a card cannot introduce one. Read the selected FORMAT rather than copying another library's facets or required trace sections. Use an existing card from the same library and resource kind as a structural example, not as evidence for the new source.
+The three schemas intentionally differ: each catalog declares its kinds, facets and facet labels in the block at the top of its `scripts/catalog.py`, and validation and filters reject any label that block does not declare. Adding a label means adding it to that facet's tuple in `FACETS` after checking that no declared label already means the same thing; a card cannot introduce one. Read the selected FORMAT rather than copying another library's facets or required trace sections. Use an existing card from the same library and resource kind as a structural example, not as evidence for the new source.
 
 ## 2. Add or refresh the evidence
 
@@ -30,7 +29,7 @@ For substantial research or a changed claim, keep a concise dated receipt under 
 This concrete example selects the writing library. Change `skill_library` to the directory name from the table for another library.
 
 ```bash
-skill_library=writing-with-intent
+skill_library=writing
 python3 "skills/$skill_library/scripts/catalog.py" facets
 python3 "skills/$skill_library/scripts/catalog.py" build
 python3 "skills/$skill_library/scripts/catalog.py" validate
@@ -41,8 +40,8 @@ python3 "skills/$skill_library/scripts/catalog.py" validate
 Check that the changed resource is actually findable. For the writing example:
 
 ```bash
-python3 skills/writing-with-intent/scripts/catalog.py show craft-wisconsin-reverse-outline
-python3 skills/writing-with-intent/scripts/catalog.py find "reverse outline" --status curated
+python3 skills/writing/scripts/catalog.py show craft-wisconsin-reverse-outline
+python3 skills/writing/scripts/catalog.py find "reverse outline" --status curated
 ```
 
 Use the ID and terms relevant to your change. Search is literal matching, not semantic ranking; exact facet filters accept only the labels declared in `FACETS`, and `facets` counts the ones current cards use. `show` prints the card file and a generated line naming the cards that list it as related, and can inspect a candidate. If other cards are invalid it still prints the card and names them, and it exits 2 whenever a card did not load, because that card could hold one of its relations; a curated-only query deliberately omits other statuses.

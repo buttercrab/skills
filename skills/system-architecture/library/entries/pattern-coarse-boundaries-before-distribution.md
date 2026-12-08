@@ -20,6 +20,7 @@
       "operability",
       "delivery-independence"
     ],
+    "languages": [],
     "scale": [
       "single-deployment",
       "multi-deployment"

@@ -20,6 +20,7 @@
       "latency",
       "observability"
     ],
+    "languages": [],
     "scale": [
       "cross-scale"
     ]

@@ -21,6 +21,7 @@
       "latency",
       "operability"
     ],
+    "languages": [],
     "scale": [
       "multi-deployment",
       "distributed"

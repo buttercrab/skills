@@ -1,4 +1,0 @@
-interface:
-  display_name: "Propagate Contract Changes"
-  short_description: "Carry contract changes through system boundaries"
-  default_prompt: "Use $propagate-contract-changes to update this contract through its affected producers and consumers."

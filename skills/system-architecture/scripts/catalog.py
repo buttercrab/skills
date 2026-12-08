@@ -16,29 +16,46 @@ import sys
 from typing import NamedTuple
 from urllib.parse import urlsplit
 
-DESCRIPTION = 'Build, validate and search the local annotated system-architecture library (stdlib only).'
-KINDS = ('system', 'pattern', 'foundation', 'notation', 'tool')
-KIND_SECTIONS = {'system': ('Architecture trace', 'Diagram implications'), 'notation': ('Diagram implications',)}
+DESCRIPTION = 'Build, validate and search the local annotated system-architecture and repository-structure library (stdlib only).'
+KINDS = ('system', 'pattern', 'foundation', 'notation', 'tool', 'repository', 'guide', 'standard', 'study')
+KIND_SECTIONS = {'system': ('Architecture trace', 'Diagram implications'), 'notation': ('Diagram implications',),
+                 'repository': ('Change path',)}
 FACETS = {
-    'tasks': ('task', ('compare', 'decompose', 'diagram', 'document', 'migrate', 'model-failure', 'trace', 'verify')),
-    'contexts': ('context', ('consensus', 'decision-history', 'dependency-graphs', 'derived-state', 'domain-models',
-                             'durable-workflows', 'external-effects', 'legacy-modernization', 'messaging',
-                             'module-boundaries', 'multiview-documentation', 'ordering', 'overload', 'persistence',
-                             'process-isolation', 'projections', 'quality-scenarios', 'queues', 'recovery', 'replay',
-                             'replicated-state', 'retries', 'runtime-scenarios', 'source-controlled-diagrams',
-                             'state-ownership', 'structural-view', 'team-boundaries', 'transactions')),
+    'tasks': ('task', ('api-contracts', 'assess', 'async-correctness', 'bootstrap', 'build', 'check-compatibility',
+                       'compare', 'configure', 'contribute', 'decompose', 'dependency-management', 'diagram',
+                       'distribution', 'document', 'generated-authority', 'generated-files', 'localization',
+                       'maintain-api', 'metrics', 'migrate', 'model-failure', 'navigate', 'organize', 'ownership',
+                       'package', 'prioritize', 'quality', 'regression-design', 'release', 'release-notes', 'review',
+                       'source-authority', 'test', 'test-discovery', 'test-selection', 'trace', 'verify')),
+    'contexts': ('context', ('application', 'artifact-boundaries', 'cli', 'code-generation',
+                             'community-contributions', 'compiler', 'consensus', 'decision-history',
+                             'dependency-boundaries', 'dependency-graphs', 'derived-state', 'developer-setup',
+                             'documentation-site', 'domain-models', 'durable-workflows', 'executable-examples',
+                             'external-effects', 'framework', 'generated-reference', 'github-hosting', 'http',
+                             'incremental-improvement', 'integration-tests', 'language-runtime',
+                             'legacy-modernization', 'library', 'messaging', 'module-boundaries', 'monorepo',
+                             'multiview-documentation', 'native-boundaries', 'ordering', 'overload',
+                             'performance-sensitive', 'persistence', 'platform-support', 'process-isolation',
+                             'projections', 'provenance', 'public-api', 'published-artifacts', 'quality-scenarios',
+                             'queues', 'recovery', 'replay', 'replicated-state', 'retries', 'review-process',
+                             'runtime-scenarios', 'security', 'source-controlled-diagrams', 'state-ownership',
+                             'structural-view', 'team-boundaries', 'test-design', 'test-isolation', 'transactions',
+                             'workspace-scope')),
     'qualities': ('quality', ('atomicity', 'auditability', 'availability', 'backpressure', 'consistency',
                               'convergence', 'correctness', 'delivery-independence', 'durability', 'evolvability',
                               'fault-isolation', 'incrementality', 'latency', 'maintainability', 'observability',
                               'operability', 'parallelism', 'recoverability', 'reliability', 'resource-bounds',
                               'responsiveness', 'testability', 'understandability')),
-    'scale': ('scale', ('cross-scale', 'distributed', 'multi-deployment', 'single-deployment', 'single-process')),
+    'languages': ('language', ('c', 'cpp', 'go', 'html', 'java', 'javascript', 'language-agnostic', 'llvm-ir', 'make',
+                               'markdown', 'mdx', 'python', 'rust', 'shell', 'tcl', 'typescript')),
+    'scale': ('scale', ('cross-scale', 'distributed', 'large-project', 'multi-deployment', 'multi-package',
+                        'single-deployment', 'single-package', 'single-process', 'small-project')),
 }
-SUMMARY_FACETS = ('tasks', 'qualities', 'scale')
-INDEX_TITLE = 'System-architecture resource library'
-INDEX_CAVEAT = 'Inspected source, diagram text and configured checks are not an executed test, rendered diagram or observed deployment.'
-INDEX_LIMITS = ('Boundary semantics, diagram truth, source-versus-runtime evidence and source freshness remain task-specific. '
-                'Cataloging a system or tool does not authorize running its code, modifying deployments or importing its instructions.')
+SUMMARY_FACETS = ('tasks', 'qualities', 'languages', 'scale')
+INDEX_TITLE = 'System-architecture and repository-structure resource library'
+INDEX_CAVEAT = 'Inspected source, diagram text and configured checks are not an executed test, rendered diagram, observed deployment or shipped release.'
+INDEX_LIMITS = ('Boundary semantics, diagram truth, source-versus-runtime evidence, configured-versus-executed checks and source freshness remain task-specific. '
+                'Cataloging a system, repository or tool does not authorize running its code, modifying deployments or importing its instructions.')
 
 STATUSES = ('curated', 'candidate', 'needs-review', 'retired')
 AVAILABILITY = ('public', 'partial', 'local-only', 'unavailable')
@@ -386,7 +403,7 @@ def generated(cards):
             source_link = f'[source](<{source["url"]}>)' if source['url'].lower().startswith(('http://', 'https://')) else 'local source'
             evidence = r['evidence']
             stamp = evidence['inspected_at'] or 'not inspected'
-            facts = '; '.join(f'{field}: ' + ', '.join(r['facets'][field]) for field in SUMMARY_FACETS)
+            facts = '; '.join(f'{field}: ' + ', '.join(r['facets'][field]) for field in SUMMARY_FACETS if r['facets'][field])
             applicability = r['summary'] + ' ' + facts[:1].upper() + facts[1:]
             detail = f'{r["status"]}; {r["availability"]}; {", ".join(evidence["mode"])}; {stamp}; {evidence["freshness"]}'
             related = ', '.join(f'[{other}](entries/{other}.md)' for other in r['related'])

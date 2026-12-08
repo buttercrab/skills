@@ -13,6 +13,7 @@ EXPECTED = set(CATALOG)
 README_ROW = re.compile(
     r'^\| `([a-z0-9-]+)` \| .+ \| (Normal discovery|Explicit opt-in only) \| (.+) \|$', re.MULTILINE
 )
+MAX_LISTED_DESCRIPTION = 400
 SECTION_CITATION = re.compile(r'`([a-z0-9-]+)` \([^)]*\bits "([^"]+)" section\)')
 
 
@@ -55,6 +56,13 @@ class SkillPackageTests(unittest.TestCase):
                 self.assertTrue(25 <= len(interface['short_description']) <= 64)
                 self.assertIn(f'${name}', interface['default_prompt'])
 
+    def test_descriptions_lead_with_when_to_use_and_fit_the_skill_list(self):
+        for name in EXPECTED:
+            with self.subTest(skill=name):
+                description = frontmatter(name)['description']
+                self.assertTrue(description.startswith('Use '), description)
+                self.assertLessEqual(len(description), MAX_LISTED_DESCRIPTION)
+
     def test_linked_local_resources_resolve(self):
         for name in EXPECTED:
             directory = SKILLS / name
@@ -68,15 +76,12 @@ class SkillPackageTests(unittest.TestCase):
                         self.assertTrue(resource.is_relative_to(directory.resolve()))
 
     def test_section_citations_name_a_declared_dependency_and_an_existing_heading(self):
-        citations = 0
         for name in sorted(EXPECTED):
             for document in sorted((SKILLS / name).rglob('*.md')):
                 for cited, heading in SECTION_CITATION.findall(document.read_text()):
-                    citations += 1
                     with self.subTest(document=str(document.relative_to(SKILLS)), cited=cited, heading=heading):
                         self.assertIn(cited, CATALOG[name])
                         self.assertRegex((SKILLS / cited / 'SKILL.md').read_text(), rf'(?m)^## {re.escape(heading)}$')
-        self.assertTrue(citations)
 
     def test_retired_tools_are_not_discoverable_skills(self):
         self.assertFalse(list((ROOT / 'tools').rglob('SKILL.md')))

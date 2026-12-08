@@ -22,6 +22,7 @@
       "operability",
       "availability"
     ],
+    "languages": [],
     "scale": [
       "multi-deployment",
       "distributed"

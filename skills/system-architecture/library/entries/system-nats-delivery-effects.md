@@ -22,6 +22,7 @@
       "backpressure",
       "consistency"
     ],
+    "languages": [],
     "scale": [
       "single-deployment",
       "distributed"

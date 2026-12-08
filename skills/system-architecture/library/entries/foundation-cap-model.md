@@ -19,6 +19,7 @@
       "consistency",
       "availability"
     ],
+    "languages": [],
     "scale": [
       "distributed"
     ]

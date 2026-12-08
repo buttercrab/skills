@@ -9,7 +9,7 @@ from exit_codes import PASSED
 
 
 class CatalogTests(CatalogContract, unittest.TestCase):
-    LIBRARY = Library(load_catalog('writing-with-intent'), 'example',
+    LIBRARY = Library(load_catalog('writing'), 'example',
                       {'tasks': ['revise', 'verify'], 'genres': ['article', 'explanation'],
                        'languages': ['english'], 'contexts': ['general-readers']})
 

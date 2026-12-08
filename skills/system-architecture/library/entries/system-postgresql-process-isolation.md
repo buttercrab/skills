@@ -21,6 +21,7 @@
       "fault-isolation",
       "operability"
     ],
+    "languages": [],
     "scale": [
       "single-deployment"
     ]

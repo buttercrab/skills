@@ -1,4 +1,0 @@
-interface:
-  display_name: "Audit Technical Work"
-  short_description: "Check technical claims against current evidence"
-  default_prompt: "Use $audit-technical-work to assess this technical claim and report supported findings and missing proof."

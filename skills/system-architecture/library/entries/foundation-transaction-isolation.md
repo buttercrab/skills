@@ -19,6 +19,7 @@
       "consistency",
       "correctness"
     ],
+    "languages": [],
     "scale": [
       "single-deployment",
       "distributed"

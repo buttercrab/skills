@@ -22,6 +22,7 @@
       "durability",
       "operability"
     ],
+    "languages": [],
     "scale": [
       "single-deployment",
       "distributed"

@@ -24,6 +24,7 @@
       "operability",
       "consistency"
     ],
+    "languages": [],
     "scale": [
       "multi-deployment",
       "distributed"

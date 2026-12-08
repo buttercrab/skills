@@ -22,6 +22,7 @@
       "durability",
       "availability"
     ],
+    "languages": [],
     "scale": [
       "distributed"
     ]

@@ -22,6 +22,7 @@
       "latency",
       "operability"
     ],
+    "languages": [],
     "scale": [
       "single-deployment"
     ]

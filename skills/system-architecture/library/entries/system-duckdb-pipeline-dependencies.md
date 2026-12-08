@@ -20,6 +20,7 @@
       "parallelism",
       "evolvability"
     ],
+    "languages": [],
     "scale": [
       "single-process"
     ]

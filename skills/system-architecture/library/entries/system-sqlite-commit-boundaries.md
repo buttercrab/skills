@@ -22,6 +22,7 @@
       "durability",
       "consistency"
     ],
+    "languages": [],
     "scale": [
       "single-process",
       "single-deployment"

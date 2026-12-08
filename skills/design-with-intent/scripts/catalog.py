@@ -402,7 +402,7 @@ def generated(cards):
             source_link = f'[source](<{source["url"]}>)' if source['url'].lower().startswith(('http://', 'https://')) else 'local source'
             evidence = r['evidence']
             stamp = evidence['inspected_at'] or 'not inspected'
-            facts = '; '.join(f'{field}: ' + ', '.join(r['facets'][field]) for field in SUMMARY_FACETS)
+            facts = '; '.join(f'{field}: ' + ', '.join(r['facets'][field]) for field in SUMMARY_FACETS if r['facets'][field])
             applicability = r['summary'] + ' ' + facts[:1].upper() + facts[1:]
             detail = f'{r["status"]}; {r["availability"]}; {", ".join(evidence["mode"])}; {stamp}; {evidence["freshness"]}'
             related = ', '.join(f'[{other}](entries/{other}.md)' for other in r['related'])

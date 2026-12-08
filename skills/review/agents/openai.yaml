@@ -1,0 +1,4 @@
+interface:
+  display_name: "Review"
+  short_description: "Gate reviews, evidence audits and full repository sweeps"
+  default_prompt: "Use $review to judge this work against evidence: gate the change against code-style, audit the claims, or sweep the repository if I ask for it."

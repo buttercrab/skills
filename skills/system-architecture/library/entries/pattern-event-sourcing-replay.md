@@ -23,6 +23,7 @@
       "consistency",
       "evolvability"
     ],
+    "languages": [],
     "scale": [
       "single-process",
       "single-deployment",

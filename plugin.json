@@ -2,7 +2,7 @@
   "$schema": "https://agent-plugins.org/schemas/1.1.0/plugin.schema.json",
   "name": "buttercrab-skills",
   "version": "1.0.0",
-  "description": "Task-focused agent skills for evidence-backed research, code style and review, architecture, design, writing, reporting, and work coordination.",
+  "description": "Seven agent skills: code style, review, writing, evidence-backed research, system architecture, design, and work coordination.",
   "repository": "https://github.com/buttercrab/skills",
   "extensions": {
     "ai.capy": {

@@ -1,4 +1,0 @@
-interface:
-  display_name: "Review Code Style"
-  short_description: "Critic gate reviews and full sweeps against code style"
-  default_prompt: "Use $review-code-style to critic-review this change against the code style, or sweep the repository into a full report."

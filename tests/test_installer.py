@@ -24,7 +24,7 @@ CATALOG = list(skills_installer.discover_catalog(ROOT))
 Boundary = skills_installer.Boundary
 Stage = skills_installer.Stage
 FIXED = skills_installer.TransactionId("fixed")
-AUDIT = ["--only", "audit-technical-work"]
+AUDIT = ["--only", "research-with-evidence"]
 
 
 class InstallerTests(unittest.TestCase):
@@ -111,7 +111,7 @@ class InstallerTests(unittest.TestCase):
         if kind == "replace":
             for directory in (agent, codex, Path(environment["CLAUDE_SKILLS_DIR"])):
                 directory.mkdir()
-                (directory / "audit-technical-work").symlink_to("/original/audit-technical-work")
+                (directory / "research-with-evidence").symlink_to("/original/research-with-evidence")
         return environment, state
 
     def tree(self, environment: dict) -> dict:
@@ -145,13 +145,13 @@ class InstallerTests(unittest.TestCase):
     def original_links(self, agent: Path, codex: Path):
         for directory in (agent, codex):
             directory.mkdir(parents=True, exist_ok=True)
-            os.symlink("/original/audit-technical-work", directory / "audit-technical-work")
+            os.symlink("/original/research-with-evidence", directory / "research-with-evidence")
 
     def assert_original_links(self, agent: Path, codex: Path):
         for directory in (agent, codex):
-            target = directory / "audit-technical-work"
+            target = directory / "research-with-evidence"
             self.assertTrue(target.is_symlink())
-            self.assertEqual("/original/audit-technical-work", os.readlink(target))
+            self.assertEqual("/original/research-with-evidence", os.readlink(target))
 
     def test_list_and_closed_selection(self):
         result = self.run_installer(["--list"])
@@ -159,12 +159,12 @@ class InstallerTests(unittest.TestCase):
 
         environment, agent, codex, _ = self.fixture("selection")
         self.run_installer(
-            ["--only", "audit-technical-work,write-task-handoff", "--exclude", "write-task-handoff"],
+            ["--only", "research-with-evidence,design-with-intent", "--exclude", "design-with-intent"],
             environment=environment,
         )
-        self.assert_link(agent, "audit-technical-work")
-        self.assert_link(codex, "audit-technical-work")
-        self.assertFalse((agent / "write-task-handoff").exists())
+        self.assert_link(agent, "research-with-evidence")
+        self.assert_link(codex, "research-with-evidence")
+        self.assertFalse((agent / "design-with-intent").exists())
 
         invalid, *_ = self.fixture("invalid")
         result = self.run_installer(["--only", "unknown-skill"], environment=invalid, expected=INCOMPLETE)
@@ -172,7 +172,7 @@ class InstallerTests(unittest.TestCase):
 
     def test_usage_errors_are_incomplete(self):
         environment, *_ = self.fixture("usage")
-        for arguments in (["--only", "Not_A_Name"], ["--list", "--only", "audit-technical-work"]):
+        for arguments in (["--only", "Not_A_Name"], ["--list", "--only", "research-with-evidence"]):
             with self.subTest(arguments=arguments):
                 self.run_installer(arguments, environment=environment, expected=INCOMPLETE)
 
@@ -189,17 +189,18 @@ class InstallerTests(unittest.TestCase):
 
     def test_only_adds_the_dependency_closure(self):
         environment, agent, codex, state = self.fixture("closure")
-        result = self.run_installer(["--only", "review-code-style"], environment=environment)
-        self.assertIn("Added dependencies of the selected skills: code-style", result.stdout)
+        result = self.run_installer(["--only", "review"], environment=environment)
+        self.assertIn("Added dependencies of the selected skills: code-style, writing", result.stdout)
         for directory in (agent, codex, Path(environment["CLAUDE_SKILLS_DIR"])):
-            self.assert_link(directory, "review-code-style")
+            self.assert_link(directory, "review")
             self.assert_link(directory, "code-style")
-            self.assertFalse(os.path.lexists(directory / "audit-technical-work"))
+            self.assert_link(directory, "writing")
+            self.assertFalse(os.path.lexists(directory / "research-with-evidence"))
 
     def test_excluding_a_dependency_of_an_included_skill_is_refused(self):
-        for index, (arguments, requirer) in enumerate(((["--exclude", "code-style"], "refactor-by-invariant"),
-                                                       (["--only", "review-code-style", "--exclude", "code-style"],
-                                                        "review-code-style"))):
+        for index, (arguments, requirer) in enumerate(((["--exclude", "code-style"], "review"),
+                                                       (["--only", "review", "--exclude", "code-style"],
+                                                        "review"))):
             with self.subTest(arguments=arguments):
                 environment, agent, codex, state = self.fixture(f"refused-exclude-{index}")
                 result = self.run_installer(arguments, environment=environment, expected=INCOMPLETE)
@@ -264,21 +265,21 @@ class InstallerTests(unittest.TestCase):
         self.assertFalse((excluded_agent / "coordinate-work").exists())
         self.assertFalse((excluded_codex / "coordinate-work").exists())
         for directory in (excluded_agent, excluded_codex):
-            self.assert_link(directory, "audit-technical-work")
+            self.assert_link(directory, "research-with-evidence")
 
     def test_claude_default_location_and_selective_install(self):
         environment, _, _, _ = self.fixture("claude-default")
         del environment["CLAUDE_SKILLS_DIR"]
-        self.run_installer(["--only", "writing-with-intent"], environment=environment)
+        self.run_installer(["--only", "writing"], environment=environment)
         claude = Path(environment["HOME"]) / ".claude" / "skills"
-        self.assert_link(claude, "writing-with-intent")
-        self.assertTrue((claude / "writing-with-intent" / "library" / "index.md").is_file())
-        self.assertFalse((claude / "audit-technical-work").exists())
+        self.assert_link(claude, "writing")
+        self.assertTrue((claude / "writing" / "library" / "index.md").is_file())
+        self.assertFalse((claude / "research-with-evidence").exists())
 
         excluded, *_ = self.fixture("claude-excluded")
         self.run_installer(["--exclude", "coordinate-work"], environment=excluded)
         claude = Path(excluded["CLAUDE_SKILLS_DIR"])
-        self.assert_link(claude, "writing-with-intent")
+        self.assert_link(claude, "writing")
         self.assertFalse((claude / "coordinate-work").exists())
 
     def test_claude_conflicts_fail_before_any_installation(self):
@@ -288,7 +289,7 @@ class InstallerTests(unittest.TestCase):
                 claude = Path(environment["CLAUDE_SKILLS_DIR"])
                 if kind == "nonlink":
                     claude.mkdir()
-                    (claude / "audit-technical-work").write_text("keep")
+                    (claude / "research-with-evidence").write_text("keep")
                 elif kind == "equal-agent":
                     environment["CLAUDE_SKILLS_DIR"] = str(agent)
                 elif kind == "inside-codex":
@@ -297,21 +298,21 @@ class InstallerTests(unittest.TestCase):
                     real = claude.parent / "real"
                     real.mkdir()
                     claude.symlink_to(real, target_is_directory=True)
-                self.run_installer(["--only", "audit-technical-work"],
+                self.run_installer(["--only", "research-with-evidence"],
                                    environment=environment, expected=FAILED)
                 self.assertFalse(agent.exists())
                 self.assertFalse(codex.exists())
                 self.assertFalse((state / "journal.json").exists())
                 if kind == "nonlink":
-                    self.assertEqual("keep", (claude / "audit-technical-work").read_text())
+                    self.assertEqual("keep", (claude / "research-with-evidence").read_text())
 
     def test_nonlink_and_symlink_parent_fail_before_other_target_mutation(self):
         environment, agent, codex, state = self.fixture("hostile")
         agent.mkdir()
-        (agent / "audit-technical-work").write_text("user owned")
-        result = self.run_installer(["--only", "audit-technical-work"], environment=environment, expected=FAILED)
+        (agent / "research-with-evidence").write_text("user owned")
+        result = self.run_installer(["--only", "research-with-evidence"], environment=environment, expected=FAILED)
         self.assertIn("non-link target", result.stderr)
-        self.assertEqual("user owned", (agent / "audit-technical-work").read_text())
+        self.assertEqual("user owned", (agent / "research-with-evidence").read_text())
         self.assertFalse(codex.exists())
         self.assertFalse((state / "journal.json").exists())
 
@@ -321,7 +322,7 @@ class InstallerTests(unittest.TestCase):
         parent = self.root / "symlink-parent" / "linked"
         parent.symlink_to(real, target_is_directory=True)
         linked_env["AGENT_SKILLS_DIR"] = str(parent / "skills")
-        result = self.run_installer(["--only", "audit-technical-work"], environment=linked_env, expected=FAILED)
+        result = self.run_installer(["--only", "research-with-evidence"], environment=linked_env, expected=FAILED)
         self.assertIn("symlink component", result.stderr)
         self.assertFalse(linked_codex.exists())
         self.assertFalse(linked_agent.exists())
@@ -331,13 +332,13 @@ class InstallerTests(unittest.TestCase):
             with self.subTest(kind=kind):
                 environment, agent, codex, state = self.fixture(f"hostile-{kind}")
                 agent.mkdir()
-                target = agent / "audit-technical-work"
+                target = agent / "research-with-evidence"
                 if kind == "directory":
                     target.mkdir()
                 else:
                     os.mkfifo(target)
                 result = self.run_installer(
-                    ["--only", "audit-technical-work"], environment=environment, expected=FAILED
+                    ["--only", "research-with-evidence"], environment=environment, expected=FAILED
                 )
                 self.assertIn("non-link target", result.stderr)
                 self.assertTrue(target.exists())
@@ -347,7 +348,7 @@ class InstallerTests(unittest.TestCase):
     def test_journal_decodes_to_the_value_it_encodes(self):
         environment, agent, codex, state = self.fixture("round-trip")
         self.original_links(agent, codex)
-        self.crash_at(Boundary(Stage.AFTER_JOURNAL), ["--only", "audit-technical-work,writing-with-intent"], environment)
+        self.crash_at(Boundary(Stage.AFTER_JOURNAL), ["--only", "research-with-evidence,writing"], environment)
         value = json.loads((state / "journal.json").read_text())
         journal = skills_installer.Journal.from_json(value, ROOT)
         self.assertEqual(value, journal.to_json())
@@ -362,7 +363,7 @@ class InstallerTests(unittest.TestCase):
             signal.raise_signal(signal.SIGTERM)
 
         try:
-            result = self.run_installer(["--only", "audit-technical-work"], environment=environment,
+            result = self.run_installer(["--only", "research-with-evidence"], environment=environment,
                                         hooks=Scripted({Boundary(Stage.AFTER_LINK, 1): interrupt_read_only}), expected=FAILED)
         finally:
             agent.chmod(0o755)
@@ -371,9 +372,9 @@ class InstallerTests(unittest.TestCase):
         self.assertIn("rollback=[Errno 13]", result.stderr)
         self.assertTrue((state / "journal.json").exists())
 
-        result = self.run_installer(["--only", "audit-technical-work"], environment=environment)
+        result = self.run_installer(["--only", "research-with-evidence"], environment=environment)
         self.assertIn("Recovered interrupted installer transaction", result.stdout)
-        self.assert_link(agent, "audit-technical-work")
+        self.assert_link(agent, "research-with-evidence")
         self.assertFalse((state / "journal.json").exists())
 
     def test_all_target_lock_rejects_concurrent_invocation(self):
@@ -381,19 +382,19 @@ class InstallerTests(unittest.TestCase):
         second = []
 
         def run_second():
-            second.append(self.run_installer(["--only", "audit-technical-work"], environment=environment, expected=FAILED))
+            second.append(self.run_installer(["--only", "research-with-evidence"], environment=environment, expected=FAILED))
 
-        self.run_installer(["--only", "audit-technical-work"], environment=environment,
+        self.run_installer(["--only", "research-with-evidence"], environment=environment,
                            hooks=Scripted({Boundary(Stage.AFTER_LOCK): run_second}))
         self.assertIn("all-target lock", second[0].stderr)
-        self.assert_link(agent, "audit-technical-work")
-        self.assert_link(codex, "audit-technical-work")
+        self.assert_link(agent, "research-with-evidence")
+        self.assert_link(codex, "research-with-evidence")
 
     def test_backup_collision_refuses_before_mutation(self):
         environment, agent, codex, state = self.fixture("collision")
         self.original_links(agent, codex)
         (agent / ".skills-install-backup-fixed").mkdir()
-        result = self.run_installer(["--only", "audit-technical-work"], environment=environment,
+        result = self.run_installer(["--only", "research-with-evidence"], environment=environment,
                                     transaction_id=FIXED, expected=FAILED)
         self.assertIn("backup collision", result.stderr)
         self.assert_original_links(agent, codex)
@@ -402,15 +403,15 @@ class InstallerTests(unittest.TestCase):
     def test_replaced_links_keep_same_filesystem_backups(self):
         environment, agent, codex, state = self.fixture("retained-backups")
         self.original_links(agent, codex)
-        result = self.run_installer(["--only", "audit-technical-work"], environment=environment,
+        result = self.run_installer(["--only", "research-with-evidence"], environment=environment,
                                     transaction_id=FIXED)
         self.assertIn("Retained same-filesystem backup", result.stdout)
         for directory in (agent, codex):
-            self.assert_link(directory, "audit-technical-work")
+            self.assert_link(directory, "research-with-evidence")
             backup_root = directory / ".skills-install-backup-fixed"
-            backup = backup_root / "audit-technical-work"
+            backup = backup_root / "research-with-evidence"
             self.assertTrue(backup.is_symlink())
-            self.assertEqual("/original/audit-technical-work", os.readlink(backup))
+            self.assertEqual("/original/research-with-evidence", os.readlink(backup))
             self.assertEqual(directory.stat().st_dev, backup_root.stat().st_dev)
         self.assertFalse((state / "journal.json").exists())
 
@@ -459,22 +460,22 @@ class InstallerTests(unittest.TestCase):
         self.original_links(agent, codex)
         failed = Scripted({Boundary(Stage.AFTER_LINK, 1): failure(Boundary(Stage.AFTER_LINK, 1)),
                            Boundary(Stage.BEFORE_ROLLBACK, 1): failure(Boundary(Stage.BEFORE_ROLLBACK, 1))})
-        result = self.run_installer(["--only", "audit-technical-work"], environment=environment,
+        result = self.run_installer(["--only", "research-with-evidence"], environment=environment,
                                     hooks=failed, expected=FAILED)
         self.assertIn("rollback failed", result.stderr)
         self.assertTrue((state / "journal.json").is_file())
 
-        result = self.run_installer(["--only", "audit-technical-work"], environment=environment)
+        result = self.run_installer(["--only", "research-with-evidence"], environment=environment)
         self.assertIn("Recovered interrupted installer transaction", result.stdout)
-        self.assert_link(agent, "audit-technical-work")
-        self.assert_link(codex, "audit-technical-work")
+        self.assert_link(agent, "research-with-evidence")
+        self.assert_link(codex, "research-with-evidence")
         self.assertFalse((state / "journal.json").exists())
 
     def test_signal_after_first_link_rolls_back(self):
         environment, agent, codex, state = self.fixture("signal")
         self.original_links(agent, codex)
         result = self.run_installer(
-            ["--only", "audit-technical-work"], environment=environment,
+            ["--only", "research-with-evidence"], environment=environment,
             hooks=Scripted({Boundary(Stage.AFTER_LINK, 1): lambda: signal.raise_signal(signal.SIGTERM)}), expected=FAILED,
         )
         self.assertIn("installer interrupted by signal", result.stderr)
@@ -487,10 +488,10 @@ class InstallerTests(unittest.TestCase):
         self.original_links(agent, codex)
         self.crash_at(Boundary(Stage.AFTER_BACKUP, 1), AUDIT, environment)
         # Even an identical newly created link must not be removed by rollback.
-        (agent / "audit-technical-work").symlink_to("/original/audit-technical-work")
-        result = self.run_installer(["--only", "audit-technical-work"], environment=environment, expected=FAILED)
+        (agent / "research-with-evidence").symlink_to("/original/research-with-evidence")
+        result = self.run_installer(["--only", "research-with-evidence"], environment=environment, expected=FAILED)
         self.assertIn("both original and backup", result.stderr)
-        self.assertEqual("/original/audit-technical-work", os.readlink(agent / "audit-technical-work"))
+        self.assertEqual("/original/research-with-evidence", os.readlink(agent / "research-with-evidence"))
         self.assertTrue((state / "journal.json").is_file())
 
     def test_migration_flag_is_rejected(self):
@@ -527,8 +528,8 @@ class InstallerTests(unittest.TestCase):
 
     def assert_journal_untouched(self, journal: Path, text: str, agent: Path, codex: Path):
         self.assertEqual(text, journal.read_text())
-        self.assert_link(agent, "audit-technical-work")
-        self.assertEqual("/original/audit-technical-work", os.readlink(codex / "audit-technical-work"))
+        self.assert_link(agent, "research-with-evidence")
+        self.assertEqual("/original/research-with-evidence", os.readlink(codex / "research-with-evidence"))
 
     def test_journals_of_older_installers_are_refused_with_recovery_instructions(self):
         def v2_install(value):

@@ -22,6 +22,7 @@
       "responsiveness",
       "testability"
     ],
+    "languages": [],
     "scale": [
       "single-process",
       "cross-scale"

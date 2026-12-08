@@ -1,4 +1,0 @@
-interface:
-  display_name: "Refactor by Invariant"
-  short_description: "Simplify ownership while preserving behavior"
-  default_prompt: "Use $refactor-by-invariant to simplify this responsibility and verify behavior preservation."

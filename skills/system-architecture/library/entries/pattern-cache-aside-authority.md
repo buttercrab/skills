@@ -22,6 +22,7 @@
       "consistency",
       "availability"
     ],
+    "languages": [],
     "scale": [
       "single-process",
       "multi-deployment",

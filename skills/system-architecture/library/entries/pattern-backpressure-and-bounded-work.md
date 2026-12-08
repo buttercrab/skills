@@ -22,6 +22,7 @@
       "latency",
       "resource-bounds"
     ],
+    "languages": [],
     "scale": [
       "single-process",
       "distributed"

@@ -21,6 +21,7 @@
       "availability",
       "operability"
     ],
+    "languages": [],
     "scale": [
       "single-process",
       "distributed",
