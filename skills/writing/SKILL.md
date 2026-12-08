@@ -23,7 +23,7 @@ Keep claims at the strength of their evidence. Tightening a sentence must not tu
 
 Use a picture when it explains structure, flow, ownership, a before and after, or a comparison better than prose does: a mermaid diagram, an SVG, a chart, or a table. A picture carries part of the top-down map, so place it where that part of the map is introduced and tell the reader, in the surrounding prose, what to take from it. A figure the text never interprets is decoration; leave it out.
 
-Pictures serve human readers; a handoff to an agent rarely needs one. When the Paper design app is available (for example as a connected integration with its own tools, whose host rules you should read first), build substantial reports or their key figures there and link the Paper file from the written report, so the reader gets a designed page. Keep the essential figure in the text as well, as mermaid or SVG, so the report still stands alone for a reader who cannot open the link; when Paper is not available, that is the whole figure.
+Pictures serve human readers; a handoff to an agent rarely needs one. When a Doop MCP server or the doop CLI is available, build substantial report figures in a Doop canvas and link the canvas URL from the written report, so the reader gets a designed figure. Read Doop's guide first (`get_guide`, or `doop guide`), check each frame with a screenshot before linking it, and set the canvas share link so the reader can open it, since a canvas starts private. Keep a text or mermaid copy of each key figure in the report as well, so it still stands alone for a reader who cannot open the link; when Doop is not available, use mermaid or SVG.
 
 ## The cold-read test
 
