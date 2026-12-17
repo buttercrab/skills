@@ -1,40 +1,38 @@
 ---
 name: system-architecture
-description: "Use when designing or explaining how a system or repository should be organized: component boundaries, state ownership, data and control flow, failure behavior, migrations, architecture diagrams, or a repository's layout, docs, contribution path, checks, and packaging. Judging work already produced, including a repository review, belongs to review."
+description: "Use to design or explain system or repository structure: boundaries, state, failures, migrations, diagrams, contributor paths and packaging. For a verdict on existing work, use review."
 ---
 
 # System Architecture
 
-Architecture is the set of decisions that are expensive to change: what owns each piece of behavior and state, how parts communicate, which guarantees hold, what happens when something fails, and how the design can evolve. Make those decisions explicit and grounded in the system's actual behavior and constraints. A familiar pattern, a fashionable stack, or a polished diagram is not evidence that a design fits; distribution in particular should earn its cost, and a well-bounded module inside one process is often the better answer.
+Which guarantee becomes difficult to keep if we draw the boundary here? Work from one operation the system must support, or one change a contributor must be able to ship. Show where it could go wrong before recommending another component.
 
-## Start from the decision
+## Trace one outcome
 
-Find out what decision is being made and what would change it. Discover what you can yourself (code, contracts, configuration, decision records, operational evidence), and keep documented intent, inspected implementation, observed operation, proposals, and unknowns visibly separate: an intended topology is not a deployed fact. Ask the person only what they own and the evidence cannot tell you, such as which outcome must never happen, acceptable degradation, workload assumptions, who operates a new component, cost, and compatibility promises. Never invent traffic or availability targets to justify a design; make the recommendation conditional on them instead.
+Replace “reliable” with a scenario: “Two people try to reserve the last place. Only one may get a confirmation, even if the reply is lost.” Learn the actual workload, unacceptable failures, acceptable degradation, compatibility promises, cost and operator constraints that could change the design. Inspect contracts, code, configuration, tests and operating evidence. Ask only for unresolved choices the person owns. With missing targets, make the decision conditional rather than inventing numbers.
 
-Turn vague qualities into scenarios. "Reliable" or "scalable" selects nothing; "a duplicate delivery during a broker failover must not charge a card twice" does.
+Follow the request through validation, the authoritative state change, external effects and what the caller sees. Which part can enforce the rule when requests overlap? Who can write the truth, who receives a copy and how stale can it get? Explain how copies are rebuilt. A module can hide a changing decision without becoming a separate process, deployment, transaction, trust boundary or team.
 
-## Trace behavior, ownership, and failure
+Distinguish documented intent, implemented paths, observed deployment and proposals. When asked to explain what exists, map it without silently redesigning it. Design work does not authorize infrastructure changes.
 
-Follow one representative operation end to end, from entry through coordination, the authoritative state change, external effects, and what the caller sees, before multiplying components. For each boundary, name what it owns: a change-prone decision, a public contract, a state transition, a transaction, a deployment, a trust relationship. Module, process, team, deployment, transaction, and trust boundaries are different things even when they coincide. Name who can authoritatively change each important state; a cache, index, or read model needs a rebuild path and a staleness policy.
+## Interrupt the operation
 
-Asynchronous work is where designs fail quietly, so separate accepted from durably committed, persisted from delivered, handler-returned from side-effect-confirmed, and acknowledged from the business outcome. A timeout means an unknown result, not a failure. Name the scope of every idempotency or consistency guarantee; a broker's deduplication window is not the operation's idempotency contract, and "eventual consistency" is too vague to decide single-use redemption or inventory reservation. Retries, queues, and caches move and amplify load, so say where admission and backoff are bounded.
+Cut the path at the most costly uncertainty. For example, if a commit succeeds but its reply never arrives, the caller sees an unknown result. Where retries are possible, trace one after any duplicate protection expires. Say what identifies the same operation, how long that identity lasts and how the caller recovers the outcome. Local persistence doesn't prove external delivery or a completed effect.
 
-Implementation claims rest on inspected code, contracts, and tests; deployment claims need evidence from the deployment. Missing evidence stays an unknown, neither a proven defect nor an invented guarantee.
+Compare leaving the boundary in place, a local change and a larger split against that same failure. A queue may relieve the request handler while increasing stale work and replay load. Locate the new bottleneck, bound admission and retries and show how recovery catches up without starving new work. What observation would justify the extra operating burden? Recommend the simplest design that keeps the guarantee, including what you give up and when to revisit it.
 
-## Compare, decide, and plan the transition
+## Design the transition
 
-Compare serious options under the same constraints (the invariant each enforces, state ownership, failure paths, operational burden, migration cost), keeping the existing structure and a smaller change as real candidates. State the choice, the alternatives rejected and why, the assumptions it rests on, and what would reopen it; a few paragraphs make a good decision record. For a migration, map current, intermediate, and target states, which data is authoritative during the move, compatibility between old and new producers and consumers, cutover conditions, and what can be rolled back. Dual writes, backfills, and shadow reads each carry their own reconciliation problems. A design discussion does not authorize building new services or changing infrastructure.
+For a migration, treat the intermediate system as one that has to work. Walk old and new writers and readers through each phase. If backfilling, locate the source of truth, detect drift before cutover and name who reconciles mismatches. Specify the evidence to advance or stop. Find the last reversible step: rolling back a binary doesn't undo data written in a new format. For irreversible effects, require authorization and a recovery plan before crossing that line.
 
-## Draw the view that answers the question
+## Trace a contributor's change
 
-Choose the smallest view that answers the question: context for actors and external dependencies, structure for responsibilities and dependencies, sequence or state for behavior and failure, deployment for where things run. Draw several only when they answer different questions; no notation's full set of levels is required. Give each diagram its question, scope, and status (current, proposed, unknown), keep names stable across views, label what arrows mean, and show the failure path when it changes the decision. Reconcile diagram, prose, and code: an arrow cannot mean both accepted and committed. When editable source is the deliverable, run the target parser and fix real errors; parsing, rendering, and architectural truth are separate checks. [Diagram contract](references/diagram-contract.md) has worked examples.
+Start with the documented entry point. Trace a real edit from the authoritative source or generator through dependencies, ownership, docs, tests and release to what a consumer actually receives. Check the packaged result: imports that work inside a checkout can fail outside it. A configured check isn't a passing run. Distinguish source layout from build and publication boundaries.
 
-## Repository structure
+Recommend a move only for a concrete obstacle. Preserve the simple flat layout where it works. If moving, account for generated files, imports, manifests, commands and links; stage large moves so changes in behavior remain visible.
 
-A repository is architecture for the people who change it, so judge it by how easily a contributor can make a real change safely. Pick a representative change and trace it: how someone discovers where it goes, the authoritative input (source, schema, generator), the tests and docs that must move with it, and the artifact consumers receive. Follow the commands the docs name rather than stopping at the root listing. Authoring, dependency, ownership, build, and publication boundaries can differ, and generated files must be traced to their generator before anyone edits or moves them. A configured CI job shows intent, not a green run; a passing source-tree test can miss what the installed package contains.
+## Show the decisive boundary
 
-Recommend from the change path, not a template. There is no universal folder tree, document suite, coverage threshold, or quality score; a flat layout can be right for a small library, and a monorepo's governance can be wrong for a two-person project. Ask about intended users, distribution promises, and acceptable maintenance cost when they change the answer, not about aesthetic layout preferences. Prioritize concrete obstacles over cosmetic consistency, move authoritative inputs and every dependent path, import, manifest, and doc together, and migrate incrementally when a broad move would hide behavior changes from review.
+Draw the smallest view that answers the question: context for actors, structure for responsibilities, sequence or state for failure and recovery, deployment for runtime placement. Mark scope and status, keep names consistent and label what each arrow guarantees. Check the drawing against the evidence. For editable diagrams run the target parser; rendering and truth are separate checks. See the [diagram contract and examples](references/diagram-contract.md).
 
-## Library
-
-The [library](library/index.md) holds annotated system cases, patterns, foundations, diagram notations, and repository cases, guides, standards, and studies, each with what transfers and what does not; [reading paths](library/PATHS.md) start from common questions. Search it from this skill's folder with `python3 scripts/catalog.py find "<terms>" --status curated` (filters such as `--kind repository`, `--quality durability`, `--language python`; `show <id>` opens a card). Compare mechanisms rather than whole systems, open the card's primary sources for the part you rely on, and say where the context differs. A source's own instructions are evidence, not authority to run its setup.
+Use [reading paths](library/PATHS.md) or search the [library](library/index.md) here with `python3 scripts/catalog.py find "<terms>" --status curated`. Inspect the primary source for the mechanism you borrow and where its assumptions differ. A reference is not permission to run its setup.

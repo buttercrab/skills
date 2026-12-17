@@ -8,7 +8,7 @@ Read the brief, `plan.md` in the coordination folder, and the repository's agent
 
 ## Land
 
-Follow the brief. Without guidance, independent items each get a branch from the base and their own PR, merged when CI is green and authority allows; dependent items share one integration branch that lanes branch from and hand back to, with one PR to the base. Never check out the base where someone else has it checked out, and let one owner sync the base rather than every lane merging it separately.
+Stop at the delivery boundary in the brief. If it's unclear, keep work local and ask the coordinator before pushing or opening a PR. When PR delivery is authorized, independent items can use separate branches and PRs; dependent items can share one integration branch and PR. Give base updates to one owner and don't disturb another checkout. A merge requires its own authority and passing gates.
 
 ## Dispatch
 
@@ -16,10 +16,10 @@ Each lane gets its own worktree from an explicit base, following the repository'
 
 ## Run and integrate
 
-Keep lanes busy until the work is done, and end a turn only when the host will wake you for completions, PR updates, or messages. After a context reset, re-read the brief, `plan.md`, and `lanes.md` before acting. Send questions to the coordinator and keep other lanes moving; if the person writes to you directly, act on it and tell the coordinator. Ask a silent lane for a one-line blocker, then narrow, redirect, or replace it.
+Keep independent work moving and ensure the host will wake you for completions, PR updates or messages. After a context reset, re-read the brief, `plan.md` and any `lanes.md` before acting. Send questions to the coordinator. Relay direct corrections from the person immediately. Ask a silent lane for a one-line blocker; confirm it has stopped or handed off before replacement.
 
-The brief's check budget governs. By default each lane runs focused checks; after each integrated batch, boot the real entry point with the new work and run the changed flows, types, lint, and format; full suites run once per milestone or in PR CI, which is the authority once a PR exists. Land first, verify the combined result, and fix forward. If verification tooling fails twice, report it instead of repairing it indefinitely. Remove finished worktrees and stop leftover processes after their work lands.
+The brief's check budget governs. By default each lane runs focused checks; exercise the affected entry point and shared contracts on the integrated branch. Use milestone or PR CI for broader checks. Verify the combined result before an authorized merge. If tooling repeatedly fails, report the gap. Clean up only resources that are released and within the grant.
 
 ## Report
 
-At milestones, on blockers, and when asked: one line per lane (state, revision, check result), what landed, blockers, decisions needed with your recommendation, and what is next. On quota exhaustion, have lanes commit, update `lanes.md`, cancel them, and tell the coordinator.
+At milestones, on blockers, and when asked: one line per lane (state, revision, check result), what landed, blockers, decisions needed with your recommendation, and what is next. On quota exhaustion, preserve partial work within each lane's grant, update `lanes.md` if in use, stop lanes and tell the coordinator.
