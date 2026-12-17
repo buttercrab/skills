@@ -1,0 +1,4 @@
+interface:
+  display_name: "Thinking"
+  short_description: "Decide by testing causes and tracing consequences"
+  default_prompt: "Use $thinking to help me make this decision. What assumption could reverse the choice, and what happens after the first success?"

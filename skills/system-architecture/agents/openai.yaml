@@ -1,4 +1,4 @@
 interface:
   display_name: "System Architecture"
   short_description: "System boundaries, failure, diagrams and repository structure"
-  default_prompt: "Use $system-architecture to assess how this system or repository is organized, compare alternatives, and explain the chosen boundaries with diagrams."
+  default_prompt: "Use $system-architecture to trace one operation or contributor change, explain the boundaries and show what happens on failure."

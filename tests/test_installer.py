@@ -197,6 +197,17 @@ class InstallerTests(unittest.TestCase):
             self.assert_link(directory, "writing")
             self.assertFalse(os.path.lexists(directory / "research-with-evidence"))
 
+    def test_thinking_can_be_selected_alone_or_omitted(self):
+        for option in ("--only", "--exclude"):
+            with self.subTest(option=option):
+                environment, agent, codex, _ = self.fixture(option)
+                self.run_script([option, "thinking"], environment=environment)
+                expected = {"thinking"} if option == "--only" else set(CATALOG) - {"thinking"}
+                for directory in (agent, codex, Path(environment["CLAUDE_SKILLS_DIR"])):
+                    self.assertEqual({entry.name for entry in directory.iterdir()}, expected)
+                    for name in expected:
+                        self.assert_link(directory, name)
+
     def test_excluding_a_dependency_of_an_included_skill_is_refused(self):
         for index, (arguments, requirer) in enumerate(((["--exclude", "code-style"], "review"),
                                                        (["--only", "review", "--exclude", "code-style"],

@@ -1,61 +1,42 @@
 ---
 name: review
-description: "Use when asked to review, critique, or audit work someone already produced: gate a design note or diff against code-style with a verdict, check claims, a diagnosis, or completion against current evidence, or, only when explicitly asked, sweep a whole repository into a full report."
+description: "Use for an independent verdict on existing work: gate a design or diff, audit claims, a diagnosis or completion, or perform an explicitly requested repository sweep. Not for implementing a change or proposing a new architecture."
 metadata:
   dependencies: code-style, writing
 ---
 
 # Review
 
-A review judges work against evidence, not against the author's description of it. Its job is to find what is wrong, missing, or unproven, so it gives no praise and leaves formatting nits to the formatter. A finding is worth reporting only when someone can point at it: a file and line at a pinned revision, a command and its output, a requirement and the evidence that meets or misses it. Missing proof and a demonstrated defect are different findings; say which one you have. "No supported findings in what I inspected" is an honest result and does not prove the work correct beyond that scope.
+What decision would someone make if they believed this work was sound? Test the strongest claim that decision depends on. A plausible defect is a lead; an untested requirement is a gap. Don't turn one into the other.
 
-The author of the work never reviews it. Run the critic as a separate worker that sees only the work and the brief, because an author's context makes its own gaps invisible. When no separate worker is available, use a fresh session; if that is impossible too, say in the result that the review was not independent.
+A critic must be independent of the author. Give a fresh reviewer the brief and access to the work, not the author's conclusions as a starting verdict. If no independent worker or session is available, disclose that limit. Review is read-only unless fixes are also requested. Inspect unfamiliar commands first; isolate reproductions that could change the checkout. Don't deploy, migrate or change shared state to establish a finding.
 
-Pick the mode from what was asked. A design or a diff whose quality is in question is a gate review, including a change that already landed when the question is whether to keep it as it is. A claim, a status report, a diagnosis, or "is this done?" is an audit. A whole repository or large area reviewed end to end is a sweep, and because a sweep costs many workers and hours, run it only when the person explicitly asks for one; otherwise offer it and do a gate or audit of the part in question.
+## Follow the claim to primary evidence
 
-## Gate review
+Pin the artifact, revision or runtime and refresh volatile facts. Read the original requirement and the source, raw result or observed behavior that could establish it. Reports, including other reviewers' reports, tell you where to look. If you can't inspect the decisive evidence, say what remains unknown and which check would settle it.
 
-Open the code-style skill and read it in full first; it is the standard. Also read the repository's own rules (agent guides, contributor docs), because breaking those is a finding of its own, and learn which surfaces are owner surfaces: public or semantic contracts such as protocols, storage formats, CLI flags, config keys, and public APIs, whose change needs the owner's word.
+For a suspected defect, show a concrete trigger, a reachable path and the wrong result. Try to break your own finding: a caller may enforce the missing guard, an old format may be required, or the run may predate the fix. Check negative cases, especially before calling a risk an exploitable flaw. Preserve the command, conditions and result of any permitted reproduction.
 
-Give the critic any examples the repository has of its standard applied to its own code. For a design gate, the note should state the core mechanism, what it deletes with file:line, the complexity bound, the surfaces it touches, and the test that fails before the change; a note missing these is itself the first finding. For a diff gate, fetch the exact head commit and read the full diff and the surrounding code it touches. The description is a claim, not evidence.
+Report the verdict first, then findings in impact order. Give each a precise location, condition, consequence, evidence and root fix or deciding check. Distinguish severity from confidence. Skip praise, formatter nits and quotas. “No supported findings in the inspected paths” is not a guarantee about the rest.
 
-The verdict is one of three, because the question a gate answers is whether the change fixes the root:
+## Audit a claim or diagnosis
 
-- **solve**: the root cause is fixed and nothing is left over.
-- **partial**: a real mechanism with leftovers. Each leftover gets file:line and its fix, and is fixed in the same change unless it is bigger than the change, in which case it becomes a named, filed follow-up.
-- **patch**: the change treats symptoms; back to design.
+For “is it done?”, match **each named gate** to evidence at that scope: met, violated or unverified. A receipt for job submission proves submission, not processing. A failed run on an older build doesn't establish failure on the current one.
 
-List findings most severe first. Each names the location, the code-style rule it breaks in plain words, what is wrong in the code's actual shape, and the root fix: the mechanism that makes the problem impossible, not a local edit. A finding that is really a choice for the owner, such as changing a public contract, is stated as a decision with options and a recommendation rather than forced into a rule. Send the findings to the author verbatim. The gate passes on solve, or on partial with every leftover fixed or filed. A re-review at the new head takes the previous findings as input, marks each fixed (with the commit) or still open, looks for problems the fix introduced, and gives a fresh verdict.
+For “why?”, trace the first divergence from expected behavior. Compare competing causes against the same records, including evidence that should be present but isn't. Separate the cause from downstream symptoms. State what would overturn the diagnosis.
 
-## Audit
+## Gate a design or change
 
-An audit answers a specific question, such as "does this work?", "is this finished?", or "why does this fail?", with evidence at the same scope as the claim. A green unit test is evidence for that unit, not for a deployment or a user flow, and a status report is a claim to check against source and behavior, not independent verification.
+Read `code-style` in full and the repository's own rules, examples and public contracts. For a design, check the proposed mechanism, what it replaces and where, relevant bounds, affected surfaces and a test that would distinguish it from today's behavior. Flag material omissions. For a diff, verify the exact head and read the whole diff, surrounding code and affected callers. Follow the next change through the system: did the old source of error actually disappear?
 
-Pin what you are judging (a revision, a runtime, an artifact) and refresh volatile state when the answer depends on it. For a completion audit, list each requirement the person set, in their exact terms, and mark it met, violated, or unverified with the evidence; an easier proxy check does not satisfy a named gate. For a diagnosis, follow the causal path rather than building a ledger. For each candidate defect, find the concrete trigger, the reachable path, and the wrong result; then try the strongest innocent explanation (intended compatibility, a guard elsewhere, stale state) before keeping it. Reproduce when it is useful and permitted, and keep the command, revision, and output so someone can repeat it. Security findings need a reachable trigger and an unsafe result, checked with negative cases; otherwise call them unverified risks.
+- **solve** — the mechanism fixes the cause and no material gap remains.
+- **partial** — the mechanism works but leaves specific paths or obligations. Give a location and fix for each. Pass only once each is fixed or, for larger work, recorded in a named, verified follow-up.
+- **patch** — the symptom disappears but the cause survives. Return to design.
 
-An audit inspects; it does not fix. Check what an unfamiliar test or setup command does before running it, run ordinary tests and reproductions in an isolated copy when they could change the reviewed checkout, and do not migrate data, deploy, or edit the product under review unless fixing was also asked. Lead the result with the answer, then findings in impact order, each with condition, consequence, location, evidence, and the fix or check that settles it. Severity describes impact and confidence describes the strength of the evidence; report both rather than letting one stand in for the other. Say what you could not inspect.
+Don't pass a gate on missing evidence. Explain the broken rule in plain terms. Reserve public or semantic contract decisions for the owner, with options and a recommendation. Return the findings intact to the author. At a new head, mark each finding fixed with evidence or still open, check what the fix could break and issue a fresh verdict. A passing verdict isn't authority to merge.
 
-## Repository sweep
+## Sweep only on explicit request
 
-Open the code-style skill first, as for a gate. A sweep is research: its workers read and report and never change the checkout. Every step writes its output to a file in one sweep directory, so each later step reads reports rather than memory. The briefs for each worker are in [sweep briefs](references/sweep.md).
+A broad concern is not permission for a whole-repository investigation. For an agreed sweep, read `code-style` and follow the [sweep briefs](references/sweep.md). Pin one revision. In a separate private sweep directory, partition tracked text by concern into disjoint manifests, reconcile their union plus justified exclusions against the tracked files and record cost as you go.
 
-1. **Pin the revision.** Every file:line in every report refers to it.
-2. **Split into units** by concern, each under about 35k lines, with an exact file manifest. The manifests together cover every tracked text file exactly once; name each exclusion (lockfiles, generated files checked elsewhere) with its reason, and check that the union equals the tracked file list.
-3. **Collect leads** from earlier audits and known complaints. They are leads, not coverage, and each must be confirmed or refuted in its unit.
-4. **Run one unit critic per unit**, in parallel when workers are available and in waves within the host's concurrency cap; otherwise one after another, each in a fresh context. Never merge units or lower the reading bar to save time.
-5. **Send shallow reports back once**, naming the files to read in full.
-6. **Run the cross-cutting passes** over all unit reports: single source of truth, layering and dependency direction, concurrency and lifecycle, errors and typed boundaries.
-7. **Write the synthesis**, then have a **fresh critic** review it for what the sweep missed, softened, or overclaimed. Re-verify every disputed claim and record what changed.
-8. **Write the full report** for the person. Open the writing skill first and follow it: big picture first, every root problem explained, decisions with options and a recommendation, in the reader's language.
-
-Track cost as you go (workers, tokens or money, wall time); the report states it.
-
-The bars that make a sweep worth reading:
-
-- **Full reads, not greps.** Every manifest file is read in full, in chunks small enough that truncated output cannot pass for reading. Search finds copies; it never counts as coverage.
-- **Evidence on every finding**, from a line the critic actually read. Repeated instances of one defect are one finding listing every location.
-- **Wrong model to right model.** Each root problem names the wrong model in one sentence, the right model, and what fixing it deletes. A list of symptoms is not a root problem.
-- **Count duplicated facts**, how many copies already disagree, and the owner each should bind to; most owners already exist.
-- **Live bugs are verified** and assigned to the work that fixes them.
-- **The synthesis gets its own critic**, and the report says what it changed.
-- **Coverage limits are named**: what was excluded, truncated, or under-read.
+Have independent critics read every included file fully in bounded chunks. Search finds leads, not coverage. Return shallow reports for missing reads. Run the cross-cutting passes, verify live bugs at source and group repeats under the decision that should own them. Have a fresh critic challenge the synthesis and recheck disputes. Record exclusions, unread material, findings revised and cost. Use `writing` for the full report, including the decisions the person must make.

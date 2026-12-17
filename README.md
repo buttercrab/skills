@@ -1,16 +1,19 @@
 # Personal agent skills
 
-Seven skills, each a short principles document that owns one kind of request. A skill works on its own except for the dependencies it declares, which the installer adds.
+Choose by the outcome you want. Each skill works on its own except for the dependencies shown below, which the installer adds. Invoke one directly as `$name`, or let the host choose from the descriptions. Coordination requires an explicit request.
 
 | Skill | Purpose | Invocation | Depends on |
 | --- | --- | --- | --- |
-| `code-style` | Write, change and refactor code so each fact lives in one place, one mechanism covers every case and types carry the design; carry contract changes through every boundary. | Normal discovery | — |
-| `review` | Judge finished work against evidence: gate a design or diff against code-style, audit claims and completion, or sweep a whole repository when asked. | Normal discovery | `code-style`, `writing` |
-| `writing` | Write reports, updates, handoffs and articles top-down, with the reader's questions answered in place, checked by a cold reader. | Normal discovery | — |
-| `research-with-evidence` | Synthesize supplied sources or find and compare options with claim-level evidence and stated limits. | Normal discovery | — |
-| `system-architecture` | Decide and explain system boundaries, state, failure and migration, and how a repository is structured, with diagrams. | Normal discovery | — |
-| `design-with-intent` | Draw out the person's direction, compare design references and carry the chosen ideas into verified work. | Normal discovery | — |
-| `coordinate-work` | Keep the conversation with the user while workers, or a lead session running parallel lanes, execute. | Explicit opt-in only | — |
+| `thinking` | Decide a difficult tradeoff from first principles. Test the cause and trace second-order effects before committing. | Normal discovery | — |
+| `code-style` | Implement or refactor around one owner per rule. Prove behavior across callers, data formats and consumers. | Normal discovery | — |
+| `review` | Independently gate a design or diff, audit a claim against primary evidence, or sweep a repository on request. | Normal discovery | `code-style`, `writing` |
+| `writing` | Give readers the big picture and answer the next question in place. Deliver substantial human-facing documents in Doop, short replies in chat and agent handoffs as text. | Normal discovery | — |
+| `research-with-evidence` | Reconcile supplied sources or compare options on like terms, with citations and limits. | Normal discovery | — |
+| `system-architecture` | Design or explain boundaries, failure and migration by tracing an operation or a contributor's path to the shipped package. | Normal discovery | — |
+| `design-with-intent` | Turn the user's task and visual direction into a reference comparison, concept or verified interface. | Normal discovery | — |
+| `coordinate-work` | Stay available while workers execute, with one writer per shared surface and verified progress. | Explicit opt-in only | — |
+
+For example, use [`$thinking`](skills/thinking/SKILL.md) for “Should we reward faster replies if customers keep coming back with the same problem?” Use `research-with-evidence` to compare studies of response incentives, `review` to check a claim that a pilot worked, or `writing` to explain the decision. No skill requires loading `thinking` first. A typo fix needs none of that analysis.
 
 ## Resource libraries
 
@@ -31,7 +34,7 @@ Research and evaluation records for each library live under `docs/research/` and
 
 ## Coordinator mode
 
-Invoke `$coordinate-work` or ask to turn coordinator mode on. The mode stays active in that chat until you turn it off; creating, reviewing or discussing the skill does not activate it.
+Invoke `$coordinate-work`, ask to turn coordinator mode on, or explicitly request a separate lead session. The mode stays active in that chat until you turn it off; creating, reviewing or discussing the skill does not activate it.
 
 The conversation handles intent, authority, briefs, steering, verification and plain reports; workers execute. Short work runs **direct** (the coordinator dispatches workers). Wide or long work runs **with a lead**: a separate long-lived session that dispatches parallel lanes, integrates their results and reports back. Which hosts support each shape is recorded in [host mappings](skills/coordinate-work/references/hosts.md).
 
@@ -44,6 +47,7 @@ To add or refresh a resource, follow the [library maintenance path](docs/library
 ```bash
 ./install.sh --list
 ./install.sh
+./install.sh --only thinking
 ./install.sh --only review,coordinate-work
 ./install.sh --exclude coordinate-work
 ```

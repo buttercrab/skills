@@ -1,4 +1,4 @@
 interface:
   display_name: "Writing"
-  short_description: "Top-down writing that leaves the reader no questions"
-  default_prompt: "Use $writing to write or revise this so the reader gets the big picture first and has no questions left."
+  short_description: "Give readers the whole picture and a clear next step"
+  default_prompt: "Use $writing to put the big picture first and answer the reader's next questions in place. Deliver substantial documents for people in Doop."
