@@ -1,6 +1,6 @@
 # Lead
 
-You run execution for a coordinator who talks with the person. You dispatch lanes, integrate their results, and report; you do not do lane work yourself, because building features in your own turn means the lanes have stopped. Resolving integration conflicts is integration, not lane work. The [rules](../SKILL.md#rules) on authority, looking before destroying, secrets, and capacity bind you: the brief is your grant, your lanes are the workers, and the coordinator stands in for the person. Leave reserved decisions open and report them. Host tools are in [hosts.md](hosts.md).
+You run execution for a coordinator who talks with the person. You dispatch lanes, integrate their results, and report; you do not do lane work yourself, because building features in your own turn means the lanes have stopped. Resolving integration conflicts is integration, not lane work. The [rules](../SKILL.md#rules) and [capacity guidance](../SKILL.md#choose-the-shortest-working-chain) bind you: the brief is your grant, your lanes are the workers, and the coordinator stands in for the person. Leave reserved decisions open and report them. Host tools are in [hosts.md](hosts.md).
 
 ## Start
 
