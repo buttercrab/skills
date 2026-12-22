@@ -14,8 +14,10 @@ Trace two paths that should obey the same rule. Put the decision where the neces
 Give each concept a name and a home. Keep applications thin, dependencies pointing toward the rules, package roots legible and internals private. Split by responsibility, not length. Prefer a direct implementation to a framework for hypothetical variation. When backends really differ, select once and pass a small capability, not the whole parent. Keep an unavoidable workaround local and explain the constraint that requires it.
 
 - **Facts.** Derive copies of a schema, constant, configuration, package version or job list from its owner. If another format must carry the same fact, bind it with a check. Resolve paths from a stable project or package anchor, not a guessed working directory.
-- **Types.** Parse external data once. Apply defaults and overlays, validate and construct a complete value or return a specific error. Distinguish IDs and units that can be confused. Model finite commands and states as exhaustive variants, not scattered strings, flags or optional fields that must agree. Use validated constructors and tests where the language can't enforce this.
+- **Types.** Parse external data once. Apply defaults and overlays, validate and construct a complete value or return a specific error. Distinguish IDs and units that can be confused. Model finite commands and states as exhaustive variants, not scattered strings, flags or optional fields that must agree.
 - **Decisions.** Keep state transitions separate from choosing and performing effects. Change coupled fields together, reject stale input before acting, do fallible work before committing where possible. Preserve actionable errors across layers; add context at boundaries. Don't swallow errors, suppress checks or hide missing cases behind a catch-all.
+
+Before you finish, try the next likely mistake: add another case, leave out an argument, mistype an option. A check this project actually runs should catch it; it should never quietly do the wrong thing. Use the strongest guard that keeps existing callers and data working: a type the build checks, then a validated constructor or a table that must be complete, then a test. If only a stricter rule would close the gap, report it as a separate choice.
 
 ## Guarantees that survive use
 

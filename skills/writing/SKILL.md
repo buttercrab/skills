@@ -25,11 +25,11 @@ Preserve attribution, dates, units, denominators and uncertainty. Distinguish ob
 
 **Article or edit.** Start from the reader's question. Make the central claim early, explain unfamiliar terms at first use and meet the strongest objection where it arises. Preserve the author's stance, voice and register. Edit the requested layer; flag larger concerns separately. For generic prose, replace the missing example or connection rather than chasing a detector score. For craft decisions see the [writing library](library/index.md) and [reading paths](library/PATHS.md), or run `python3 scripts/catalog.py find "<terms>" --status curated` here.
 
-**Agent handoff.** Give the next executor the outcome and done condition, exact paths, revision, observed state and time, running work and ownership of uncommitted changes, settled decisions and why, authority and limits, passed, failed and unrun checks, and the first safe next action. Omit credentials. A saved note is not delivery or transfer of ownership. Say which actually happened.
+**Handoff.** Give the next executor the outcome and done condition, exact paths, revision, observed state and time, running work and ownership of uncommitted changes, settled decisions and why, authority and limits, passed, failed and unrun checks, and the first safe next action. Omit credentials. A saved note is not delivery or transfer of ownership. Say which actually happened.
 
 ## Deliver the document
 
-A substantial document for a person, including a long answer, goes on a **Doop canvas**, not a separate artifact or HTML page. Use a destination or format the person explicitly specified instead when required. Read an existing destination first, preserve unrelated work and reopen to verify the edit. Short conversation stays in chat and handoffs to agents stay in text.
+Choose the destination by who reads it and whether they will return to it. A document a person will decide from, keep or pass on goes on a **Doop canvas**, not a separate artifact or HTML page. That includes a long answer and a handoff to a person. A destination or format the person named comes first, and text that belongs to a project, such as a README or runbook, is edited in that project. Read an existing destination first, preserve unrelated work and reopen to verify the edit. A quick answer stays in chat; a handoff only agents will read stays in text.
 
 Read Doop's guide first. Confirm the intended audience and destination before writing private material. Use a private canvas for the owner, not an implicitly shared workspace. Never widen access or publish without permission. If the reader needs access you can't grant, tell the owner which sharing step remains; a URL alone doesn't prove access.
 
