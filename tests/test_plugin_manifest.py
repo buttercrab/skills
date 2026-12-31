@@ -1,6 +1,7 @@
 """Keep the repository loadable as an Agent Plugins 1.1.0 plugin, within Capy's GitHub plugin limits."""
 from pathlib import Path
 import json
+import os
 import re
 import subprocess
 import unittest
@@ -45,9 +46,15 @@ class PluginManifestTests(unittest.TestCase):
                 self.assertLessEqual(len(description), MAX_DESCRIPTION)
 
     def test_repository_fits_plugin_limits(self):
-        listed = subprocess.run(
-            ['git', 'ls-files', '-z'], cwd=ROOT, capture_output=True, check=True
-        ).stdout.decode().split('\0')
+        if (ROOT / '.git').exists():
+            listed = subprocess.run(
+                ['git', 'ls-files', '-z'], cwd=ROOT, capture_output=True, check=True
+            ).stdout.decode().split('\0')
+        else:
+            listed = []
+            for folder, folders, names in os.walk(ROOT):
+                folders[:] = [name for name in folders if name != '__pycache__']
+                listed += [os.path.relpath(os.path.join(folder, name), ROOT) for name in names]
         files = [ROOT / path for path in listed if path and (ROOT / path).is_file()]
         self.assertLess(len(files), MAX_FILES)
         self.assertLess(sum(path.stat().st_size for path in files), MAX_BYTES)
